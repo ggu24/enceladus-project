@@ -52,7 +52,11 @@ def frame_encoder(frame):
     raise Exception('frame must be a string or a tuple of strings representing valid frame names')
 
 
-libcspice = CDLL(path.join(CSPICE_LIB_DIR, CSPICE_LIB_NAME))  # CSPICE DLL
+_CSPICE_PATH = path.join(CSPICE_LIB_DIR, CSPICE_LIB_NAME)
+if not path.isfile(_CSPICE_PATH):
+    # [enceladus-project] hors conda : on reutilise la lib CSPICE embarquee par spiceypy
+    from spiceypy.utils.libspicehelper import libspice_path as _CSPICE_PATH
+libcspice = CDLL(_CSPICE_PATH)  # CSPICE DLL (instance separee de celle de spiceypy)
 c_double_p = POINTER(c_double)  # data type for C pointers to arrays of doubles
 
 spkgps = libcspice.spkgps_c  # spkgps_c function provided by CSPICE

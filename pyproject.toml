@@ -1,0 +1,37 @@
+# Rend le repo installable : `pip install -e .` (ou ./setup.sh) une seule fois,
+# ensuite `import autonomy`, `import simulation` et `import src` (SEMpy) marchent depuis
+# n'importe quel fichier / dossier, sans PYTHONPATH ni sys.path.
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enceladus-project"
+version = "0.1.0"
+description = "Guidage convexe d'atterrissage sur Encelade (projet de recherche 3A ISAE-SUPAERO)"
+requires-python = ">=3.10"
+dependencies = [
+    # SEMpy
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "numba",
+    "spiceypy",
+    "cffi",
+    "multiprocess",
+    "psutil",
+    "tqdm",
+    # guidage convexe
+    "cvxpy",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+# autonomy/ et simulation/ a la racine, SEMpy (package `src`) dans sempy/
+where = [".", "sempy"]
+include = ["autonomy*", "simulation*", "src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

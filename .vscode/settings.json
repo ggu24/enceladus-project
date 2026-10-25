@@ -1,0 +1,5 @@
+{
+    "python.analysis.extraPaths": ["sempy"],
+    "python.testing.pytestEnabled": true,
+    "python.testing.pytestArgs": ["tests"]
+}

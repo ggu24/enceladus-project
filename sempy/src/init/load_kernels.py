@@ -4,6 +4,7 @@ Load the SPICE kernels defined in the meta-kernel `kernel.tm`.
 """
 
 import os
+import warnings
 from spiceypy import furnsh, ktotal
 
 DIRNAME = os.path.dirname(__file__)
@@ -28,7 +29,13 @@ def load_kernels():
     """Load SPICE kernels. """
     if ktotal('all') == 0:
         for k in KERNELS_TO_LOAD:
-            furnsh(os.path.join(KERNELS_ROOT, k))
+            k_path = os.path.join(KERNELS_ROOT, k)
+            if not os.path.isfile(k_path):
+                # [enceladus-project] de430.bsp (114 Mo) n'est pas versionne : lancer ./setup.sh.
+                # Le CR3BP n'en a pas besoin, seul le modele d'ephemerides s'en sert.
+                warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+                continue
+            furnsh(k_path)
 
 
 def load_kernels_moon_pot():
