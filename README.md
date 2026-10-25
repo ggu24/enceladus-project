@@ -6,10 +6,10 @@ Guidage convexe d'atterrissage sur Encelade (projet de recherche 3A ISAE-SUPAERO
 
 | Dossier | Contenu |
 |---|---|
-| `autonomy/` | Guidage convexe (code générique). Peut importer `simulation` si besoin. |
+| `autonomy/` | Guidage convexe (code générique, `autonomy/scvx/`) + cas de validation Ryugu porté du MATLAB de Tomohiro (`autonomy/ryugu/`). Voir `autonomy/READ.md`. Peut importer `simulation` si besoin. |
 | `simulation/` | Cas Saturne–Encelade : CR3BP via SEMpy, orbites de référence (NRHO de Boone), scénarios. |
 | `sempy/` | Copie de SEMpy (branche `main` du GitLab ISAE-SUPAERO), importée comme `src`. |
-| `tests/` | Vérifs rapides (imports + NRHO L2 de Boone). |
+| `tests/` | Vérifs (imports, NRHO L2 de Boone, port Ryugu). |
 
 ## Setup (une seule fois)
 
