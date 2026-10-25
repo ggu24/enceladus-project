@@ -1,0 +1,17 @@
+**/build/bdist.win-amd64
+**/build/lib
+**/build/scripts-3.7
+**/dist
+**/sempy.egg-info
+**/*.bak
+**/*.c
+**/*.o
+**/*.h
+**/*.so
+**/*.pyd
+**/*.pyc
+**/*.out
+**/*/coloring_files/*
+**/*/build/*
+**/.idea
+**/*__pycache__*

@@ -1,0 +1,145 @@
+
+h1. GIT
+In a nutshell: 
+
+    https://xkcd.com/1597/
+
+
+h2. soft
+
+<pre><code class="text">
+sudo apt-get install git
+</code></pre>
+OR
+
+<pre><code class="text">
+tortoise - https://tortoisegit.org/
+</code></pre>
+
+h2. git usage:
+
+#get repository
+#suppose you have a GIT folder in your home...
+
+<pre><code class="text">
+cd GIT
+git clone https://openforge.isae.fr/git/sempy
+</code></pre>
+
+#update
+<pre><code class="text">
+cd sempy
+git pull origin master
+</code></pre>
+
+
+
+#add a file
+<pre><code class="text">
+git add myFile.txt
+</code></pre>
+
+
+#commit
+<pre><code class="text">
+git commit -am "[myTag] my super message describing what I have done (it's compulsory)"
+</code></pre>
+
+#push on the distant server
+<pre><code class="text">
+git push origin master
+</code></pre>
+
+
+
+#change branch from master to myBranch
+<pre><code class="text">
+git co myBranch
+</code></pre>
+
+#how to switch branch in general:
+<pre><code class="text">
+git checkout <branchname>
+</code></pre>
+
+#for more details, please refer to:
+
+    https://git-scm.com/docs/gittutorial
+
+
+
+h1. LATEX
+
+h2. Soft
+Texmaker
+
+h2. Dependencies
+
+sudo apt-get install subversion
+
+sudo apt-get install texmaker
+
+sudo apt-get install texlive-lang-french
+
+sudo apt-get install texlive-latex-base
+
+sudo apt-get install texlive-fonts-recommended
+
+sudo apt-get install texlive-math-extra
+
+sudo apt-get install texlive-full
+
+or, in one command : 
+
+    sudo apt-get install texlive texlive-fonts-extra texlive-math-extra  exlive-latex-extra texlive-bibtex-extra texlive-science texlive-humanities --fix-missing
+
+
+
+
+===========
+GIT
+===========
+https://www.katacoda.com/courses/git
+
+===========
+GIT (branching)
+===========
+https://learngitbranching.js.org/
+
+===========
+GIT (windows)
+===========
+Tuto de Melvin sur Smartgit (https://www.syntevo.com/smartgit/download/)
+COMMENT CLONER LE REPERTOIRE
+1) Lance SmartGit
+2) Clone le répertoire, pour cela :
+2.1) Clique sur "Remote Git or SVN repository"
+2.2) Entre "https://openforge.isae.fr/git/jsatorb" dans "Repository URL"
+2.3) "Select the type of repository", clique sur Git
+3) Connecte toi (entre les mêmes identifiants que sur Openforge ou iCampus)
+4) "Selection, customize how and what to clone", selectionne tout et clique sur Next
+5) Local directory, entre un dossier de destination et clique sur Finish
+
+COMMENT UTILISER SMARTGIT
+1) Dès que tu veux sauvegarder ce que tu as fait, clique sur "Commit" (en haut à gauche)
+Remarque : avant de faire un "commit", essaie de supprimer (à la main) les fichiers binaires inutiles (fichiers cache, etc)
+2) Ecrit un message qui permet de savoir ce que tu as modifié par rapport à ta dernière sauvegarde
+3) Clique sur "Push" (en haut à gauche) pour que ton commit soit partagé sur Openforge
+4) Si tu as besoin de revenir sur un ancien commit (parce que tu as des erreurs et que tu veux revenir en arrière par exemple), fait un clic droit sur le commit en question (dans le "Journal", en bas) puis clique sur "Revert & Commit"
+
+
+
+====================
+OpenForge & GIT
+=======================
+ - No space in names ! (use _ or -)
+ - No binaries (unless it is absolutely necessary)
+ - README.md on root, a minima: 
+.
+├── src
+├── doc
+├── README.md
+└── lib
+
+branch plotting
+

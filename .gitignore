@@ -1,0 +1,5 @@
+sempy/src/init/kernels/spk/de430.bsp
+__pycache__/
+*.pyc
+.DS_Store
+.venv/

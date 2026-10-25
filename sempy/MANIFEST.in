@@ -1,0 +1,8 @@
+recursive-include guides *
+recursive-include src *
+recursive-include examples *
+recursive-include docs *
+include *.md
+include *.txt
+include *.pylintrc
+

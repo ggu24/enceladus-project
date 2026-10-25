@@ -1,0 +1,24 @@
+
+#https://nssdc.gsfc.nasa.gov/planetary/factsheet/
+#https://ssd.jpl.nasa.gov/?planet_phys_par#B
+
+# Sidereal rotation period:		 The time for one rotation of the body on its axis  
+                                 # relative to the fixed stars, in hours.  A minus sign 
+                                 # indicates retrograde rotation.
+								 
+# Sidereal orbit period:		 The time it takes the body to make one revolution about
+                                 # the Sun relative to the fixed stars in days.
+                                 # For Pluto, it is the time from the last zero longitude 
+                                 # crossing to the next (24 July 1820 - 2 July 2068).								 
+
+# Sidereal rotation period (d) Sidereal orbit period (d)
+Mercury;58.6462;87.969
+Venus;-243.018;224.701
+Earth;0.99726968;365.25636
+Mars;1.02595676;686.98
+Jupiter;0.41354;4332.589
+Saturn;0.44401;10759.22
+Uranus;-0.71833;30685.4
+Neptune;0.67125;60189
+Pluto;-6.3872;90560
+Moon;27.322;27.32166
