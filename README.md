@@ -9,7 +9,40 @@ Guidage convexe d'atterrissage sur Encelade (projet de recherche 3A ISAE-SUPAERO
 | `autonomy/` | Guidage convexe (code générique). Peut importer `simulation` si besoin. |
 | `simulation/` | Cas Saturne–Encelade : CR3BP via SEMpy, orbites de référence (NRHO de Boone), scénarios. |
 | `sempy/` | Copie de SEMpy (branche `main` du GitLab ISAE-SUPAERO), importée comme `src`. |
-| `tests/` | Vérifs rapides (imports + NRHO L2 de Boone). |
+| `docs/` | Notes (Obsidian, maths en `$…$`) et figures générées par les scripts. |
+| `tests/` | Vérifs rapides (imports, NRHO L2 de Boone, formules de marée). |
+
+## Pas de dynamique pour le LCvx, le SCvx et le SDP
+
+| Fichier | Rôle |
+|---|---|
+| `simulation/descent.py` | Descente dans le repère du site (sud, est, haut ; au pôle Sud : vers Saturne, +η, haut) : gravité d'Encelade + J2, marée de Saturne (`'exact'`, `'hill'` ou `'none'`), Coriolis et centrifuge ; lander ENCORE ; propagation non linéaire (u ou T tenu) |
+| `autonomy/steps.py` | Pas discrets $x_{k+1} = A_k x_k + B_k w_k + c_k$ : LTI exact pour le LCvx (`lcvx_steps`), LTV autour d'une référence pour le SCvx ou le SDP (`scvx_steps`), bruit $W_k$ (Van Loan), propagation de covariance |
+| `autonomy/lcvx_example.py` | Ton LCvx avec ces pas, rejoué dans la dynamique complète (`python -m autonomy.lcvx_example`) |
+
+```python
+from simulation.descent import EnceladusDescent        # site = pôle Sud, lander ENCORE par défaut
+from autonomy.steps import lcvx_steps, scvx_steps
+
+model = EnceladusDescent(saturn='hill')                # 'exact' pour la vérité et le SCvx
+steps = lcvx_steps(model, tf=300.0, N=60, accel_psd=1e-8)
+rk1, vk1, zk1 = steps.dynamics(k, r[:, k], v[:, k], z[k], u[:, k], sigma[k])   # dans le LCvx
+p = steps.params        # z0, z_max, mu1, mu2, alpha, rho1, rho2, z_init, z_dry, g_site, saturn_direction…
+steps.A[k], steps.B[k], steps.W[k]                     # pour le SDP (covariance steering)
+```
+
+## Marée de Saturne et choix du modèle
+
+Note : [`docs/maree-saturne-modele-dynamique.md`](docs/maree-saturne-modele-dynamique.md) (dérivations, sphères classiques, littérature, critère de durée, Hill vs CR3BP).
+
+| Fichier | Rôle |
+|---|---|
+| `simulation/perturbations.py` | Marée, rapport marée/gravité, sphères, critère de durée ; modèles 2 corps / Hill / CR3BP centrés sur Encelade, propagés avec SEMpy |
+| `simulation/boone.py` | Les 4 orbites de la Table 5 de Boone recorrigées avec SEMpy |
+| `simulation/scripts/tidal_ratio.py` | Rapport marée/gravité en fonction de l'altitude → `docs/figures/tidal_ratio.png` |
+| `simulation/scripts/model_error.py` | Erreur 2 corps et Hill vs CR3BP en fonction de la durée → `docs/figures/model_error.png` |
+| `simulation/scripts/gravity_vs_saturn.py` | Accélérations vs altitude et carte du rapport marée/gravité autour d'Encelade → `docs/figures/gravity_vs_saturn.png` |
+| `simulation/scripts/error_vs_tdyn.py` | Erreur 2 corps vs CR3BP en fonction de t / t_dyn → `docs/figures/error_vs_tdyn.png` |
 
 ## Setup (une seule fois)
 
