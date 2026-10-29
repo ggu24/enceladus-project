@@ -12,6 +12,25 @@ Guidage convexe d'atterrissage sur Encelade (projet de recherche 3A ISAE-SUPAERO
 | `docs/` | Notes (Obsidian, maths en `$…$`) et figures générées par les scripts. |
 | `tests/` | Vérifs rapides (imports, NRHO L2 de Boone, formules de marée). |
 
+## Pas de dynamique pour le LCvx, le SCvx et le SDP
+
+| Fichier | Rôle |
+|---|---|
+| `simulation/descent.py` | Descente dans le repère du site (sud, est, haut ; au pôle Sud : vers Saturne, +η, haut) : gravité d'Encelade + J2, marée de Saturne (`'exact'`, `'hill'` ou `'none'`), Coriolis et centrifuge ; lander ENCORE ; propagation non linéaire (u ou T tenu) |
+| `autonomy/steps.py` | Pas discrets $x_{k+1} = A_k x_k + B_k w_k + c_k$ : LTI exact pour le LCvx (`lcvx_steps`), LTV autour d'une référence pour le SCvx ou le SDP (`scvx_steps`), bruit $W_k$ (Van Loan), propagation de covariance |
+| `autonomy/lcvx_example.py` | Ton LCvx avec ces pas, rejoué dans la dynamique complète (`python -m autonomy.lcvx_example`) |
+
+```python
+from simulation.descent import EnceladusDescent        # site = pôle Sud, lander ENCORE par défaut
+from autonomy.steps import lcvx_steps, scvx_steps
+
+model = EnceladusDescent(saturn='hill')                # 'exact' pour la vérité et le SCvx
+steps = lcvx_steps(model, tf=300.0, N=60, accel_psd=1e-8)
+rk1, vk1, zk1 = steps.dynamics(k, r[:, k], v[:, k], z[k], u[:, k], sigma[k])   # dans le LCvx
+p = steps.params        # z0, z_max, mu1, mu2, alpha, rho1, rho2, z_init, z_dry, g_site, saturn_direction…
+steps.A[k], steps.B[k], steps.W[k]                     # pour le SDP (covariance steering)
+```
+
 ## Marée de Saturne et choix du modèle
 
 Note : [`docs/maree-saturne-modele-dynamique.md`](docs/maree-saturne-modele-dynamique.md) (dérivations, sphères classiques, littérature, critère de durée, Hill vs CR3BP).
