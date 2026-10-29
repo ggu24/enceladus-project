@@ -22,6 +22,8 @@ Note : [`docs/maree-saturne-modele-dynamique.md`](docs/maree-saturne-modele-dyna
 | `simulation/boone.py` | Les 4 orbites de la Table 5 de Boone recorrigées avec SEMpy |
 | `simulation/scripts/tidal_ratio.py` | Rapport marée/gravité en fonction de l'altitude → `docs/figures/tidal_ratio.png` |
 | `simulation/scripts/model_error.py` | Erreur 2 corps et Hill vs CR3BP en fonction de la durée → `docs/figures/model_error.png` |
+| `simulation/scripts/gravity_vs_saturn.py` | Accélérations vs altitude et carte du rapport marée/gravité autour d'Encelade → `docs/figures/gravity_vs_saturn.png` |
+| `simulation/scripts/error_vs_tdyn.py` | Erreur 2 corps vs CR3BP en fonction de t / t_dyn → `docs/figures/error_vs_tdyn.png` |
 
 ## Setup (une seule fois)
 

@@ -99,6 +99,13 @@ $$\varepsilon = \frac{\lvert\vec\gamma_{\text{m}}\rvert}{Gm/r^2} = k\,\frac{n^2r
 | $\varepsilon$ au sol (axe) | 0,0015 % | 0,008 % | 0,04 % | 0,1 % | 1,2 % | 20 % |
 | $r_H/R$ | 35 | 20 | 12 | 8,8 | 3,8 | 1,5 |
 
+**En fonction de la position du vaisseau** (`simulation/scripts/gravity_vs_saturn.py`) :
+
+![Gravité d'Encelade vs Saturne en fonction de la position](figures/gravity_vs_saturn.png)
+
+- À gauche, les accélérations elles-mêmes. La gravité d'Encelade décroît en $1/r^2$, la marée croît en $r$ ; elles se croisent à 836 km d'altitude, juste au-delà de L1/L2. L'attraction brute de Saturne (0,67 m/s², 5,9 $g_0$) est tracée pour mémoire : elle ne joue aucun rôle dans le mouvement relatif.
+- À droite, le rapport exact $\lvert\vec\gamma_{\text{m}}\rvert/(Gm/r^2)$ dans le plan $(\xi,\zeta)$, qui contient Saturne et le pôle Sud. Les contours sont allongés selon $\zeta$ : à distance égale, la marée vaut deux fois plus sur l'axe Saturne–Encelade qu'au-dessus des pôles. Le long de la NRHO L2, le rapport passe de 0,88 % au périapse à 114 % à l'apoapse.
+
 ## 4. Repère tournant : Hill, CR3BP et 2 corps
 
 Encelade est en rotation synchrone : le repère qui tourne à $n$ avec elle est aussi le **repère lié à sa surface** (l'ACAF, Asteroid-Centered Asteroid-Fixed, des papiers de Tomohiro). Avec $\vec\omega = n\hat\zeta$ constant :
@@ -194,6 +201,15 @@ La masse d'Encelade disparaît : l'erreur relative ne dépend que de $n\,t$. Et 
 - Après $t_{\text{dyn}}$, l'erreur grandit plus vite que $t^2$ sur la NRHO (amplification par la dynamique) et oscille sur l'orbite circulaire, qui finit par s'écraser en 68 h dans le CR3BP (2,8 jours, cohérent avec $\tau_{\text{LK}}$) alors qu'elle tourne indéfiniment en 2 corps.
 - L'écart Hill–CR3BP reste sous 1 % de l'écart 2 corps–CR3BP dans les trois cas : Hill capture la physique.
 
+**En temps dynamiques** (`simulation/scripts/error_vs_tdyn.py`). On met la durée en unités de $t_{\text{dyn}}$ et l'erreur relative divisée par $\varepsilon$ ($k=2$) : la formule devient $\dfrac{\Delta r/r_0}{\varepsilon} = \dfrac{k}{4}\left(\dfrac{t}{t_{\text{dyn}}}\right)^2$, sans aucun paramètre du cas.
+
+![Erreur 2 corps vs CR3BP en fonction de t / t_dyn](figures/error_vs_tdyn.png)
+
+- À gauche, l'erreur brute : à $t/t_{\text{dyn}}$ égal, elle dépend de l'altitude (via $\varepsilon\,r_0$).
+- À droite, normalisée : tant que $t < t_{\text{dyn}}$, tous les cas tombent exactement sur $\tfrac12(t/t_{\text{dyn}})^2$ (départ sur l'axe, $k=2$) ou $\tfrac14(t/t_{\text{dyn}})^2$ (départ au-dessus du pôle, $k=1$). À $t = 0{,}1\,t_{\text{dyn}}$, on lit 0,0050 et 0,0025 pour toutes les altitudes (vérifié dans `tests/test_perturbations.py`).
+- Au-delà de $t_{\text{dyn}}$, la dynamique prend le relais : sur les orbites circulaires, l'erreur normalisée oscille et reste commune aux trois altitudes jusqu'à ~3 $t_{\text{dyn}}$ ; sur la NRHO, elle grandit plus vite que $t^2$. L'orbite polaire à 250 km s'écrase dans le CR3BP après 19,5 $t_{\text{dyn}}$ (23 h).
+- Conséquence pratique : le bon chronomètre pour juger si l'on peut ignorer Saturne est $t_{\text{dyn}}$, pas l'heure. Un arc de $0{,}1\,t_{\text{dyn}}$ (3 min à 30 km d'altitude) donne une erreur de $0{,}005\,\varepsilon\,r_0$ sur l'axe, soit ~25 m (12 m au-dessus du pôle).
+
 **Application aux phases d'atterrissage** (durées à recaler sur le scénario) :
 
 | Phase | Durée typique | Erreur si on ignore Saturne | Verdict |
@@ -231,7 +247,9 @@ Pour la descente propulsée : ~200 m/s à freiner au périapse ; avec le T/W (ra
 | `simulation/boone.py` | Les 4 orbites de la Table 5 de Boone recorrigées avec SEMpy, état au périapse |
 | `simulation/scripts/tidal_ratio.py` | Figure $\varepsilon(h)$ et chiffres clés → `docs/figures/tidal_ratio.png` |
 | `simulation/scripts/model_error.py` | Erreur de modèle en fonction de la durée → `docs/figures/model_error.png` |
-| `tests/test_perturbations.py` | Rapport au sol, terme $\ell=3$, $r_H$ vs L1/L2 de SEMpy, Hill ≈ CR3BP, dérive à 60 s |
+| `simulation/scripts/gravity_vs_saturn.py` | Accélérations en fonction de l'altitude et carte du rapport dans le plan $(\xi,\zeta)$ → `docs/figures/gravity_vs_saturn.png` |
+| `simulation/scripts/error_vs_tdyn.py` | Erreur 2 corps vs CR3BP en fonction de $t/t_{\text{dyn}}$ → `docs/figures/error_vs_tdyn.png` |
+| `tests/test_perturbations.py` | Rapport au sol, terme $\ell=3$, $r_H$ vs L1/L2 de SEMpy, Hill ≈ CR3BP, dérive à 60 s, superposition en temps dynamiques |
 
 ```bash
 python simulation/scripts/tidal_ratio.py

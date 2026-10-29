@@ -43,6 +43,23 @@ def test_hill_is_cr3bp_near_enceladus(ctx):
     assert diff < 3.0 * r * tide
 
 
+@pytest.mark.parametrize('h', [30.0, 250.0])
+@pytest.mark.parametrize('start, k', [('axe', 2), ('pole', 1)])
+def test_error_collapses_in_dynamical_time(ctx, h, start, k):
+    """A t = 0,1 t_dyn : (Delta r / r0) / eps(k=2) = (k/4) (t/t_dyn)^2, quelle que soit l'altitude."""
+    _, pt, p = ctx
+    r0 = p.R + h
+    if start == 'axe':                       # orbite circulaire polaire partant de l'axe Saturne
+        s0 = np.array([r0 / p.a, 0.0, 0.0, 0.0, -r0 / p.a, np.sqrt(p.mu * p.a / r0)])
+    else:                                    # repos au-dessus du pole Sud
+        s0 = np.array([0.0, 0.0, -r0 / p.a, 0.0, 0.0, 0.0])
+    t_end = 0.1 * pt.t_dyn(p, r0)
+    _, err = pt.model_error(s0, np.array([0.0, 0.5 * t_end, t_end]) * p.n, p.mu, p.R / p.a,
+                            models=('2body',))
+    normalized = err['2body'][-1] * p.a / r0 / pt.tidal_ratio(p, r0, k=2)
+    assert abs(normalized / (k / 4 * 0.1 ** 2) - 1.0) < 0.02
+
+
 def test_short_arc_drift_matches_formula(ctx):
     """Chute libre au pole : ecart 2 corps / CR3BP a 60 s = 1/2 n^2 r t^2 (k = 1) a 1 % pres."""
     _, pt, p = ctx
