@@ -9,7 +9,19 @@ Guidage convexe d'atterrissage sur Encelade (projet de recherche 3A ISAE-SUPAERO
 | `autonomy/` | Guidage convexe (code générique). Peut importer `simulation` si besoin. |
 | `simulation/` | Cas Saturne–Encelade : CR3BP via SEMpy, orbites de référence (NRHO de Boone), scénarios. |
 | `sempy/` | Copie de SEMpy (branche `main` du GitLab ISAE-SUPAERO), importée comme `src`. |
-| `tests/` | Vérifs rapides (imports + NRHO L2 de Boone). |
+| `docs/` | Notes (Obsidian, maths en `$…$`) et figures générées par les scripts. |
+| `tests/` | Vérifs rapides (imports, NRHO L2 de Boone, formules de marée). |
+
+## Marée de Saturne et choix du modèle
+
+Note : [`docs/maree-saturne-modele-dynamique.md`](docs/maree-saturne-modele-dynamique.md) (dérivations, sphères classiques, littérature, critère de durée, Hill vs CR3BP).
+
+| Fichier | Rôle |
+|---|---|
+| `simulation/perturbations.py` | Marée, rapport marée/gravité, sphères, critère de durée ; modèles 2 corps / Hill / CR3BP centrés sur Encelade, propagés avec SEMpy |
+| `simulation/boone.py` | Les 4 orbites de la Table 5 de Boone recorrigées avec SEMpy |
+| `simulation/scripts/tidal_ratio.py` | Rapport marée/gravité en fonction de l'altitude → `docs/figures/tidal_ratio.png` |
+| `simulation/scripts/model_error.py` | Erreur 2 corps et Hill vs CR3BP en fonction de la durée → `docs/figures/model_error.png` |
 
 ## Setup (une seule fois)
 
