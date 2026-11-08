@@ -25,6 +25,7 @@ from simulation.descent import EnceladusDescent        # site = pôle Sud, lande
 from autonomy.steps import lcvx_steps, scvx_steps
 
 model = EnceladusDescent(saturn='hill')                # 'exact' pour la vérité et le SCvx
+x0 = model.from_cr3bp(state_sempy)                     # état SEMpy/Boone -> repère du site (et to_cr3bp pour revenir)
 steps = lcvx_steps(model, tf=300.0, N=60, accel_psd=1e-8)
 rk1, vk1, zk1 = steps.dynamics(k, r[:, k], v[:, k], z[k], u[:, k], sigma[k])   # dans le LCvx
 p = steps.params        # z0, z_max, mu1, mu2, alpha, rho1, rho2, z_init, z_dry, g_site, saturn_direction…

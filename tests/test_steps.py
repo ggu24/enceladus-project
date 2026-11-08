@@ -8,6 +8,20 @@ from simulation.descent import EnceladusDescent
 R0, V0 = np.array([1500.0, -800.0, 2000.0]), np.array([-10.0, 5.0, -5.0])
 
 
+@pytest.mark.parametrize('length_unit', [1.0, 1e3])
+def test_cr3bp_conversion(length_unit):
+    """NRHO L2 de Boone (Table 5, au periapse) -> repere du pole Sud, et aller-retour."""
+    from simulation.descent import LandingSite
+    s0 = np.array([1.000064575407, 0.0, -0.001183305369, 0.0, 0.016851760881, 0.0])
+    model = EnceladusDescent(length_unit=length_unit)
+    x = model.from_cr3bp(s0)
+    np.testing.assert_allclose(x[:3] * length_unit, [-15440.1, 0.0, 30000.0], atol=1.0)
+    np.testing.assert_allclose(x[3:6] * length_unit, [0.0, 212.56, 0.0], atol=0.05)
+    np.testing.assert_allclose(model.to_cr3bp(x), s0, rtol=0, atol=1e-13)
+    other = EnceladusDescent(site=LandingSite(lat_deg=-75.0, lon_deg=30.0), length_unit=length_unit)
+    np.testing.assert_allclose(other.to_cr3bp(other.from_cr3bp(s0)), s0, rtol=0, atol=1e-13)
+
+
 def test_uniform_gravity_matches_lcvx_step():
     """Sans Saturne, sans rotation, gravite uniforme : on retrouve le pas de LCvx.dynamics."""
     model = EnceladusDescent(saturn='none', gravity='uniform', rotation=False)

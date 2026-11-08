@@ -202,6 +202,28 @@ class EnceladusDescent:
         """Direction de Saturne dans le repere du site (unitaire)."""
         return self.C.T @ (self.D / self.a)
 
+    def from_cr3bp(self, s_cr3bp, m=None):
+        """Etat CR3BP (SEMpy, Boone : synodique, origine barycentre, unites a et 1/n)
+        -> etat x = [r, v, ln m] dans le repere du site (unites L, L/s).
+
+        1. translation vers Encelade : xi = x - (1 - mu), puis x a (positions), x a n (vitesses) ;
+        2. repere du site : r = C^T (r_Encelade - R_S), v = C^T v_Encelade.
+        Les deux etapes sont constantes dans le temps (rotation synchrone d'Encelade).
+        """
+        s = np.asarray(s_cr3bp, float)
+        r_syn = np.array([s[0] - (1.0 - self.mu), s[1], s[2]]) * self.a
+        v_syn = s[3:6] * self.a * self.n
+        r = self.C.T @ (r_syn - self.r_site) / self.L
+        v = self.C.T @ v_syn / self.L
+        return self.state(r, v, self.lander.m0 if m is None else m)
+
+    def to_cr3bp(self, x):
+        """Inverse de `from_cr3bp` : etat du site -> etat CR3BP adimensionne (6 composantes)."""
+        x = np.asarray(x, float)
+        r_syn = self.r_site + self.C @ (self.L * x[self.IX_R])
+        v_syn = self.C @ (self.L * x[self.IX_V])
+        return np.r_[r_syn[0] / self.a + 1.0 - self.mu, r_syn[1:] / self.a, v_syn / (self.a * self.n)]
+
     def propagate(self, x0, t, W, hold='u', rtol=1e-11, atol=1e-11, n_dense=0):
         """Propagation non lineaire avec commande tenue par intervalle [t_k, t_k+1].
 
