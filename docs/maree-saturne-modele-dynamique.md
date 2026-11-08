@@ -39,6 +39,8 @@ Pourquoi le 2 corps ne suffit pas autour d'Encelade, d'où viennent les équatio
 | $t_{\text{dyn}} = \sqrt{r^3/Gm}$ | temps dynamique d'Encelade ; $n_{\text{orb}} = 1/t_{\text{dyn}}$ |
 | $\Delta r(t)$, $\Delta v(t)$ | écarts de position et de vitesse entre deux modèles |
 | $\Delta r_{\text{tol}}$ | tolérance de position |
+| $\vec r_{\text{site}} = (r_1, r_2, r_3)$, $d$ | position dans le repère du site ($r_3$ vers le haut), distance horizontale au site |
+| $\vec R_S$, $\vec a_E$, $\vec a_{\text{lin}}$ | position du site, gravité d'Encelade, sa linéarisation au site |
 | $\tau_{\text{LK}}$ | temps caractéristique de Lidov-Kozai |
 | $e$ | excentricité |
 | $J_2$ | coefficient d'aplatissement |
@@ -229,9 +231,49 @@ Pour la descente propulsée : ~200 m/s à freiner au périapse ; avec le T/W (ra
 - **Apophis** : changement de modèle selon la phase. ANH3BP loin de la surface (du largage depuis le vol stationnaire à 5 km jusqu'à ~100 m d'altitude), 2 corps ACAF près de la surface ; découpage justifié par les Fig. 2 et 3 (comparaison des accélérations). La figure en tête de cette note est la version Encelade.
 - **Ce qui se transpose** : sur Encelade, ACAF et repère de Hill sont le même repère (rotation synchrone) ; passer du 2 corps à Hill, c'est ajouter $n^2(2\xi,-\eta,-\zeta)$, sans changer de coordonnées.
 - **Ce qui ne se transpose pas** : le seuil. À 100 m sur Apophis, le Soleil est vraiment négligeable ; sur Encelade, la marée fait encore ~1 % au sol.
-- **Choix retenu (réunion du 15 oct. 2026)** : CR3BP. En pratique : CR3BP comme modèle de vérité (NRHO de Boone et SEMpy sont en CR3BP), et dynamique du guidage écrite sous forme de Hill, centrée sur Encelade, dans le repère lié à la surface. C'est le CR3BP réécrit près d'Encelade, et la forme naturelle à convexifier.
+- **Choix retenu (réunion du 15 oct. 2026)** : CR3BP. En pratique : CR3BP comme modèle de vérité (NRHO de Boone et SEMpy sont en CR3BP), tout écrit dans le repère du site ; marée exacte dans le SCvx, et Hill dans le LCvx, où il est de toute façon ce qu'on obtient en linéarisant (§9).
 
-## 9. Ce qui n'est pas modélisé
+## 9. Modèle de marée dans le LCvx et le SCvx
+
+**Ce que chaque méthode fait de la dynamique.** Le LCvx résout un seul problème convexe ; la preuve « lossless » exige une dynamique linéaire (Açıkmeşe & Ploen 2007, Blackmore et al. 2010), donc le modèle est linéarisé une fois, au site (`lcvx_steps`). Le SCvx relinéarise à chaque itération autour de la trajectoire courante ; à convergence, la solution vérifie le modèle non linéaire mis dans `f` (Malyuta et al. 2022 ; `zoh_ltv`, exact sur la référence).
+
+**Dans notre dynamique, seule la gravité d'Encelade est non linéaire.** Coriolis ($-2\vec\omega\times\dot{\vec r}$), centrifuge ($-\vec\omega\times(\vec\omega\times\vec r)$) et marée de Hill sont linéaires : le LCvx les représente exactement. Linéariser la marée exacte au site redonne Hill à 0,16 % de la marée près (§2). Dans un LCvx, le choix CR3BP / Hill n'existe donc pas.
+
+**Erreur de la gravité linéarisée au site.** Position par rapport au site $\vec r_{\text{site}} = (r_1, r_2, r_3)$ ($r_3$ : hauteur au-dessus du plan tangent, $d = \sqrt{r_1^2+r_2^2}$ : distance horizontale), site en $\vec R_S = R\,\hat e_3$, $X_i = r_i/R$ :
+
+$$\frac{\vec a_E}{g_0} = -\frac{(X_1,\;X_2,\;1+X_3)}{\left(X_1^2+X_2^2+(1+X_3)^2\right)^{3/2}}, \qquad \frac{\vec a_{\text{lin}}}{g_0} = \left(-X_1,\;-X_2,\;-1+2X_3\right)$$
+
+où $\vec a_{\text{lin}} = \vec a_E(\vec R_S) + \frac{Gm}{R^3}\left(3\hat e_3\hat e_3^\top - I\right)\vec r_{\text{site}}$. Au deuxième ordre (Taylor de $\vec a_E$ autour de $\vec R_S$) :
+
+$$\frac{\vec a_E - \vec a_{\text{lin}}}{g_0} \approx \frac{1}{R^2}\left(3r_1r_3,\;\; 3r_2r_3,\;\; \tfrac32\left(d^2 - 2r_3^2\right)\right), \qquad \frac{\lvert\vec a_E - \vec a_{\text{lin}}\rvert}{g_0} \approx \frac{3}{2R^2}\sqrt{d^4 + 4r_3^4}$$
+
+soit $3(r_3/R)^2$ à la verticale (exact : $(1+u)^{-2} - (1-2u)$, $u = r_3/R$) et $\tfrac32(d/R)^2$ à l'horizontale.
+
+| $d$ (km) | $r_3$ (km) | Ordre 2 | Exact | Marée | Écart Hill – CR3BP |
+|---|---|---|---|---|---|
+| 0 | 2 | 0,019 % | 0,019 % | 0,63 % | 0,0010 % |
+| 0 | 5 | 0,118 % | 0,115 % | 0,63 % | 0,0010 % |
+| 0 | 10 | 0,472 % | 0,448 % | 0,65 % | 0,0011 % |
+| 0 | 30 | 4,25 % | 3,66 % | 0,70 % | 0,0012 % |
+| 10 | 0 | 0,236 % | 0,236 % | 0,62 % | 0,0010 % |
+| 100 | 30 | 24,0 % | 18,5 % | 0,85 % | 0,0013 % |
+
+En % de $g_0$, site au pôle Sud, sans $J_2$ (`simulation/scripts/linearization_error.py`). L'ordre 2 est fiable à quelques % près jusqu'à ~10 km, puis surestime.
+
+- L'erreur atteint 0,1 % de $g_0$ à $r_3$ = 4,7 km (verticale) ou $d$ = 6,5 km (horizontale). Pour fixer les idées : 0,1 % de $g_0$ pendant 5 min, c'est ~5 m d'écart ($\tfrac12 a t^2$).
+- Elle dépasse la marée elle-même (0,62 %) au-delà de $r_3$ = 11,8 km ou $d$ = 16,3 km : au-delà, modéliser la marée dans un LCvx n'a plus de sens.
+
+| | LCvx | SCvx |
+|---|---|---|
+| Linéarisation | une fois, au site | à chaque itération, autour de la trajectoire courante |
+| La solution obéit | au modèle linéarisé au site | au modèle non linéaire mis dans `f` |
+| CR3BP ou Hill | même chose (écart ~0,001 % de $g_0$) | Hill = approximation qui reste dans le plan (~1 m sur 20 min de freinage) |
+| Erreur dominante | la gravité linéarisée (tableau ci-dessus) | la discrétisation |
+| Domaine | descente terminale (quelques km du site) | toute la descente depuis la NRHO |
+
+Dans le SCvx, la marée exacte ne coûte rien de plus (jacobienne $GM(3\hat d\hat d^\top - I)/d^3$, `_tide_gradient_syn`) et garde le guidage cohérent avec la vérité, SEMpy, Boone et la décision du 15 oct.
+
+## 10. Ce qui n'est pas modélisé
 
 - **Excentricité d'Encelade** ($e = 0{,}0047$) : Boone montre que ses orbites tiennent en éphémérides réelles.
 - **$J_2$ d'Encelade** : au pôle, correction radiale $3J_2(R/r)^2$ = 0,75 % au sol avec la valeur de Boone (0,0025), du même ordre que la marée. Si on garde la marée pour l'atterrissage, il faut garder $J_2$. La valeur Cassini (Iess et al. 2014) est plus élevée : à vérifier.
@@ -239,7 +281,7 @@ Pour la descente propulsée : ~200 m/s à freiner au périapse ; avec le T/W (ra
 - **Autres lunes** : négligeables selon Fantino et al.
 - **Soleil** : marée ~$2\cdot10^{-10}\,g_0$ et SRP ~$10^{-9}\,g_0$ pour un lander de quelques tonnes, négligeables à 9,5 UA.
 
-## 10. Code
+## 11. Code
 
 | Fichier | Rôle |
 |---|---|
@@ -249,6 +291,7 @@ Pour la descente propulsée : ~200 m/s à freiner au périapse ; avec le T/W (ra
 | `simulation/scripts/model_error.py` | Erreur de modèle en fonction de la durée → `docs/figures/model_error.png` |
 | `simulation/scripts/gravity_vs_saturn.py` | Accélérations en fonction de l'altitude et carte du rapport dans le plan $(\xi,\zeta)$ → `docs/figures/gravity_vs_saturn.png` |
 | `simulation/scripts/error_vs_tdyn.py` | Erreur 2 corps vs CR3BP en fonction de $t/t_{\text{dyn}}$ → `docs/figures/error_vs_tdyn.png` |
+| `simulation/scripts/linearization_error.py` | Erreur de la gravité linéarisée au site (LCvx) vs marée, tableau du §9 |
 | `tests/test_perturbations.py` | Rapport au sol, terme $\ell=3$, $r_H$ vs L1/L2 de SEMpy, Hill ≈ CR3BP, dérive à 60 s, superposition en temps dynamiques |
 
 ```bash
