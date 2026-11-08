@@ -35,18 +35,18 @@ class Lander:
     m_dry: float = 3000.0 - 274.0   # m0 - contenu des reservoirs tampons (H2 39 kg + O2 235 kg) [kg]
     isp: float = 370.0              # [s], valeur conservatrice d'ENCORE
     T_max: float = 500.0            # rho2 [N] (T/W = 1,5 a m0)
-    T_min: float = 150.0            # rho1 [N], HYPOTHESE : 30 % de T_max
+    T_min: float = 150.0            # rho1 [N], HYPOTHESE : 30 % de T_max reste une hypothese pour l'instant, est ce qu'on peut couper les moteurs pendant la descente ?
 
     @property
     def alpha(self):
         """1 / (Isp g0) [s/m]."""
-        return 1.0 / (self.isp * G0)
+        return 1.0 / (self.isp * G0) # alpha vient avec G0 puisque la convention prend en gravite terrestre 
 
 
 @dataclass(frozen=True)
 class LandingSite:
     """Site sur la sphere de rayon R. Longitude comptee depuis la direction anti-Saturne (+xi),
-    positive vers +eta (hemisphere avant). Defaut : pole Sud (Tiger Stripes)."""
+    positive vers +eta (hemisphere avant). C'est en fait la position du site dans le repre synodique, et on s'en sert ensuite pour calculer la site frame, notre matrice C""" 
     lat_deg: float = -90.0
     lon_deg: float = 0.0
     altitude: float = 0.0           # [m] au-dessus de la sphere de rayon R
@@ -55,10 +55,10 @@ class LandingSite:
 def site_frame(site):
     """Position du site (vecteur unitaire, synodique) et matrice C (colonnes e1, e2, e3)."""
     lat, lon = np.deg2rad(site.lat_deg), np.deg2rad(site.lon_deg)
-    e3 = np.array([np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)])
+    e3 = np.array([np.cos(lat) * np.cos(lon), np.cos(lat) * np.sin(lon), np.sin(lat)]) # expression de e3 par rapport a la latitude et la longitude
     zeta = np.array([0.0, 0.0, 1.0])
     east = np.cross(zeta, e3)
-    if np.linalg.norm(east) < 1e-9:                     # pole : convention ci-dessus
+    if np.linalg.norm(east) < 1e-9: # pole : convention ci-dessus
         e2 = np.array([0.0, 1.0, 0.0])
     else:
         e2 = east / np.linalg.norm(east)
@@ -83,32 +83,40 @@ class EnceladusDescent:
                  gravity='central', rotation=True, length_unit=1.0, cr3bp=None):
         if saturn not in ('exact', 'hill', 'none') or gravity not in ('central', 'uniform'):
             raise ValueError("saturn in {'exact','hill','none'}, gravity in {'central','uniform'}")
-        p = pt.SystemParams.from_cr3bp(cr3bp or saturn_enceladus_cr3bp())
-        self.site, self.lander = site, lander
-        self.saturn, self.J2, self.gravity, self.rotation = saturn, J2, gravity, rotation
+        
+        p = pt.SystemParams.from_cr3bp(cr3bp or saturn_enceladus_cr3bp()) # Les parametres du systeme sont definis par le CR3BP Encelade-Saturne
+
+        self.site, self.lander = site, lander # chargement des parametres du site et du lander
+
+        self.saturn, self.J2, self.gravity, self.rotation = saturn, J2, gravity, rotation # stockage des parametres de la simulation
+
         self.L = float(length_unit)
-        # constantes en SI
-        self.n = p.n
-        self.Gm, self.GM = p.Gm * 1e9, p.GM * 1e9          # [m^3/s^2]
-        self.R, self.a = p.R * 1e3, p.a * 1e3              # [m]
+
+        # constantes en SI toutes ces valeurs viennent du CR3BP Encelade-Saturne, sauf J2 qui est une valeur empirique
+        self.n = p.n # Valeur de n  
+        self.Gm, self.GM = p.Gm * 1e9, p.GM * 1e9 # [m^3/s^2]
+        self.R, self.a = p.R * 1e3, p.a * 1e3 # [m]
         self.mu = p.mu
         u_site, self.C = site_frame(site)
-        self.r_site = (self.R + site.altitude) * u_site    # [m], synodique
-        self.omega = np.array([0.0, 0.0, self.n]) if rotation else np.zeros(3)
+
+        self.r_site = (self.R + site.altitude) * u_site    # [m], synodique, position du site
+        self.omega = np.array([0.0, 0.0, self.n]) if rotation else np.zeros(3) # vitesse angulaire de la rotation synchrone, repere synodique
         self.D = np.array([-self.a, 0.0, 0.0])            # Encelade -> Saturne (synodique)
         self.g_site = self._gravity_syn(self.r_site)       # pour gravity='uniform'
 
     # ---- accelerations en synodique (SI) ------------------------------------------------------
+    # Cette fonction calcule l'acceleration due a la gravite d'Encelade. On peut inclure aussi J2. Gravite qui contient bien sur uniquement la gravite d'Encelade, pas de maree de Saturne.
     def _gravity_syn(self, r):
         """Point-masse + J2 (axe zeta) [m/s^2]."""
         rn = np.linalg.norm(r)
-        g = -self.Gm * r / rn ** 3
+        g = -self.Gm * r / rn ** 3 # gravite en un certain point
         if self.J2:
             k = -1.5 * self.J2 * self.Gm * self.R ** 2 / rn ** 5
             s2 = (r[2] / rn) ** 2
             g = g + k * np.array([r[0] * (1 - 5 * s2), r[1] * (1 - 5 * s2), r[2] * (3 - 5 * s2)])
         return g
 
+    # Cette fonction calcule le gradient de la gravite d'Encelade. On peut incllure aussi J2
     def _gravity_gradient_syn(self, r):
         rn = np.linalg.norm(r)
         r_hat = r / rn
@@ -122,6 +130,7 @@ class EnceladusDescent:
             G = J
         return G
 
+    # Cette fonction calcule l'acceleration due a la maree de Saturne. On peut choisir entre le modele exact, le modele de Hill ou pas de maree du tout
     def _tide_syn(self, r):
         if self.saturn == 'none':
             return np.zeros(3)
@@ -130,6 +139,8 @@ class EnceladusDescent:
         d = self.D - r
         return self.GM * (d / np.linalg.norm(d) ** 3 - self.D / self.a ** 3)
 
+    
+    # Cette fonction calcule le gradient de la maree de Saturne. On peut choisir entre le modele exact, le modele de Hill ou pas de maree du tout
     def _tide_gradient_syn(self, r):
         if self.saturn == 'none':
             return np.zeros((3, 3))
@@ -141,6 +152,7 @@ class EnceladusDescent:
         return self.GM * (3 * np.outer(d_hat, d_hat) - np.eye(3)) / dn ** 3
 
     # ---- dynamique dans le repere du site (unites de longueur L) -----------------------------
+    # Fonction qui calcule l'acceleration hors pousse, et qui permet de faire le lien entre le repere du site et le repere synodique
     def accel(self, r, v):
         """a(r, v) hors poussee, en L/s^2 (r en L, v en L/s, repere du site)."""
         r_syn = self.r_site + self.C @ (self.L * np.asarray(r, float))
@@ -151,6 +163,8 @@ class EnceladusDescent:
             a = a - 2 * np.cross(self.omega, v_syn) - np.cross(self.omega, np.cross(self.omega, r_syn))
         return self.C.T @ a / self.L
 
+
+    # Cette fonction donne les derivees de l'etat x par rapport au temps, en tenant compte de la commande w. Elle est utilisee pour la propagation de l'etat du lander
     def f(self, x, w):
         """dx/dt pour x = [r, v, z], w = [u, sigma]."""
         x, w = np.asarray(x, float), np.asarray(w, float)
@@ -160,6 +174,7 @@ class EnceladusDescent:
         out[self.IX_Z] = -self.lander.alpha * self.L * w[3]
         return out
 
+    
     def jac_x(self, x):
         """df/dx (7, 7)."""
         r_syn = self.r_site + self.C @ (self.L * np.asarray(x, float)[self.IX_R])
@@ -173,8 +188,8 @@ class EnceladusDescent:
                           [self.omega[2], 0, -self.omega[0]],
                           [-self.omega[1], self.omega[0], 0]])
             G = G - W @ W                                  # centrifuge : -w x (w x r)
-            A[self.IX_V, self.IX_V] = self.C.T @ (-2 * W) @ self.C
-        A[self.IX_V, self.IX_R] = self.C.T @ G @ self.C
+            A[self.IX_V, self.IX_V] = self.C.T @ (-2 * W) @ self.C # Force de coriolis : -2 w x v
+        A[self.IX_V, self.IX_R] = self.C.T @ G @ self.C # somme gravite + maree + coriolis + centrifuge
         return A
 
     def B(self):
