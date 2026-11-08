@@ -120,7 +120,7 @@ d'où Coriolis $2n(\dot\eta, -\dot\xi, 0)$ et centrifuge $n^2(\xi,\eta,0)$. Les 
 | Hill (= 2 corps + $\vec\gamma_{\text{m}}$) | $\ddot\xi - 2n\dot\eta = 3n^2\xi - \dfrac{Gm}{r^3}\xi$, $\quad\ddot\eta + 2n\dot\xi = -\dfrac{Gm}{r^3}\eta$, $\quad\ddot\zeta = -n^2\zeta - \dfrac{Gm}{r^3}\zeta$ |
 | CR3BP exact | équations ci-dessous, translatées de $x = \xi + 1 - \mu$ |
 
-Coriolis et centrifuge viennent de la rotation d'Encelade, pas de Saturne : même un modèle 2 corps écrit dans le repère de la surface les garde.
+Coriolis et centrifuge ne viennent ni de Saturne ni d'un effet physique de la rotation d'Encelade : ce sont des forces d'inertie dues à la rotation du **repère** choisi (attaché à la surface, donc tournant à $n$). Dans un repère centré sur Encelade dont les axes ne tournent pas par rapport aux étoiles, elles n'apparaissent pas ; c'est alors la direction de Saturne qui tourne, et la marée dépend du temps. Même un modèle 2 corps écrit dans le repère de la surface les garde.
 
 > [!note] 1,24 % ou 1,87 % ?
 > Sur l'axe, marée plus centrifuge font $3n^2r$, soit 1,87 % au sol (2,6 % au périapse des NRHO, à 30 km). C'est le total du modèle de Hill, mais la centrifuge existe déjà dans le 2 corps en repère lié. Ce que Saturne ajoute vraiment, c'est $2n^2r$ : **1,24 %**.

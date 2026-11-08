@@ -72,7 +72,8 @@ class EnceladusDescent:
     saturn : 'exact' (maree complete, = CR3BP pres d'Encelade), 'hill' (maree lineaire
              n^2 (2 xi, -eta, -zeta)) ou 'none' (2 corps, rotation gardee).
     gravity : 'central' (point-masse + J2) ou 'uniform' (g constant, celui du site).
-    rotation : Coriolis + centrifuge de la rotation synchrone (False pour les tests).
+    rotation : Coriolis + centrifuge, forces d'inertie du repere du site, qui tourne a n avec la
+               surface (False pour les tests).
     """
 
     IX_R, IX_V, IX_Z = slice(0, 3), slice(3, 6), 6
