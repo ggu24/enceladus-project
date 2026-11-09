@@ -1,0 +1,38 @@
+# Consignes d'Aug
+
+Ce fichier est lu en premier chaque nuit et passe avant la roadmap. Aug l'édite librement ; Claude ne le modifie pas, sauf pour cocher une consigne traitée en indiquant le journal correspondant.
+
+## Branches à suivre
+
+Fusionnées dans `claude/recherche-quotidienne` au début de chaque nuit (jamais modifiées) :
+
+- `main`
+- `maree-saturne-modele`
+- `claude/ryugu-scvx-port`
+
+## Cadre du projet (repris des réunions, à corriger si besoin)
+
+- Guidage convexe d'atterrissage sur Encelade, pôle Sud ; papier visé : IAC 2027.
+- 3-DoF (degrés de liberté) pour l'instant, pas de 6-DoF.
+- Guidage écrit dans le repère du site (celui du LCvx classique), conversion depuis les états CR3BP de SEMpy (`simulation/descent.py`).
+- Modèle de vérité : CR3BP Saturne–Encelade (réunion du 15 oct. 2026).
+- Orbites de départ : les 4 orbites de Boone (NRHO L1, NRHO L2, halo période 3, butterfly), toutes à tester.
+- Ne pas recoder le simulateur : rester sur le guidage, la théorie et l'autonomie.
+
+## Retours de Tomohiro (réunion du 9 nov. 2026)
+
+- [ ] Poussée entre $0$ et $T_{\max}$ pour l'instant (faire simple).
+- [ ] Valeur de la poussée jugée haute : à vérifier (ENCORE : ≈ 500 N pour un lander de ≈ 3 t, T/W 1,5).
+- [ ] Démarrer la descente plutôt à l'apoapse de l'orbite.
+- [ ] Tester les différentes orbites et configurations.
+
+## Pistes qui intéressent Aug
+
+- MPC (Model Predictive Control) dont les poids sont réglés automatiquement sur des Monte Carlo avec des algos de RL (Reinforcement Learning) ; trouver un contexte où c'est justifié.
+- Nanosats entièrement autonomes, sans repasser par la Terre (direction de fond selon Tomohiro).
+
+## Ce que je veux voir chaque matin
+
+- Les questions que Claude s'est posées, pourquoi telle approche ne marche pas et telle autre marche mieux.
+- Où en sont les méthodes convexes aujourd'hui.
+- Ce qui est publiable ou non, et où aller.
