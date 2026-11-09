@@ -11,6 +11,7 @@ Chaque nuit vers 2 h 10 (heure de Paris), une session Claude avance le projet su
 | `QUESTIONS.md` | Questions ouvertes à trancher avec Aug (débat). |
 | `LITTERATURE.md` | Papiers lus, résumés, ce qu'on peut en reprendre. |
 | `CONSIGNES.md` | **Écrit par Aug** : priorités, idées, ce qu'il faut arrêter. Lu en premier chaque nuit. |
+| `PAPIERS_A_TROUVER.md` | Papiers que la nuit n'a pas pu lire (paywall, introuvables). Aug dépose les PDF dans `papiers/` ; ils sont lus en priorité la nuit suivante. Aussi listés en tête du message du matin. |
 
 ## Déroulé d'une nuit
 
@@ -31,6 +32,10 @@ Chaque nuit vers 2 h 10 (heure de Paris), une session Claude avance le projet su
 - Sigles définis à leur première apparition dans chaque fichier.
 - Un symbole = un objet. Les notations de `docs/maree-saturne-modele-dynamique.md` font foi ; tout nouveau symbole est ajouté à la table de notations de `ROADMAP.md`.
 - Verdicts : `[PUBLIABLE]` (nouveau et validé), `[À CONSOLIDER]`, `[NON PUBLIABLE]` (déjà connu, non validé ou faux). Ce sont des avis de Claude, à valider par Aug et Tomohiro.
+
+## Papiers inaccessibles
+
+Quand un papier n'est pas lisible en entier, la nuit cherche d'abord une version ouverte (arXiv, HAL, NTRS, page de l'auteur), jamais un site pirate. Si elle échoue, elle l'ajoute à `PAPIERS_A_TROUVER.md` avec la référence exacte, ce qui a bloqué et pourquoi il compte, et le liste en tête du message du matin. Ce qu'elle en tire en attendant est tagué `[SUPPOSÉ : abstract seulement]`.
 
 ## Piloter
 
