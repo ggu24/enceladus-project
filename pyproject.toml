@@ -35,3 +35,4 @@ include = ["autonomy*", "simulation*", "src*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["slow: tests longs (SCvx complet, ~15 s) ; les exclure avec -m 'not slow'"]
