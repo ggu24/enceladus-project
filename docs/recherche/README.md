@@ -43,7 +43,8 @@ La nuit ne télécharge rien, pour deux raisons. Le navigateur de l'app Claude d
 Le matin, dans une conversation liée au Mac d'Aug avec le dossier `~/Documents/claude_papers` connecté, Aug écrit « télécharge ». Claude :
 1. télécharge directement les PDF ouverts dans le bon sous-dossier, si le domaine est autorisé ;
 2. lance les PDF payants dans le navigateur intégré ; Aug clique sur « Enregistrer » et choisit `claude_papers` ;
-3. range chaque fichier dans son sous-dossier sous son nom `AAAA_Auteur_titre-court.pdf`, puis met à jour `A_TELECHARGER.md` et la colonne « PDF sur le Mac » de `LITTERATURE.md`.
+3. range chaque fichier dans son sous-dossier sous son nom `AAAA_Auteur_titre-court.pdf`, puis met à jour `A_TELECHARGER.md` et la colonne « PDF sur le Mac » de `LITTERATURE.md` ;
+4. pour les papiers que la nuit n'a lus qu'en abstract, copie aussi le PDF dans `docs/recherche/papiers/<clé>.pdf` sur la branche (le repo est privé), pour que la nuit suivante le lise en entier.
 
 Accès qui marchent (testé le 11 nov. 2026) :
 - IEEE Xplore en direct (session ISAE) ;
