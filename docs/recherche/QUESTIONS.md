@@ -2,15 +2,41 @@
 
 Questions à trancher avec Aug. Chaque nuit ajoute les siennes, avec l'avis de Claude et ses sources ; une question tranchée passe en bas avec la décision et la date.
 
+Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP (principe du minimum de Pontryagin), ISRU (In-Situ Resource Utilization), CR3BP (Circular Restricted Three-Body Problem).
+
 ## Ouvertes
 
 ### Q1. Borne basse de poussée : $T_{\min} = 150$ N ou $0$ ?
 - `simulation/descent.py:38` fixe $T_{\min} = 150$ N (30 % de $T_{\max}$), marqué comme hypothèse ; Tomohiro propose $[0, T_{\max}]$ pour l'instant (réunion du 9 nov.).
-- À noter : avec $T_{\min} = 0$, la borne basse non convexe (la couronne) disparaît. La variable d'écart $\sigma$ relâche toujours l'égalité $\lVert u\rVert = \sigma$ qui pilote le débit de masse (Açıkmeşe & Ploen 2007), donc le LCvx garde un rôle, mais son argument principal devient trivial. À vérifier par le théoricien, et à discuter : ce que ça change pour l'intérêt du LCvx dans le papier.
+- À noter : avec $T_{\min} = 0$, la borne basse non convexe (la couronne) disparaît. La variable d'écart $\sigma$ relâche toujours l'égalité $\lVert u\rVert = \sigma$ qui pilote le débit de masse (Açıkmeşe & Ploen 2007), donc le LCvx garde un rôle, mais son argument principal devient trivial.
+- **Mise à jour 10 nov.** : le SCvx de la nuit tourne avec $T_{\min} = 0$ (`Lander(T_min=0.0)` passé au modèle, valeur par défaut du code inchangée). La structure obtenue est max–0–max, avec un arc nul de 3 min au milieu du freinage : impossible avec $T_{\min} = 150$ N sans variable binaire ou LCvx semi-continu (Malyuta & Açıkmeşe, arXiv:1911.09013, abstract seulement). Le lossless avec $T_{\min} = 0$ est déjà démontré en temps continu (Wang, arXiv:2607.02750, thm 6.2) : ce n'est pas une contribution. **Avis** : garder $T_{\min} = 0$ pour le papier, et faire une étude de sensibilité à $T_{\min} > 0$ plus tard ; la vraie question est matérielle (le moteur H2/O2 d'ENCORE se rallume-t-il ? se module-t-il ?).
 
-### Q2. Collisions de notation dans la note marée
+### Q2. Collisions de notation
 - $r_1$, $r_2$ désignent à la fois les distances CR3BP à Saturne et à Encelade (`docs/maree-saturne-modele-dynamique.md:30`) et les composantes de la position dans le repère du site (même fichier, ligne 42).
 - $k$ désigne le coefficient de marée (ligne 33) et l'indice de pas dans `autonomy/steps.py`.
-- Proposition à valider : renommer avant d'écrire le papier.
+- **Ajouts 10 nov. (Théoricien)** : $s$ (composante $\hat D\cdot\vec r$ dans la note, et dilatation du temps à venir) ; $\mu$ (paramètre de masse) / $\mu_1, \mu_2$ (bornes de Taylor) ; $g_0$ (gravité de surface d'Encelade dans la note) / `G0` = 9,80665 m/s² dans `descent.py` pour l'Isp ; $z$ (coordonnée CR3BP) / $\ln m$ ; $m$ (masse d'Encelade) / masse du lander.
+- **Proposition** : position dans le repère du site $\vec q = (q_1, q_2, q_3)$ ; coefficient de marée $\kappa$ ; bornes de Taylor $\beta_1, \beta_2$ ; $g_\oplus$ pour l'Isp ($\alpha = 1/(I_{sp} g_\oplus)$) ; dilatation du temps $\varsigma$ ; masse d'Encelade $m_E$. À valider avant d'écrire le papier.
+
+### Q3. Les 274 kg sont-ils le budget de toute la descente ?
+- Code : `m_dry = m0 − 274 kg`, « réservoirs tampons H2 39 kg + O2 235 kg » (`simulation/descent.py:34`).
+- Page du projet ENCORE (https://omarelsherbinyyy.github.io/enceladus.html) : ergols produits par électrolyse de la glace, stockés dans des tampons ; « The tank capacity caps each burn ». O/F = 235/39 = 6,0, cohérent avec un moteur qui brûle en excès d'hydrogène.
+- **Avis** (Veille + Reviewer, après critique croisée) : 274 kg est un plafond par manœuvre ; sans eau disponible en orbite, toute la descente, désorbitation comprise, doit tenir dans un plein, soit $\Delta V \le 347$ m/s. Le critère « ≤ 274 kg » est donc légitime **si** les tampons arrivent pleins en orbite et s'il n'y a pas d'étage de descente séparé. À confirmer par les papiers ENCORE (`PAPIERS_A_TROUVER.md`).
+- Marge actuelle : 31–53 kg selon l'orbite, avant glide slope.
+
+### Q4. Combien d'ergols gagne-t-on en libérant $t_c$ et $t_b$ ? (désaccord du 10 nov.)
+- Théoricien : 224,5 kg correspondent à 1629 s de pleine poussée dans une fenêtre fixée à 1800 s ; l'arc nul de 3 min « remplit » la fenêtre, donc 20–40 kg à gagner (bornes : 204 kg en freinage horizontal, 184 kg en impulsionnel).
+- Ingénieur : allonger la fenêtre coûte plus cher (2100 s → 227,3 kg), les autres grilles ne convergent pas ; l'écart vient surtout des pertes par gravité à T/W 1,5 ; 10–25 m/s au mieux.
+- **Avis** : les deux sont compatibles : l'arc nul peut être optimal *pour un $t_c$ donné*, et le gain viendrait de $t_c$ (début du freinage), pas de $t_b$. Seule une dilatation par phase tranchera (roadmap, étape 1).
+
+### Q5. Départ « au périapse » : comment le définir pour une comparaison juste ?
+- Avec 500 N, un départ au périapse ne peut pas atterrir au pôle (distance d'arrêt ≈ 136 km, pôle à 15 km).
+- **Avis** : comparer « désorbitation à l'apoapse » à « départ sur l'orbite à $t_p - t_{\text{lead}}$ sans désorbitation », et présenter le résultat comme « coût quasi indépendant du point de départ, fixé par la constante de Jacobi » (≈ 227 m/s au sol pour les NRHO et le halo, 208 m/s pour le butterfly ; `simulation/scripts/jacobi_ground_speed.py`). Le Reviewer recommande d'en faire un balayage le long de l'orbite.
+
+### Q6. Faut-il corriger la trajectoire pendant les ~6 h de vol balistique ?
+- Sensibilité : 1 cm/s d'erreur à l'apoapse → 528 m au début du freinage ; 0,1 m/s sur la désorbitation → ~1,7 km de périapse (Ingénieur, Théoricien).
+- **Avis** : oui, c'est inévitable, et c'est le meilleur terrain pour le covariance steering (SDP, `steps.W`) ou un MPC robuste, ce qui rejoint les pistes d'Aug.
+
+### Q7. Le site est-il exactement le pôle Sud ?
+- Le Reviewer et la thèse de Konstantinidis (2019 : fond d'une tiger stripe) posent la question. Le site change la géométrie d'approche et l'intérêt du ciblage depuis l'apoapse. À trancher avec Tomohiro.
 
 ## Tranchées
