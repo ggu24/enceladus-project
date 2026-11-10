@@ -1,6 +1,32 @@
 # Littérature
 
-Un papier par entrée, uniquement s'il a été réellement ouvert (pas de citation de mémoire). Résumé en nos propres mots, pas de longs extraits.
+Le registre de tous les papiers trouvés par les nuits, une ligne par papier. Il sert à ne jamais reprendre un papier déjà vu. Une ligne n'est ajoutée que si le papier a réellement été ouvert, jamais cité de mémoire, et le résumé est écrit avec nos propres mots.
+
+## Catégories (dossiers PDF sur le Mac d'Aug)
+
+| Dossier | Contenu |
+|---|---|
+| `01 LCvx - atterrissage propulsé` | Lossless Convexification, powered descent guidance |
+| `02 SCvx, PTR - convexification séquentielle` | Successive Convexification, Penalized Trust Region, GuSTO, temps final libre, 6-DoF |
+| `03 Convexe + learning` | warm start appris, réseaux qui approchent l'optimiseur, RL (Reinforcement Learning) pour régler un MPC |
+| `04 Incertitude - robuste, covariance, chance constraints` | covariance steering, contraintes en probabilité, tube MPC, guidage robuste |
+| `05 Petits corps et lunes - dynamique, 3 corps, NRHO` | astéroïdes, lunes glacées, CR3BP, NRHO (Near-Rectilinear Halo Orbit), atterrissage sur petits corps |
+| `06 MPC et guidage embarqué` | temps réel, solveurs embarqués, calcul de vol, implémentation |
+| `07 GNC système - hardware, autonomie, missions` | processeurs de vol, architecture d'autonomie, retours de missions, feuilles de route |
+| `08 Revues et bases` | surveys, tutoriels, papiers fondateurs |
+
+Un papier va dans un seul dossier, celui de sa catégorie principale. Une nouvelle catégorie n'est créée que si au moins 3 papiers ne rentrent nulle part. Nom de fichier : `AAAA_Auteur_titre-court.pdf`.
+
+## Registre
+
+| Clé | Papier (auteurs, titre, venue) | Année | Lien ou DOI | Catégorie | Problème attaqué | Ce qui bloque encore | Accès | PDF sur le Mac | Ajouté le |
+|---|---|---|---|---|---|---|---|---|---|
+
+La colonne Accès vaut `intégral` ou `abstract seulement`.
+
+## Nuit du 10 nov. 2026 (ancien format)
+
+Ces papiers ont été lus avant la mise en place des catégories. La prochaine nuit leur attribue une catégorie quand elle télécharge leurs PDF.
 
 | Papier | Lien | Lu le | Ce qu'il apporte | Ce qu'on peut reprendre | Limites pour Encelade |
 |---|---|---|---|---|---|

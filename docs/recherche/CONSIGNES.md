@@ -31,6 +31,18 @@ Fusionnées dans `claude/recherche-quotidienne` au début de chaque nuit (jamais
 - MPC (Model Predictive Control) dont les poids sont réglés automatiquement sur des Monte Carlo avec des algos de RL (Reinforcement Learning) ; trouver un contexte où c'est justifié.
 - Nanosats entièrement autonomes, sans repasser par la Terre (direction de fond selon Tomohiro).
 
+## Orientation de la recherche (10 nov. 2026)
+
+**D'abord trouver le problème, la solution viendra après.** Chaque nuit :
+
+- Ce qui s'est fait récemment (les papiers les plus récents d'abord) : pourquoi ils cherchent ça, quel problème ils essaient de résoudre, ce qui bloque encore.
+- Pourquoi le CC est limité *(Claude a compris covariance control / covariance steering et chance constraints ; à corriger si c'est autre chose)*.
+- Pourquoi le convexe a des limites, et comment vraiment améliorer : pas forcément la précision. Ça peut être le temps de calcul, ou le fait qu'on n'utilise pas assez la technologie actuelle.
+- Les problèmes actuels en GNC (Guidance, Navigation and Control) : les limites, le hardware embarqué, est-ce qu'il faut être autonome, et comment.
+- Les vrais problèmes appliqués à mon cas : regarder aussi les actus et les forums, pas seulement les papiers.
+
+**Papiers** : 7 par nuit, les plus récents d'abord. Juste les PDF, téléchargés et triés par catégorie dans un dossier sur mon Mac, sans fiches.
+
 ## Ce que je veux voir chaque matin
 
 - Les questions que Claude s'est posées, pourquoi telle approche ne marche pas et telle autre marche mieux.

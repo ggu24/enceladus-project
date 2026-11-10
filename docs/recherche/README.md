@@ -6,6 +6,7 @@ Chaque nuit vers 2 h 10 (heure de Paris), une session Claude avance le projet su
 
 | Fichier | Contenu |
 |---|---|
+| `PROBLEMES.md` | Carte des problèmes ouverts (papiers récents, missions, hardware, forums), classés par pertinence pour Encelade. C'est le livrable principal tant qu'on n'a pas choisi le problème. |
 | `ROADMAP.md` | Où on en est, ce qui est publiable ou non, où aller ensuite. Réécrit chaque nuit. |
 | `journal/AAAA-MM-JJ.md` | Le compte rendu d'une nuit : question du jour, ce qui a marché ou pas et pourquoi, chiffres, débat entre les 4 agents, verdicts. |
 | `QUESTIONS.md` | Questions ouvertes à trancher avec Aug (débat). |
@@ -16,12 +17,12 @@ Chaque nuit vers 2 h 10 (heure de Paris), une session Claude avance le projet su
 ## Déroulé d'une nuit
 
 1. **Mise à jour** : fusion dans cette branche des branches listées dans `CONSIGNES.md` (lecture seule sur elles ; en cas de conflit, la fusion est annulée et notée dans le journal), installation, tests.
-2. **Choix de la question du jour** (une principale, au plus une secondaire), d'après `CONSIGNES.md`, `ROADMAP.md` et `QUESTIONS.md`.
+2. **Choix de l'angle du jour**, d'après `CONSIGNES.md`, `PROBLEMES.md`, `ROADMAP.md` et `QUESTIONS.md`. Priorité actuelle : trouver les problèmes avant les solutions.
 3. **Recherche, 1 h maximum**, 4 agents en parallèle :
-   - **Veille** : état de l'art du guidage convexe et de l'atterrissage sur petits corps ; papiers réellement ouverts et sourcés.
-   - **Ingénieur** : code, bugs, tests, conditionnement numérique, reproductibilité ; tout ce qu'il affirme est exécuté.
-   - **Théoricien** : hypothèses mathématiques (convexification sans perte, convergence du SCvx, erreurs de linéarisation), dérivations, notations.
-   - **Reviewer** : se place en relecteur IAC ou JGCD ; nouveauté, publiabilité, hypothèses fragiles, réalisme vis-à-vis d'ENCORE.
+   - **Veille** : 7 papiers par nuit, les plus récents d'abord ; pour chacun, le problème attaqué, pourquoi, et ce qui bloque encore.
+   - **Terrain** : les vrais problèmes de GNC (Guidance, Navigation and Control) : retours de missions, hardware embarqué, besoin d'autonomie, feuilles de route NASA et ESA, actus, forums (preuve faible, signalée comme telle).
+   - **Théoricien** : pourquoi le convexe et le covariance control sont limités (hypothèses qui cassent, conservatisme, coût de calcul), vérifié sur de petits cas et sur notre code.
+   - **Reviewer** : relecteur IAC (International Astronautical Congress) ou JGCD (Journal of Guidance, Control, and Dynamics) ; ce problème est-il réel, ouvert, pertinent pour Encelade, publiable ?
 4. **Critique croisée** (dans l'heure) : chaque agent juge les trois autres, affirmation par affirmation (vérifié / plausible / faux, utilité 1 à 5, objection principale).
 5. **Intégration** : seules les modifications qui survivent à la critique **et** passent les tests sont commitées. Journal, roadmap, questions et biblio mis à jour, puis push sur cette branche.
 
