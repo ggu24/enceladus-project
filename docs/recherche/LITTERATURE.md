@@ -2,17 +2,17 @@
 
 Le registre de tous les papiers trouvés par les nuits, une ligne par papier. Il sert à ne jamais reprendre un papier déjà vu. Une ligne n'est ajoutée que si le papier a réellement été ouvert, jamais cité de mémoire, et le résumé est écrit avec nos propres mots.
 
-## Catégories (dossiers PDF sur le Mac d'Aug)
+## Catégories (dossiers PDF dans `~/Documents/claude_papers/` sur le Mac d'Aug)
 
 | Dossier | Contenu |
 |---|---|
-| `01 LCvx - atterrissage propulsé` | Lossless Convexification, powered descent guidance |
-| `02 SCvx, PTR - convexification séquentielle` | Successive Convexification, Penalized Trust Region, GuSTO, temps final libre, 6-DoF |
+| `01 LCvx - atterrissage propulse` | Lossless Convexification, powered descent guidance |
+| `02 SCvx, PTR - convexification sequentielle` | Successive Convexification, Penalized Trust Region, GuSTO, temps final libre, 6-DoF |
 | `03 Convexe + learning` | warm start appris, réseaux qui approchent l'optimiseur, RL (Reinforcement Learning) pour régler un MPC |
 | `04 Incertitude - robuste, covariance, chance constraints` | covariance steering, contraintes en probabilité, tube MPC, guidage robuste |
 | `05 Petits corps et lunes - dynamique, 3 corps, NRHO` | astéroïdes, lunes glacées, CR3BP, NRHO (Near-Rectilinear Halo Orbit), atterrissage sur petits corps |
-| `06 MPC et guidage embarqué` | temps réel, solveurs embarqués, calcul de vol, implémentation |
-| `07 GNC système - hardware, autonomie, missions` | processeurs de vol, architecture d'autonomie, retours de missions, feuilles de route |
+| `06 MPC et guidage embarque` | temps réel, solveurs embarqués, calcul de vol, implémentation |
+| `07 GNC systeme - hardware, autonomie, missions` | processeurs de vol, architecture d'autonomie, retours de missions, feuilles de route |
 | `08 Revues et bases` | surveys, tutoriels, papiers fondateurs |
 
 Un papier va dans un seul dossier, celui de sa catégorie principale. Une nouvelle catégorie n'est créée que si au moins 3 papiers ne rentrent nulle part. Nom de fichier : `AAAA_Auteur_titre-court.pdf`.
