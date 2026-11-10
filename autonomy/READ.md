@@ -9,6 +9,7 @@ Pour l'instant : port Python du guidage d'atterrissage SCvx (Successive Convexif
 |---|---|
 | `scvx/discretization.py` | Discrétisation STM (State Transition Matrix) + terme affine pour des ΔV impulsionnels, propagation non linéaire. Générique. |
 | `scvx/impulsive_landing.py` | Sous-problème SOCP (Second-Order Cone Program) de l'atterrissage (CVXPY) + boucle SCvx de `landing.m`. Générique. |
+| `apoapsis_scvx.py` | SCvx sur la dynamique Encelade (`simulation/descent.py`) : apoapse d'une orbite de Boone → repos au pôle Sud, grille non uniforme (désorbitation / vol balistique / freinage), trust region, virtual control, altitude sphérique linéarisée. Journal `docs/recherche/journal/2026-11-10.md`. |
 | `ryugu/params.py` | Ryugu, Hayabusa2 (`para_*.m`). |
 | `ryugu/ellipsoid_gravity.py` | Gravité d'ellipsoïde homogène (EGM de N. Baresi, intégrales de Carlson), compilée avec numba. |
 | `ryugu/dynamics.py` | 2 corps en repère ACAF (Asteroid-Centered Asteroid-Fixed) + SRP (pression de radiation solaire), jacobienne, repères Hill ↔ ACAF. |
