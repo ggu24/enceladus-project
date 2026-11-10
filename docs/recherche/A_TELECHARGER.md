@@ -16,3 +16,4 @@ Types d'accès :
 
 | Clé | Fichier | Le |
 |---|---|---|
+| elango2024 | `02 SCvx, PTR - convexification sequentielle/2024_Elango_continuous-time-scvx.pdf` (test du circuit, arXiv:2404.16826) | 2026-11-11 |

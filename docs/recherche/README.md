@@ -36,12 +36,12 @@ Chaque nuit vers 2 h 10 (heure de Paris), une session Claude avance le projet su
 
 ## Téléchargement des PDF (le matin)
 
-La nuit ne télécharge rien, pour deux raisons. Le navigateur de l'app Claude demande une confirmation (« Enregistrer ») à chaque téléchargement, et personne n'est là pour cliquer. Et le réseau de la session ne joint pas encore arXiv ni NTRS.
+La nuit tourne dans le cloud, sans le Mac d'Aug, donc elle ne télécharge rien sur son disque. Elle lit en revanche les PDF ouverts en entier : arXiv, NTRS et HAL sont joignables depuis le 11 nov. 2026. Pour les papiers payants, le navigateur de l'app Claude demande une confirmation (« Enregistrer ») à chaque téléchargement, et personne n'est là pour cliquer la nuit.
 
 À la place, la nuit remplit `A_TELECHARGER.md` : les 7 papiers, avec leur catégorie, le nom de fichier visé et le lien (PDF ouvert, ou lien éditeur via le proxy de la bibliothèque).
 
 Le matin, dans une conversation liée au Mac d'Aug avec le dossier `~/Documents/claude_papers` connecté, Aug écrit « télécharge ». Claude :
-1. télécharge directement les PDF ouverts dans le bon sous-dossier, si le domaine est autorisé ;
+1. télécharge directement les PDF ouverts dans le bon sous-dossier, sans clic (domaines autorisés : `arxiv.org`, `export.arxiv.org`, `ntrs.nasa.gov`, `hal.science`) ;
 2. lance les PDF payants dans le navigateur intégré ; Aug clique sur « Enregistrer » et choisit `claude_papers` ;
 3. range chaque fichier dans son sous-dossier sous son nom `AAAA_Auteur_titre-court.pdf`, puis met à jour `A_TELECHARGER.md` et la colonne « PDF sur le Mac » de `LITTERATURE.md` ;
 4. pour les papiers que la nuit n'a lus qu'en abstract, copie aussi le PDF dans `docs/recherche/papiers/<clé>.pdf` sur la branche (le repo est privé), pour que la nuit suivante le lise en entier.
@@ -51,6 +51,19 @@ Accès qui marchent (testé le 11 nov. 2026) :
 - AIAA ARC et Springer via `https://login.gorgone.univ-toulouse.fr/login?url=<URL de l'éditeur>`.
 
 ScienceDirect (Elsevier) refuse le navigateur de l'app Claude, même via le proxy. Aug télécharge ces papiers lui-même.
+
+## Sources de veille (actus et vrais besoins)
+
+L'agent Terrain en couvre une partie chaque nuit, en tournant. Ce qui vient des actus et des forums est une preuve faible, à recouper.
+
+| Type | Sources |
+|---|---|
+| Préprints du jour | arXiv « new » : [math.OC](https://arxiv.org/list/math.OC/new), [eess.SY](https://arxiv.org/list/eess.SY/new), [cs.RO](https://arxiv.org/list/cs.RO/new), [astro-ph.EP](https://arxiv.org/list/astro-ph.EP/new) |
+| Ce que les agences veulent | [NASA Civil Space Shortfall Ranking (2024)](https://www.nasa.gov/wp-content/uploads/2024/07/civil-space-shortfall-ranking-july-2024.pdf), sujets GN&C des appels NASA SBIR/STTR, NASA TechPort, ESA OSIP (Open Space Innovation Platform), appels d'offres ESA (EMITS) |
+| Actus spatiales | SpaceNews, NASASpaceflight.com, European Spaceflight, Payload, Ars Technica (espace), Aerospace America (AIAA), IEEE Spectrum (aérospatial) |
+| Agences et missions | ESA (Space Engineering & Technology), NASA STMD (Space Technology Mission Directorate), JPL News, The Planetary Society |
+| Conférences | programmes de l'AAS GN&C Conference (Breckenridge), AIAA SciTech, IAC, conférence GNC de l'ESA |
+| Forums | Space Stack Exchange, NASASpaceflight Forum, r/ControlTheory, r/aerospace |
 
 ## Papiers inaccessibles
 
