@@ -133,9 +133,10 @@ def constraint_params(model, t):
     """Parametres numeriques des contraintes (ceux que le LCvx precalcule dans __init__)."""
     ld, L = model.lander, model.L
     alpha = ld.alpha
-    m_full = ld.m0 - alpha * ld.T_max * t          # masse si poussee max tout le temps
-    if np.any(m_full <= 0):
-        raise ValueError("tf trop long : la masse 'poussee max' devient negative")
+    # masse si poussee max tout le temps, bornee par m_dry : la contrainte z >= z_dry interdit
+    # d'aller plus bas, et une descente avec un long coast (T_min = 0) peut durer plus que
+    # m0 / (alpha T_max) ~ 6 h sans que ce profil de reference ait de sens au-dela.
+    m_full = np.maximum(ld.m0 - alpha * ld.T_max * t, ld.m_dry)
     z0 = np.log(m_full)                             # profil de reference pour Taylor
     g_site = model.accel(np.zeros(3), np.zeros(3))  # acceleration au site, au repos [L/s^2]
     return dict(
