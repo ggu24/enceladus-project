@@ -41,7 +41,24 @@ Fusionnées dans `claude/recherche-quotidienne` au début de chaque nuit (jamais
 - Les problèmes actuels en GNC (Guidance, Navigation and Control) : les limites, le hardware embarqué, est-ce qu'il faut être autonome, et comment.
 - Les vrais problèmes appliqués à mon cas : regarder aussi les actus et les forums, pas seulement les papiers.
 
-**Papiers** : 7 par nuit, les plus récents d'abord. Juste les PDF, téléchargés et triés par catégorie dans un dossier sur mon Mac, sans fiches.
+**Papiers** : 7 par nuit, les plus récents d'abord. Juste les PDF, téléchargés et triés par catégorie dans un dossier sur mon Mac, sans fiches. Prendre le temps de bien les lire, pas en diagonale.
+
+## Calendrier : de bons résultats sous 15 jours (fixé le 11 nov. 2026)
+
+| Runs (date du run, 2 h 12) | Phase | Ce que fait la nuit |
+|---|---|---|
+| 11, 12, 13 nov. | Exploration | 7 papiers, actus, carte des problèmes |
+| 14 nov. | Exploration + dossier | En plus : `DECISION.md`, les 3 meilleurs problèmes comparés côte à côte |
+| 15, 16 nov. | Faisabilité | Tant que je n'ai pas choisi : un test rapide sur notre code pour chacun des 3 problèmes du dossier |
+| ~16 nov. | **Décision** | J'écris le problème choisi ci-dessous, idéalement après ma réunion avec Tomohiro |
+| après la décision → 25 nov. | Exécution | Un résultat concret par nuit sur le problème choisi : chiffre, figure, comparaison, Monte Carlo |
+| 26 nov. | Bilan | `BILAN.md` : résultats, figures, chiffres clés, ébauche d'abstract IAC |
+
+Si je n'ai rien choisi au run du 17 nov., la nuit prend le n° 1 du dossier, le dit dans le message du matin, et passe en exécution. Je peux changer d'avis à tout moment ici.
+
+**Problème choisi** : *(à remplir par Aug)*
+
+Budget par nuit : 1 h 45 de recherche (au lieu de 1 h), 5 agents.
 
 ## Ce que je veux voir chaque matin
 
