@@ -34,6 +34,23 @@ Chaque nuit vers 2 h 10 (heure de Paris), une session Claude avance le projet su
 - Un symbole = un objet. Les notations de `docs/maree-saturne-modele-dynamique.md` font foi ; tout nouveau symbole est ajouté à la table de notations de `ROADMAP.md`.
 - Verdicts : `[PUBLIABLE]` (nouveau et validé), `[À CONSOLIDER]`, `[NON PUBLIABLE]` (déjà connu, non validé ou faux). Ce sont des avis de Claude, à valider par Aug et Tomohiro.
 
+## Téléchargement des PDF (le matin)
+
+La nuit ne télécharge rien, pour deux raisons. Le navigateur de l'app Claude demande une confirmation (« Enregistrer ») à chaque téléchargement, et personne n'est là pour cliquer. Et le réseau de la session ne joint pas encore arXiv ni NTRS.
+
+À la place, la nuit remplit `A_TELECHARGER.md` : les 7 papiers, avec leur catégorie, le nom de fichier visé et le lien (PDF ouvert, ou lien éditeur via le proxy de la bibliothèque).
+
+Le matin, dans une conversation liée au Mac d'Aug avec le dossier `~/Documents/claude_papers` connecté, Aug écrit « télécharge ». Claude :
+1. télécharge directement les PDF ouverts dans le bon sous-dossier, si le domaine est autorisé ;
+2. lance les PDF payants dans le navigateur intégré ; Aug clique sur « Enregistrer » et choisit `claude_papers` ;
+3. range chaque fichier dans son sous-dossier sous son nom `AAAA_Auteur_titre-court.pdf`, puis met à jour `A_TELECHARGER.md` et la colonne « PDF sur le Mac » de `LITTERATURE.md`.
+
+Accès qui marchent (testé le 11 nov. 2026) :
+- IEEE Xplore en direct (session ISAE) ;
+- AIAA ARC et Springer via `https://login.gorgone.univ-toulouse.fr/login?url=<URL de l'éditeur>`.
+
+ScienceDirect (Elsevier) refuse le navigateur de l'app Claude, même via le proxy. Aug télécharge ces papiers lui-même.
+
 ## Papiers inaccessibles
 
 Quand un papier n'est pas lisible en entier, la nuit cherche d'abord une version ouverte (arXiv, HAL, NTRS, page de l'auteur), jamais un site pirate. Si elle échoue, elle l'ajoute à `PAPIERS_A_TROUVER.md` avec la référence exacte, ce qui a bloqué et pourquoi il compte, et le liste en tête du message du matin. Ce qu'elle en tire en attendant est tagué `[SUPPOSÉ : abstract seulement]`.
