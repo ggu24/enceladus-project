@@ -45,7 +45,8 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - Mesure de la nuit (Théoricien, 2000 tirages en CR3BP exact) : la dispersion reste gaussienne à ~3 % près jusqu'à $\sigma_{\delta v} = 1$ m/s, plus du tout à 3 m/s. 1 cm/s → ~606 m (1σ) au début du freinage.
 - **Avis (cycle 1)** : prendre une hypothèse de travail type Philae/OSIRIS-REx et la faire varier en paramètre.
 - **Mise à jour cycle 2 : c'est LA question qui décide si P1′ a un enjeu.** Niveaux sourcés par le Terrain : nominal $\sigma_{\delta r}$ = 1 km, $\sigma_{\delta v}$ = 1 cm/s (Newman et al. AAS 21-345 ; Woffinden & Barton AAS 23-364 ; Gateway en NRHO, suivi DSN) ; Cassini a manqué des survols de Titan de 0,14 à 2,4 km (Boone et al., ISSFD 2017) ; erreurs d'exécution de Gates 0,5 % / 0,5°, part fixe 0,5 mm/s (moteur principal de Cassini) à 3,5 mm/s (RCS de Cassini). Avec le nominal, la dispersion à $t_c$ sans TCM fait 17 km (3σ), dans la zone non linéaire du freinage ; avec 50–500 m elle reste dans la zone linéaire et le problème devient trivial (Théoricien, cycle 2). Ces valeurs viennent de la Lune et de Cassini avec le DSN ; pour une OD **à bord** près d'Encelade, rien n'est sourcé.
-- **Avis** : garder trois niveaux (0,1 / 1 / 3 km ; 1 mm/s / 1 cm/s / 3 cm/s) et demander à Tomohiro s'il existe une hypothèse ESA pour L4.
+- **Avis (cycle 2)** : garder trois niveaux (0,1 / 1 / 3 km ; 1 mm/s / 1 cm/s / 3 cm/s) et demander à Tomohiro s'il existe une hypothèse ESA pour L4.
+- **Mise à jour cycle 3** : l'ESA vise un atterrissage à partir de mi-2054, site éclairé (≥ 50 % de soleil), après ~2,7 ans de reconnaissance depuis l'orbiteur (rapport du comité d'experts L4, §4.2, §4.3.2.2) : une carte d'amers existera et une navigation optique à bord est plausible. Borne de Fisher sur notre arc (Veille B) : 50–300 m (1σ) à $t_c$, plancher fixé par le biais de carte (réseau Cassini à ~50–70 m, Bland et al. 2018, abstract). Cas dégradé sans navigation optique (DSN puis vol inertiel) : ~1,5 km (Lugo et al. 2022). **Avis** : cas de base 300 m, sensibilités 100 m et 1,5 km. À ce niveau, l'erreur dominante est un décalage horaire, absorbé par $t_f$ libre (journal 2026-11-11, cycle 3).
 
 ### Q9. Faut-il des propulseurs RCS (Reaction Control System) pour les corrections ?
 - Une correction de 1 cm/s sur 3 t = 30 N·s = 0,06 s à 500 N (Théoricien). Le moteur principal H2/O2 d'ENCORE ne fera pas de telles impulsions (rallumage, impulsion minimale inconnues ; voir Q1, Q3).
@@ -67,5 +68,15 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - Reviewer, Veille A, Veille B : fusionner en P1′ (calculer l'ensemble d'entrée du freinage, puis y amener l'état).
 - Désaccord : le Théoricien parle d'un ensemble absorbable d'environ 10 km ; Veille B objecte que c'est le domaine de **linéarité** (≲ 5 km), pas l'ensemble absorbable : à +20 km le freinage atterrit encore avec 219,6 + 25,1 ≈ 245 kg < 274 kg. La vraie frontière (saturation ou ergols > 274 kg) n'a pas été mesurée, et la falaise peut être un artefact de $t_c$, $t_b$ fixés.
 - **Avis** : Veille B a raison sur la définition ; la prochaine expérience est la carte de la falaise (fonctions support SCvx sur ±25 km, avec $t_c$ décalé de ±300 s).
+- **Cycle 3 (largement tranché)** : la falaise est un artefact de l'instant d'**arrivée** $t_f$ fixé (Reviewer, recoupé par le Théoricien) ; avec $t_f$ libre, +0,8 kg à +20 km et pas de falaise transverse jusqu'à ±20 km. Reste ouvert : directions de vitesse indépendantes, cas pessimiste avec une grille fine sur $t_f$, $T_{\min} > 0$.
+
+### Q14. Quel lander pour le papier : ENCORE (≈ 3 t, 500 N) ou le lander L4 de l'étude CDF de l'ESA (≈ 800 kg) ? (cycle 3)
+- Le rapport du comité d'experts L4 et Bayon et al. (IAC-25, abstract) décrivent un lander d'environ 800 kg largué depuis la NRHO, phase finale en chute libre, propulseurs « optionnels » (Terrain, lu via WebFetch). Avec un moteur du même ordre, le T/W serait ~4× plus grand, et toute la difficulté « T/W 1,47 » (saturation, ensemble absorbable étroit) disparaîtrait.
+- **Avis** : c'est la première décision à prendre avec Tomohiro, avant le dossier du 14 nov. Garder ENCORE rend le problème plus intéressant, mais il faut le justifier (et sourcer $T_{\max}$, consigne encore ouverte).
+
+### Q15. Y a-t-il une contrainte sur l'heure d'arrivée au site ? Et $T_{\min}$ = 0 ou 150 N ? (cycle 3)
+- Si l'heure d'arrivée est libre à quelques minutes près, la falaise disparaît et la dispersion du vol balistique coûte < 7 kg ; le rapport L4 n'impose qu'une descente de jour, un relais pendant l'atterrissage et un site à quelques km d'une tiger stripe (§4.3.1.1, §4.3.2.2, §5.1.2), rien à la minute.
+- Si $T_{\min}$ > 0 (150 N par défaut dans `simulation/descent.py:38`), l'arc nul qui absorbe l'avance disparaît : l'allumage redevient une vraie décision (P10). Lien avec Q1.
+- **Avis** : $t_f$ libre (avec une fenêtre large) dans le papier ; tester $T_{\min}$ = 150 N comme sensibilité.
 
 ## Tranchées

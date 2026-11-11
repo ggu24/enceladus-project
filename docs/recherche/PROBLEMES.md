@@ -23,18 +23,22 @@ Sigles de cette page : LTV (Linear Time-Varying), SCvx (Successive Convexificati
 
 | Rang | Problème | Pertinence | Statut | Dernière mise à jour |
 |---|---|---|---|---|
-| 1 | P1′. Ensemble d'entrée que le freinage à T/W 1,47 peut absorber (CR3BP, non ellipsoïdal) et corrections du vol balistique qui y amènent l'état sous OD réaliste (fusion de P1 et P2, cycle 2) | 5 | piste sérieuse (conditionnelle à l'hypothèse de navigation) | 2026-11-11 (cycle 2) |
-| 2 | P1(c). Co-conception du calendrier d'OD et des TCM du vol balistique | 4 | à creuser | 2026-11-11 (cycle 2) |
-| 3 | P4. Critère d'arrêt et précision du SCvx (bruit de 0,5–0,8 kg entre runs) — prérequis de mesure | 3 | à creuser | 2026-11-11 (cycle 2) |
-| 4 | P1(b). $t_c$, $t_b$ et TCM choisis ensemble | 3 | à creuser | 2026-11-11 (cycle 2) |
+| 1 | P1′ réduit. Ensemble absorbable du freinage **avec $t_f$ libre** (section transverse au flot) et contrainte de chance qui y mène | 3–4 | à creuser, conditionnel (cycle 3 : falaise = artefact de $t_f$ fixé ; pas de falaise transverse jusqu'à ±20 km) | 2026-11-11 (cycle 3) |
+| 2 | P10. Freinage avec $T_{\min} > 0$ ou fenêtre d'arrivée imposée : l'allumage redevient une vraie décision | 3 | à creuser | 2026-11-11 (cycle 3) |
+| 3 | P1(c). Calendrier d'OD optique et TCM du vol balistique (visibilité, biais de carte) | 3 | à creuser (affaibli : L4 atterrit de jour après mi-2054) | 2026-11-11 (cycle 3) |
+| 4 | P1(b). $t_c$, $t_b$ et TCM choisis ensemble | 2 | absorbé par P1′ réduit ($t_f$ libre suffit) | 2026-11-11 (cycle 3) |
 | 5 | P5. Guidage qui crée de l'observabilité | 2–3 | à creuser | 2026-11-11 |
-| — | P3. Budget de calcul par phase | 4 | résultat de section (mesuré, plus un problème ouvert) | 2026-11-11 (cycle 2) |
-| — | P1 d'origine (ergols ≤ 274 kg en probabilité) | 2 | hors sujet (contrainte inactive ; placement des TCM déjà fait) | 2026-11-11 (cycle 2) |
-| — | P2 générique (tube robuste du freinage, marge de poussée) | 2 | déjà résolu (Kamath et al. 2025, cas lunaire) | 2026-11-11 (cycle 2) |
-| — | P6. Solveur conique rapide embarqué / GPU / FPGA | 2 | déjà résolu | 2026-11-11 |
+| — | P3. Budget de calcul par phase | 4 | résultat de section | 2026-11-11 (cycle 2) |
+| — | P4. Critère d'arrêt du SCvx | 3 | réglé en pratique (cycle 3 : critère du Théoricien, écarts ≤ 0,02 kg) ; à intégrer au code | 2026-11-11 (cycle 3) |
+| — | Falaise du freinage (+25 kg à +20 km) | — | **résultat de section** : erreur d'horaire absorbée par $t_f$ libre | 2026-11-11 (cycle 3) |
+| — | P1 d'origine (ergols ≤ 274 kg en probabilité) | 2 | hors sujet (inactive ; à $t_b$ = 1800 s le freinage consomme au plus 248 kg) | 2026-11-11 (cycle 3) |
+| — | P2 générique (tube robuste du freinage) | 2 | déjà résolu (Kamath et al. 2025) | 2026-11-11 (cycle 2) |
+| — | P6. Solveur conique rapide / GPU / FPGA | 2 | déjà résolu | 2026-11-11 |
 | — | P7. Warm start appris | 1 | déjà résolu | 2026-11-11 |
-| — | P8. Divert terminal avec atteignabilité | 2 | déjà résolu (Kamath 2025 en texte intégral ; Tomita 2026 en abstract) | 2026-11-11 (cycle 2) |
+| — | P8. Divert terminal avec atteignabilité | 2 | déjà résolu | 2026-11-11 (cycle 2) |
 | — | P9. Simple précision impossible sur l'arc | — | hors sujet (réfuté) | 2026-11-11 |
+
+**Préalable à tout classement (cycle 3)** : trois choix de cadre changent l'enjeu : la masse du lander (ENCORE ≈ 3 t, 500 N, T/W 1,47 ; ou lander L4 de l'étude CDF de l'ESA ≈ 800 kg, T/W ~4× plus grand), $T_{\min}$ (0 ou 150 N, `simulation/descent.py:38`), et une éventuelle fenêtre imposée sur l'heure d'arrivée. Voir `QUESTIONS.md` Q14, Q15.
 
 ## Problèmes
 
@@ -58,8 +62,23 @@ Sigles de cette page : LTV (Linear Time-Varying), SCvx (Successive Convexificati
 - **Preuves** : papiers lus en entier (Oguri & Lantoine, Kamath, Woffinden 2022, Kong) ; mesures de la nuit ; Philae (Muñoz et al., ISSFD 2015), Deep Impact (3 TCM autonomes à E−90/−35/−12,5 min, planches JPL 2005) ; niveaux de navigation : Newman et al. AAS 21-345 (NTRS 20220000182), Woffinden & Barton, Cassini (Boone et al., ISSFD 2017).
 - **Pertinence pour Encelade** : 5. **Condition** : l'hypothèse de navigation. Si l'OD réelle est ≤ 500 m, l'état reste dans la zone linéaire et le couplage n'a presque pas d'enjeu (`QUESTIONS.md` Q8).
 - **Angle possible** : $\mathcal A$ par fonctions support non linéaires (SCvx de freinage avec $x_c$ libre, maximiser $\eta^\top x_c$ sous ergols ≤ 274 kg ; analogue CR3BP d'Eren, Dueri & Açıkmeşe 2015 et de Chung 2025), représenté en polytope $\{a_i^\top x \le b_i\}$ ; contrainte de chance par face, $a_i^\top\bar\mu_c + \Phi_{\mathcal N}^{-1}(1-\varepsilon_i)\lVert a_i^\top P_c^{1/2}\rVert_2 \le b_i$ (cône du second ordre en Cholesky, Oguri Remarque 1), sur l'état estimé ; tube LTV à la Kamath seulement dans la zone linéaire. Diagnostiquer d'abord la falaise (est-ce un artefact de $t_c$, $t_b$ fixés ?).
-- **Statut** : `piste sérieuse` sous condition ; menaces de nouveauté encore en abstract : Tomita 2026, Martinelli 2026, Chung 2025.
+- **Statut (cycle 2)** : `piste sérieuse` sous condition ; menaces de nouveauté encore en abstract : Tomita 2026, Martinelli 2026, Chung 2025.
+- **Cycle 3 (mise à jour décisive)** :
+  - **La falaise est un artefact de l'instant d'arrivée $t_f$ fixé** (Reviewer, 61 rejeux SCvx de freinage, même critère d'arrêt ; recoupé par le Théoricien). L'axe principal de la dispersion à $t_c$ est à 97,7 % le long de la trajectoire ($\cos = -0{,}977$, $\lvert v_c\rvert$ = 208 m/s) : « +20 km » est surtout un retard de ~94 s. À +20 km : 241,47 kg avec $t_f$ fixé, **216,87 kg** avec $t_f$ retardé de 94 s, contre 216,10 kg au nominal (+0,8 kg). À $t_f$ fixé, la cause immédiate est la saturation (arc nul qui disparaît, poussée saturée 95–100 %, approche rasante ; Théoricien, 33 rejeux, carte 2-D, aucun minimum local).
+  - **Pas de falaise transverse** avec $t_f$ libre (Théoricien, 55 rejeux, deux directions orthogonales au flot, ±20 km) : surcoût ≤ +6,5 kg, courbe lisse, arc nul toujours présent.
+  - **À $t_b$ = 1800 s, le freinage consomme au plus $T_{\max} t_b/(g_\oplus I_{sp})$ = 248,0 kg** : le budget de 274 kg ne contraint jamais $\mathcal A$, dont la frontière est une frontière de faisabilité (durée minimale de freinage).
+  - **Navigation** : l'ESA vise un atterrissage à partir de mi-2054, site éclairé, après ~2,7 ans de reconnaissance (rapport du comité d'experts L4, §4.2, §4.3.2.2, lu via WebFetch) ; navigation optique à bord par amers : ~50–300 m (1σ) à $t_c$ (borne de Fisher de Veille B sur notre arc, plancher fixé par le biais de carte ; OSIRIS-REx : 2,1 m / 2,9 mm/s en 3σ au Checkpoint, Berry et al. 2020, Tab. 3). Cas de base proposé : 300 m ; dégradé : 1,5 km (DSN + vol inertiel, Lugo et al. 2022 : 4,2 km au 99e centile à l'allumage, 80,2 % de succès).
+  - **Antériorités** : un ensemble commandable à temps final libre a déjà volé (Kumar et al. 2026, Chandrayaan-3, arXiv:2605.29412, lu en entier : échantillonnage + frontière par SVM, bissection sur le temps restant) ; Chung 2025 (lu en entier) calcule une enveloppe de points d'allumage entre deux états fixés, sans garantie (§III) ; Babapour & Taheri 2026 (lu en entier) : CS avec masse, cible de covariance donnée.
+  - **Conséquence** : sur l'axe dominant, P1′(i) se réduit à « temps final libre » (classique) ; la section transverse est presque linéaire, donc la contrainte de chance est linéaire et déjà couverte (Oguri & Lantoine, Remarque 1). Ce qui peut survivre : une politique $t_f(\hat x)$ intégrée au CS, ne corriger que la section transverse (gain de $\Delta V_{99}$ à mesurer), et les cas $T_{\min} > 0$ ou fenêtre d'arrivée imposée (P10).
+- **Statut (cycle 3)** : `à creuser`, conditionnel ; n'est plus une piste sérieuse sous sa forme du cycle 2.
 - **Vu le** : 2026-11-11 (cycles 1 et 2).
+
+### P10. Freinage avec $T_{\min} > 0$ ou fenêtre d'arrivée imposée (cycle 3)
+- **Énoncé** : avec $T_{\min}$ = 0, l'arc nul (~10 % des nœuds) absorbe l'avance et avancer l'allumage est gratuit ; avec $T_{\min}$ = 150 N (valeur par défaut de `simulation/descent.py:38`) ou une fenêtre d'arrivée imposée (éclairage, relais, passage dans les panaches, `QUESTIONS.md` Q15), le choix de l'instant d'allumage et l'ensemble absorbable redeviennent non triviaux.
+- **Preuves** : profil bang – arc nul – bang du nominal ; rejeux du Reviewer (à $t_f$ constant, la fraction d'arc nul passe de 3 % à 23 % quand on avance l'allumage de 450 s) ; LCvx à commandes semi-continues (Malyuta & Açıkmeşe, arXiv:1911.09013, abstract).
+- **Pertinence** : 3. **Risque** : LCvx avec poussée minimale et allumage libre est classique [SUPPOSÉ : de mémoire].
+- **Première expérience** : relancer les rejeux de freinage avec $T_{\min}$ = 150 N (~30 runs).
+- **Statut** : `à creuser`. **Vu le** : 2026-11-11 (cycle 3).
 
 ### P1. (version du cycle 1, remplacée par P1′)
 - **Énoncé** : entre la désorbitation à l'apoapse et le début du freinage, ~5,7 h de vol balistique en CR3BP amplifient toute erreur (1 cm/s → ~606 m au début du freinage). Placer 1 à 3 TCM à bord, sous navigation (OD), pour que la dispersion à l'entrée du freinage reste dans ce que le freinage à T/W 1,47 peut absorber, avec les ergols totaux ≤ 274 kg tenus en probabilité.

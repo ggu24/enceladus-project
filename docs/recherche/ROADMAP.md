@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Réécrite le 11 nov. 2026, cycle 2 (journal : `journal/2026-11-11.md`). L'historique est dans les journaux.*
+*Réécrite le 11 nov. 2026, cycle 3 (journal : `journal/2026-11-11.md`). L'historique est dans les journaux.*
 
 Sigles : LTV (Linear Time-Varying), KKT (Karush-Kuhn-Tucker), IPOPT (Interior Point OPTimizer), SCvx (Successive Convexification), LCvx (Lossless Convexification), CS (covariance steering), TCM (Trajectory Correction Maneuver), OD (Orbit Determination), SDP (Semidefinite Programming), SOCP (Second-Order Cone Program), CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), STM (State Transition Matrix), MC (Monte Carlo), MPC (Model Predictive Control), RL (Reinforcement Learning), RCS (Reaction Control System), DPP (Disciplined Parametrized Programming), T/W (rapport poussée/poids).
 
@@ -17,24 +17,28 @@ Sigles : LTV (Linear Time-Varying), KKT (Karush-Kuhn-Tucker), IPOPT (Interior Po
 | Profil de calcul du SCvx | mesuré : discrétisation 88 %, CVXPY 11 %, solveur CLARABEL 1 % (25–33 ms par SOCP, 7096 non-zéros) | journal 2026-11-11 |
 | Vitesse au sol par la constante de Jacobi | script | `simulation/scripts/jacobi_ground_speed.py` |
 
-## Les 3 problèmes les plus prometteurs (`PROBLEMES.md`, après le cycle 2)
+## Les 3 problèmes les plus prometteurs (`PROBLEMES.md`, après le cycle 3)
 
-1. **P1′. Ensemble d'entrée absorbable par le freinage à T/W 1,47, et TCM/OD du vol balistique qui y amènent l'état** [piste sérieuse, sous condition de navigation] : sans TCM, 3σ = 17 km à $t_c$ au niveau de navigation nominal (1 km, 1 cm/s) ; la sensibilité du freinage devient non linéaire et asymétrique au-delà de ~5 km (+25 kg à +20 km dans une direction). Briques connues séparément (Oguri & Lantoine 2026 : CS vers une cible donnée ; Kamath et al. 2025 : tubes du freinage lunaire ; Woffinden & Barton : placement des TCM) ; personne ne les couple (recherche non exhaustive ; Tomita 2026, Martinelli 2026 en abstract).
-2. **P1(c). Co-conception du calendrier d'OD et des TCM** [à creuser] : le plancher de dispersion vient de l'OD juste avant $t_c$ ; le $\Delta V_{99}$ varie d'un facteur 3 avec le calendrier.
-3. **P4. Précision et arrêt du SCvx** [à creuser, prérequis] : deux runs « équivalents » diffèrent de 0,5–0,8 kg ; il faut un critère KKT avant de publier des sensibilités au kg.
+**Ce que la nuit du 11 a établi** : la dispersion du vol balistique (17 km en 3σ à $t_c$ sans correction au niveau de navigation « DSN lunaire ») est à 97,7 % une **erreur d'horaire** le long de la trajectoire ; avec l'instant d'arrivée $t_f$ libre, le freinage l'absorbe pour < 1 kg à +20 km, et la section transverse reste presque linéaire (≤ +6,5 kg à ±20 km). La « falaise » du cycle 2 venait de $t_f$ fixé. Avec une navigation optique à bord (site éclairé après 2054, cadre ESA), l'erreur de connaissance à $t_c$ tombe à ~50–300 m. **Aucun des problèmes explorés n'est aujourd'hui une piste sérieuse** au sens « nouveau et publiable » ; ce qui reste :
 
-Résultats de section (plus des problèmes) : P3 (budget de calcul : ~9–18 s par itération et ~20–50 min par SCvx sur RAD750 d'après Dueri ×230 et la version compilée). Écartés : P1 d'origine (ergols en probabilité : contrainte inactive), P2 générique (Kamath 2025), solveur rapide, warm start appris, divert, float32.
+1. **P1′ réduit** [à creuser, conditionnel] : politique d'arrivée $t_f(\hat x)$ et corrections de la seule section transverse, dans un CS sur l'état estimé ; nouveau seulement si la section transverse cesse d'être linéaire (cas pessimiste) ou si une fenêtre d'arrivée est imposée.
+2. **P10. $T_{\min} > 0$ ou fenêtre d'arrivée imposée** [à creuser] : l'arc nul qui absorbe l'avance disparaît, l'allumage redevient une décision.
+3. **P1(c). Calendrier d'OD optique et TCM** [à creuser, affaibli] : petit problème linéaire si les amers sont visibles.
+
+**Préalable** (`QUESTIONS.md` Q14, Q15, Q1) : lander ENCORE (3 t, T/W 1,47) ou lander L4 de l'ESA (~800 kg, T/W ~4× plus grand) ; $T_{\min}$ ; fenêtre d'arrivée.
+
+Résultats de section (plus des problèmes) : la falaise expliquée par $t_f$ ; P3 (calcul embarqué : ~9–18 s par itération, ~20–50 min par SCvx sur RAD750) ; P4 (critère d'arrêt : écarts ≤ 0,02 kg avec le critère du Théoricien).
 
 ## Ce qu'il faut pour un papier IAC 2027
 
-- Nominal propre : 4 orbites relancées avec le correctif (fait au cycle 1, non convergé au sens KKT : L1 219,5 kg, L2 219,2 kg, halo 216,5 kg, butterfly 235,7 kg), $t_c$ et $t_b$ libres, glide slope sphérique, critère d'arrêt.
-- La carte de l'ensemble absorbable du freinage (P1′), puis le CS du vol balistique vers cet ensemble, validé par MC non linéaire (≥ 1000 tirages) avec une OD crédible.
-- Une référence non convexe (IPOPT) ; les chiffres de calcul embarqué (P3).
-- Sources ENCORE ($T_{\max}$, Isp, $m_0$, RCS) et hypothèses de navigation (`QUESTIONS.md` Q8, Q9).
+- Nominal propre avec **$t_f$ libre** (dilatation du temps ou recherche linéaire sur $t_f$), critère d'arrêt (KKT ou celui du cycle 3), glide slope sphérique ; 4 orbites relancées avec le correctif (L1 219,5 kg, L2 219,2 kg, halo 216,5 kg, butterfly 235,7 kg, non convergés).
+- La robustesse : MC non linéaire (≥ 1000 tirages) du vol balistique + freinage, avec navigation optique à bord et 1–3 TCM, montrant que $t_f$ libre absorbe l'erreur d'horaire.
+- Une référence non convexe (IPOPT) ; le budget de calcul embarqué.
+- Sources ENCORE ($T_{\max}$, Isp, $m_0$, RCS) ou bascule vers le lander L4.
 
 ## Recommandation
 
-Viser un papier **« de l'orbite au sol sous incertitude : quel état d'entrée le freinage à faible poussée peut-il absorber, et comment le vol balistique de 6 h l'y amène »**. Prochaines expériences : (a) cartographier la falaise du freinage par fonctions support SCvx (version compilée), en décalant $t_c$ ; (b) refaire le CS du vol balistique en forme Cholesky, sur l'état estimé, avec la cible polytopique ; (c) lire en entier Chung et al. 2025 (arXiv:2503.11862), obtenir Tomita 2026 et Martinelli 2026.
+En l'état, le papier le plus honnête est **« guidage convexe de bout en bout de la NRHO au sol d'Encelade, avec robustesse au vol balistique et budget de calcul embarqué »** : solide, mais d'ingénierie plutôt que de théorie. Pour trouver une vraie contribution théorique (goûts d'Aug : incertitude, MPC+RL), les nuits du 12 au 14 doivent **changer d'angle** plutôt que creuser P1′ : (a) $T_{\min} > 0$ et commandes semi-continues avec allumage libre (P10) ; (b) incertitudes de **modèle** (gravité d'Encelade, marées, panaches) plutôt que de navigation ; (c) un contexte où un MPC à poids réglés par RL se justifie (re-résolution pendant le freinage, où le SCvx complet ne tient pas sur RAD750).
 
 ## Notations ajoutées par la recherche quotidienne
 
@@ -68,3 +72,6 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $\mathcal A$, $\mathcal A_\lambda$ | ensemble des états à $t_c$ que le freinage absorbe (ergols ≤ 274 kg) ; version en boucle fermée avec probabilité ≥ $\lambda$ | 2026-11-11 |
 | $\Phi_{\mathcal N}^{-1}$ | quantile de la loi normale (distinct de la STM $\Phi$) | 2026-11-11 |
 | $\sigma_1, \sigma_2, \sigma_3, \sigma_4$ | erreurs d'exécution de Gates : amplitude fixe / proportionnelle, pointage fixe / proportionnel (indices 1–4, distincts de $\sigma_k$) | 2026-11-11 |
+| $t_f = t_c + t_b$ | instant d'arrivée au site | 2026-11-11 |
+| $\Delta t_f$ | décalage de l'instant d'arrivée par rapport au nominal | 2026-11-11 |
+| $\hat x$ | état estimé (navigation) | 2026-11-11 |
