@@ -19,23 +19,49 @@ Chaque nuit complète cette carte : elle ajoute des problèmes, ajoute des preuv
 
 ## Classement
 
-Sigles de cette page : SCvx (Successive Convexification), CS (covariance steering), TCM (Trajectory Correction Maneuver), OD (Orbit Determination), SDP (Semidefinite Programming), SOCP (Second-Order Cone Program), MC (Monte Carlo), CR3BP (Circular Restricted Three-Body Problem), RCS (Reaction Control System), MPC (Model Predictive Control), LCvx (Lossless Convexification), PIPG (Proportional-Integral Projected Gradient), HPSC (High Performance Spaceflight Computing), T/W (rapport poussée/poids), LMI (Linear Matrix Inequality), KKT (conditions de Karush-Kuhn-Tucker), CVaR (Conditional Value at Risk), WCET (Worst-Case Execution Time), EKF (Extended Kalman Filter), HDL (Hazard Detection Lidar), DPP (Disciplined Parametrized Programming, CVXPY), DQG (Dual Quaternion Guidance), STM (State Transition Matrix).
+Sigles de cette page : LTV (Linear Time-Varying), SCvx (Successive Convexification), CS (covariance steering), TCM (Trajectory Correction Maneuver), OD (Orbit Determination), SDP (Semidefinite Programming), SOCP (Second-Order Cone Program), MC (Monte Carlo), CR3BP (Circular Restricted Three-Body Problem), RCS (Reaction Control System), MPC (Model Predictive Control), LCvx (Lossless Convexification), PIPG (Proportional-Integral Projected Gradient), HPSC (High Performance Spaceflight Computing), T/W (rapport poussée/poids), LMI (Linear Matrix Inequality), KKT (conditions de Karush-Kuhn-Tucker), CVaR (Conditional Value at Risk), WCET (Worst-Case Execution Time), EKF (Extended Kalman Filter), HDL (Hazard Detection Lidar), DPP (Disciplined Parametrized Programming, CVXPY), DQG (Dual Quaternion Guidance), STM (State Transition Matrix).
 
 | Rang | Problème | Pertinence | Statut | Dernière mise à jour |
 |---|---|---|---|---|
-| 1 | P1. Corrections autonomes pendant le vol balistique de ~6 h, par CS autour du SCvx nominal, cible = ce que le freinage peut absorber | 5 | piste sérieuse | 2026-11-11 |
-| 2 | P2. Boucle fermée pendant le freinage sous erreur de navigation, à marge de poussée faible (T/W 1,47) | 4 | à creuser | 2026-11-11 |
-| 3 | P3. Budget de calcul par phase : SCvx complet pendant le vol balistique, re-résolution courte pendant le freinage | 4 | à creuser | 2026-11-11 |
-| 4 | P4. Critère d'arrêt et queue de convergence du SCvx | 3 | à creuser | 2026-11-11 |
-| 5 | P5. Guidage qui crée de l'observabilité pour la navigation terminale | 2–3 | à creuser | 2026-11-11 |
-| — | P6. Solveur conique rapide embarqué / GPU / FPGA pour la descente propulsée | 2 | déjà résolu | 2026-11-11 |
-| — | P7. Warm start appris (réseau) pour le SCvx | 1 | déjà résolu | 2026-11-11 |
-| — | P8. Divert terminal avec atteignabilité | 2 | déjà résolu (sur abstract) | 2026-11-11 |
-| — | P9. Simple précision impossible sur l'arc balistique | — | hors sujet (réfuté) | 2026-11-11 |
+| 1 | P1′. Ensemble d'entrée que le freinage à T/W 1,47 peut absorber (CR3BP, non ellipsoïdal) et corrections du vol balistique qui y amènent l'état sous OD réaliste (fusion de P1 et P2, cycle 2) | 5 | piste sérieuse (conditionnelle à l'hypothèse de navigation) | 2026-11-11 (cycle 2) |
+| 2 | P1(c). Co-conception du calendrier d'OD et des TCM du vol balistique | 4 | à creuser | 2026-11-11 (cycle 2) |
+| 3 | P4. Critère d'arrêt et précision du SCvx (bruit de 0,5–0,8 kg entre runs) — prérequis de mesure | 3 | à creuser | 2026-11-11 (cycle 2) |
+| 4 | P1(b). $t_c$, $t_b$ et TCM choisis ensemble | 3 | à creuser | 2026-11-11 (cycle 2) |
+| 5 | P5. Guidage qui crée de l'observabilité | 2–3 | à creuser | 2026-11-11 |
+| — | P3. Budget de calcul par phase | 4 | résultat de section (mesuré, plus un problème ouvert) | 2026-11-11 (cycle 2) |
+| — | P1 d'origine (ergols ≤ 274 kg en probabilité) | 2 | hors sujet (contrainte inactive ; placement des TCM déjà fait) | 2026-11-11 (cycle 2) |
+| — | P2 générique (tube robuste du freinage, marge de poussée) | 2 | déjà résolu (Kamath et al. 2025, cas lunaire) | 2026-11-11 (cycle 2) |
+| — | P6. Solveur conique rapide embarqué / GPU / FPGA | 2 | déjà résolu | 2026-11-11 |
+| — | P7. Warm start appris | 1 | déjà résolu | 2026-11-11 |
+| — | P8. Divert terminal avec atteignabilité | 2 | déjà résolu (Kamath 2025 en texte intégral ; Tomita 2026 en abstract) | 2026-11-11 (cycle 2) |
+| — | P9. Simple précision impossible sur l'arc | — | hors sujet (réfuté) | 2026-11-11 |
 
 ## Problèmes
 
-### P1. Corrections autonomes pendant le vol balistique, par covariance steering
+### P1′. Ensemble d'entrée absorbable par le freinage, et corrections du vol balistique qui y amènent l'état (cycle 2)
+- **Énoncé** : (i) calculer l'ensemble $\mathcal A$ des états à $t_c$ depuis lesquels le freinage à T/W 1,47 (CR3BP, ~30 min) atteint le site avec ergols ≤ 274 kg, éventuellement en boucle fermée sous erreur de navigation ($\mathcal A_\lambda$) ; (ii) concevoir les TCM et le calendrier d'OD du vol balistique pour que $P(x(t_c)\in\mathcal A) \ge 1-\varepsilon$, sur l'état estimé. La nouveauté est le **couplage** ; ni « optimiser les TCM » ni « tube robuste du freinage » ne sont nouveaux seuls.
+- **Qui y travaille** :
+  - CS vers une cible de covariance **donnée** : Oguri & Lantoine 2026 (arXiv:2602.18416, lu en entier ; $\mathrm{Cov}[x_N]\preceq P_f$ éq. 14b/33b, $P_f$ fixé éq. 60 ; pas de masse §2, pas d'ergols en probabilité §4.3, temps fixe §4.1) ; Kong et al. 2026 (arXiv:2607.21086, lu en entier ; képlérien plan, le CS seul sous-estime la violation d'un facteur ~2, §IV).
+  - Placement des TCM : Woffinden & Barton (AAS 23-364, NTRS 20220019162, lu en partie ; LinCov + algorithme génétique, seuils 3σ scalaires, NRHO, sans phase aval).
+  - Calcul d'ensembles d'entrée : Kamath, Vinod, Elango, Di Cairano, Weiss 2025 (arXiv:2512.07043, lu en entier ; tube par zonotopes contraints, lunaire, T/W ≈ 2,7, 20 pas) ; Chung, Echigo, Açıkmeşe 2025 (arXiv:2503.11862, abstract : points d'allumage atteignables par SCP répétée) ; Tomita 2026 (abstract).
+  - Analyse (pas conception) NRHO → sol lunaire : Woffinden 2022 (NTRS 20210026438, lu en entier) : **aucune TCM, aucun DSN, aucun star tracker** sur les 56 min entre désorbitation et allumage (Table 1).
+- **Pourquoi c'est dur** : la sensibilité du freinage est **non linéaire et asymétrique** au-delà de ~5 km (rejeu SCvx sur l'axe principal : ±0,2 kg à ±1 km, −0,7/+1,0 kg à ±5 km, +25,1 / +5,2 kg à ±20 km ; gradient dual 0,43 kg/km et 0,75 kg/(m/s) valable jusqu'à ~5 km) ; $\mathcal A$ n'est pas un ellipsoïde ; covariance pleine mal conditionnée (forme Cholesky : $\mathrm{cond}(L)=\sqrt{\mathrm{cond}(P)}$).
+- **Mesures de la nuit** (Théoricien, arc NRHO L2 corrigé, $N_s=16$, MC linéaire de 20 000 tirages) :
+
+| Navigation (1σ/axe) et exécution | Sans TCM : 3σ à $t_c$ | 3 TCM (0,39 / 2,9 / 5,4 h), OD bruitée : 3σ, $\Delta V_{99}$ | 1 TCM tardive : 3σ, $\Delta V_{99}$ |
+|---|---|---|---|
+| optimiste : 50 m, 1 cm/s, $\sigma_1$ = 1 mm/s | 2,0 km | ~0,2 km, 0,46 m/s | — |
+| **nominal** (Terrain) : 1 km, 1 cm/s ; Gates 0,5 %, 0,5°, $\sigma_1$ = 3,5 mm/s ; OD 1 km → 200 m | **17,3 km** | 0,75 km, 3,2 m/s | 3,8 km, 11,5 m/s |
+| pessimiste : 3 km, 3 cm/s, $\sigma_1$ = 2,7 cm/s ; OD → 600 m | **52 km** | 2,2 km, 9,7 m/s | 11,4 km, 34,5 m/s |
+
+  Sans TCM, la dispersion entre dans la zone non linéaire dès le nominal ; avec un mauvais calendrier (1 TCM tardive, pessimiste), ~30 kg de TCM plus un freinage hors zone linéaire. Le plancher de dispersion est fixé par l'OD juste avant $t_c$.
+- **Preuves** : papiers lus en entier (Oguri & Lantoine, Kamath, Woffinden 2022, Kong) ; mesures de la nuit ; Philae (Muñoz et al., ISSFD 2015), Deep Impact (3 TCM autonomes à E−90/−35/−12,5 min, planches JPL 2005) ; niveaux de navigation : Newman et al. AAS 21-345 (NTRS 20220000182), Woffinden & Barton, Cassini (Boone et al., ISSFD 2017).
+- **Pertinence pour Encelade** : 5. **Condition** : l'hypothèse de navigation. Si l'OD réelle est ≤ 500 m, l'état reste dans la zone linéaire et le couplage n'a presque pas d'enjeu (`QUESTIONS.md` Q8).
+- **Angle possible** : $\mathcal A$ par fonctions support non linéaires (SCvx de freinage avec $x_c$ libre, maximiser $\eta^\top x_c$ sous ergols ≤ 274 kg ; analogue CR3BP d'Eren, Dueri & Açıkmeşe 2015 et de Chung 2025), représenté en polytope $\{a_i^\top x \le b_i\}$ ; contrainte de chance par face, $a_i^\top\bar\mu_c + \Phi_{\mathcal N}^{-1}(1-\varepsilon_i)\lVert a_i^\top P_c^{1/2}\rVert_2 \le b_i$ (cône du second ordre en Cholesky, Oguri Remarque 1), sur l'état estimé ; tube LTV à la Kamath seulement dans la zone linéaire. Diagnostiquer d'abord la falaise (est-ce un artefact de $t_c$, $t_b$ fixés ?).
+- **Statut** : `piste sérieuse` sous condition ; menaces de nouveauté encore en abstract : Tomita 2026, Martinelli 2026, Chung 2025.
+- **Vu le** : 2026-11-11 (cycles 1 et 2).
+
+### P1. (version du cycle 1, remplacée par P1′)
 - **Énoncé** : entre la désorbitation à l'apoapse et le début du freinage, ~5,7 h de vol balistique en CR3BP amplifient toute erreur (1 cm/s → ~606 m au début du freinage). Placer 1 à 3 TCM à bord, sous navigation (OD), pour que la dispersion à l'entrée du freinage reste dans ce que le freinage à T/W 1,47 peut absorber, avec les ergols totaux ≤ 274 kg tenus en probabilité.
 - **Qui y travaille** : Oguri & Lantoine (arXiv:2602.18416, 2026 ; OD + commande en boucle fermée, métrique $\Delta V_{99}$, forme par blocs de Cholesky, transfert interplanétaire) ; Martinelli et al. (JGCD 2026, DOI 10.2514/1.G009049, LUMIO, résumé seulement) ; Ridderhof & Tsiotras (CS en descente propulsée martienne, résumé seulement) ; Kumagai & Oguri 2025 (NRHO → halo). Ensemble atteignable de points d'allumage : Chung, Echigo, Açıkmeşe (arXiv:2503.11862, abstract).
 - **Pourquoi c'est dur** : $\mathrm{cond}(\Phi) = 3{,}67\cdot10^9$ sur l'arc, donc $\mathrm{cond}(\Phi P_0 \Phi^\top)$ jusqu'à ~$10^{19}$ : une LMI sur la covariance pleine est singulière même en double précision ; il faut $N_s \ge 8$ segments (cond par segment ≤ $1{,}1\cdot10^7$) ou la forme Cholesky. Un SDP coûte ~30× le SOCP nominal.
@@ -47,7 +73,7 @@ Sigles de cette page : SCvx (Successive Convexification), CS (covariance steerin
   - papier, lu partiellement : Oguri & Lantoine 2026, §1.
 - **Pertinence pour Encelade** : 5. C'est la phase propre au cas (aucun équivalent lunaire), et le terrain « incertitude » d'Aug.
 - **Angle possible** : SDP segmenté autour du nominal SCvx ; cible terminale = ensemble de faisabilité du freinage ; contrainte d'ergols en probabilité. Attention : le nominal consomme déjà 278–306 m/s sur les 347 m/s d'un plein, il ne reste que ~41–70 m/s pour corrections et dispersion. Une TCM de 1 cm/s = 0,06 s à 500 N : RCS nécessaire.
-- **Statut** : `piste sérieuse` (nouveauté à confirmer contre Tomita 2026 et Martinelli 2026, lus en abstract).
+- **Statut** : remplacé par P1′ au cycle 2. Le Théoricien a montré que la contrainte « ergols ≤ 274 kg en probabilité » n'est jamais active (TCM + dispersion ≈ 1–12 kg sur ~54 kg de marge) et qu'une TCM précoce par ciblage linéaire suffit aux niveaux optimistes ; le SDP de covariance (objectif en énergie) ne fait pas mieux.
 - **Vu le** : 2026-11-11.
 
 ### P2. Boucle fermée pendant le freinage, marge de poussée faible
@@ -58,7 +84,7 @@ Sigles de cette page : SCvx (Successive Convexification), CS (covariance steerin
 - **Preuves** : papier lu en entier (Doll 2024) ; navigation qui limite la précision terminale (Ward et al. 2024, §V–VI, lu en entier) ; échecs IM-2 et ispace M2 dus aux capteurs d'altitude (actus, preuve faible).
 - **Pertinence pour Encelade** : 4.
 - **Angle possible** : suivi LTV + resserrement calibré par MC sur notre rejeu CR3BP ; lien direct avec la covariance d'entrée de P1. Objection : chez Doll, les violations viennent d'un défaut d'architecture (pas de suivi), preuve d'ouverture faible.
-- **Statut** : `à creuser`. **Vu le** : 2026-11-11.
+- **Statut** : générique `déjà résolu` (Kamath et al. 2025, arXiv:2512.07043, lu en entier : tube robuste par zonotopes contraints, bornes de poussée resserrées éq. 64–68, 100/100 succès en MC ; lunaire, gravité uniforme, T/W ≈ 2,7, 20 pas ; aucun temps de calcul publié). Ce qui reste (T/W 1,47, LTV en CR3BP, ~120 pas, perte de l'invariance par translation de leur Hyp. 1) est absorbé dans P1′. **Vu le** : 2026-11-11 (cycles 1 et 2).
 
 ### P3. Budget de calcul par phase
 - **Énoncé** : le SCvx apoapse → sol tient-il sur un processeur de vol ? Mesure de la nuit : le solveur conique ne pèse que ~1 % du temps ; la discrétisation (STM en Python) ~88 %, CVXPY ~11 %. Le vol balistique laisse des heures pour un SCvx complet ; le point dur est une re-résolution pendant le freinage (intervalles de 45 s).
@@ -67,7 +93,8 @@ Sigles de cette page : SCvx (Successive Convexification), CS (covariance steerin
 - **Preuves** : NASA Civil Space Shortfall Ranking 2024 (doc d'agence) : « High Performance Onboard Computing » (ID 1554) rang 3, « Autonomous Guidance and Navigation for Deep Space Missions » (1531) rang 11, « Advanced Algorithms and Computing for Precision Landing » (1562) rang 26 ; mesures sur notre code (journal 2026-11-11).
 - **Pertinence pour Encelade** : 4. Plutôt un **résultat de section** du papier qu'un problème ouvert.
 - **Angle possible** : second membre compilé, CVXPY paramétré (DPP : canonicalisation 176 → ~2 ms), cache sur rejet (~25 % du temps), intervalles parallèles ; mesurer, ne plus extrapoler.
-- **Statut** : `à creuser`. **Vu le** : 2026-11-11.
+- **Cycle 2 (mesures)** : second membre, jacobienne et STM augmentée en Numba (RK4 à pas fixe, 32 s / 15 s) : discrétisation des 42 intervalles en 10,9 ms contre 814 ms en Python (×75, écart relatif ≤ 1e-9 contre DOP853 à rtol 1e-13) ; SCvx complet avec CVXPY en DPP : 176 itérations, 11,1 s, 63 ms/itération (×17 par itération), solveur ≈ 58 % du temps. Sur RAD750, avec le facteur ×230 mesuré par Dueri (G-FOLD, 403 variables : 0,7 s contre ~3 ms sur i7 ; thèse UW §2.6, lue en partie) : **~9–18 s par itération, ~20–50 min par SCvx** [SUPPOSÉ à un facteur 2 près]. Compatible avec le vol balistique (5,7 h), pas avec un SCvx itéré pendant le freinage (intervalles de 45 s) : une seule résolution convexe par intervalle.
+- **Statut** : résultat de section du papier, plus un problème ouvert. **Vu le** : 2026-11-11 (cycles 1 et 2).
 
 ### P4. Critère d'arrêt et queue de convergence du SCvx
 - **Énoncé** : les théorèmes (Mao et al. 2016, lu en entier ; GuSTO, SCvx* lus en partie) donnent une convergence vers un point stationnaire sans borne sur le nombre d'itérations. Notre code s'arrêtait sur effondrement de la trust region, ce qui ne certifie rien.
@@ -87,8 +114,8 @@ Sigles de cette page : SCvx (Successive Convexification), CS (covariance steerin
 ### P7. Warm start appris — `déjà résolu`
 - Volé sur l'ISS (Banerjee et al. 2025, lu en entier) : −50 à −60 % d'itérations sur du non convexe, aucun gain sur du convexe, pire hors distribution (Tableau I) ; T-PDG, T-SCvx, TOAST (abstracts). Le solveur n'est pas notre goulot. Vu le 2026-11-11.
 
-### P8. Divert terminal avec atteignabilité — `déjà résolu` [SUPPOSÉ : abstract seulement]
-- Tomita, Elango, Vinod, Di Cairano, Weiss, AIAA SciTech 2026, DOI 10.2514/6.2026-0328 (MERL TR2026-014) : ensembles contrôlables précalculés par zonotopes et LCvx, faisabilité récursive ; reciblage par frontière de contrôlabilité sur Chandrayaan-3 (arXiv:2605.29412, abstract). Vu le 2026-11-11.
+### P8. Divert terminal avec atteignabilité — `déjà résolu`
+- Tomita, Elango, Vinod, Di Cairano, Weiss, AIAA SciTech 2026, DOI 10.2514/6.2026-0328 (MERL TR2026-014) : ensembles contrôlables précalculés par zonotopes et LCvx, faisabilité récursive ; reciblage par frontière de contrôlabilité sur Chandrayaan-3 (arXiv:2605.29412, abstract). Vu le 2026-11-11. Cycle 2 : confirmé en texte intégral par Kamath et al. 2025 (arXiv:2512.07043, §5 divert sous dynamique invariante par translation, Hyp. 1, Thm 2), même groupe MERL.
 
 ### P9. Simple précision impossible sur l'arc balistique — `hors sujet` (réfuté)
 - Hypothèse du Reviewer ($\kappa\varepsilon \approx 440$) réfutée par mesure : $\Phi$ arrondie en float32 → erreur relative $1{,}9\cdot10^{-8}$ ; STM intégrée en float32 → $2\cdot10^{-6}$ (~1 mm sur 606 m) ; ciblage inverse ≤ $4\cdot10^{-6}$. Seule la covariance pleine pose problème (voir P1). Vu le 2026-11-11.

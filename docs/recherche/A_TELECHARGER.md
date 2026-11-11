@@ -11,6 +11,11 @@ Types d'accès :
 
 | Clé | Papier | Catégorie (dossier exact) | Nom de fichier | Type | Lien | Ajouté le |
 |---|---|---|---|---|---|---|
+| kong2026 | Kong et al. 2026, CS certifié par Pick-to-Learn (CDC) | `04 Incertitude - robuste, covariance, chance constraints` | `2026_Kong_covariance-steering-p2l.pdf` | ouvert | https://arxiv.org/pdf/2607.21086 | 2026-11-11 |
+| woffinden2022 | Woffinden et al. 2022, descente lunaire depuis NRHO, LinCov (AAS) | `07 GNC systeme - hardware, autonomie, missions` | `2022_Woffinden_lunar-descent-nav-resetting.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20210026438/downloads/EvalLunarDescentResetting.pdf | 2026-11-11 |
+| kamath2025 | Kamath et al. 2025, guidage robuste par tubes de commandabilité | `04 Incertitude - robuste, covariance, chance constraints` | `2025_Kamath_robust-pdg-controllable-tubes.pdf` | ouvert | https://arxiv.org/pdf/2512.07043 | 2026-11-11 |
+| woffindenbarton2023 | Woffinden & Barton 2023, placement des TCM en NRHO (AAS 23-364) | `05 Petits corps et lunes - dynamique, 3 corps, NRHO` | `2023_Woffinden_nrho-tcm-placement.pdf` | ouvert | https://ntrs.nasa.gov/citations/20220019162 | 2026-11-11 |
+| chung2025 | Chung, Echigo, Açıkmeşe 2025, ensemble des points d'allumage atteignables (à lire en entier au prochain cycle) | `01 LCvx - atterrissage propulse` | `2025_Chung_reachable-ignition-set.pdf` | ouvert | https://arxiv.org/pdf/2503.11862 | 2026-11-11 |
 | ward2024 | Ward et al. 2024, navigation SPLICE (AIAA SciTech) | `07 GNC systeme - hardware, autonomie, missions` | `2024_Ward_splice-navigation-divert.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20230015916/downloads/SPLICE_Nav2024_Scitech_Paper.pdf | 2026-11-11 |
 | doll2024 | Doll et al. 2024, guidage SPLICE DQG (AIAA SciTech) | `06 MPC et guidage embarque` | `2024_Doll_splice-dqg-guidance.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20230016186/downloads/AIAA_SciTech_2024_DQG_Final_NoNumbers.pdf | 2026-11-11 |
 | patel2026 | Patel et al. 2026, choix de site averse au risque | `04 Incertitude - robuste, covariance, chance constraints` | `2026_Patel_risk-averse-site-selection.pdf` | ouvert | https://arxiv.org/pdf/2609.25517 | 2026-11-11 |

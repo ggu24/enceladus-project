@@ -15,6 +15,7 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - $r_1$, $r_2$ désignent à la fois les distances CR3BP à Saturne et à Encelade (`docs/maree-saturne-modele-dynamique.md:30`) et les composantes de la position dans le repère du site (même fichier, ligne 42).
 - $k$ désigne le coefficient de marée (ligne 33) et l'indice de pas dans `autonomy/steps.py`.
 - **Ajouts 10 nov. (Théoricien)** : $s$ (composante $\hat D\cdot\vec r$ dans la note, et dilatation du temps à venir) ; $\mu$ (paramètre de masse) / $\mu_1, \mu_2$ (bornes de Taylor) ; $g_0$ (gravité de surface d'Encelade dans la note) / `G0` = 9,80665 m/s² dans `descent.py` pour l'Isp ; $z$ (coordonnée CR3BP) / $\ln m$ ; $m$ (masse d'Encelade) / masse du lander.
+- **Ajouts 11 nov.** : $\sigma_1,\dots,\sigma_4$ (erreurs de Gates) contre $\sigma_k$ (variable d'écart au nœud $k$) ; $\rho$ (rapport du SCvx) contre $\rho_E$ ; $\Phi$ (STM) contre $\Phi_{\mathcal N}^{-1}$ (quantile normal). Proposition : Gates en $\gamma_1,\dots,\gamma_4$ dans le papier.
 - **Proposition** : position dans le repère du site $\vec q = (q_1, q_2, q_3)$ ; coefficient de marée $\kappa$ ; bornes de Taylor $\beta_1, \beta_2$ ; $g_\oplus$ pour l'Isp ($\alpha = 1/(I_{sp} g_\oplus)$) ; dilatation du temps $\varsigma$ ; masse d'Encelade $m_E$. À valider avant d'écrire le papier.
 
 ### Q3. Les 274 kg sont-ils le budget de toute la descente ?
@@ -42,7 +43,9 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 ### Q8. Quelle navigation pendant les ~6 h de vol balistique ? (11 nov., cycle 1)
 - Tout P1 (`PROBLEMES.md`) en dépend : $\sigma$ en position et vitesse à l'apoapse, fréquence d'OD (Orbit Determination), navigation optique autonome ou suivi depuis la Terre (67–92 min de délai lumière aller).
 - Mesure de la nuit (Théoricien, 2000 tirages en CR3BP exact) : la dispersion reste gaussienne à ~3 % près jusqu'à $\sigma_{\delta v} = 1$ m/s, plus du tout à 3 m/s. 1 cm/s → ~606 m (1σ) au début du freinage.
-- **Avis** : prendre une hypothèse de travail type Philae/OSIRIS-REx (quelques cm/s, quelques dizaines de m ; Muñoz et al. ISSFD 2015 : 32 m et 1,7 mm/s à la séparation de Philae) et la faire varier en paramètre. À confirmer avec Tomohiro.
+- **Avis (cycle 1)** : prendre une hypothèse de travail type Philae/OSIRIS-REx et la faire varier en paramètre.
+- **Mise à jour cycle 2 : c'est LA question qui décide si P1′ a un enjeu.** Niveaux sourcés par le Terrain : nominal $\sigma_{\delta r}$ = 1 km, $\sigma_{\delta v}$ = 1 cm/s (Newman et al. AAS 21-345 ; Woffinden & Barton AAS 23-364 ; Gateway en NRHO, suivi DSN) ; Cassini a manqué des survols de Titan de 0,14 à 2,4 km (Boone et al., ISSFD 2017) ; erreurs d'exécution de Gates 0,5 % / 0,5°, part fixe 0,5 mm/s (moteur principal de Cassini) à 3,5 mm/s (RCS de Cassini). Avec le nominal, la dispersion à $t_c$ sans TCM fait 17 km (3σ), dans la zone non linéaire du freinage ; avec 50–500 m elle reste dans la zone linéaire et le problème devient trivial (Théoricien, cycle 2). Ces valeurs viennent de la Lune et de Cassini avec le DSN ; pour une OD **à bord** près d'Encelade, rien n'est sourcé.
+- **Avis** : garder trois niveaux (0,1 / 1 / 3 km ; 1 mm/s / 1 cm/s / 3 cm/s) et demander à Tomohiro s'il existe une hypothèse ESA pour L4.
 
 ### Q9. Faut-il des propulseurs RCS (Reaction Control System) pour les corrections ?
 - Une correction de 1 cm/s sur 3 t = 30 N·s = 0,06 s à 500 N (Théoricien). Le moteur principal H2/O2 d'ENCORE ne fera pas de telles impulsions (rallumage, impulsion minimale inconnues ; voir Q1, Q3).
@@ -55,5 +58,14 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 ### Q11. Correctif du SCvx (linéarisation exacte à poussée tenue) : à valider par Aug
 - Le correctif de la nuit (`zoh_holdT`, `EXACT_T=1` par défaut dans `autonomy/apoapsis_scvx.py`) change les chiffres du 10 nov. (NRHO L2 : 224,5 → ~219,6 kg). Il pilote le débit de masse par $\Psi_k = m_k\sigma_k$ dans le modèle et les défauts, mais le rejeu final reste le vrai `hold='T'`.
 - **Avis** : le garder (il rétablit l'hypothèse du lemme 3 de Mao et al. 2016) ; `EXACT_T=0` redonne l'ancien comportement pour comparer.
+
+### Q12. Intégrer au repo la version compilée (Numba) du SCvx ? (cycle 2)
+- Mesuré par le Reviewer (scratch, non commité) : discrétisation ×75 (10,9 ms contre 814 ms, écart ≤ 1e-9), SCvx complet ×12 (11,1 s contre 131 s, NRHO L2), solveur ≈ 58 % du temps une fois le reste compilé. Ajoute la dépendance `numba` (déjà utilisée par `autonomy/ryugu/ellipsoid_gravity.py`).
+- **Avis** : oui, comme chemin optionnel validé contre `zoh_holdT` par un test ; c'est ce qui rend possibles les centaines de rejeux nécessaires pour calculer l'ensemble absorbable de P1′. Pas fait cette nuit (phase d'exploration : code seulement s'il vérifie un problème).
+
+### Q13. Fusionner P1 et P2 ? Où est la vraie frontière de l'ensemble absorbable ? (cycle 2, désaccord)
+- Reviewer, Veille A, Veille B : fusionner en P1′ (calculer l'ensemble d'entrée du freinage, puis y amener l'état).
+- Désaccord : le Théoricien parle d'un ensemble absorbable d'environ 10 km ; Veille B objecte que c'est le domaine de **linéarité** (≲ 5 km), pas l'ensemble absorbable : à +20 km le freinage atterrit encore avec 219,6 + 25,1 ≈ 245 kg < 274 kg. La vraie frontière (saturation ou ergols > 274 kg) n'a pas été mesurée, et la falaise peut être un artefact de $t_c$, $t_b$ fixés.
+- **Avis** : Veille B a raison sur la définition ; la prochaine expérience est la carte de la falaise (fonctions support SCvx sur ±25 km, avec $t_c$ décalé de ±300 s).
 
 ## Tranchées
