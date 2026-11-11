@@ -13,6 +13,8 @@ La nuit suivante lit d'abord ces papiers, met à jour les conclusions qui en dé
 
 | Clé | Référence complète (auteurs, titre, revue, année) | DOI ou lien tenté | Pourquoi on en a besoin | Ce qui a bloqué | Demandé le | Accès |
 |---|---|---|---|---|---|---|
+| chentang2018 | Chen & Tang, commande optimale voisine à temps final libre avec commutations, Aerospace Science and Technology 74:37–45, 2018 | doi:10.1016/j.ast.2018.01.003 | Antériorité la plus proche de C1 (rétroaction sur les instants de commutation à $t_f$ libre) | Elsevier payant, abstract seulement | 2026-11-11 | |
+| mazzini2023 | Mazzini, commande optimale voisine sans condition de Legendre stricte, JOTA 199:310–336, 2023 | doi:10.1007/s10957-023-02286-1 | Commande saturée/bang-bang : base théorique de C1′ | Springer payant, abstract seulement | 2026-11-11 | |
 | mhi2019slim | MHI, IAC-19-C4.3.10 (x50169), propulseur 500 N de SLIM | https://iafastro.directory/iac/paper/id/50169/ | Seul moteur trouvé de notre classe de poussée : modulation par impulsions, impulsion minimale (Q1) | Texte réservé par l'IAF | 2026-11-11 | |
 | iac25_98173 | IAC-25 paper 98173, « Enceladus Exploration with Orbiter and Lander: Phase 0 Mission and Spacecraft Design and Challenges » | dl.iafastro.directory | Chiffres du lander L4 (masse, propulsion ; Q14) | Inaccessible | 2026-11-11 | |
 | chan2022 | Chan, thèse de doctorat, Universität Bremen 2022 (« defect hull », zones d'atterrissage atteignables, information tangente par les duales) | doi:10.26092/elib/1922 ; media.suub.uni-bremen.de (handle elib/6360) | Menace la plus directe sur le calcul de l'ensemble absorbable (P1′) | PDF ouvert a priori, mais WebFetch bloqué faute de permission à temps | 2026-11-11 | |
