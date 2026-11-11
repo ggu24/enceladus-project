@@ -6,10 +6,12 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 ## Ouvertes
 
-### Q1. Borne basse de poussée : $T_{\min} = 150$ N ou $0$ ?
+### Q1. Borne basse de poussée : $T_{\min} = 150$ N ou $0$ ? (largement tranchée au cycle 4 du 11 nov., voir en fin de question)
 - `simulation/descent.py:38` fixe $T_{\min} = 150$ N (30 % de $T_{\max}$), marqué comme hypothèse ; Tomohiro propose $[0, T_{\max}]$ pour l'instant (réunion du 9 nov.).
 - À noter : avec $T_{\min} = 0$, la borne basse non convexe (la couronne) disparaît. La variable d'écart $\sigma$ relâche toujours l'égalité $\lVert u\rVert = \sigma$ qui pilote le débit de masse (Açıkmeşe & Ploen 2007), donc le LCvx garde un rôle, mais son argument principal devient trivial.
 - **Mise à jour 10 nov.** : le SCvx de la nuit tourne avec $T_{\min} = 0$ (`Lander(T_min=0.0)` passé au modèle, valeur par défaut du code inchangée). La structure obtenue est max–0–max, avec un arc nul de 3 min au milieu du freinage : impossible avec $T_{\min} = 150$ N sans variable binaire ou LCvx semi-continu (Malyuta & Açıkmeşe, arXiv:1911.09013, abstract seulement). Le lossless avec $T_{\min} = 0$ est déjà démontré en temps continu (Wang, arXiv:2607.02750, thm 6.2) : ce n'est pas une contribution. **Avis** : garder $T_{\min} = 0$ pour le papier, et faire une étude de sensibilité à $T_{\min} > 0$ plus tard ; la vraie question est matérielle (le moteur H2/O2 d'ENCORE se rallume-t-il ? se module-t-il ?).
+
+- **Cycle 4 du 11 nov.** : pour un moteur rallumable, $\{0\}\cup[T_{\min},T_{\max}]$ se relâche exactement en $[0,T_{\max}]$ (Malyuta & Açıkmeşe, un seul moteur) : garder $T_{\min}=0$, compter les rallumages, vérifier a posteriori. Moteur non coupable à 150 N : sans perte, ≤ 0,4 kg avec $t_f$ libre. Les moteurs réels de ~500 N sont plutôt à poussée fixe modulée par impulsions (SLIM, HiPAT d'Orbilander ; Terrain) : $\sigma$ = poussée moyenne. **Avis** : $T_{\min}=0$ dans le papier, 150 N continu en sensibilité.
 
 ### Q2. Collisions de notation
 - $r_1$, $r_2$ désignent à la fois les distances CR3BP à Saturne et à Encelade (`docs/maree-saturne-modele-dynamique.md:30`) et les composantes de la position dans le repère du site (même fichier, ligne 42).
@@ -78,5 +80,10 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - Si l'heure d'arrivée est libre à quelques minutes près, la falaise disparaît et la dispersion du vol balistique coûte < 7 kg ; le rapport L4 n'impose qu'une descente de jour, un relais pendant l'atterrissage et un site à quelques km d'une tiger stripe (§4.3.1.1, §4.3.2.2, §5.1.2), rien à la minute.
 - Si $T_{\min}$ > 0 (150 N par défaut dans `simulation/descent.py:38`), l'arc nul qui absorbe l'avance disparaît : l'allumage redevient une vraie décision (P10). Lien avec Q1.
 - **Avis** : $t_f$ libre (avec une fenêtre large) dans le papier ; tester $T_{\min}$ = 150 N comme sensibilité.
+
+### Q16. D'où viennent 3 t, 500 N, 370 s et 274 kg ? (cycle 4)
+- Veille B : aucune source publique ne les donne (page projet ENCORE, page « Papers » d'O. Elsherbiny, rapport L4) ; ils n'apparaissent que dans `simulation/descent.py:31-35` (commit du 29 oct.). Le PDF du papier SSEA a une URL directe (voir `PAPIERS_A_TROUVER.md`), bloquée par une page anti-robot pour la session.
+- C'est décisif : toute la difficulté trouvée cette nuit vient du T/W de 1,47 ; à T/W ≈ 2,9 la falaise disparaît (Reviewer, non convergé).
+- **Avis** : balayer T/W ∈ {1,47 ; 2,9 ; 5,5} dans le papier (5,5 ≈ lander L4 de 800 kg avec 500 N), en refaisant un nominal par cas.
 
 ## Tranchées

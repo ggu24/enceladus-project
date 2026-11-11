@@ -11,6 +11,9 @@ Types d'accès :
 
 | Clé | Papier | Catégorie (dossier exact) | Nom de fichier | Type | Lien | Ajouté le |
 |---|---|---|---|---|---|---|
+| malyuta2019 | Malyuta & Açıkmeşe 2019, LCvx à commandes semi-continues | `01 LCvx - atterrissage propulse` | `2019_Malyuta_lcvx-semicontinuous-inputs.pdf` | ouvert | https://arxiv.org/pdf/1911.09013 | 2026-11-11 |
+| choi2024 | Choi & Kim 2024, borne basse de poussée et temps final imposé | `01 LCvx - atterrissage propulse` | `2024_Choi_lcvx-lower-thrust-bound-admm.pdf` | ouvert | https://arxiv.org/pdf/2310.00397v2 | 2026-11-11 |
+| arenasuribe2026 | Arenas-Uribe, Poonawala, Hoagg 2026, LCvx pour entrées finies en LTV | `01 LCvx - atterrissage propulse` | `2026_ArenasUribe_lcvx-finite-inputs-ltv.pdf` | ouvert | https://arxiv.org/pdf/2511.07711v3 | 2026-11-11 |
 | kumar2026 | Kumar et al. 2026, Chandrayaan-3, frontière de commandabilité | `07 GNC systeme - hardware, autonomie, missions` | `2026_Kumar_chandrayaan3-controllability-retargeting.pdf` | ouvert | https://arxiv.org/pdf/2605.29412 | 2026-11-11 |
 | babapour2026 | Babapour & Taheri 2026, CS avec masse variable | `04 Incertitude - robuste, covariance, chance constraints` | `2026_Babapour_covariance-steering-variable-mass.pdf` | ouvert | https://arxiv.org/pdf/2601.17629 | 2026-11-11 |
 | lorenz2017 | Lorenz et al. 2017, NFT d'OSIRIS-REx | `07 GNC systeme - hardware, autonomie, missions` | `2017_Lorenz_osirisrex-natural-feature-tracking.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20170002016/downloads/20170002016.pdf | 2026-11-11 |
