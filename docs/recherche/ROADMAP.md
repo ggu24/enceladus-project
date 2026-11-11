@@ -1,45 +1,40 @@
 # Feuille de route
 
-*Réécrite le 10 nov. 2026 (journal : `journal/2026-11-10.md`). L'historique est dans les journaux.*
+*Réécrite le 11 nov. 2026, cycle 1 (journal : `journal/2026-11-11.md`). L'historique est dans les journaux.*
 
-Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PTR (Penalized Trust Region), SDP (Semidefinite Programming, ici pour le covariance steering), LTI / LTV (Linear Time-Invariant / Time-Varying), CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), STM (State Transition Matrix), MC (Monte Carlo), ZEM/ZEV (Zero-Effort-Miss / Zero-Effort-Velocity).
+Sigles : SCvx (Successive Convexification), LCvx (Lossless Convexification), CS (covariance steering), TCM (Trajectory Correction Maneuver), OD (Orbit Determination), SDP (Semidefinite Programming), SOCP (Second-Order Cone Program), CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), STM (State Transition Matrix), MC (Monte Carlo), MPC (Model Predictive Control), RL (Reinforcement Learning), RCS (Reaction Control System), DPP (Disciplined Parametrized Programming), T/W (rapport poussée/poids).
+
+## Phase
+
+**Exploration** (11–14 nov.), puis faisabilité (15–16), décision d'Aug (~16), exécution jusqu'au 25, bilan le 26 (`CONSIGNES.md`).
 
 ## Où on en est
 
 | Brique | État | Où |
 |---|---|---|
-| Dynamique de descente dans le repère du site, conversions CR3BP ↔ site | fait | `simulation/descent.py` |
-| Pas discrets LTI (LCvx) et LTV (SCvx, SDP) ; `constraint_params` accepte désormais des descentes > 6 h | fait (corrigé le 10 nov.) | `autonomy/steps.py` |
-| LCvx Encelade rejoué dans la dynamique complète | exemple | `autonomy/lcvx_example.py` |
-| SCvx impulsionnel de Tomohiro, validé sur Ryugu | fait | `autonomy/scvx/`, `autonomy/ryugu/` |
-| **SCvx apoapse → repos au pôle Sud, CR3BP exact, $T_{\min} = 0$, 4 orbites de Boone** : converge, 221–243 kg, rejeu < 6 cm | [À CONSOLIDER] | `autonomy/apoapsis_scvx.py` |
-| Vitesse au sol fixée par la constante de Jacobi (≈ 227 m/s NRHO/halo, 208 m/s butterfly) | script | `simulation/scripts/jacobi_ground_speed.py` |
+| Dynamique de descente au site, conversions CR3BP ↔ site | fait | `simulation/descent.py` |
+| SCvx apoapse → repos au pôle Sud, CR3BP exact, $T_{\min}=0$, 4 orbites | [À CONSOLIDER] ; **linéarisation corrigée le 11 nov.** (`EXACT_T`, `zoh_holdT`) : NRHO L2 224,5 → ~219,4 kg | `autonomy/apoapsis_scvx.py`, `tests/test_apoapsis_exactT.py` |
+| Profil de calcul du SCvx | mesuré : discrétisation 88 %, CVXPY 11 %, solveur CLARABEL 1 % (25–33 ms par SOCP, 7096 non-zéros) | journal 2026-11-11 |
+| Vitesse au sol par la constante de Jacobi | script | `simulation/scripts/jacobi_ground_speed.py` |
 
-## Ce qu'on sait depuis le 10 nov.
+## Les 3 problèmes les plus prometteurs (`PROBLEMES.md`)
 
-- Avec 500 N pour 3 t (T/W = 1,47 en gravité d'Encelade, plutôt **bas** : Apollo LM ≈ 1,8), un freinage dure ~25 min et parcourt 130–190 km. Il commence donc ~15 min **avant** le périapse ; partir *du* périapse est infaisable.
-- Le coût est fixé par l'énergie de l'orbite (Jacobi), presque pas par le point de départ : l'apoapse coûte une désorbitation de 2–4 m/s et ~6 h de vol balistique de plus, et donne la marge de phasage.
-- Le LCvx linéarisé au site n'est valable qu'à $d \lesssim$ 5–7 km du site (erreur de gravité < 0,1 % de $g_0$). Le freinage principal demande un SCvx (dynamique LTV le long de la trajectoire).
-- Toute contrainte écrite dans le plan tangent du site (glide slope classique, $r_3 \ge 0$) est fausse pour une descente longue : il faut l'altitude sphérique linéarisée (conservative).
+1. **P1. TCM autonomes pendant le vol balistique, par CS autour du SCvx nominal** [piste sérieuse] : cible = dispersion que le freinage à T/W 1,47 peut absorber ; ergols ≤ 274 kg en probabilité (il ne reste que ~41–70 m/s au-delà du nominal). Gaussianité vérifiée jusqu'à $\sigma_{\delta v} \approx 1$ m/s ; covariance pleine singulière (cond ~$10^{19}$) → $N_s \ge 8$ segments ou forme Cholesky.
+2. **P2. Boucle fermée pendant le freinage, marge de poussée faible** [à creuser] : Doll et al. 2024 (SPLICE) mesurent 25–48 % de violations terminales sur l'état vrai sans marges.
+3. **P3. Budget de calcul par phase** [à creuser, résultat de section] : SCvx complet pendant le vol balistique (minutes sur processeur durci, estimé), re-résolution courte pendant le freinage.
 
-## Prochaines étapes, par priorité
+Écartés cette nuit : solveur rapide / GPU / FPGA, warm start appris, divert avec atteignabilité (déjà résolus), « float32 impossible sur l'arc » (réfuté par mesure).
 
-1. **Libérer $t_c$ et $t_b$** (début et durée du freinage) par une dilatation du temps par phase (patron SeCO / CT-SCvx), ou au minimum un balayage fin. *Pourquoi* : aujourd'hui l'optimum dépend de la grille ; désaccord ouvert sur 10–40 kg à gagner (`QUESTIONS.md` Q4). C'est la condition pour parler d'« optimal » dans le papier.
-2. **Glide slope sphérique + vitesse verticale terminale bornée**, puis revérifier le lossless avec ces contraintes d'état actives et l'altitude entre les nœuds (contraintes en temps continu). *Pourquoi* : l'approche actuelle est rasante (< 50 m du sol plusieurs minutes), irréaliste ; et c'est là que l'argument « sans perte » peut casser.
-3. **Balayage du point de désorbitation le long de l'orbite** (apoapse → quelques min avant le périapse) pour les 4 orbites. *Pourquoi* : montrer que le coût est plat (Jacobi) est l'argument propre « pourquoi partir de l'apoapse ».
-4. **Sourcer ENCORE** ($T_{\max}$, Isp, $m_0$, budget 274 kg) : papiers dans `PAPIERS_A_TROUVER.md`. *Pourquoi* : tout le dimensionnement en dépend ; la consigne « vérifier $T_{\max}$ » reste ouverte.
-5. **Boucle fermée et MC** : re-résolution à horizon fuyant, dispersions d'état initial et de navigation. *Pourquoi* : 1 cm/s d'erreur à l'apoapse donne 528 m au début du freinage (STM, cond $3{,}7\cdot10^9$) ; la correction en vol balistique est indispensable, et c'est le terrain naturel du SDP (covariance steering) et du MPC à poids réglés par RL qui intéresse Aug.
-6. **Référence non convexe** (IPOPT via CasADi) et lois classiques (ZEM/ZEV, E-guidance) après la même désorbitation.
+## Ce qu'il faut pour un papier IAC 2027
 
-## Publiable ou non, pour l'IAC 2027
+- Nominal propre : $t_c$, $t_b$ libres (dilatation par phase), glide slope sphérique, critère d'arrêt, 4 orbites relancées avec le correctif.
+- La couche incertitude (P1, éventuellement P2) : c'est elle qui rend le papier nouveau ; le nominal seul est [À CONSOLIDER].
+- Une référence non convexe (IPOPT) et un MC non linéaire.
+- Sources ENCORE ($T_{\max}$, Isp, $m_0$, RCS) et hypothèses de navigation (`QUESTIONS.md` Q8, Q9).
 
-- **Contribution défendable** : un seul problème SCvx/PTR, en CR3BP exact, depuis les orbites de Boone jusqu'au repos au pôle Sud, avec des heures de vol balistique et des minutes de freinage ; argument de Jacobi pour le choix du point de désorbitation ; comparaison des 4 orbites. Précédent à citer : Konstantinidis (2019, Encelade, G-FOLD à $g$ constant sur 1–1,5 km) et SeCO (multi-phase, Terre).
-- **Ce qui ne passera pas** : « lossless avec $T_{\min} = 0$ » comme contribution (connu, Wang 2026) ; LCvx au site sur des centaines de km ; résultats sans boucle fermée ni référence.
-- **Ce qui manque** : étapes 1, 2, 5, 6 ci-dessus, et les sources ENCORE.
+## Recommandation
 
-## Recommandation de direction
-
-Rester sur **un seul SCvx/PTR à dilatation par phase** (balistique / freinage / éventuellement terminal), pas sur un enchaînement désorbitation + LCvx terminal : le LCvx ne couvre que les derniers km. Le terrain « théorie sous incertitude » qu'aime Aug est la phase balistique de 6 h (sensibilité énorme) : covariance steering ou MPC robuste pour les corrections de trajectoire, avec le SCvx comme nominal.
+Orienter le papier vers **« nominal SCvx de bout en bout + corrections autonomes sous incertitude pendant le vol balistique »** (P1), avec P3 comme section chiffrée (« ça tient à bord ») et P2 comme extension. Les cycles suivants : (a) lire en entier Oguri & Lantoine 2026 et chercher Tomita 2026 / Martinelli 2026 pour vérifier la nouveauté ; (b) premier test de CS segmenté sur l'arc NRHO L2 (1–3 TCM → $\Delta V_{99}$, 3σ à $t_c$) ; (c) relancer les 4 orbites avec le correctif.
 
 ## Notations ajoutées par la recherche quotidienne
 
@@ -63,3 +58,11 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $\Gamma$ | fonction de commutation du PMP ($\lVert p_v\rVert + \alpha p_z$) | 2026-11-10 |
 | $p_r, p_v, p_z$ | adjoints (PMP) | 2026-11-10 |
 | $s$, $\tau$ (à venir) | dilatation du temps et temps normalisé — **collision** : $s$ désigne déjà $\hat D\cdot\vec r$ dans la note, voir `QUESTIONS.md` Q2 | 2026-11-10 |
+| $\Psi_k = m_k\sigma_k$ | débit « tenu » de la relaxation dans `zoh_holdT` (le code l'appelle `Gamma` ; $\Gamma$ est déjà la fonction de commutation) | 2026-11-11 |
+| $\Phi$, $\Phi_k$ | STM de l'arc balistique complet, d'un segment $k$ | 2026-11-11 |
+| $N_s$ | nombre de segments de l'arc balistique (pour la covariance) | 2026-11-11 |
+| $P_0$ | covariance de l'état à l'apoapse | 2026-11-11 |
+| $\sigma_{\delta v}$, $\sigma_{\delta r}$ | écarts-types de dispersion en vitesse et en position (indice obligatoire, distinct de la variable d'écart $\sigma_k$) | 2026-11-11 |
+| $\rho$ | rapport réduction réelle / prédite du SCvx — **collision** avec $\rho_E$ (densité, note) ; voir `QUESTIONS.md` Q2 | 2026-11-11 |
+| $\Delta V_{99}$ | $\Delta V$ de correction au 99e centile | 2026-11-11 |
+

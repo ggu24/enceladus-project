@@ -39,4 +39,21 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 ### Q7. Le site est-il exactement le pôle Sud ?
 - Le Reviewer et la thèse de Konstantinidis (2019 : fond d'une tiger stripe) posent la question. Le site change la géométrie d'approche et l'intérêt du ciblage depuis l'apoapse. À trancher avec Tomohiro.
 
+### Q8. Quelle navigation pendant les ~6 h de vol balistique ? (11 nov., cycle 1)
+- Tout P1 (`PROBLEMES.md`) en dépend : $\sigma$ en position et vitesse à l'apoapse, fréquence d'OD (Orbit Determination), navigation optique autonome ou suivi depuis la Terre (67–92 min de délai lumière aller).
+- Mesure de la nuit (Théoricien, 2000 tirages en CR3BP exact) : la dispersion reste gaussienne à ~3 % près jusqu'à $\sigma_{\delta v} = 1$ m/s, plus du tout à 3 m/s. 1 cm/s → ~606 m (1σ) au début du freinage.
+- **Avis** : prendre une hypothèse de travail type Philae/OSIRIS-REx (quelques cm/s, quelques dizaines de m ; Muñoz et al. ISSFD 2015 : 32 m et 1,7 mm/s à la séparation de Philae) et la faire varier en paramètre. À confirmer avec Tomohiro.
+
+### Q9. Faut-il des propulseurs RCS (Reaction Control System) pour les corrections ?
+- Une correction de 1 cm/s sur 3 t = 30 N·s = 0,06 s à 500 N (Théoricien). Le moteur principal H2/O2 d'ENCORE ne fera pas de telles impulsions (rallumage, impulsion minimale inconnues ; voir Q1, Q3).
+- **Avis** : supposer un RCS séparé pour les TCM (Trajectory Correction Maneuvers), et le dire dans le papier.
+
+### Q10. Le SCvx tourne-t-il une fois à bord (pendant le vol balistique) ou en boucle pendant le freinage ?
+- Mesure : ~1 s par itération en Python dont 1 % de solveur ; extrapolé à 1,3–15 min par SCvx complet sur RAD750 en code compilé [SUPPOSÉ : facteurs ×25–170 estimés depuis les fiches BAE et Microchip].
+- **Avis** : une fois pendant le vol balistique (des heures de marge), puis une re-résolution courte (1–3 itérations à chaud, ou LCvx terminal à $d \lesssim$ 5–7 km) pendant le freinage. Quel processeur de référence pour le papier : RAD750, HPSC (PIC64-HPSC, pas encore volé), LEON ?
+
+### Q11. Correctif du SCvx (linéarisation exacte à poussée tenue) : à valider par Aug
+- Le correctif de la nuit (`zoh_holdT`, `EXACT_T=1` par défaut dans `autonomy/apoapsis_scvx.py`) change les chiffres du 10 nov. (NRHO L2 : 224,5 → ~219,6 kg). Il pilote le débit de masse par $\Psi_k = m_k\sigma_k$ dans le modèle et les défauts, mais le rejeu final reste le vrai `hold='T'`.
+- **Avis** : le garder (il rétablit l'hypothèse du lemme 3 de Mao et al. 2016) ; `EXACT_T=0` redonne l'ancien comportement pour comparer.
+
 ## Tranchées
