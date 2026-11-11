@@ -8,11 +8,14 @@ Grille non uniforme : intervalle 0 = arc de desorbitation (poussee libre, dt_bur
 intervalle 1 = coast balistique (u = 0, sigma = 0) jusqu'a t_c, puis Nb intervalles de freinage.
 T_min = 0, saturn='exact', length_unit = 1e3 (km). Rejeu hold='T'.
 Usage : python -m autonomy.apoapsis_scvx "NRHO L2" apo [t_lead=900 tb=1800 iters=150] [fig=chemin.png]
-Variables d'environnement : TIGHT=1 (tolerances Clarabel serrees), TMAX_H, ALT, HOLD_T.
+Variables d'environnement : TIGHT=1 (tolerances Clarabel serrees), TMAX_H, ALT, HOLD_T,
+EXACT_T (defaut 1 : linearisation exacte du pas a poussee tenue, zoh_holdT ; EXACT_T=0 = ancien modele
+hold='u' + correction affine, incoherent au 1er ordre ; journal 2026-11-11, cycle 1).
 """
 import sys, time
 from dataclasses import replace
 import numpy as np, cvxpy as cp
+from scipy.integrate import solve_ivp
 from simulation.boone import boone_orbits
 from simulation.descent import EnceladusDescent, Lander
 from simulation.saturn_enceladus import saturn_enceladus_cr3bp
@@ -24,6 +27,7 @@ ld = model.lander
 import os
 ALT = os.environ.get('ALT', '1') == '1'
 HOLD_T = os.environ.get('HOLD_T', '1') == '1'
+EXACT_T = os.environ.get('EXACT_T', '1') == '1'   # linearisation coherente (voir zoh_holdT)
 AS = 1e-4                       # echelle des commandes [km/s^2]
 
 
@@ -44,6 +48,40 @@ def time_to_periapsis(x0, tmax):
 
 def one_step(x, w, t0, t1, hold='u'):
     return model.propagate(x, np.array([t0, t1]), [w], hold=hold)[-1]
+
+
+def one_step_TG(x, w, t0, t1, rtol=1e-11, atol=1e-11):
+    """Pas non lineaire 'poussee tenue' coherent avec la relaxation : T = m_k u_k et Gamma = m_k sigma_k tenus,
+    debit massique pilote par Gamma (identique a hold='T' quand ||u|| = sigma, cas lossless)."""
+    p = np.exp(x[6]) * np.asarray(w, float)
+    rhs = lambda s, y: model.f(y, p / np.exp(y[6]))
+    return solve_ivp(rhs, (t0, t1), np.asarray(x, float), method='DOP853', rtol=rtol, atol=atol).y[:, -1]
+
+
+def zoh_holdT(t, X, W, rtol=1e-10, atol=1e-12):
+    """Linearisation EXACTE au 1er ordre du pas one_step_TG par rapport a (x_k, w_k) (STM augmentee par p = m_k w_k).
+    x_{k+1} ~ Ad x_k + Bd w_k + cd, exact en (X[k], W[k]) et coherent au 1er ordre (erreur O(Delta^2))."""
+    N, n, m = len(t) - 1, 7, 4
+    Bc, a = model.B(), ld.alpha * model.L
+    Ad, Bd, cd = np.empty((N, n, n)), np.empty((N, n, m)), np.empty((N, n))
+    for k in range(N):
+        p = np.exp(X[k, 6]) * np.asarray(W[k], float)
+
+        def rhs(s, y):
+            x = y[:n]; Px = y[n:n + n * n].reshape(n, n); Pp = y[n + n * n:].reshape(n, m)
+            ez = np.exp(-x[6])
+            A = model.jac_x(x).copy()
+            A[3:6, 6] += -p[:3] * ez          # d(T e^-z)/dz
+            A[6, 6] += a * p[3] * ez          # d(-a Gamma e^-z)/dz
+            Fp = Bc * ez                      # dF/dp
+            return np.concatenate([model.f(x, p * ez), (A @ Px).ravel(), (A @ Pp + Fp).ravel()])
+        y0 = np.concatenate([X[k], np.eye(n).ravel(), np.zeros(n * m)])
+        y1 = solve_ivp(rhs, (t[k], t[k + 1]), y0, method='DOP853', rtol=rtol, atol=atol).y[:, -1]
+        Px, Pp = y1[n:n + n * n].reshape(n, n), y1[n + n * n:].reshape(n, m)
+        Ad[k] = Px + np.outer(Pp @ p, np.eye(n)[6])   # dp/dz_k = p
+        Bd[k] = Pp * np.exp(X[k, 6])                   # dp/dw_k = m_k I
+        cd[k] = y1[:n] - Ad[k] @ X[k] - Bd[k] @ W[k]
+    return Ad, Bd, cd
 
 
 def solve(name, where, t_lead=600.0, tb=1500.0, Nb=40, dt_burn=120.0, iters=40, verbose=True):
@@ -75,6 +113,8 @@ def solve(name, where, t_lead=600.0, tb=1500.0, Nb=40, dt_burn=120.0, iters=40, 
     Sx = np.r_[np.ones(3) * 1.0, np.ones(3) * 0.1, 1.0]   # echelles etat : km, 100 m/s, z
 
     def defects(X, W):
+        if EXACT_T:
+            return np.array([X[k + 1] - one_step_TG(X[k], W[k], t[k], t[k + 1]) for k in range(N)])
         return np.array([X[k + 1] - one_step(X[k], W[k], t[k], t[k + 1], hold='T') for k in range(N)])
 
     def Jnl(X, W):
@@ -85,8 +125,11 @@ def solve(name, where, t_lead=600.0, tb=1500.0, Nb=40, dt_burn=120.0, iters=40, 
     tic = time.time()
     J_old = Jnl(X, W)
     for it in range(iters):
-        Ad, Bd, cd = zoh_ltv(model.f, model.jac_x, model.B(), t, X, W, rtol=1e-10, atol=1e-12)
-        if HOLD_T:   # correction affine : modele exact en hold='T' sur la reference (1er ordre)
+        if EXACT_T:
+            Ad, Bd, cd = zoh_holdT(t, X, W)
+        else:
+            Ad, Bd, cd = zoh_ltv(model.f, model.jac_x, model.B(), t, X, W, rtol=1e-10, atol=1e-12)
+        if HOLD_T and not EXACT_T:   # correction affine : modele exact en hold='T' sur la reference (1er ordre)
             for k in range(N):
                 if k not in coast:
                     cd[k] += one_step(X[k], W[k], t[k], t[k + 1], 'T') - one_step(X[k], W[k], t[k], t[k + 1], 'u')
