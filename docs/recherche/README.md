@@ -18,7 +18,9 @@ Chaque nuit vers 2 h 10 (heure de Paris), une session Claude avance le projet su
 
 1. **Mise à jour** : fusion dans cette branche des branches listées dans `CONSIGNES.md` (lecture seule sur elles ; en cas de conflit, la fusion est annulée et notée dans le journal), installation, tests.
 2. **Phase et angle du jour**, d'après le calendrier de `CONSIGNES.md` (exploration, faisabilité, exécution, bilan), `PROBLEMES.md`, `ROADMAP.md` et `QUESTIONS.md`.
-3. **Recherche, 1 h 45 maximum**, 5 agents en parallèle. En exploration :
+Les étapes 2 à 5 forment un **cycle**. La nuit enchaîne les cycles jusqu'à épuisement du quota, ou au plus tard jusqu'à 7 h 30, et pousse chaque cycle dès qu'il est fini. Les cycles suivants approfondissent les meilleurs problèmes, ou l'étape suivante en exécution ; ils n'élargissent pas la recherche. Si le quota coupe la nuit, il n'y a pas de message du matin : tout ce qui a été fait est dans le journal du jour.
+
+3. **Recherche, 1 h 45 maximum par cycle**, 5 agents en parallèle. En exploration :
    - **Veille A** (préprints et méthodes récentes) et **Veille B** (revues, conférences, petits corps et lunes glacées) : 7 papiers à eux deux, lus en entier. Chaque affirmation cite la section, l'équation ou la figure du papier.
    - **Terrain** : les vrais problèmes de GNC (Guidance, Navigation and Control) : besoins exprimés par les agences, retours de missions, hardware embarqué, autonomie, actus, forums (preuve faible, signalée comme telle).
    - **Théoricien** : pourquoi le convexe et le CC (covariance control, chance constraints) sont limités, vérifié sur de petits cas et sur notre code.

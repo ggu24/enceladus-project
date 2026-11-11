@@ -58,7 +58,7 @@ Si je n'ai rien choisi au run du 17 nov., la nuit prend le n° 1 du dossier, le 
 
 **Problème choisi** : *(à remplir par Aug)*
 
-Budget par nuit : 1 h 45 de recherche (au lieu de 1 h), 5 agents.
+Budget par nuit (11 nov. 2026) : la nuit ne s'arrête pas après un cycle. Elle enchaîne des cycles complets (5 agents, 1 h 45 de recherche, critique, intégration, push) jusqu'à épuisement du quota, ou au plus tard jusqu'à 7 h 30 pour me laisser du quota pour la journée. Chaque cycle est poussé dès qu'il est fini, pour qu'une coupure par le quota ne fasse rien perdre. Au plus 7 papiers au premier cycle et 5 aux suivants, ciblés sur les meilleurs problèmes.
 
 ## Ce que je veux voir chaque matin
 
