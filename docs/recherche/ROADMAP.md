@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Réécrite le 12 nov. 2026, cycle 2 (journal : `journal/2026-11-12.md`). L'historique est dans les journaux.*
+*Réécrite le 12 nov. 2026, cycle 3 (journal : `journal/2026-11-12.md`). L'historique est dans les journaux.*
 
 Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), MPC (Model Predictive Control), RL (Reinforcement Learning), BO (optimisation bayésienne), KKT (Karush-Kuhn-Tucker), IPOPT (Interior Point OPTimizer), CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), TCM (Trajectory Correction Maneuver), MC (Monte Carlo), DPP (Disciplined Parametrized Programming), T/W (rapport poussée/poids).
 
@@ -17,19 +17,20 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), MPC
 | Profil du freinage nominal | mesuré : 7 intervalles à $T_{\max}$, 4 de coast, puis **28 à $T_{\max}$ jusqu'à $t_f$** ($\bar\eta$ = 87,5 %) | journal 2026-11-12 |
 | Sensibilité aux erreurs de modèle | mesurée (gravité, poussée, Isp, excentricité) ; scripts dans le scratch de la session | journal 2026-11-12 |
 
-## Les 3 problèmes les plus prometteurs (`PROBLEMES.md`, après le cycle 2 du 12)
+## Les 3 candidats pour `DECISION.md` (après le cycle 3 du 12)
 
-1. **P14. Poussée maximale qui décroît de façon prévisible pendant le freinage** (blow-down depuis les tampons d'ENCORE ; peut-être freinage en plusieurs tirs à impulsion bornée) [À CREUSER, pertinence 4, nouveauté faible] : une baisse de 20 % rend $t_b$ = 1800 s infaisable et coûte +11,3 kg avec +150 s. Dépend de l'architecture d'ENCORE (Q20).
-2. **C1′** [à creuser, nuit du 11] : sensibilité non lisse du SCvx à temps libre au mur de durée minimale.
-3. **P12 / P13** [à creuser, faibles] : site hors pôle ($C_{22}$, libration) ; force de panache près d'un évent.
+Aucun problème de recherche n'a survécu à la nuit du 12 (P11, P14 riche, P17, C1′ : sections ou déjà résolus). Les trois options honnêtes :
 
-Tombés au 12 nov. : P11 (réserve de poussée sous panne à instant inconnu) → **section** (réserve uniforme suffisante par monotonie, +0,62 kg pour 2 %) ; incertitude de gravité (P15) ; MPC réglé par RL/BO sous forme générique (P16) ; arbre de contingence (déjà publié, sans gain).
+1. **Papier d'ingénierie de bout en bout sur deux landers** (ENCORE 3 t, T/W 1,47 ; lander L4 ~800 kg, T/W ~5,5, coupure + chute libre finale exigée par l'ESA). Risque faible, sourcé, théorie mince. **Recommandé.**
+2. **P18, ajout théorique conditionnel** : LCvx sans perte pour une borne de poussée dépendant de la masse (blow-down) et une Isp dépendant de la pression. Seulement si l'antériorité le laisse ouvert.
+3. **Recadrage sur le lander L4** (nuit du 13) : à T/W élevé, ce qui domine est la contamination, la coupure et la navigation terminale (P5, P17) ; c'est là que la contrainte de chance pourrait redevenir active (coupure sur carte).
 
 ## Ce qui est acquis pour le papier (résultats de section)
 
 - Un seul SCvx apoapse → repos au pôle Sud en CR3BP exact, 4 orbites de Boone ; coût fixé par la constante de Jacobi.
 - Étude en T/W (1,47 → 273 m/s ; 2,95 → 242 m/s ; saturation vers T/W ≈ 3) ; $t_f$ libre indispensable contre l'erreur d'horaire.
 - **Nouveau (12 nov.)** : asymétrie excès / déficit de poussée ; un déficit tardif non couvert est irrattrapable même avec $t_f$ libre ; une réserve uniforme $\beta \approx \bar\delta$ suffit par monotonie (~0,3 kg par %, moins chère à T/W élevé) ; une baisse prévisible de $T_{\max}$ (blow-down) coûte +11 kg et impose $t_b$ ; gravité négligeable une fois $J_2$ corrigé.
+- **Nouveau (12 nov., cycle 3)** : nombre de tirs limité par le T/W, pas par les réservoirs (2 tirs +0,4 à +1,4 kg, coût unimodal en l'instant de commutation) ; coupure + chute libre = une contrainte conique, l'altimétrie décide ($\sigma_h \lesssim$ 1 m pour 1 m/s).
 - $T_{\min}=0$ justifié ; budget de calcul (solveur 1 %, ~20–50 min par SCvx sur RAD750).
 
 ## Ce qu'il faut pour un papier IAC 2027
@@ -40,9 +41,9 @@ Tombés au 12 nov. : P11 (réserve de poussée sous panne à instant inconnu) �
 
 ## Recommandation
 
-**Constat honnête après deux nuits** : chaque candidat « robustesse » se dissout en une section d'ingénierie, parce qu'à T/W 1,47 tout se ramène à un réglage scalaire et monotone (instant d'arrivée, réserve de poussée). Ce n'est pas un échec : le papier IAC « guidage convexe de bout en bout, NRHO → sol d'Encelade, à T/W faible » a désormais une série de résultats de section solides et chiffrés. Mais la contribution théorique n'est pas encore trouvée, et le thème MPC + RL n'a pas encore de contexte qui le justifie (il faudrait un compromis multidimensionnel et non lisse).
+**Constat honnête après deux nuits et huit cycles** : chaque candidat « robustesse » ou « commutation » se dissout en une section d'ingénierie, parce que tout se ramène à un réglage scalaire et monotone (instant d'arrivée, réserve de poussée, instant de commutation, hauteur de coupure). Le papier IAC « guidage convexe de bout en bout, NRHO → sol d'Encelade » a maintenant une dizaine de résultats de section chiffrés ; la contribution théorique n'est pas trouvée, et le volet MPC + RL n'a pas de contexte qui le justifie (Q22).
 
-Pour la nuit du 13 : soit creuser P14 dans sa forme riche (freinage en plusieurs tirs à impulsion bornée depuis des tampons, en CR3BP, avec choix des instants de tir : un problème à commutations où le convexe a de vraies difficultés), soit changer d'angle vers le calcul embarqué ou la navigation. **Ce qu'il faut demander à Tomohiro avant le 14** : l'architecture propulsive d'ENCORE (Q20), la validation de $J_2$ (Q17), et s'il accepte un papier d'ingénierie solide plutôt qu'une contribution théorique.
+**Nuit du 13** : explorer le recadrage L4 (lander ~800 kg, coupure + chute libre, navigation terminale, contamination) et vérifier l'antériorité de P18. **Nuit du 14** : `DECISION.md`. **À demander à Tomohiro avant le 14** : lander de référence (Q21), architecture propulsive d'ENCORE (Q20), $J_2$ (Q17), et s'il accepte un papier d'ingénierie solide.
 
 ## Notations ajoutées par la recherche quotidienne
 
@@ -89,3 +90,8 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $J$, $J_{\text{past}}(\tau)$, $J_{\text{rem}}(\tau)$ | impulsion de freinage (N·s), totale, avant et après $\tau$ — **collision** avec le coût $J^*$ de C1 ; à renommer $I$ dans le papier | 2026-11-12 |
 | $\bar\eta = J/(T_{\max}t_b)$ | fraction moyenne de poussée utilisée | 2026-11-12 |
 | $\delta_{\text{imp}}(\tau)$, $\delta_{\max}(\tau)$ | déficit absorbable : borne nécessaire par impulsion, valeur vraie | 2026-11-12 |
+| $N_t$ | nombre de tirs du freinage | 2026-11-12 |
+| $m_{\text{tank}}$, $m_{s,j}$, $k$ | capacité d'un tampon, masse au début du tir $j$, pente du blow-down ($T_{\max} = T_0(1-k\,\Delta m/m_{\text{tank}})$) — **collision** : $k$ désigne aussi le facteur de marée (note) ; à renommer $\kappa_b$ dans le papier | 2026-11-12 |
+| $\Delta c$ | durée minimale de coast imposée entre deux tirs | 2026-11-12 |
+| $h_c$, $v_c$, $v_i$ | altitude et vitesse à la coupure moteur, vitesse d'impact après chute libre | 2026-11-12 |
+| $\sigma_h$, $\sigma_v$ | écarts-types d'estimation de l'altitude et de la vitesse à la coupure | 2026-11-12 |

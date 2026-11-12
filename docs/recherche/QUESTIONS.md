@@ -108,4 +108,14 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - Désaccord : le Terrain envisage un freinage en plusieurs tirs séparés par des recharges ; le Reviewer exclut la recharge pendant la descente (électrolyser 274 kg en ~6 h demanderait ~290 kW). **Avis** : recharge en descente exclue ; plusieurs tampons pré-remplis restent possibles (freinage en plusieurs tirs à impulsion bornée, sans recharge).
 - **À demander à la TUM via Tomohiro** : nombre de moteurs du lander, modulation ou tir pulsé, régulation de pression ou blow-down, volume et pression des tampons, et la thèse d'O. Elsherbiny (disponible sur demande selon sa page).
 
+### Q21. Quel lander pour le papier : ENCORE (3 t, propulsé jusqu'au sol) ou le lander L4 de l'ESA (~800 kg, chute libre finale) ? (12 nov., cycle 3 ; prolonge Q14)
+- Rapport du comité d'experts ESA L4 (relu par le Terrain) : « permits a lander on Enceladus of ~800 kg » (§5.1.2) et « final landing phase should be in free fall » (§4.3.2.1, contamination et échauffement) ; propulsion du lander non précisée. Aucune agence ne donne l'électrolyse au lander (Orbilander : bi-ergols + hydrazine, MacKenzie et al. 2021).
+- Conséquences mesurées cette nuit : à T/W ~5,5 (800 kg, 500 N), la réserve de poussée et le mur de durée minimale deviennent presque gratuits ; la coupure + chute libre se traite par une contrainte conique et c'est l'altimétrie qui décide ($\sigma_h \lesssim$ 1 m pour 1 m/s à l'impact).
+- **Avis** : papier sur **deux landers** (ENCORE comme cas de stress à T/W faible, L4 comme cas d'agence avec coupure), ce qui rend le papier plus utile pour l'ESA et plus honnête sur l'origine des paramètres. À décider avec Tomohiro.
+
+### Q22. Faut-il abandonner le volet MPC + RL ? (12 nov., cycle 3)
+- En trois cycles, chaque réglage trouvé (instant d'arrivée, réserve de poussée, instant de commutation, hauteur de coupure) est **scalaire et monotone ou unimodal** : une bissection ou une recherche dorée suffit, et un relecteur demanderait « pourquoi du RL ? ». Antériorités du réglage de MPC par apprentissage : Guzman 2022, Sportelli 2026, Zarrouki 2026 (lus).
+- Seule variante défendable, faible : régler un MPC sous **calcul de vol tronqué** (une résolution convexe par intervalle de 45 s sur RAD750, SCvx non itéré), où poids, pas de replanification et règle d'extension de $t_f$ interagissent.
+- **Avis** : ne pas le forcer pour l'IAC 2027 ; si Aug y tient, le garder comme perspective ou comme sujet distinct. Je préfère le lui dire franchement plutôt que de construire un contexte artificiel.
+
 ## Tranchées

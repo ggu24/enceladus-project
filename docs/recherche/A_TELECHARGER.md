@@ -11,6 +11,8 @@ Types d'accès :
 
 | Clé | Papier | Catégorie (dossier exact) | Nom de fichier | Type | Lien | Ajouté le |
 |---|---|---|---|---|---|---|
+| uzun2025 | Uzun, Açıkmeşe, Carson 2025, SCvx avec contraintes déclenchées en temps continu (SciTech) | `02 SCvx, PTR - convexification sequentielle` | `2025_Uzun_scp-6dof-state-triggered-constraints.pdf` | ouvert | https://arxiv.org/pdf/2510.09610 | 2026-11-12 |
+| degroot1997 | de Groot et al. 1997, propulsion par électrolyse de l'eau (NASA TM) | `07 GNC systeme - hardware, autonomie, missions` | `1997_deGroot_electrolysis-propulsion.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/19970041522/downloads/19970041522.pdf | 2026-11-12 |
 | padmanabhan2025 | Padmanabhan et al. 2025, arbre de contingence convexe à préfixe partagé (L-CSS) | `04 Incertitude - robuste, covariance, chance constraints` | `2025_Padmanabhan_mode-prefix-fault-tolerant-control.pdf` | ouvert | https://arxiv.org/pdf/2505.13105 | 2026-11-12 |
 | gaudet2019 | Gaudet & Linares 2019, guidage adaptatif par méta-RL, panne moteur (AAS) | `03 Convexe + learning` | `2019_Gaudet_adaptive-guidance-rl-meta-learning.pdf` | ouvert | https://arxiv.org/pdf/1901.04473 | 2026-11-12 |
 | iskender2026 | Iskender & Ling 2026, tube MPC sous incertitude de masse (IAC-26) | `04 Incertitude - robuste, covariance, chance constraints` | `2026_Iskender_horizon-dependent-tube-mpc-mass.pdf` | ouvert | https://arxiv.org/pdf/2608.27659 | 2026-11-12 |
