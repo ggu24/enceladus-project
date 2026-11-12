@@ -96,9 +96,16 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - Théoricien : $\delta_{\max}\approx\delta_{\text{imp}}(\tau)(1-W/T)$, avec $\delta_{\text{imp}}$ la condition nécessaire par impulsion (journal, §2). Reviewer : d'après `bound.log`, la mesure (6–10 % à $t_c$, 3–6 % à 225 s, 1–3 % à 450 s, < 1 % dès 540 s) est **au-dessus** de cette formule au départ et sous $\delta_{\text{imp}}$ partout : $\delta_{\text{imp}}$ est une borne nécessaire lâche d'un facteur 2 à 4, et $(1-W/T)$ n'est qu'une heuristique.
 - **Avis** : pour le papier, remplacer l'heuristique par la valeur mesurée par bissection (une dizaine de SCvx par instant), et chercher une borne suffisante (pas seulement nécessaire) par la distance d'arrêt sur l'arc saturé.
 
-### Q19. P11 : section d'ingénierie ou contribution ? (12 nov., cycle 1, désaccord)
+### Q19. P11 : section d'ingénierie ou contribution ? (12 nov., cycle 1, désaccord ; **largement tranchée au cycle 2 : section**)
 - Terrain : Apollo (biais de trajectoire, coût ≥ 14 m/s, NTRS 19700026566) et Chang'e-3 (estimation en vol de la poussée) ont réglé la marge à la main ; c'est une **section**. Reviewer et Veille A : c'est une contribution **si** un arbre de contingence convexe (branches de panne aux instants $\tau_k$, commandes communes avant) garantit la faisabilité récursive pour nettement moins cher qu'une marge uniforme (ex. < 50 % du coût).
 - Ce qui manque pour trancher : le scénario de défaut d'ENCORE (un moteur ou plusieurs ? modulable ou pulsé ? alimentation régulée ou blow-down ?) et la mesure du cycle 2.
 - **Avis** : à poser à Tomohiro ; si ENCORE n'a qu'un moteur sans panne partielle crédible, P11 reste une section.
+- **Cycle 2** : section. La réserve uniforme suffit par monotonie (+0,62 kg pour 2 %), l'arbre de contingence ne gagne que 0,12 kg sans garantie entre ses branches et il est déjà publié (Padmanabhan et al. 2025). Tous les agents d'accord.
+
+### Q20. Architecture propulsive d'ENCORE : combien de moteurs, quelle alimentation, quelle capacité de tampon ? (12 nov., cycle 2)
+- Décisif pour P11 et P14. Aucune source ouverte (page d'O. Elsherbiny : tampons haute pression remplis avant chaque tir, « The tank capacity caps each burn » ; résumés IAC-26 C4.9.4 et A3.5.7 vides ; mediaTUM bloqué).
+- Mesures (journal 2026-11-12) : si $T_{\max}$ baisse de 20 % pendant le freinage (blow-down), notre $t_b$ = 1800 s devient infaisable et il faut +150 s et +11,3 kg ; à 40 %, infaisable à +150 s. Avec deux moteurs et une panne façon SLIM, T/W tombe à 0,73 : aucune réserve ne sauve l'atterrissage.
+- Désaccord : le Terrain envisage un freinage en plusieurs tirs séparés par des recharges ; le Reviewer exclut la recharge pendant la descente (électrolyser 274 kg en ~6 h demanderait ~290 kW). **Avis** : recharge en descente exclue ; plusieurs tampons pré-remplis restent possibles (freinage en plusieurs tirs à impulsion bornée, sans recharge).
+- **À demander à la TUM via Tomohiro** : nombre de moteurs du lander, modulation ou tir pulsé, régulation de pression ou blow-down, volume et pression des tampons, et la thèse d'O. Elsherbiny (disponible sur demande selon sa page).
 
 ## Tranchées

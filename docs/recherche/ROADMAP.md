@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Réécrite le 12 nov. 2026, cycle 1 (journal : `journal/2026-11-12.md`). L'historique est dans les journaux.*
+*Réécrite le 12 nov. 2026, cycle 2 (journal : `journal/2026-11-12.md`). L'historique est dans les journaux.*
 
 Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), MPC (Model Predictive Control), RL (Reinforcement Learning), BO (optimisation bayésienne), KKT (Karush-Kuhn-Tucker), IPOPT (Interior Point OPTimizer), CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), TCM (Trajectory Correction Maneuver), MC (Monte Carlo), DPP (Disciplined Parametrized Programming), T/W (rapport poussée/poids).
 
@@ -17,19 +17,19 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), MPC
 | Profil du freinage nominal | mesuré : 7 intervalles à $T_{\max}$, 4 de coast, puis **28 à $T_{\max}$ jusqu'à $t_f$** ($\bar\eta$ = 87,5 %) | journal 2026-11-12 |
 | Sensibilité aux erreurs de modèle | mesurée (gravité, poussée, Isp, excentricité) ; scripts dans le scratch de la session | journal 2026-11-12 |
 
-## Les 3 problèmes les plus prometteurs (`PROBLEMES.md`, après le cycle 1 du 12)
+## Les 3 problèmes les plus prometteurs (`PROBLEMES.md`, après le cycle 2 du 12)
 
-1. **P11. Réserve de poussée et faisabilité récursive du freinage à T/W faible sous dégradation de poussée à instant inconnu** [À CREUSER]. Un déficit de poussée découvert sur l'arc final saturé est irrattrapable même avec $t_f$ libre (−1 % à mi-freinage : +28 kg ; −3 % : jamais) ; une réserve uniforme $\beta$ = 4 % (+2,4 kg) ne protège que contre −1 % à mi-freinage. Antériorité d'ingénierie (Apollo 1967, Chang'e-3 2014) ; nouveauté possible : profil $\beta(t)$ ou arbre de contingence LCvx avec garantie.
+1. **P14. Poussée maximale qui décroît de façon prévisible pendant le freinage** (blow-down depuis les tampons d'ENCORE ; peut-être freinage en plusieurs tirs à impulsion bornée) [À CREUSER, pertinence 4, nouveauté faible] : une baisse de 20 % rend $t_b$ = 1800 s infaisable et coûte +11,3 kg avec +150 s. Dépend de l'architecture d'ENCORE (Q20).
 2. **C1′** [à creuser, nuit du 11] : sensibilité non lisse du SCvx à temps libre au mur de durée minimale.
-3. **P12 / P13** [à creuser, faibles] : site hors pôle ($C_{22}$, libration) ; force de panache près d'un évent (qui serait un déficit tardif, donc un scénario de P11).
+3. **P12 / P13** [à creuser, faibles] : site hors pôle ($C_{22}$, libration) ; force de panache près d'un évent.
 
-Écartés au cycle 1 du 12 : incertitude de gravité (P15), MPC réglé par RL/BO sous forme générique (P16), guidage dual, CBF + observateur.
+Tombés au 12 nov. : P11 (réserve de poussée sous panne à instant inconnu) → **section** (réserve uniforme suffisante par monotonie, +0,62 kg pour 2 %) ; incertitude de gravité (P15) ; MPC réglé par RL/BO sous forme générique (P16) ; arbre de contingence (déjà publié, sans gain).
 
 ## Ce qui est acquis pour le papier (résultats de section)
 
 - Un seul SCvx apoapse → repos au pôle Sud en CR3BP exact, 4 orbites de Boone ; coût fixé par la constante de Jacobi.
 - Étude en T/W (1,47 → 273 m/s ; 2,95 → 242 m/s ; saturation vers T/W ≈ 3) ; $t_f$ libre indispensable contre l'erreur d'horaire.
-- **Nouveau (12 nov.)** : asymétrie excès / déficit de poussée ; table « instant de détection × déficit × $\Delta t_f$ » ; coût d'une réserve (~0,6 kg par %) ; gravité négligeable une fois $J_2$ corrigé.
+- **Nouveau (12 nov.)** : asymétrie excès / déficit de poussée ; un déficit tardif non couvert est irrattrapable même avec $t_f$ libre ; une réserve uniforme $\beta \approx \bar\delta$ suffit par monotonie (~0,3 kg par %, moins chère à T/W élevé) ; une baisse prévisible de $T_{\max}$ (blow-down) coûte +11 kg et impose $t_b$ ; gravité négligeable une fois $J_2$ corrigé.
 - $T_{\min}=0$ justifié ; budget de calcul (solveur 1 %, ~20–50 min par SCvx sur RAD750).
 
 ## Ce qu'il faut pour un papier IAC 2027
@@ -40,7 +40,9 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), MPC
 
 ## Recommandation
 
-Cycle 2 de la nuit : mesurer si un profil de réserve $\beta(t)$ (croissant vers la fin du freinage) ou un arbre de contingence à 2–3 branches protège contre $\bar\delta$ = 2–3 % sur toute la fenêtre pour nettement moins qu'une marge uniforme. Si oui, P11 devient le meilleur candidat pour `DECISION.md` (et le seul où un réglage par RL/BO multidimensionnel aurait un sens) ; sinon, c'est une section et il faut un autre angle le 13. À demander aux encadrants : moteur(s) d'ENCORE et scénario de panne ; validation de $J_2$.
+**Constat honnête après deux nuits** : chaque candidat « robustesse » se dissout en une section d'ingénierie, parce qu'à T/W 1,47 tout se ramène à un réglage scalaire et monotone (instant d'arrivée, réserve de poussée). Ce n'est pas un échec : le papier IAC « guidage convexe de bout en bout, NRHO → sol d'Encelade, à T/W faible » a désormais une série de résultats de section solides et chiffrés. Mais la contribution théorique n'est pas encore trouvée, et le thème MPC + RL n'a pas encore de contexte qui le justifie (il faudrait un compromis multidimensionnel et non lisse).
+
+Pour la nuit du 13 : soit creuser P14 dans sa forme riche (freinage en plusieurs tirs à impulsion bornée depuis des tampons, en CR3BP, avec choix des instants de tir : un problème à commutations où le convexe a de vraies difficultés), soit changer d'angle vers le calcul embarqué ou la navigation. **Ce qu'il faut demander à Tomohiro avant le 14** : l'architecture propulsive d'ENCORE (Q20), la validation de $J_2$ (Q17), et s'il accepte un papier d'ingénierie solide plutôt qu'une contribution théorique.
 
 ## Notations ajoutées par la recherche quotidienne
 

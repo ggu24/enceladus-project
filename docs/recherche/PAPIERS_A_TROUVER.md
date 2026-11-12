@@ -41,6 +41,9 @@ La nuit suivante lit d'abord ces papiers, met à jour les conclusions qui en dé
 | crain2026im | Crain, Martin & Fischer, « Getting Back Up: Flight Experiences of the IM-1 and IM-2 … Improvements for IM-3 », AAS-26-173 | programme AAS GN&C 2026 | Cause officielle côté GNC des échecs IM | Non trouvé en ligne | 2026-11-12 | |
 | sell2013msl | Sell et al., « Powered Flight Design and Reconstructed Performance Summary for the Mars Science Laboratory Mission », AAS 13-424 | https://ntrs.nasa.gov/citations/20150007794 | Marge de manette réelle de MSL et poussée reconstruite en vol (P11) | NTRS : notice sans PDF | 2026-11-12 | |
 | quartullo2025 | R. Quartullo et al., « Robust variable-horizon MPC with adaptive terminal constraints », Automatica 179:112465, 2025 | Automatica (Elsevier) | Base de l'ensemble terminal adaptatif de quartullo2026 (P11) | Non tenté (Elsevier) | 2026-11-12 | |
+| mrazek2025 | Mrazek, Witzel, Heizmann, Dengler, Reiss, Manfletti (TUM), « Towards a water-based space economy », IAC-25 | https://zenodo.org/records/17833952 | Source probable de l'Isp de 370 s (« >370s is targeted ») et de chiffres de propulsion H2/O2 par électrolyse (Q16, Q20) | zenodo.org refusé par le proxy | 2026-11-12 | |
+| harris2014 | M. W. Harris, B. Açıkmeşe, LCvx pour systèmes linéaires à contraintes d'état, Automatica 50(9), 2014 [référence de mémoire, à vérifier] | Automatica (Elsevier) | Antériorité de la preuve sans perte pour une borne de poussée dépendant de la masse (P14) | Non obtenu (Elsevier) | 2026-11-12 | |
+| jaxa2024slim | JAXA/ISAS, document du briefing du 26 déc. 2024 sur la cause de la perte de tuyère de SLIM | (rapporté par news.mynavi.jp, 27 déc. 2024) | Cause racine (baisse de pression d'alimentation) : preuve directe pour P14 ; aujourd'hui seulement via la presse | Document source non trouvé | 2026-11-12 | |
 
 ## Récupérés
 

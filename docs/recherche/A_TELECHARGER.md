@@ -11,6 +11,8 @@ Types d'accès :
 
 | Clé | Papier | Catégorie (dossier exact) | Nom de fichier | Type | Lien | Ajouté le |
 |---|---|---|---|---|---|---|
+| padmanabhan2025 | Padmanabhan et al. 2025, arbre de contingence convexe à préfixe partagé (L-CSS) | `04 Incertitude - robuste, covariance, chance constraints` | `2025_Padmanabhan_mode-prefix-fault-tolerant-control.pdf` | ouvert | https://arxiv.org/pdf/2505.13105 | 2026-11-12 |
+| gaudet2019 | Gaudet & Linares 2019, guidage adaptatif par méta-RL, panne moteur (AAS) | `03 Convexe + learning` | `2019_Gaudet_adaptive-guidance-rl-meta-learning.pdf` | ouvert | https://arxiv.org/pdf/1901.04473 | 2026-11-12 |
 | iskender2026 | Iskender & Ling 2026, tube MPC sous incertitude de masse (IAC-26) | `04 Incertitude - robuste, covariance, chance constraints` | `2026_Iskender_horizon-dependent-tube-mpc-mass.pdf` | ouvert | https://arxiv.org/pdf/2608.27659 | 2026-11-12 |
 | leeman2025 | Leeman, Köhler, Zeilinger 2025, MPC robuste non linéaire par retour de perturbation | `04 Incertitude - robuste, covariance, chance constraints` | `2025_Leeman_robust-nonlinear-mpc-disturbance-feedback.pdf` | ouvert | https://arxiv.org/pdf/2509.18760 | 2026-11-12 |
 | tao2026 | Tao et al. 2026, MPC adaptatif par compensation d'incertitude | `04 Incertitude - robuste, covariance, chance constraints` | `2026_Tao_robust-adaptive-mpc-uncertainty-compensation.pdf` | ouvert | https://arxiv.org/pdf/2603.00283 | 2026-11-12 |
