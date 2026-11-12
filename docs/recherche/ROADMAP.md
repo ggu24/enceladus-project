@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Réécrite le 12 nov. 2026, cycle 3 (journal : `journal/2026-11-12.md`). L'historique est dans les journaux.*
+*Réécrite le 12 nov. 2026, cycle 4 (journal : `journal/2026-11-12.md`). L'historique est dans les journaux.*
 
 Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), MPC (Model Predictive Control), RL (Reinforcement Learning), BO (optimisation bayésienne), KKT (Karush-Kuhn-Tucker), IPOPT (Interior Point OPTimizer), CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), TCM (Trajectory Correction Maneuver), MC (Monte Carlo), DPP (Disciplined Parametrized Programming), T/W (rapport poussée/poids).
 
@@ -22,7 +22,7 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), MPC
 Aucun problème de recherche n'a survécu à la nuit du 12 (P11, P14 riche, P17, C1′ : sections ou déjà résolus). Les trois options honnêtes :
 
 1. **Papier d'ingénierie de bout en bout sur deux landers** (ENCORE 3 t, T/W 1,47 ; lander L4 ~800 kg, T/W ~5,5, coupure + chute libre finale exigée par l'ESA). Risque faible, sourcé, théorie mince. **Recommandé.**
-2. **P18, ajout théorique conditionnel** : LCvx sans perte pour une borne de poussée dépendant de la masse (blow-down) et une Isp dépendant de la pression. Seulement si l'antériorité le laisse ouvert.
+2. **P18 en lemme de section** (cycle 4) : LCvx sans perte avec blow-down, preuve écrite et relue (`notes/preuve_P18.md`) ; corollaire d'Açıkmeşe & Ploen, borne exactement convexe en $z$ pour nos valeurs. Le seul angle théorique encore ouvert est le temps discret, étroit.
 3. **Recadrage sur le lander L4** (nuit du 13) : à T/W élevé, ce qui domine est la contamination, la coupure et la navigation terminale (P5, P17) ; c'est là que la contrainte de chance pourrait redevenir active (coupure sur carte).
 
 ## Ce qui est acquis pour le papier (résultats de section)
@@ -30,6 +30,7 @@ Aucun problème de recherche n'a survécu à la nuit du 12 (P11, P14 riche, P17,
 - Un seul SCvx apoapse → repos au pôle Sud en CR3BP exact, 4 orbites de Boone ; coût fixé par la constante de Jacobi.
 - Étude en T/W (1,47 → 273 m/s ; 2,95 → 242 m/s ; saturation vers T/W ≈ 3) ; $t_f$ libre indispensable contre l'erreur d'horaire.
 - **Nouveau (12 nov.)** : asymétrie excès / déficit de poussée ; un déficit tardif non couvert est irrattrapable même avec $t_f$ libre ; une réserve uniforme $\beta \approx \bar\delta$ suffit par monotonie (~0,3 kg par %, moins chère à T/W élevé) ; une baisse prévisible de $T_{\max}$ (blow-down) coûte +11 kg et impose $t_b$ ; gravité négligeable une fois $J_2$ corrigé.
+- **Nouveau (12 nov., cycle 4)** : blow-down de bout en bout : $k$ = 0,2 faisable à $t_b$ = 1800 s pour +8 kg, $k$ = 0,4 infaisable avec 500 N ; lander de 800 kg : 54,9 kg d'ergols ; lemme LCvx avec borne dépendant de la masse.
 - **Nouveau (12 nov., cycle 3)** : nombre de tirs limité par le T/W, pas par les réservoirs (2 tirs +0,4 à +1,4 kg, coût unimodal en l'instant de commutation) ; coupure + chute libre = une contrainte conique, l'altimétrie décide ($\sigma_h \lesssim$ 1 m pour 1 m/s).
 - $T_{\min}=0$ justifié ; budget de calcul (solveur 1 %, ~20–50 min par SCvx sur RAD750).
 
@@ -43,7 +44,7 @@ Aucun problème de recherche n'a survécu à la nuit du 12 (P11, P14 riche, P17,
 
 **Constat honnête après deux nuits et huit cycles** : chaque candidat « robustesse » ou « commutation » se dissout en une section d'ingénierie, parce que tout se ramène à un réglage scalaire et monotone (instant d'arrivée, réserve de poussée, instant de commutation, hauteur de coupure). Le papier IAC « guidage convexe de bout en bout, NRHO → sol d'Encelade » a maintenant une dizaine de résultats de section chiffrés ; la contribution théorique n'est pas trouvée, et le volet MPC + RL n'a pas de contexte qui le justifie (Q22).
 
-**Nuit du 13** : explorer le recadrage L4 (lander ~800 kg, coupure + chute libre, navigation terminale, contamination) et vérifier l'antériorité de P18. **Nuit du 14** : `DECISION.md`. **À demander à Tomohiro avant le 14** : lander de référence (Q21), architecture propulsive d'ENCORE (Q20), $J_2$ (Q17), et s'il accepte un papier d'ingénierie solide.
+**Nuit du 13** : explorer le recadrage L4 (lander ~800 kg, coupure + chute libre, navigation terminale et altimétrie, P5) ou un angle neuf (calcul embarqué sous budget tronqué, seul contexte possible pour MPC + RL) ; P18 est clos en lemme. **Nuit du 14** : `DECISION.md`. **À demander à Tomohiro avant le 14** : lander de référence (Q21), architecture propulsive d'ENCORE (Q20), $J_2$ (Q17), et s'il accepte un papier d'ingénierie solide.
 
 ## Notations ajoutées par la recherche quotidienne
 

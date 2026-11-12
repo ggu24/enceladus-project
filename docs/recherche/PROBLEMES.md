@@ -24,8 +24,8 @@ Sigles de cette page : RL (Reinforcement Learning), BO (optimisation bayésienne
 | Rang | Problème | Pertinence | Statut | Dernière mise à jour |
 |---|---|---|---|---|
 | — | **Cadre (cycle 3)** : ESA L4 prévoit un lander d'~800 kg et une phase finale en chute libre (rapport du comité, §5.1.2, §4.3.2.1) ; notre cas (3 t, propulsé jusqu'au sol, électrolyse) est ENCORE, pas L4 | — | à trancher par Aug (`QUESTIONS.md` Q21) | 2026-11-12 (cycle 3) |
-| 1 | P14. Poussée maximale qui décroît pendant le tir (blow-down) | 4 | **section à fort impact** (+11 kg, $t_b$ imposé) ; forme multi-tirs : section (unimodal, +0,4 à +2,8 kg) | 2026-11-12 (cycle 3) |
-| 2 | P18. LCvx sans perte pour une borne de poussée dépendant de la masse (et Isp dépendant de la pression) | 2–3 | à creuser (seule piste théorique restante ; antériorité Harris & Açıkmeşe 2014 à vérifier) | 2026-11-12 (cycle 3) |
+| 1 | P14. Poussée maximale qui décroît pendant le tir (blow-down) | 4 | **section à fort impact** (de bout en bout : +8 kg à $k$ = 0,2 et $t_b$ = 1800 s ; infaisable à $k$ = 0,4 avec 500 N) ; multi-tirs : section | 2026-11-12 (cycle 4) |
+| — | P18. LCvx sans perte pour une borne de poussée dépendant de la masse | 2 | **lemme de section** (cycle 4 : preuve écrite et relue, `notes/preuve_P18.md` ; corollaire d'Açıkmeşe & Ploen avec $\rho' \ge 0$ ; temps discret seul angle ouvert, étroit) | 2026-11-12 (cycle 4) |
 | — | P17. Coupure moteur puis chute libre, contrainte de chance sur la vitesse d'impact | 3 | **section + exigence capteur** ($\sigma_h \lesssim$ 1 m) ; contrainte de chance inactive | 2026-11-12 (cycle 3) |
 | — | P11. Réserve de poussée sous panne à instant inconnu | 3 | **section** (cycle 2 : réserve uniforme suffisante par monotonie, +0,62 kg pour 2 % ; arbre de contingence déjà publié et sans gain) | 2026-11-12 (cycle 2) |
 | 3 | P12. Site hors pôle (tiger stripes) : $C_{22}$, libration, cible mobile | 2–3 | à creuser (plutôt section) | 2026-11-12 (cycle 1) |
@@ -48,6 +48,8 @@ Sigles de cette page : RL (Reinforcement Learning), BO (optimisation bayésienne
 | — | P7. Warm start appris | 1 | déjà résolu | 2026-11-11 |
 | — | P8. Divert terminal avec atteignabilité | 2 | déjà résolu | 2026-11-11 (cycle 2) |
 | — | P9. Simple précision impossible sur l'arc | — | hors sujet (réfuté) | 2026-11-11 |
+
+**Bilan du 12 nov. (cycle 4, fin de nuit)** : P18 devient un lemme de section (preuve juste mais corollaire). Le blow-down $k$ = 0,2 est faisable de bout en bout à $t_b$ = 1800 s (+8 kg ; correction du cycle 2). Il n'y a donc plus de problème de recherche ouvert dans la carte : tous les candidats de la nuit sont des sections chiffrées.
 
 **Bilan du 12 nov. (cycle 3)** : la forme multi-tirs de P14 est une section (coût unimodal en l'instant de commutation, capacité des tampons jamais active, nombre de tirs limité par le T/W) ; P17 (coupure + chute libre, exigence ESA) est une section dont la faisabilité dépend de l'altimétrie ; C1′ est déjà résolu. **Aucun problème de recherche n'a survécu à la nuit** ; le papier d'ingénierie de bout en bout gagne sept sections chiffrées. Seule piste théorique restante : P18.
 
@@ -93,12 +95,14 @@ Sigles de cette page : RL (Reinforcement Learning), BO (optimisation bayésienne
 - **Mesures** (Théoricien, journal 2026-11-12) : $h_c$ ≤ 4,4 m pour 1 m/s et 17,6 m pour 2 m/s (repos) ; à 99 % : $\sigma_h$ = 1 m → 1,8–2,1 m / 15 m ; $\sigma_h$ = 5 m → impossible pour 1 m/s ; coût en ergols nul (−1 g/m). Forme déterministe équivalente (Bonferroni) : $(\lVert v_c\rVert+z\sigma_v)^2+2g(h_c+z\sigma_h)\le v_{\max}^2$, un cône du second ordre.
 - **Antériorités** : TeamIndus (arXiv:1907.10955, coupure à ~2 m d'après l'érosion par le panache) ; Yew & Calhoun, IAC 2022 (NTRS 20220002941, contamination dans l'optimisation) ; Lishkova et al., CDC 2024 [SUPPOSÉ : abstracts].
 - **Statut** : section + exigence capteur ; contrainte de chance inactive (comme P1). Ne rouvre que si la coupure se fait d'après une carte (erreur 10–40 m) : alors P5 (navigation). **Vu le** : 2026-11-12.
+- **Cycle 4** : lander de 800 kg : 54,91 kg au sol, 54,88 kg avec coupure à 4 m ; aucune exigence chiffrée de protection planétaire sur la contamination par le moteur (NASEM 2020, COSPAR) ; pas de contamination organique en H2/O2 (de Groot 1997 ; Hoey et al. 2026). $h_c$ : paramètre de conception.
 
 ### P18. LCvx sans perte pour une borne de poussée dépendant de la masse (12 nov., cycle 3)
 - **Énoncé** : démontrer (ou réfuter) que la relaxation LCvx reste sans perte quand $\lVert T\rVert \le T_{\max}(m)$ (blow-down) et, plus dur, quand le débit dépend de la pression ($\dot m = -\lVert T\rVert/(I_{sp}(p)g_\oplus)$, de Groot et al. 1997, §Rocket Testing).
 - **Ce qu'on sait** : convexité exacte en $z = \ln m$ si et seulement si $T_{\max}$ extrapolé à $m=0$ est négatif (Reviewer) ; pour un tir à masse de départ fixée, $k \ge m_{\text{tank}}/m_s$ (Théoricien) ; esquisse : le cœur de la preuve d'Açıkmeşe & Ploen ($p_v \equiv 0 \Rightarrow p_r \equiv 0$) ne dépend pas de la borne, seule la non-trivialité est fragile ; numériquement sans perte à $10^{-8}$–$5\cdot10^{-4}$ près (pertes apparentes de 2–5 % = artefact sur des nœuds à ~1 N).
 - **Antériorité à vérifier** : Harris & Açıkmeşe, Automatica 2014 (contraintes d'état, ensemble de commande fixe ? de mémoire) ; Carson, Açıkmeşe, Blackmore, ACC 2011 (bornes constantes).
 - **Pertinence** : 2–3 (du goût d'Aug : LCvx, théorie) ; risque : corollaire d'un résultat général existant. **Statut** : `à creuser`. **Vu le** : 2026-11-12.
+- **Cycle 4** : preuve écrite (`notes/preuve_P18.md`) sous (H3) $\rho' \ge 0$, relue juste par le Reviewer ; en temps continu, la valeur relaxée égale la valeur d'origine quel que soit le signe de $\rho'$ (théorème de relaxation), (H3) ne sert qu'à l'atteinte ; aucun contre-exemple numérique ; thèse de Harris 2014 (lue) : bornes constantes seulement. Pour nos valeurs, borne exactement convexe en $z$. **Statut** : lemme de section ; temps discret seul angle ouvert.
 
 ### P15. Guidage adaptatif à l'incertitude de gravité — `hors sujet`
 - GM connu à $1{,}2\cdot10^{-5}$ (SAT441) ; $J_2$, $C_{22}$ à ~0,7–1 % (Park 2024 via Bagheri, Table 1) ; résidu ~$10^{-5}$ m/s² au pôle, ~20 m sur le freinage ; estimation en ligne en heures (Sanchez et al., JGCD 2022, Table 12). Arenas-Uribe et al. (ACC 2026, arXiv:2510.05895, lu en entier : CBF + observateur, T/W très grand) ne s'applique pas. Vu le 2026-11-12.
