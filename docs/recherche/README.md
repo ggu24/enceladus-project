@@ -9,6 +9,7 @@ Chaque nuit vers 2 h 10 (heure de Paris), une session Claude avance le projet su
 | `PROBLEMES.md` | Carte des problèmes ouverts (papiers récents, missions, hardware, forums), classés par pertinence pour Encelade. C'est le livrable principal tant qu'on n'a pas choisi le problème. |
 | `ROADMAP.md` | Où on en est, ce qui est publiable ou non, où aller ensuite. Réécrit chaque nuit. |
 | `journal/AAAA-MM-JJ.md` | Le compte rendu d'une nuit : question du jour, ce qui a marché ou pas et pourquoi, chiffres, débat entre les 4 agents, verdicts. |
+| `notes/` | Notes techniques écrites par la nuit (preuves, dérivations), relues par un agent ; ex. `notes/preuve_P18.md`. |
 | `QUESTIONS.md` | Questions ouvertes à trancher avec Aug (débat). |
 | `LITTERATURE.md` | Papiers lus, résumés, ce qu'on peut en reprendre. |
 | `CONSIGNES.md` | **Écrit par Aug** : priorités, idées, ce qu'il faut arrêter. Lu en premier chaque nuit. |
