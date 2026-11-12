@@ -19,17 +19,23 @@ Chaque nuit complète cette carte : elle ajoute des problèmes, ajoute des preuv
 
 ## Classement
 
-Sigles de cette page : LTV (Linear Time-Varying), SCvx (Successive Convexification), CS (covariance steering), TCM (Trajectory Correction Maneuver), OD (Orbit Determination), SDP (Semidefinite Programming), SOCP (Second-Order Cone Program), MC (Monte Carlo), CR3BP (Circular Restricted Three-Body Problem), RCS (Reaction Control System), MPC (Model Predictive Control), LCvx (Lossless Convexification), PIPG (Proportional-Integral Projected Gradient), HPSC (High Performance Spaceflight Computing), T/W (rapport poussée/poids), LMI (Linear Matrix Inequality), KKT (conditions de Karush-Kuhn-Tucker), CVaR (Conditional Value at Risk), WCET (Worst-Case Execution Time), EKF (Extended Kalman Filter), HDL (Hazard Detection Lidar), DPP (Disciplined Parametrized Programming, CVXPY), DQG (Dual Quaternion Guidance), STM (State Transition Matrix).
+Sigles de cette page : RL (Reinforcement Learning), BO (optimisation bayésienne), CBF (Control Barrier Function), FTP (Fixed Throttle Position, Apollo), LTV (Linear Time-Varying), SCvx (Successive Convexification), CS (covariance steering), TCM (Trajectory Correction Maneuver), OD (Orbit Determination), SDP (Semidefinite Programming), SOCP (Second-Order Cone Program), MC (Monte Carlo), CR3BP (Circular Restricted Three-Body Problem), RCS (Reaction Control System), MPC (Model Predictive Control), LCvx (Lossless Convexification), PIPG (Proportional-Integral Projected Gradient), HPSC (High Performance Spaceflight Computing), T/W (rapport poussée/poids), LMI (Linear Matrix Inequality), KKT (conditions de Karush-Kuhn-Tucker), CVaR (Conditional Value at Risk), WCET (Worst-Case Execution Time), EKF (Extended Kalman Filter), HDL (Hazard Detection Lidar), DPP (Disciplined Parametrized Programming, CVXPY), DQG (Dual Quaternion Guidance), STM (State Transition Matrix).
 
 | Rang | Problème | Pertinence | Statut | Dernière mise à jour |
 |---|---|---|---|---|
-| 1 | C1. Réserve d'ergols et instant d'arrivée $t_f(\hat x)$ par sensibilité duale du SCvx à temps final libre | 2 | **section du papier** (cycle 5 : déjà couvert par la commande optimale voisine à temps libre ; test de Taylor échoué au critère de 10 % dans le mode horaire) | 2026-11-11 (cycle 5) |
-| 2 | C1′. Sensibilité non lisse du SCvx à temps libre au mur de durée minimale, avec réduction de phase en CR3BP | 2–3 | à creuser (nouveauté à vérifier en veille) | 2026-11-11 (cycle 5) |
+| 1 | **P11. Réserve de poussée et faisabilité récursive du freinage à T/W faible sous dégradation de poussée à instant inconnu** | 4 | à creuser (antériorité d'ingénierie Apollo / Chang'e-3 ; nouveauté = garantie convexe, profil $\beta(t)$) | 2026-11-12 (cycle 1) |
+| 2 | P12. Site hors pôle (tiger stripes) : $C_{22}$, libration, cible mobile | 2–3 | à creuser (plutôt section) | 2026-11-12 (cycle 1) |
+| 3 | P13. Force de panache près d'un évent actif | 2 (3 si sourcé) | à creuser (ordre de grandeur non sourcé) | 2026-11-12 (cycle 1) |
+| 4 | P14. Moteur en blow-down : $T_{\max}$ fonction de la masse | 2 | à creuser (conditionnel au design d'ENCORE) | 2026-11-12 (cycle 1) |
+| — | P15. Guidage adaptatif à l'incertitude de gravité (GM, $J_2$, $C_{22}$) | 1 | hors sujet (gravité connue à ~1 %, estimation trop lente) | 2026-11-12 (cycle 1) |
+| — | P16. MPC dont les poids sont réglés par RL / BO sur MC | 1–2 | déjà résolu sous forme générique (Guzman 2022, Sportelli 2026) ; un seul paramètre monotone chez nous | 2026-11-12 (cycle 1) |
+| 5 | C1. Réserve d'ergols et instant d'arrivée $t_f(\hat x)$ par sensibilité duale du SCvx à temps final libre | 2 | **section du papier** (cycle 5 : déjà couvert par la commande optimale voisine à temps libre ; test de Taylor échoué au critère de 10 % dans le mode horaire) | 2026-11-11 (cycle 5) |
+| 6 | C1′. Sensibilité non lisse du SCvx à temps libre au mur de durée minimale, avec réduction de phase en CR3BP | 2–3 | à creuser (nouveauté à vérifier en veille) | 2026-11-11 (cycle 5) |
 | — | P1′ réduit. Ensemble absorbable du freinage avec $t_f$ libre | 2 | à creuser → **fermé en pratique au cycle 4** (pessimiste : +6,3 kg au pire à 3σ, coût linéaire à 0,8 kg près) | 2026-11-11 (cycle 4) |
 | — | P10. $T_{\min} > 0$ ou fenêtre d'arrivée imposée | 1–2 | **fermé au cycle 4** (semi-continu = relaxation de Malyuta = notre $T_{\min}=0$ ; 150 N continu sans perte, ≤ 0,4 kg avec $t_f$ libre ; fenêtres d'arrivée en heures) | 2026-11-11 (cycle 4) |
-| 3 | P1(c). Calendrier d'OD optique et TCM du vol balistique (visibilité, biais de carte, éclipses de Saturne ~2052–2057) | 2–3 | à creuser (affaibli) | 2026-11-11 (cycle 4) |
+| 7 | P1(c). Calendrier d'OD optique et TCM du vol balistique (visibilité, biais de carte, éclipses de Saturne ~2052–2057) | 2–3 | à creuser (affaibli) | 2026-11-11 (cycle 4) |
 | — | P1(b). $t_c$, $t_b$ et TCM choisis ensemble | 2 | absorbé ($t_f$ libre suffit) | 2026-11-11 (cycle 3) |
-| 5 | P5. Guidage qui crée de l'observabilité | 2–3 | à creuser | 2026-11-11 |
+| 8 | P5. Guidage qui crée de l'observabilité | 2–3 | à creuser | 2026-11-11 |
 | — | P3. Budget de calcul par phase | 4 | résultat de section | 2026-11-11 (cycle 2) |
 | — | P4. Critère d'arrêt du SCvx | 3 | réglé en pratique (cycle 3 : critère du Théoricien, écarts ≤ 0,02 kg) ; à intégrer au code | 2026-11-11 (cycle 3) |
 | — | Falaise du freinage (+25 kg à +20 km) | — | **résultat de section** : erreur d'horaire absorbée par $t_f$ libre | 2026-11-11 (cycle 3) |
@@ -40,11 +46,43 @@ Sigles de cette page : LTV (Linear Time-Varying), SCvx (Successive Convexificati
 | — | P8. Divert terminal avec atteignabilité | 2 | déjà résolu | 2026-11-11 (cycle 2) |
 | — | P9. Simple précision impossible sur l'arc | — | hors sujet (réfuté) | 2026-11-11 |
 
+**Bilan du 12 nov. (cycle 1, angle « incertitude de modèle »)** : la gravité ne pose pas de problème (P15) ; un déficit de poussée **découvert en cours de freinage** en pose un, car le profil optimal finit par 21 min à poussée maximale : −1 % découvert à mi-freinage coûte +28 kg avec 300 s de plus, −3 % est irrattrapable quel que soit $t_f$ (journal 2026-11-12). Le $J_2$ du code (0,0025, Table I de Boone) est ~2,2 fois trop petit (Cassini : $5{,}56\cdot10^{-3}$) : correction de modèle, `QUESTIONS.md` Q17.
+
 **Bilan de la nuit (cycle 4)** : aucun problème « piste sérieuse ». Les tests ont dissous successivement P1 (contrainte inactive), P1′ (falaise = horaire imposé) et P10 ($T_{\min}$). La difficulté de notre cas vient surtout du T/W de 1,47, dont les paramètres (3 t, 500 N, 370 s, 274 kg) n'ont **aucune source publique** (Veille B : seulement `simulation/descent.py:31-35`). Cycle 5 : à T/W 2,95 (nominal réoptimisé), 193,7 kg et $\Delta v$ 242 m/s contre 217,3 kg et 273 m/s à 1,47 ; le gain sature vers T/W ≈ 3 ; la falaise à $t_f$ fixé **s'aggrave** (l'optimum colle au mur de durée minimale), seul $t_f$ libre la supprime à tout T/W. 1,47 est plus bas que tous les landers publiés (1,8–3,3 ; Orbilander 2,6 pour ~3 t).
 
 **Préalable à tout classement (cycle 3)** : trois choix de cadre changent l'enjeu : la masse du lander (ENCORE ≈ 3 t, 500 N, T/W 1,47 ; ou lander L4 de l'étude CDF de l'ESA ≈ 800 kg, T/W ~4× plus grand), $T_{\min}$ (0 ou 150 N, `simulation/descent.py:38`), et une éventuelle fenêtre imposée sur l'heure d'arrivée. Voir `QUESTIONS.md` Q14, Q15.
 
 ## Problèmes
+
+### P11. Réserve de poussée et faisabilité récursive du freinage à T/W faible sous dégradation de poussée (12 nov., cycle 1)
+- **Énoncé** : à T/W 1,47, le freinage optimal en ergols finit par un arc saturé (28 intervalles de 45 s à 500 N jusqu'à $t_f$ sur la NRHO L2) ; une baisse de poussée qui apparaît pendant cet arc est irrattrapable, même connue exactement et avec $t_f$ libre. Choisir la réserve de poussée $\beta(t)$ (contrainte $\lVert T\rVert \le (1-\beta(t))T_{\max}$ dans le nominal) ou un arbre de contingence convexe (branches de panne aux instants $\tau_k$, commandes communes avant $\tau_k$) qui garantit la faisabilité récursive pour une dégradation $\delta \le \bar\delta$ à instant inconnu, au moindre coût en ergols.
+- **Qui y travaille** : en ingénierie, Apollo (marge par biais de trajectoire avant le high gate : Moore & McSwain 1967, NTRS 19700026566, lu en entier ; NASA TN D-6846, via WebFetch) et Chang'e-3 (estimation en vol de poussée et Isp par moindres carrés récursifs, Zhang et al. 2014, §3.1, via WebFetch). En méthode, antériorités partielles : Tao et al. 2026 (arXiv:2603.00283, lu en entier : MPC adaptatif qui suppose une autorité suffisante, Hyp. 3) ; Quartullo et al. 2026 (arXiv:2510.26712, lu en entier : MPC robuste à incertitude multiplicative, LTI, bornes en boîte, désalignement seulement, cible élargie) ; Iskender & Ling 2026 (arXiv:2608.27659, lu en entier : terme de masse multiplicatif désactivé, §2) ; Leeman et al. 2025 (arXiv:2509.18760, lu en entier : garanties abandonnées dans l'exemple fusée, §VI-B). Menace non lue : Donovan & McMahon, AAS-26-165 (DRO de Wasserstein pour la descente propulsée).
+- **Pourquoi c'est dur** : conflit direct entre optimalité en ergols (marge nulle sur l'arc final) et faisabilité récursive (marge positive sur tout l'horizon) ; l'incertitude multiplicative rend la paramétrisation par retour de perturbation bilinéaire ; un tube isotrope est trop prudent (erreur de rang 1 alignée avec la poussée).
+- **Mesures** (journal 2026-11-12, scripts du Théoricien) : déficit connu à $t_c$ : −3 % pour +0,2 kg (le coast sert de marge, limite entre 6 et 10 %) ; à $t_c$ + 450 s : −3 % rattrapé avec $\Delta t_f$ = +60 s (+3,2 kg) ; à $t_c$ + 900 s : −1 % rattrapé seulement avec +300 s (+27,9 kg), −3 % jamais (3,7 km à +300 s). Réserve uniforme $\beta$ = 4 % : +2,43 kg, protège contre −2 % à 450 s mais seulement −1 % à 900 s.
+- **Preuves** : mesures sur notre code ; retour de mission SLIM (communiqué JAXA du 25 janv. 2024 : perte de poussée d'un moteur, descente poursuivie, renversement) ; doc d'agence Apollo (lu en entier) ; dispersions du DPS d'Apollo +1/−2 % (même note) ; papiers ci-dessus.
+- **Pertinence pour Encelade** : 4. C'est un objet propre au T/W faible ; le moteur H2/O2 d'ENCORE n'a pas d'héritage de vol [SUPPOSÉ] ; un panache (P13) serait un déficit tardif d'origine externe.
+- **Angle possible** : comparer, pour une même tolérance $\bar\delta(\tau)$, marge uniforme / profil $\beta(t)$ / arbre de contingence LCvx à 2–3 branches ; vérifier que chaque branche reste sans perte avec un préfixe imposé. Le RL n'a sa place que si le réglage devient multidimensionnel et non monotone.
+- **Objections** : Apollo et Chang'e-3 ont réglé la marge à la main sans difficulté rapportée (Terrain) ; si la dispersion réelle est ≤ 3 % et sans panne en vol, la marge implicite du nominal suffit. Il faut un scénario de défaut d'ENCORE (nombre de moteurs, modulation, alimentation).
+- **Statut** : `à creuser`. **Vu le** : 2026-11-12 (cycle 1).
+
+### P12. Site hors pôle : $C_{22}$, libration et cible mobile (12 nov., cycle 1)
+- **Énoncé** : notre site au pôle Sud exact (`simulation/descent.py:50`) annule par construction l'accélération de $C_{22}$ au site et le déplacement dû à la libration ; un site scientifique dans les tiger stripes, à 5–20° du pôle, les fait revenir : $10^{-4}$ à $3\cdot10^{-4}$ m/s² de $C_{22}$, cible qui bouge de 35 à 140 m sur 32,9 h (libration $0{,}091 \pm 0{,}009$°, Bagheri et al., arXiv:2505.14743, Table 1).
+- **Preuves** : Bagheri et al. (lu en entier) ; calculs de la Veille B [SUPPOSÉ : analytiques] ; $C_{22}$ seul donne 566 m en boucle ouverte même au pôle, car l'approche part de 199 km (Théoricien).
+- **Objection** : rattrapé par re-résolution (Reviewer) ; la libration est déterministe. **Pertinence** : 2–3. **Statut** : `à creuser`, plutôt section. **Vu le** : 2026-11-12.
+
+### P13. Force de panache près d'un évent actif (12 nov., cycle 1)
+- **Énoncé** : si l'exigence est d'atterrir à 5–50 m d'un évent (Konstantinidis & Förstner, JGCD 2020, doi:10.2514/1.G004760, §I, lu à ~94 % via WebFetch), la pression dynamique du jet pourrait valoir ~1–10 % de $T_{\max}$ à 30–100 m [SUPPOSÉ : débit par jet et vitesse non sourcés].
+- **Pourquoi ça compte** : ce serait un déficit d'impulsion tardif, le pire cas de P11. **Pertinence** : 2 (3 si sourcé). **Statut** : `à creuser`. **Vu le** : 2026-11-12.
+
+### P14. Moteur en blow-down (12 nov., cycle 1)
+- **Énoncé** : si H2/O2 sont alimentés sans régulation de pression, $T_{\max}$ baisse pendant le freinage ; avec $T_{\max} = c(m-m_{\text{dry}})$, la borne $\sigma \le c(1-m_{\text{dry}}e^{-z})$ est convexe en $z = \ln m$ sans approximation de Taylor (Reviewer, vérifié). Reste à savoir si la relaxation LCvx reste sans perte avec une borne dépendant de l'état (Carson, Açıkmeşe, Blackmore, ACC 2011 : bornes constantes).
+- **Objection** : dans un vrai blow-down, la pression suit la détente du gaz d'ullage, pas la masse restante (Veille B) ; tout dépend du design ENCORE (riegelsberger2026iacC4). **Pertinence** : 2. **Statut** : `à creuser`. **Vu le** : 2026-11-12.
+
+### P15. Guidage adaptatif à l'incertitude de gravité — `hors sujet`
+- GM connu à $1{,}2\cdot10^{-5}$ (SAT441) ; $J_2$, $C_{22}$ à ~0,7–1 % (Park 2024 via Bagheri, Table 1) ; résidu ~$10^{-5}$ m/s² au pôle, ~20 m sur le freinage ; estimation en ligne en heures (Sanchez et al., JGCD 2022, Table 12). Arenas-Uribe et al. (ACC 2026, arXiv:2510.05895, lu en entier : CBF + observateur, T/W très grand) ne s'applique pas. Vu le 2026-11-12.
+
+### P16. MPC réglé par RL / BO — `déjà résolu` (générique)
+- Guzman et al. 2022 (arXiv:2203.00551, lu en entier : BO règle le MPC et la loi des paramètres), Sportelli et al. 2026 (arXiv:2607.16630 : CEM sur 1000 MC, rendez-vous), Zarrouki et al. 2026 (arXiv:2609.01061, lu en entier : PPO guidé par gradients, sans garantie). Chez nous, le seul réglage qui compte est une marge monotone (~0,6 kg par % mesuré) : une bissection suffit. Ne revient que si le réglage devient multidimensionnel et non monotone (profil $\beta(t)$, règle d'extension de $t_f$, calcul tronqué). Vu le 2026-11-12.
 
 ### C1. Réserve d'ergols et instant d'arrivée choisis à bord par sensibilité duale (cycle 4)
 - **Énoncé** : à partir du SCvx de freinage à temps final libre, tirer de la sensibilité (multiplicateurs, costate $\lambda(t_c)$, dérivées en $t_f$) une loi $t_f(\hat x)$ et une réserve d'ergols $J^* + z_{1-\varepsilon}\sqrt{g^\top P g}$ certifiée, y compris là où la structure de la solution change (mur de $t_f$, arc nul ↔ arc à $T_{\min}$) ; balayer T/W.

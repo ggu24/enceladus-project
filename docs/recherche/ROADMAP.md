@@ -1,50 +1,46 @@
 # Feuille de route
 
-*Réécrite le 11 nov. 2026, cycle 5 (journal : `journal/2026-11-11.md`). L'historique est dans les journaux.*
+*Réécrite le 12 nov. 2026, cycle 1 (journal : `journal/2026-11-12.md`). L'historique est dans les journaux.*
 
-Sigles : LTV (Linear Time-Varying), KKT (Karush-Kuhn-Tucker), IPOPT (Interior Point OPTimizer), SCvx (Successive Convexification), LCvx (Lossless Convexification), CS (covariance steering), TCM (Trajectory Correction Maneuver), OD (Orbit Determination), SDP (Semidefinite Programming), SOCP (Second-Order Cone Program), CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), STM (State Transition Matrix), MC (Monte Carlo), MPC (Model Predictive Control), RL (Reinforcement Learning), RCS (Reaction Control System), DPP (Disciplined Parametrized Programming), T/W (rapport poussée/poids).
+Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), MPC (Model Predictive Control), RL (Reinforcement Learning), BO (optimisation bayésienne), KKT (Karush-Kuhn-Tucker), IPOPT (Interior Point OPTimizer), CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), TCM (Trajectory Correction Maneuver), MC (Monte Carlo), DPP (Disciplined Parametrized Programming), T/W (rapport poussée/poids).
 
 ## Phase
 
-**Exploration** (11–14 nov.), puis faisabilité (15–16), décision d'Aug (~16), exécution jusqu'au 25, bilan le 26 (`CONSIGNES.md`).
+**Exploration** (11–14 nov.), puis faisabilité (15–16), décision d'Aug (~16), exécution jusqu'au 25, bilan le 26 (`CONSIGNES.md`). `DECISION.md` est attendu au run du 14.
 
 ## Où on en est
 
 | Brique | État | Où |
 |---|---|---|
-| Dynamique de descente au site, conversions CR3BP ↔ site | fait | `simulation/descent.py` |
-| SCvx apoapse → repos au pôle Sud, CR3BP exact, $T_{\min}=0$, 4 orbites | [À CONSOLIDER] ; **linéarisation corrigée le 11 nov.** (`EXACT_T`, `zoh_holdT`) : NRHO L2 224,5 → 219,2 kg ; L1 222,0 → 219,5 ; halo 221,3 → 216,5 ; butterfly 243,1 → 235,7 kg (non convergés au sens KKT) | `autonomy/apoapsis_scvx.py`, `tests/test_apoapsis_exactT.py` |
-| Profil de calcul du SCvx | mesuré : discrétisation 88 %, CVXPY 11 %, solveur CLARABEL 1 % (25–33 ms par SOCP, 7096 non-zéros) | journal 2026-11-11 |
-| Vitesse au sol par la constante de Jacobi | script | `simulation/scripts/jacobi_ground_speed.py` |
+| Dynamique de descente au site, conversions CR3BP ↔ site | fait ; **$J_2$ = 0,0025 probablement ~2,2× trop petit** (Q17) | `simulation/descent.py` |
+| SCvx apoapse → repos au pôle Sud, CR3BP exact, $T_{\min}=0$, 4 orbites | [À CONSOLIDER] ; NRHO L2 219,6 kg (124 itérations, 116 s) | `autonomy/apoapsis_scvx.py` |
+| Profil du freinage nominal | mesuré : 7 intervalles à $T_{\max}$, 4 de coast, puis **28 à $T_{\max}$ jusqu'à $t_f$** ($\bar\eta$ = 87,5 %) | journal 2026-11-12 |
+| Sensibilité aux erreurs de modèle | mesurée (gravité, poussée, Isp, excentricité) ; scripts dans le scratch de la session | journal 2026-11-12 |
 
-## Les 3 problèmes les plus prometteurs (`PROBLEMES.md`, après le cycle 5)
+## Les 3 problèmes les plus prometteurs (`PROBLEMES.md`, après le cycle 1 du 12)
 
-**Bilan de la nuit du 11 (5 cycles)** : aucun problème « piste sérieuse ». Les candidats se sont dissous un par un : solveur (1 % du temps), ergols en probabilité (inactifs), falaise du freinage (artefact de $t_f$ fixé), $T_{\min} > 0$ (sans enjeu), réserve par sensibilité (déjà couverte par la commande optimale voisine, et fausse dans le mode horaire). Ce qui reste :
+1. **P11. Réserve de poussée et faisabilité récursive du freinage à T/W faible sous dégradation de poussée à instant inconnu** [À CREUSER]. Un déficit de poussée découvert sur l'arc final saturé est irrattrapable même avec $t_f$ libre (−1 % à mi-freinage : +28 kg ; −3 % : jamais) ; une réserve uniforme $\beta$ = 4 % (+2,4 kg) ne protège que contre −1 % à mi-freinage. Antériorité d'ingénierie (Apollo 1967, Chang'e-3 2014) ; nouveauté possible : profil $\beta(t)$ ou arbre de contingence LCvx avec garantie.
+2. **C1′** [à creuser, nuit du 11] : sensibilité non lisse du SCvx à temps libre au mur de durée minimale.
+3. **P12 / P13** [à creuser, faibles] : site hors pôle ($C_{22}$, libration) ; force de panache près d'un évent (qui serait un déficit tardif, donc un scénario de P11).
 
-1. **C1′** [à creuser, nouveauté à vérifier] : sensibilité non lisse du SCvx à temps libre au mur de durée minimale, avec réduction de phase (le mode horaire domine la dispersion).
-2. **P1(c)** [à creuser, faible] : calendrier d'OD optique et TCM sous éclipses de Saturne et Soleil rasant.
-3. **Changer d'angle** (recommandé pour les nuits du 12–14) : incertitudes de modèle (gravité, marées, panaches), re-résolution embarquée pendant le freinage (MPC, éventuellement réglé par RL), objets propres au T/W faible.
-
-**Préalables** (`QUESTIONS.md` Q14, Q16) : le T/W de 1,47 est le plus bas de tous les landers publiés (1,8–3,3 ; Orbilander 2,6 pour ~3 t) et ses paramètres n'ont aucune source publique.
+Écartés au cycle 1 du 12 : incertitude de gravité (P15), MPC réglé par RL/BO sous forme générique (P16), guidage dual, CBF + observateur.
 
 ## Ce qui est acquis pour le papier (résultats de section)
 
-- Un seul SCvx apoapse → repos au pôle Sud en CR3BP exact, 4 orbites de Boone, correctif de linéarisation ; coût fixé par la constante de Jacobi.
-- **Étude en T/W** : 1,47 → 273 m/s ; 2,95 → 242 m/s ; 5,53 → 243 m/s (borne impulsionnelle ~230 m/s) ; le gain sature vers T/W ≈ 3 ; à T/W élevé, l'optimum colle au mur de durée minimale.
-- **$t_f$ libre indispensable à tout T/W** : la dispersion du vol balistique est une erreur d'horaire (97 % le long du flot) ; à $t_f$ fixé, +25 kg (T/W 1,47) à +41 kg ou infaisable (T/W 2,95) à +20 km ; à $t_f$ libre, ≤ +1 kg. Pire cas 3σ pessimiste : +6,9 kg avec $t_f$ libre.
-- Sensibilité duale validée à 1 % à l'optimum en $t_f$ ; Taylor d'ordre 2 à ~2 kg dans le plan orthogonal au flot, faux dans le mode horaire.
-- $T_{\min}=0$ justifié (Malyuta & Açıkmeşe) ; 150 N continu sans perte.
-- Budget de calcul : solveur 1 %, ×12 en compilé, ~20–50 min par SCvx sur RAD750.
+- Un seul SCvx apoapse → repos au pôle Sud en CR3BP exact, 4 orbites de Boone ; coût fixé par la constante de Jacobi.
+- Étude en T/W (1,47 → 273 m/s ; 2,95 → 242 m/s ; saturation vers T/W ≈ 3) ; $t_f$ libre indispensable contre l'erreur d'horaire.
+- **Nouveau (12 nov.)** : asymétrie excès / déficit de poussée ; table « instant de détection × déficit × $\Delta t_f$ » ; coût d'une réserve (~0,6 kg par %) ; gravité négligeable une fois $J_2$ corrigé.
+- $T_{\min}=0$ justifié ; budget de calcul (solveur 1 %, ~20–50 min par SCvx sur RAD750).
 
 ## Ce qu'il faut pour un papier IAC 2027
 
-- Nominal avec $t_f$ libre (dilatation du temps), critère d'arrêt KKT, recherche dorée sur $t_f$, démarrage à chaud ; le bruit SCvx (2–4 kg, minima locaux) est aujourd'hui du même ordre que les effets mesurés.
-- MC non linéaire (≥ 1000 tirages) avec navigation optique (cas de base 300 m) et loi $t_f(\hat x)$.
-- Référence non convexe (IPOPT) ; balayage T/W ; sources du lander.
+- Nominal avec $t_f$ libre (dilatation du temps), critère d'arrêt KKT, $J_2$ corrigé.
+- Scénario de défaut moteur d'ENCORE (nombre de moteurs, modulation, alimentation) : sans lui, P11 reste une section.
+- MC non linéaire (≥ 1000 tirages) avec navigation et dispersion de poussée ; référence IPOPT ; balayage T/W.
 
 ## Recommandation
 
-Cœur IAC proposé : **« guidage convexe de bout en bout de la NRHO au sol d'Encelade : temps final libre, choix du T/W, robustesse au vol balistique »**. Honnête et solide, mais d'ingénierie : le dire à Aug. Pour la théorie, les nuits du 12–14 changent d'angle (voir ci-dessus) ; C1′ seulement si la veille confirme qu'il est ouvert. À demander aux encadrants avant le 14 : source de la masse et de la poussée du lander, fenêtre d'arrivée admissible (±300 s ?), contrainte sur l'allumage, covariance de navigation réaliste à l'apoapse.
+Cycle 2 de la nuit : mesurer si un profil de réserve $\beta(t)$ (croissant vers la fin du freinage) ou un arbre de contingence à 2–3 branches protège contre $\bar\delta$ = 2–3 % sur toute la fenêtre pour nettement moins qu'une marge uniforme. Si oui, P11 devient le meilleur candidat pour `DECISION.md` (et le seul où un réglage par RL/BO multidimensionnel aurait un sens) ; sinon, c'est une section et il faut un autre angle le 13. À demander aux encadrants : moteur(s) d'ENCORE et scénario de panne ; validation de $J_2$.
 
 ## Notations ajoutées par la recherche quotidienne
 
@@ -84,3 +80,10 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $s$ (dans les journaux) | décalage de l'allumage — **collision** avec $s=\hat D\cdot\vec r$ de la note ; à renommer $\delta t_c$ dans le papier | 2026-11-11 |
 | $g$ | gradient de l'ergol de freinage par rapport à $x(t_c)$ (multiplicateur dual) — distinct de $g_0$, $g_\oplus$ | 2026-11-11 |
 | $\tau$ (journaux, cycle 5) | écart de $\Delta t_f$ à l'optimum nominal — **collision** avec le temps normalisé (Q2) | 2026-11-11 |
+| $\delta$ | déficit relatif de poussée (poussée réelle = $(1-\delta)$ × commandée) | 2026-11-12 |
+| $\bar\delta$ | déficit maximal à tolérer | 2026-11-12 |
+| $\beta$, $\beta(t)$ | réserve de poussée du nominal : $\lVert T\rVert \le (1-\beta)T_{\max}$ | 2026-11-12 |
+| $\tau$ (journal du 12) | instant de détection / re-résolution, compté depuis $t_c$ — **collision** avec le temps normalisé et le $\tau$ du cycle 5 du 11 ; à renommer $t_d$ dans le papier | 2026-11-12 |
+| $J$, $J_{\text{past}}(\tau)$, $J_{\text{rem}}(\tau)$ | impulsion de freinage (N·s), totale, avant et après $\tau$ — **collision** avec le coût $J^*$ de C1 ; à renommer $I$ dans le papier | 2026-11-12 |
+| $\bar\eta = J/(T_{\max}t_b)$ | fraction moyenne de poussée utilisée | 2026-11-12 |
+| $\delta_{\text{imp}}(\tau)$, $\delta_{\max}(\tau)$ | déficit absorbable : borne nécessaire par impulsion, valeur vraie | 2026-11-12 |
