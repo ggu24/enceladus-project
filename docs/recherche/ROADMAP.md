@@ -1,8 +1,8 @@
 # Feuille de route
 
-*Réécrite le 12 nov. 2026, cycle 4 (journal : `journal/2026-11-12.md`). L'historique est dans les journaux.*
+*Réécrite le 13 nov. 2026, cycle 1 (journal : `journal/2026-11-13.md`). L'historique est dans les journaux.*
 
-Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), MPC (Model Predictive Control), RL (Reinforcement Learning), BO (optimisation bayésienne), KKT (Karush-Kuhn-Tucker), IPOPT (Interior Point OPTimizer), CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), TCM (Trajectory Correction Maneuver), MC (Monte Carlo), DPP (Disciplined Parametrized Programming), T/W (rapport poussée/poids).
+Sigles : HDA (Hazard Detection and Avoidance), TRN (Terrain Relative Navigation), RTI (Real-Time Iteration), DDTO (Deferred-Decision Trajectory Optimization), FDIR (Fault Detection, Isolation and Recovery), LCvx (Lossless Convexification), SCvx (Successive Convexification), MPC (Model Predictive Control), RL (Reinforcement Learning), BO (optimisation bayésienne), KKT (Karush-Kuhn-Tucker), IPOPT (Interior Point OPTimizer), CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), TCM (Trajectory Correction Maneuver), MC (Monte Carlo), DPP (Disciplined Parametrized Programming), T/W (rapport poussée/poids).
 
 ## Phase
 
@@ -15,15 +15,14 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), MPC
 | Dynamique de descente au site, conversions CR3BP ↔ site | fait ; **$J_2$ = 0,0025 probablement ~2,2× trop petit** (Q17) | `simulation/descent.py` |
 | SCvx apoapse → repos au pôle Sud, CR3BP exact, $T_{\min}=0$, 4 orbites | [À CONSOLIDER] ; NRHO L2 219,6 kg (124 itérations, 116 s) | `autonomy/apoapsis_scvx.py` |
 | Profil du freinage nominal | mesuré : 7 intervalles à $T_{\max}$, 4 de coast, puis **28 à $T_{\max}$ jusqu'à $t_f$** ($\bar\eta$ = 87,5 %) | journal 2026-11-12 |
+| Freinage en RTI (une résolution par intervalle) | mesuré : ≤ 0,01 kg du convergé jusqu'à 20 km / 10 m/s, sans trust region étroite (P21) | journal 2026-11-13 |
 | Sensibilité aux erreurs de modèle | mesurée (gravité, poussée, Isp, excentricité) ; scripts dans le scratch de la session | journal 2026-11-12 |
 
-## Les 3 candidats pour `DECISION.md` (après le cycle 3 du 12)
+## Les 3 candidats pour `DECISION.md` (après le cycle 1 du 13)
 
-Aucun problème de recherche n'a survécu à la nuit du 12 (P11, P14 riche, P17, C1′ : sections ou déjà résolus). Les trois options honnêtes :
-
-1. **Papier d'ingénierie de bout en bout sur deux landers** (ENCORE 3 t, T/W 1,47 ; lander L4 ~800 kg, T/W ~5,5, coupure + chute libre finale exigée par l'ESA). Risque faible, sourcé, théorie mince. **Recommandé.**
-2. **P18 en lemme de section** (cycle 4) : LCvx sans perte avec blow-down, preuve écrite et relue (`notes/preuve_P18.md`) ; corollaire d'Açıkmeşe & Ploen, borne exactement convexe en $z$ pour nos valeurs. Le seul angle théorique encore ouvert est le temps discret, étroit.
-3. **Recadrage sur le lander L4** (nuit du 13) : à T/W élevé, ce qui domine est la contamination, la coupure et la navigation terminale (P5, P17) ; c'est là que la contrainte de chance pourrait redevenir active (coupure sur carte).
+1. **P19, relevé–engagement** (nouveau, seul candidat non scalaire en trois nuits) : choisir ensemble où, quand et sous quelle inclinaison relever la carte de dangers, puis quand et sur quel site s'engager, avec divert LCvx sous contrainte de chance, pour le lander L4 (et ENCORE en cas de stress). Appui : Konstantinidis 2020 plafonne à 94,1 % de succès avec une relaxation réglée à la main. Verrou : le gain n'existe que si l'information dépend de la géométrie (portée oblique, angle) ; il faut un modèle de capteur sourcé (lidar TSL). [À CREUSER]
+2. **Papier d'ingénierie de bout en bout sur deux landers** (ENCORE 3 t, T/W 1,47 ; L4 ~600–800 kg, coupure + chute libre), avec une douzaine de sections chiffrées (dont, nouveau, la RTI du freinage à ≤ 0,01 kg du convergé). Risque faible, théorie mince. Socle de tout papier.
+3. **P18 en lemme de section** (LCvx sans perte avec borne dépendant de la masse) — ou, si Aug préfère l'estimation, **P20/P11 : coupure et freinage robustes à une panne franche** (altimètre, poussée), plutôt FDIR.
 
 ## Ce qui est acquis pour le papier (résultats de section)
 
@@ -42,9 +41,9 @@ Aucun problème de recherche n'a survécu à la nuit du 12 (P11, P14 riche, P17,
 
 ## Recommandation
 
-**Constat honnête après deux nuits et huit cycles** : chaque candidat « robustesse » ou « commutation » se dissout en une section d'ingénierie, parce que tout se ramène à un réglage scalaire et monotone (instant d'arrivée, réserve de poussée, instant de commutation, hauteur de coupure). Le papier IAC « guidage convexe de bout en bout, NRHO → sol d'Encelade » a maintenant une dizaine de résultats de section chiffrés ; la contribution théorique n'est pas trouvée, et le volet MPC + RL n'a pas de contexte qui le justifie (Q22).
+**Après trois nuits** : la phase de freinage ne contient pas de problème de recherche pour nous (tout y est un réglage scalaire, et même le calcul embarqué suffit : P21). La raison structurelle est que **l'information y est indépendante de la trajectoire**. Le seul endroit où une décision non scalaire apparaît est la phase terminale, quand ce que le lander sait dépend de là où il va regarder : P19. Je recommande de l'emmener dans `DECISION.md` en n° 1, à condition que le cycle 2 de cette nuit montre un gain ≥ 5 % avec un modèle de capteur sourcé, et de garder le papier d'ingénierie comme socle (P19 en serait la contribution).
 
-**Nuit du 13** : explorer le recadrage L4 (lander ~800 kg, coupure + chute libre, navigation terminale et altimétrie, P5) ou un angle neuf (calcul embarqué sous budget tronqué, seul contexte possible pour MPC + RL) ; P18 est clos en lemme. **Nuit du 14** : `DECISION.md`. **À demander à Tomohiro avant le 14** : lander de référence (Q21), architecture propulsive d'ENCORE (Q20), $J_2$ (Q17), et s'il accepte un papier d'ingénierie solide.
+**Cycle 2 de la nuit** : P19 dans le bon régime (valeurs de Konstantinidis, SPLICE, lidar TSL), comparé à trois références (engagement unique à altitude fixe, DDTO, relevé au nadir puis bissection) ; lecture de HALO / Adaptive-DDTO en entier. **À demander à Tomohiro** : capteur HDA de L4 et s'il est lié au corps (Q23), exigence de succès (Q25), lander de référence (Q21), et s'il accepte un problème de décision résolu par énumération + LCvx (Q24).
 
 ## Notations ajoutées par la recherche quotidienne
 
@@ -96,3 +95,12 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $\Delta c$ | durée minimale de coast imposée entre deux tirs | 2026-11-12 |
 | $h_c$, $v_c$, $v_i$ | altitude et vitesse à la coupure moteur, vitesse d'impact après chute libre | 2026-11-12 |
 | $\sigma_h$, $\sigma_v$ | écarts-types d'estimation de l'altitude et de la vitesse à la coupure | 2026-11-12 |
+| $h_d$ | hauteur de divert (début du divert terminal) | 2026-11-13 |
+| $k_c$ | instant (nœud) d'engagement sur un site | 2026-11-13 |
+| $x_h$ | décalage latéral du lander au moment du relevé | 2026-11-13 |
+| $\theta_t$ | inclinaison du vecteur poussée (= pointage du capteur lié au corps) ; écrit $\theta$ dans le journal du 13 — **collision** avec l'angle $\theta$ de la note | 2026-11-13 |
+| $D_s$ | demi-distance entre deux sites candidats ; écrit $D$ dans le journal du 13 — **collision** avec $\vec D$ de la note | 2026-11-13 |
+| $\varepsilon_{\text{risk}}$ | budget de risque d'une contrainte de chance ; écrit $\varepsilon$ dans les journaux — **collision** avec $\varepsilon$ de la note | 2026-11-13 |
+| $\sigma_{\text{rel}}$ | erreur de position relative au site dans la carte lidar (distincte de l'erreur de navigation absolue) | 2026-11-13 |
+| $\lambda_{\text{risk}}$ | prix d'un échec dans un coût pénalisé (distinct de $\lambda$ du virtual control) | 2026-11-13 |
+| $K$ | nombre d'itérations SCvx avant troncature | 2026-11-13 |

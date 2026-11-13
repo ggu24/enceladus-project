@@ -1,0 +1,29 @@
+diff --git a/home/claude/enceladus-project/autonomy/apoapsis_scvx.py b/scvx_trunc.py
+index 851206e..708d909 100644
+--- a/home/claude/enceladus-project/autonomy/apoapsis_scvx.py
++++ b/scvx_trunc.py
+@@ -122,6 +122,7 @@ def solve(name, where, t_lead=600.0, tb=1500.0, Nb=40, dt_burn=120.0, iters=40,
+         return -(X[-1, 6] - X[0, 6]) * 100 + lam * np.sum(np.abs(D / Sx)) + lam * (np.sum(np.abs(X[-1, :6] / Sx[:6])))
+ 
+     hist = []
++    snaps = []
+     tic = time.time()
+     J_old = Jnl(X, W)
+     for it in range(iters):
+@@ -168,6 +169,7 @@ def solve(name, where, t_lead=600.0, tb=1500.0, Nb=40, dt_burn=120.0, iters=40,
+             print(f"it {it:2d} J={Jn:.4f} L={Lpred:.4f} rho={rho:.3f} Delta={Delta:.3g} |nu|={nuv:.2e} dx={dmax:.2e} "
+                   f"fuel={np.exp(x0[6]) - np.exp(Xn[-1, 6]):.2f} kg", flush=True)
+         hist.append((it, Jn, rho, Delta, nuv))
++        snaps.append(dict(it=it, t=time.time()-tic, rho=rho, nu=nuv, Xn=Xn.copy(), Wn=Wn.copy(), acc=not (rho < 0.1 and dmax > 1e-6)))
+         if rho < 0.1 and dmax > 1e-6:
+             Delta *= 0.5
+             if Delta < 1e-4:      # stagnation : defauts residuels au niveau de la tolerance d'integration
+@@ -188,7 +190,7 @@ def solve(name, where, t_lead=600.0, tb=1500.0, Nb=40, dt_burn=120.0, iters=40,
+                err_r=np.linalg.norm(Xr[-1, :3]) * L, err_v=np.linalg.norm(Xr[-1, 3:6]) * L,
+                fuel=ld.m0 - np.exp(X[-1, 6]), fuel_replay=ld.m0 - np.exp(Xr[-1, 6]),
+                dur=t[-1], lossless=lossless, burn0=T[0], dv0=np.linalg.norm(W[0, :3]) * L * (t[1] - t[0]),
+-               Tmax_used=T.max(), t=t, W=W, X=X)
++               Tmax_used=T.max(), t=t, W=W, X=X, snaps=snaps, x0=x0, k0=k0)
+     return res
+ 
+ 
