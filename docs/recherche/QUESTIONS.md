@@ -153,10 +153,18 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 ### Q30. Le SCvx unique désorbitation + freinage apporte-t-il quelque chose ? (13 nov., cycle 3, objection O9 du Reviewer)
 - Le vol balistique de ~6 h n'a pas de commande ; une chaîne séquentielle (ciblage du point d'allumage, puis LCvx du freinage) pourrait donner le même résultat.
 - **Avis** : c'est la première expérience à faire en faisabilité (1 nuit) ; si le gain est ~0, le papier vend une « chaîne vérifiable de bout en bout », pas un « optimum joint ».
+- **Cycle 5 (tranchée)** : joint initialisé par le séquentiel, même allumage et même arrivée : −0,235 kg (L2), −0,417 kg (L1). Le couplage vaut 0,1–0,2 %.
 - **Cycle 4 (largement tranchée)** : à instant d'allumage égal, le joint gagne 0,3–0,4 kg ; un réglage 1-D de l'allumage dans une chaîne séquentielle donne 215,4 kg contre 219,6 kg pour le joint du repo (P22). **Avis** : chaîne séquentielle comme méthode du papier, joint convergé comme vérification ; refaire la comparaison avec les deux chaînes convergées au même allumage et $t_f$ libre.
 
 ### Q31. Miceli, Fossà, Beauregard & Lizy-Destrez (GLEX 2020) : comment s'y situer ? (13 nov., cycle 4)
 - Chaîne sol ↔ NRHO en CR3BP par programmation non linéaire (Dymos/IPOPT), code LaTOM, **co-écrite par l'encadrante d'Aug** (abstract seulement). C'est l'antériorité la plus proche de l'architecture du candidat n° 1 (avec Ivanyukhin 2020 et Mahajan & Condon 2022), en non convexe.
+- Cycle 5 : le titre réel est « Optimal Control of Trajectory of a Reusable Launcher in OpenMDAO/Dymos » (projet étudiant, 2-D, surtout ascension ; la partie NRHO est une simulation préliminaire, et LaTOM ne contient aucune descente depuis la NRHO) : menace faible, mais à citer.
 - **Avis** : en parler à S. Lizy-Destrez avant toute phrase de nouveauté ; une comparaison convexe contre NLP (LaTOM) sur la même chaîne serait une figure naturelle du papier et répondrait à l'objection O4 (« référence IPOPT »).
+
+### Q32. Fixer l'instant d'arrivée plutôt que l'allumage ; et quel critère de succès pour le MC ? (13 nov., cycle 5)
+- Le coût de la chaîne séquentielle ne dépend de l'horaire que par l'**instant d'arrivée** $t_f$ (V raide : ~150 g/s si l'on arrive trop tôt, ~50 g/s trop tard) ; à arrivée constante, une erreur d'allumage de ±60 s coûte < 5 g (Théoricien).
+- Premier MC (Reviewer, NRHO L2, ENCORE, 73–100 tirages, réserve de poussée de 3 %) : 85 % de succès en scénario vision (A), 43 % en inertiel + RF (B) ; tous les échecs de A viennent d'une arrivée tangente à la surface (la trajectoire passe 10–32 m sous la sphère) ; B échoue par la connaissance d'état, pas par la dispersion (dispersion B + connaissance A : 86 %). Le budget de 274 kg n'est jamais limitant (max 228,6 kg). Sans réserve de poussée, la chaîne échoue même en A.
+- Calibrage de la navigation (Terrain) : Orbilander (rapport NTRS 20205008712, annexe C.1.1) donne ~300 m 3σ et quelques cm/s par navigation optique par le limbe en halo ; une erreur prise à l'apoapse est amplifiée ~×5 en position et ~×50 en vitesse par le vol balistique (jouet `rf_cov.py`) : **les dispersions doivent être posées à l'allumage**, ou le lien RF doit être actif pendant le vol.
+- **Avis** : fixer l'horaire d'arrivée comme variable de conception (recherche 1-D) ; ajouter une porte terminale verticale (cône d'approche) avant tout MC du papier ; critère de succès : à décider avec Tomohiro (100 m / 1 m/s au contact, ou la précision de 1 km TBC de l'ESA plus la coupure P17).
 
 ## Tranchées
