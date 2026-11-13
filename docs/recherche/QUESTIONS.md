@@ -118,4 +118,21 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - Seule variante défendable, faible : régler un MPC sous **calcul de vol tronqué** (une résolution convexe par intervalle de 45 s sur RAD750, SCvx non itéré), où poids, pas de replanification et règle d'extension de $t_f$ interagissent.
 - **Avis** : ne pas le forcer pour l'IAC 2027 ; si Aug y tient, le garder comme perspective ou comme sujet distinct. Je préfère le lui dire franchement plutôt que de construire un contexte artificiel.
 
+### Q23. Quel capteur pour la détection de dangers du lander, et est-il lié au corps ? (13 nov., cycle 1)
+- Tout le caractère non scalaire de P19 dépend du modèle de capteur : si le bruit ne dépend que de l'altitude, la décision se sépare en une bissection et une énumération (Théoricien, `hedge_robust.py` : gain nul) ; s'il dépend de la portée oblique et de l'angle de visée, le paysage est multimodal (Reviewer, gain jusqu'à 64 %) ; avec un plancher de 0,3 m, 2–9 %.
+- Faits : le JPL passe au lidar pour les lunes glacées (johnson2024europa ; atrn2025 §I : la TRN passive échoue quand l'éclairage diffère de l'imagerie orbitale) ; lidar TSL de Langley : HDA à 1,3 km sous 45° (NTRS 20260001799) ; Konstantinidis 2020 suppose des capteurs sur cardan (§III) ; NDL d'IM-1 à faisceaux fixes ; le lander L4 a une « descent camera » (EPSC2026-499).
+- **Avis** : demander à Tomohiro (ou à l'ESA à l'atelier L4 de décembre) le capteur envisagé ; à défaut, prendre le lidar TSL comme modèle sourcé. Si le capteur est sur cardan, P19 perd son couplage pointage–poussée et redevient une question de calendrier de relevés.
+
+### Q24. Un problème de décision non convexe (relevé–engagement) au lieu de MPC + RL : acceptable pour toi ? (13 nov., cycle 1)
+- P19 se résout honnêtement par énumération (~2000 SOCP, ~10 s sur PC) et LCvx en boucle ouverte ; le RL ou la BO n'entrent que pour une **politique en boucle fermée sur la croyance** (plusieurs relevés séquentiels), où Patel et al. 2026 (Fig. 3) montrent un réglage qui dépend du régime (Reviewer, Théoricien).
+- **Avis** : c'est le premier contexte trouvé en trois nuits où le RL a une justification non artificielle ; mais il ne faut pas le vendre en boucle ouverte.
+
+### Q25. Exigence de succès de l'atterrissage : contrainte de chance ou pénalité ? (13 nov., cycle 1)
+- Dans les jouets, le prix d'un échec (pénalité $\lambda_{\text{risk}}$, en kg équivalents ; distincte du poids $\lambda$ du virtual control) domine tout, et il est arbitraire (Reviewer). Konstantinidis 2020 (§VI) demande ≥ 99 % de succès ; Orbilander prend 0,66 comme probabilité historique (MacKenzie 2021, §3.4).
+- **Avis** : écrire $P(	ext{danger}) \le arepsilon$ comme contrainte de chance avec $arepsilon$ donné par l'exigence de mission, et balayer $arepsilon$.
+
+### Q26. La détection de pannes d'altimètre (P20) est-elle dans le périmètre ? (13 nov., cycle 1)
+- Les échecs récents viennent de pannes franches (IM-1, IM-2, ispace M1 et M2), pas de bruit gaussien ; côté guidage convexe, c'est une enveloppe de vitesse scalaire ; la partie non monotone est dans les seuils de la FDIR (ispace M1 : seuil trop serré ; IM-2 : trop lâche).
+- **Avis** : hors du cœur du sujet d'Aug (estimation, pas guidage) ; une section courte « coupure robuste à une panne d'altimètre » au plus.
+
 ## Tranchées
