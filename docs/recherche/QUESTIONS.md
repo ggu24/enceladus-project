@@ -142,4 +142,16 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - Aucune statistique publiée de blocs métriques au pôle Sud (Martens et al. 2015 : blocs de la classe 10 m, abstract) ; l'ESA ne publie ni taille de danger ni probabilité de succès pour L4 (rapport du comité, relu par le Terrain).
 - **Avis** : pour le papier, traiter la densité et $\varepsilon_{\text{risk}}$ comme paramètres de scénario balayés, et le dire ; demander à l'ESA (atelier de décembre) la taille de danger tolérée par le lander L4.
 
+### Q28. Descendre directement depuis l'apoapse, ou passer par une orbite de navigation ? (13 nov., cycle 3)
+- La référence NASA (HLS, Craig et al. 2020, p. 4 et 17–18) ne descend pas directement de la NRHO : elle passe par une orbite basse de 100 km et fait 3 révolutions de poursuite DSN pour obtenir 100 m (1σ) au début de la descente ; avec 1 révolution, la dispersion de Δv passe de 4,5 à 12,2 m/s. Notre chaîne part de l'apoapse et vole ~6 h en balistique (P1′, Q8).
+- **Avis** : justifier la descente directe dans le papier, avec le cas de navigation dégradé (1,5 km) et les TCM déjà chiffrées (P1′) ; reprendre si possible les deux scénarios de navigation de l'appel d'offres ESA 1-13230 (vision ; inertiel + lien RF avec l'orbiteur).
+
+### Q29. Lander principal L4, et l'appel d'offres ESA 1-13230 (13 nov., cycle 3)
+- L'ESA retient la NRHO pour le largage (Bayon et al., IAC-25) et a lancé en 2026 « Guidance and Control Design for Enceladus Lander » (1-13230, séparation → contact, divert, PIL, précision 1 km TBC ; agrégateurs, preuve faible). Le lander L4 (~600 kg alloués, EPSC2026-499) est celui que l'ESA regarde ; ENCORE n'a aucune source publique (Q16).
+- **Avis** : L4 (600–800 kg, T/W balayé) comme lander principal, ENCORE comme cas de stress à T/W faible ; demander à Tomohiro et S. Lizy-Destrez si l'ISAE est en lien avec un soumissionnaire de 1-13230 (hypothèses, scénarios de navigation), ce qui changerait le positionnement.
+
+### Q30. Le SCvx unique désorbitation + freinage apporte-t-il quelque chose ? (13 nov., cycle 3, objection O9 du Reviewer)
+- Le vol balistique de ~6 h n'a pas de commande ; une chaîne séquentielle (ciblage du point d'allumage, puis LCvx du freinage) pourrait donner le même résultat.
+- **Avis** : c'est la première expérience à faire en faisabilité (1 nuit) ; si le gain est ~0, le papier vend une « chaîne vérifiable de bout en bout », pas un « optimum joint ».
+
 ## Tranchées
