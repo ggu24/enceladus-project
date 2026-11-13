@@ -1,0 +1,50 @@
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+Orbit initialized via its initial state
+NRHO L2: fuel=219.622 kg iters=124 nu=2.9e-08 lossless(max)=3.07e-03
+noeuds avec poussee: 41 sur 42
+k= 0 Gamma*m=   76.437 N gap=9.16e-06 sat=0.1529
+k= 1 Gamma*m=   -0.000 N gap=0.00e+00 sat=-0.0000
+k= 2 Gamma*m=  434.676 N gap=2.79e-06 sat=0.8694
+k= 3 Gamma*m=  499.661 N gap=2.49e-06 sat=0.9993
+k= 4 Gamma*m=  499.780 N gap=2.55e-06 sat=0.9996
+k= 5 Gamma*m=  499.755 N gap=2.38e-06 sat=0.9995
+k= 6 Gamma*m=  499.642 N gap=1.99e-06 sat=0.9993
+k= 7 Gamma*m=  499.260 N gap=2.31e-06 sat=0.9985
+k= 8 Gamma*m=  481.380 N gap=3.45e-06 sat=0.9628
+k= 9 Gamma*m=    1.509 N gap=1.75e-03 sat=0.0030
+k=10 Gamma*m=    0.964 N gap=2.92e-03 sat=0.0019
+k=11 Gamma*m=    0.937 N gap=3.07e-03 sat=0.0019
+k=12 Gamma*m=    1.099 N gap=2.77e-03 sat=0.0022
+k=13 Gamma*m=   86.978 N gap=2.09e-05 sat=0.1740
+k=14 Gamma*m=  499.613 N gap=2.68e-06 sat=0.9992
+k=15 Gamma*m=  499.856 N gap=2.78e-06 sat=0.9997
+k=16 Gamma*m=  499.924 N gap=2.85e-06 sat=0.9998
+k=17 Gamma*m=  499.954 N gap=2.91e-06 sat=0.9999
+k=18 Gamma*m=  499.970 N gap=2.93e-06 sat=0.9999
+k=19 Gamma*m=  499.979 N gap=2.93e-06 sat=1.0000
+k=20 Gamma*m=  499.985 N gap=2.89e-06 sat=1.0000
+k=21 Gamma*m=  499.989 N gap=2.78e-06 sat=1.0000
+k=22 Gamma*m=  499.991 N gap=2.60e-06 sat=1.0000
+k=23 Gamma*m=  499.993 N gap=2.44e-06 sat=1.0000
+k=24 Gamma*m=  499.994 N gap=2.35e-06 sat=1.0000
+k=25 Gamma*m=  499.995 N gap=2.29e-06 sat=1.0000
+k=26 Gamma*m=  499.996 N gap=2.16e-06 sat=1.0000
+k=27 Gamma*m=  499.997 N gap=2.00e-06 sat=1.0000
+k=28 Gamma*m=  499.997 N gap=1.88e-06 sat=1.0000
+k=29 Gamma*m=  499.998 N gap=1.79e-06 sat=1.0000
+k=30 Gamma*m=  499.998 N gap=1.71e-06 sat=1.0000
+k=31 Gamma*m=  499.998 N gap=1.62e-06 sat=1.0000
+k=32 Gamma*m=  499.998 N gap=1.53e-06 sat=1.0000
+k=33 Gamma*m=  499.998 N gap=1.44e-06 sat=1.0000
+k=34 Gamma*m=  499.999 N gap=1.37e-06 sat=1.0000
+k=35 Gamma*m=  499.999 N gap=1.30e-06 sat=1.0000
+k=36 Gamma*m=  499.999 N gap=1.23e-06 sat=1.0000
+k=37 Gamma*m=  499.999 N gap=1.17e-06 sat=1.0000
+k=38 Gamma*m=  499.999 N gap=1.11e-06 sat=1.0000
+k=39 Gamma*m=  499.999 N gap=1.05e-06 sat=1.0000
+k=40 Gamma*m=  499.999 N gap=9.95e-07 sat=1.0000
+k=41 Gamma*m=  499.999 N gap=9.28e-07 sat=1.0000
+noeuds laches (gap>0.01): 0
+noeuds laches (gap>0.001): 4
+noeuds laches (gap>0.0001): 4

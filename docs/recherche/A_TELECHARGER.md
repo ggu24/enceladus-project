@@ -11,6 +11,9 @@ Types d'accès :
 
 | Clé | Papier | Catégorie (dossier exact) | Nom de fichier | Type | Lien | Ajouté le |
 |---|---|---|---|---|---|---|
+| pontani2025caruso | Pontani & Caruso 2025, guidage explicite de descente lunaire au pôle Sud (Aerotecnica) | `07 GNC systeme - hardware, autonomie, missions` | `2025_Pontani_explicit-guidance-lunar-descent.pdf` | ouvert | https://link.springer.com/content/pdf/10.1007/s42496-025-00294-0.pdf | 2026-11-13 |
+| kunhippurayil2021thesis | Kunhippurayil 2021, thèse sur les relaxations exactes et approchées (Utah State) | `01 LCvx - atterrissage propulse` | `2021_Kunhippurayil_relaxation-techniques-thesis.pdf` | ouvert | https://core.ac.uk/download/478906475.pdf | 2026-11-13 |
+| orbilander2020report | MacKenzie et al. 2020, rapport de concept Enceladus Orbilander (NASA PMCS) | `05 Petits corps et lunes - dynamique, 3 corps, NRHO` | `2020_MacKenzie_enceladus-orbilander-report.pdf` | ouvert | https://ntrs.nasa.gov/citations/20205008712 | 2026-11-13 |
 | capolupo2026julia | Capolupo & Markus 2026, simulateur GNC d'Argonaut en Julia (ESA GNC) | `07 GNC systeme - hardware, autonomie, missions` | `2026_Capolupo_argonaut-gnc-julia.pdf` | ouvert | https://arxiv.org/pdf/2609.03843v2 | 2026-11-13 |
 | kumar2025ch3pdt | Kumar et al. 2025, descente de Chandrayaan-3 par collocation de Radau et ensembles commandables | `01 LCvx - atterrissage propulse` | `2025_Kumar_chandrayaan3-powered-descent-radau.pdf` | ouvert | https://arxiv.org/pdf/2511.03594v2 | 2026-11-13 |
 | eksi2026eros | Ekşi & Kumbasar 2026, SCP + BO pour des sauts sur Éros | `05 Petits corps et lunes - dynamique, 3 corps, NRHO` | `2026_Eksi_scp-bo-asteroid-hopping.pdf` | ouvert | https://arxiv.org/pdf/2608.20662v1 | 2026-11-13 |

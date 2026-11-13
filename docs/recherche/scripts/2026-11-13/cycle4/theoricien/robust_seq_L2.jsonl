@@ -1,0 +1,3 @@
+{"label": "seq_nom", "fuel_total": 215.366, "feas": true}
+{"label": "seq_dt-60", "fuel_total": 239.876, "feas": true, "ol_miss_r_km": 14.042, "ol_miss_v_ms": 11.21}
+{"label": "seq_dt+60", "fuel_total": 218.309, "feas": true, "ol_miss_r_km": 13.801, "ol_miss_v_ms": 11.31}

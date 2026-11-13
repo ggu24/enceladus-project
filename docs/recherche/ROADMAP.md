@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Réécrite le 13 nov. 2026, cycle 3 (journal : `journal/2026-11-13.md`). L'historique est dans les journaux.*
+*Réécrite le 13 nov. 2026, cycle 4 (journal : `journal/2026-11-13.md`). L'historique est dans les journaux.*
 
 Sigles : HDA (Hazard Detection and Avoidance), TRN (Terrain Relative Navigation), RTI (Real-Time Iteration), DDTO (Deferred-Decision Trajectory Optimization), FDIR (Fault Detection, Isolation and Recovery), LCvx (Lossless Convexification), SCvx (Successive Convexification), MPC (Model Predictive Control), RL (Reinforcement Learning), BO (optimisation bayésienne), KKT (Karush-Kuhn-Tucker), IPOPT (Interior Point OPTimizer), CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), TCM (Trajectory Correction Maneuver), MC (Monte Carlo), DPP (Disciplined Parametrized Programming), T/W (rapport poussée/poids).
 
@@ -18,13 +18,13 @@ Sigles : HDA (Hazard Detection and Avoidance), TRN (Terrain Relative Navigation)
 | Freinage en RTI (une résolution par intervalle) | mesuré : ≤ 0,01 kg du convergé jusqu'à 20 km / 10 m/s, sans trust region étroite (P21) | journal 2026-11-13 |
 | Sensibilité aux erreurs de modèle | mesurée (gravité, poussée, Isp, excentricité) ; scripts dans le scratch de la session | journal 2026-11-12 |
 
-## Les 3 candidats pour `DECISION.md` (après le cycle 2 du 13)
+## Les 3 candidats pour `DECISION.md` (après le cycle 4 du 13)
 
-Trois nuits d'exploration : **aucun problème de recherche ouvert ne survit**. P19 (relevé–engagement), le seul candidat non scalaire, est tombé en section au cycle 2 (gain ≤ 0,9 point dans deux bancs indépendants ; méthode générique publiée, AS-DDTO 2026). Classement unanime des agents :
+Brouillon complet : `scripts/2026-11-13/cycle4/reviewer/DECISION_brouillon.md`. Trois nuits d'exploration : aucun problème de recherche ouvert ne survit (tous se réduisent à un réglage scalaire). Classement :
 
-1. **Papier d'ingénierie de bout en bout, NRHO → sol d'Encelade, sur deux landers** (ENCORE 3 t, T/W 1,47 ; L4 ~600–800 kg, coupure + chute libre) : SCvx en CR3BP sur 4 orbites, RTI du freinage, divert terminal LCvx, avec une quinzaine de sections chiffrées. Risque faible, sourcé ; théorie mince.
-2. **Le même, avec un contenu théorique** (recommandé ; L4 en lander principal depuis le cycle 3) : lemme P18 (LCvx sans perte avec borne de poussée dépendant de la masse) et sections de robustesse : réserve de poussée (P11), coupure + chute libre (P17), panne franche d'altimètre (P20), RTI et SCvx tronqué (P21), « quand l'ordonnancement HDA est trivial » (P19, conditions $\Phi_{\text{cov}}$ et $\Pi$).
-3. **P19 comme papier de méthode** : [NON PUBLIABLE] en l'état (trivial dans le régime sourcé) ; ne rouvrirait qu'avec une loi de détection sous Soleil rasant qui rende $\Phi_{\text{cov}} > 1$.
+1. **Chaîne convexe séquentielle vérifiable depuis les orbites de Boone jusqu'au sol du pôle Sud d'Encelade, deux landers** (L4 600–800 kg principal ; ENCORE 3 t, T/W 1,47, cas de stress) : ciblage Newton de la désorbitation, freinage LCvx/SCvx certifiable ($t_f$ libre, RTI), divert terminal LCvx et coupure robuste, plus une « carte de trivialité » (P11, P14, P17, P19, P20, P21, P22) et P18 en proposition de section (extension du Cor. 2 de Blackmore 2012). Revendication : application à Encelade, « à notre connaissance » première formulation convexe depuis des orbites CR3BP ; architecture identique à Orbilander (NASA, séquentiel). **Recommandé.**
+2. **Le même sans contenu théorique** (socle d'ingénierie).
+3. **Lemme LCvx en temps discret avec borne de poussée dépendant de la masse** (P18 discret) : sujet théorique distinct, risque élevé.
 
 ## Ce qui est acquis pour le papier (résultats de section)
 
@@ -44,9 +44,9 @@ Trois nuits d'exploration : **aucun problème de recherche ouvert ne survit**. P
 
 ## Recommandation
 
-**Constat après trois nuits** : notre cas est « facile » là où le convexe est fort (dynamique douce, gravité faible, calcul suffisant, carte saturée) et « dur » là où le convexe n'intervient pas (conception du lander et de ses capteurs, connaissance du terrain, détection de pannes). Chaque candidat s'est réduit à un réglage scalaire. **Je recommande le candidat 2** : un papier IAC 2027 (session C1 GNC, résumé vers fin février 2027 avec des résultats chiffrés) d'ingénierie de bout en bout depuis les orbites de Boone, **avec L4 (600–800 kg) comme lander principal** et ENCORE comme cas de stress, le lemme P18 et une « carte de trivialité » (P11, P14, P17, P19, P20, P21). Revendication : application à Encelade depuis des orbites CR3BP, pas une méthode nouvelle (aucune chaîne convexe orbite CR3BP → sol sur arXiv, mais l'ESA finance une étude G&C du lander, 1-13230). MPC + RL n'a trouvé aucun contexte qui le justifie (Q22, Q24).
+**Je recommande le candidat 1.** Le cas Encelade est « facile » là où le convexe est fort et « dur » là où il n'intervient pas ; un papier IAC 2027 (session C1 GNC, résumé vers fin février 2027 avec des résultats chiffrés) d'application honnête et reproductible est réaliste en 10 nuits ; L4 en lander principal (l'ESA retient la NRHO et a lancé une étude G&C du lander, 1-13230) ; méthode séquentielle (O9 : le couplage ne vaut que ~0,3 kg) ; MPC + RL : aucun contexte trouvé, à dire franchement (Q22, Q24).
 
-**Nuit du 14** : écrire `DECISION.md` à partir de `scripts/2026-11-13/cycle3/reviewer/grille_decision_v3.md` et `plan_papier.md`. **Nuits du 15–16 (faisabilité)** : (1) O9 / Q30 : SCvx joint contre chaîne séquentielle ; (2) $J_2$ corrigé, valeurs par défaut reproductibles (`iters=200 tb=1800 t_lead=900`), critère d'arrêt KKT, $t_f$ libre ; (3) enveloppe terminale refaite avec la masse à la porte issue du SCvx arrêté à la porte. Ensuite : MC non linéaire de 1000 tirages par RTI et référence IPOPT. **À demander à Tomohiro** : papier d'ingénierie acceptable ? (Q24) ; L4 principal et lien avec 1-13230 (Q29) ; capteurs du lander (Q23) ; $J_2$ (Q17).
+**Nuit du 14** : finaliser `DECISION.md` à partir du brouillon. **Faisabilité (15–16), dans l'ordre** : (1) rejouer O9 avec les deux chaînes convergées au même allumage et $t_f$ libre ; (2) $J_2$ corrigé (Q17), défauts reproductibles (`iters=200 tb=1800 t_lead=900`), critère d'arrêt KKT, métrique de lossless qui exclut les nœuds de coast ; (3) enveloppe terminale refaite avec la masse à la porte issue de la chaîne. Ensuite : MC non linéaire de 1000 tirages par RTI, référence NLP (IPOPT, ou LaTOM de Miceli et al.). **À demander** : à Tomohiro, papier d'application acceptable ? (Q24) et L4 principal / lien avec 1-13230 (Q29) ; à S. Lizy-Destrez, Miceli et al. 2020 (Q31).
 
 ## Notations ajoutées par la recherche quotidienne
 
@@ -112,3 +112,4 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $\rho_{\max}$ | portée utile du lidar pour un danger de taille $d_h$ : $d_h\sin\gamma/(k_{px}\iota)$ | 2026-11-13 |
 | $d_h$, $k_{px}$, $\iota$, $N_{px}$, $\gamma$, $\alpha$ | taille de danger, pixels requis pour le détecter, IFOV, pixels sur le côté de l'empreinte, angle de visée sur le sol, champ du capteur | 2026-11-13 |
 | $\rho_{\text{ld}}$, $\bar v$, $a$, $h_R$, $p_h$ | rayon d'empreinte du lander, vitesse moyenne de descente, autorité latérale, dernière altitude où un site reste atteignable, prior « site dangereux » | 2026-11-13 |
+| $h_p$ | altitude du périapse ciblé par la désorbitation, au-dessus du site | 2026-11-13 |

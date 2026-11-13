@@ -1,0 +1,13 @@
+{"label": "jointarc", "dl": -120.0, "fuel_total": 252.711, "feas": false, "iters": 40, "cpu": 55.6}
+{"label": "jointarc", "dl": -90.0, "fuel_total": 227.904, "feas": true, "iters": 10, "cpu": 14.1}
+{"label": "jointarc", "dl": -60.0, "fuel_total": 218.044, "feas": true, "iters": 10, "cpu": 14.1}
+{"label": "jointarc", "dl": -30.0, "fuel_total": 217.052, "feas": true, "iters": 10, "cpu": 14.5}
+{"label": "jointarc", "dl": 30.0, "fuel_total": 219.662, "feas": true, "iters": 11, "cpu": 15.1}
+{"label": "seq", "hp": 2.0, "t_lead": 930.0, "dv_deorb_ms": 6.503, "fuel_total": 218.274, "feas": true, "iters": 11, "cpu": 15.3, "nu": 4.152311250101676e-11}
+{"label": "seq", "hp": 2.0, "t_lead": 960.0, "dv_deorb_ms": 6.503, "fuel_total": 216.74, "feas": true, "iters": 29, "cpu": 40.5, "nu": 8.102920306408913e-08}
+{"label": "seq", "hp": 2.0, "t_lead": 990.0, "dv_deorb_ms": 6.503, "fuel_total": 215.335, "feas": true, "iters": 19, "cpu": 26.6, "nu": 4.726485981137825e-12}
+{"label": "seq", "hp": 2.0, "t_lead": 1020.0, "dv_deorb_ms": 6.503, "fuel_total": 220.874, "feas": true, "iters": 11, "cpu": 29.7, "nu": 4.78507932700004e-11}
+{"label": "seq", "hp": 5.0, "t_lead": 930.0, "dv_deorb_ms": 5.922, "fuel_total": 218.308, "feas": true, "iters": 10, "cpu": 19.7, "nu": 1.486420001794283e-11}
+{"label": "seq", "hp": 5.0, "t_lead": 960.0, "dv_deorb_ms": 5.922, "fuel_total": 216.905, "feas": true, "iters": 11, "cpu": 20.6, "nu": 4.0078154600275024e-11}
+{"label": "seq", "hp": 5.0, "t_lead": 990.0, "dv_deorb_ms": 5.922, "fuel_total": 216.244, "feas": true, "iters": 10, "cpu": 20.7, "nu": 6.790105637398099e-11}
+{"label": "seq", "hp": 5.0, "t_lead": 1020.0, "dv_deorb_ms": 5.922, "fuel_total": 223.708, "feas": true, "iters": 16, "cpu": 42.7, "nu": 6.154770396670256e-11}

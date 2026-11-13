@@ -1,0 +1,3 @@
+{"label": "seq", "hp": 2.0, "t_lead": 900.0, "dv_deorb_ms": 6.417, "fuel_total": 220.408, "feas": true, "iters": 11, "cpu": 20.4, "nu": 1.9944514594463263e-11}
+{"label": "seq", "hp": 2.0, "t_lead": 960.0, "dv_deorb_ms": 6.417, "fuel_total": 217.292, "feas": true, "iters": 11, "cpu": 21.8, "nu": 2.1915908560172918e-11}
+{"label": "seq", "hp": 2.0, "t_lead": 990.0, "dv_deorb_ms": 6.417, "fuel_total": 215.971, "feas": true, "iters": 10, "cpu": 26.8, "nu": 1.3636438251838701e-11}
