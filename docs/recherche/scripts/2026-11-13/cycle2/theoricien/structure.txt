@@ -1,0 +1,37 @@
+drift 30deg 2s = 0.131 m ; tilt pour a_lat = 0.6 : 79.3 deg ; 0.12 : 46.6 deg
+IFOV=8.3e-05 h*=  1807 m dens=1.0 kmar=2 f=0.0015 A_free(empreinte resolue, h<=500)=    13.5 m2
+IFOV=8.3e-05 h*=  1807 m dens=1.0 kmar=4 f=0.0001 A_free(empreinte resolue, h<=500)=     1.2 m2
+IFOV=8.3e-05 h*=  1807 m dens=0.25 kmar=2 f=0.1953 A_free(empreinte resolue, h<=500)=  1810.3 m2
+IFOV=8.3e-05 h*=  1807 m dens=0.25 kmar=4 f=0.1075 A_free(empreinte resolue, h<=500)=   996.6 m2
+IFOV=1.0e-04 h*=  1500 m dens=1.0 kmar=2 f=0.0015 A_free(empreinte resolue, h<=500)=    13.5 m2
+IFOV=1.0e-04 h*=  1500 m dens=1.0 kmar=4 f=0.0001 A_free(empreinte resolue, h<=500)=     1.2 m2
+IFOV=1.0e-04 h*=  1500 m dens=0.25 kmar=2 f=0.1953 A_free(empreinte resolue, h<=500)=  1810.3 m2
+IFOV=1.0e-04 h*=  1500 m dens=0.25 kmar=4 f=0.1075 A_free(empreinte resolue, h<=500)=   996.6 m2
+IFOV=4.0e-04 h*=   375 m dens=1.0 kmar=2 f=0.0015 A_free(empreinte resolue, h<=500)=     7.6 m2
+IFOV=4.0e-04 h*=   375 m dens=1.0 kmar=4 f=0.0001 A_free(empreinte resolue, h<=500)=     0.7 m2
+IFOV=4.0e-04 h*=   375 m dens=0.25 kmar=2 f=0.1953 A_free(empreinte resolue, h<=500)=  1018.3 m2
+IFOV=4.0e-04 h*=   375 m dens=0.25 kmar=4 f=0.1075 A_free(empreinte resolue, h<=500)=   560.6 m2
+D_s= 10 IFOV=1e-04 Pi_cov= 0.07 Pi_tilt=0.013 h=  104 L4        Pi_reach=   8.44
+D_s= 10 IFOV=1e-04 Pi_cov= 0.07 Pi_tilt=0.013 h=  104 ENCORE    Pi_reach=   1.69
+D_s= 10 IFOV=1e-04 Pi_cov= 0.07 Pi_tilt=0.013 h=  104 ENCOREeff Pi_reach=   0.91
+D_s= 10 IFOV=4e-04 Pi_cov= 0.28 Pi_tilt=0.053 h=  104 L4        Pi_reach=   8.44
+D_s= 10 IFOV=4e-04 Pi_cov= 0.28 Pi_tilt=0.053 h=  104 ENCORE    Pi_reach=   1.69
+D_s= 10 IFOV=4e-04 Pi_cov= 0.28 Pi_tilt=0.053 h=  104 ENCOREeff Pi_reach=   0.91
+D_s= 20 IFOV=1e-04 Pi_cov= 0.14 Pi_tilt=0.027 h=  208 L4        Pi_reach=  21.14
+D_s= 20 IFOV=1e-04 Pi_cov= 0.14 Pi_tilt=0.027 h=  208 ENCORE    Pi_reach=   4.23
+D_s= 20 IFOV=1e-04 Pi_cov= 0.14 Pi_tilt=0.027 h=  208 ENCOREeff Pi_reach=   2.29
+D_s= 20 IFOV=4e-04 Pi_cov= 0.55 Pi_tilt=0.107 h=  208 L4        Pi_reach=  21.14
+D_s= 20 IFOV=4e-04 Pi_cov= 0.55 Pi_tilt=0.107 h=  208 ENCORE    Pi_reach=   4.23
+D_s= 20 IFOV=4e-04 Pi_cov= 0.55 Pi_tilt=0.107 h=  208 ENCOREeff Pi_reach=   2.29
+D_s= 30 IFOV=1e-04 Pi_cov= 0.21 Pi_tilt=0.040 h=  312 L4        Pi_reach=  34.00
+D_s= 30 IFOV=1e-04 Pi_cov= 0.21 Pi_tilt=0.040 h=  312 ENCORE    Pi_reach=   6.80
+D_s= 30 IFOV=1e-04 Pi_cov= 0.21 Pi_tilt=0.040 h=  312 ENCOREeff Pi_reach=   3.68
+D_s= 30 IFOV=4e-04 Pi_cov= 0.83 Pi_tilt=0.160 h=  312 L4        Pi_reach=  34.00
+D_s= 30 IFOV=4e-04 Pi_cov= 0.83 Pi_tilt=0.160 h=  312 ENCORE    Pi_reach=   6.80
+D_s= 30 IFOV=4e-04 Pi_cov= 0.83 Pi_tilt=0.160 h=  312 ENCOREeff Pi_reach=   3.68
+D_s= 60 IFOV=1e-04 Pi_cov= 0.42 Pi_tilt=0.080 h=  500 L4        Pi_reach=  46.08
+D_s= 60 IFOV=1e-04 Pi_cov= 0.42 Pi_tilt=0.080 h=  500 ENCORE    Pi_reach=   9.22
+D_s= 60 IFOV=1e-04 Pi_cov= 0.42 Pi_tilt=0.080 h=  500 ENCOREeff Pi_reach=   4.99
+D_s= 60 IFOV=4e-04 Pi_cov= 1.66 Pi_tilt=0.320 h=  375 L4        Pi_reach=  25.20
+D_s= 60 IFOV=4e-04 Pi_cov= 1.66 Pi_tilt=0.320 h=  375 ENCORE    Pi_reach=   5.04
+D_s= 60 IFOV=4e-04 Pi_cov= 1.66 Pi_tilt=0.320 h=  375 ENCOREeff Pi_reach=   2.73

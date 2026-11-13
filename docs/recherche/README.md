@@ -10,6 +10,7 @@ Chaque nuit vers 2 h 10 (heure de Paris), une session Claude avance le projet su
 | `ROADMAP.md` | Où on en est, ce qui est publiable ou non, où aller ensuite. Réécrit chaque nuit. |
 | `journal/AAAA-MM-JJ.md` | Le compte rendu d'une nuit : question du jour, ce qui a marché ou pas et pourquoi, chiffres, débat entre les 4 agents, verdicts. |
 | `scripts/AAAA-MM-JJ/` | Scripts des agents d'une nuit (jouets, mesures), copiés pour reproduire les chiffres du journal ; exploratoires, non testés. |
+| `../figures/recherche/` | Figures produites par la nuit (PNG < 500 Ko), chacune générée par un script de `scripts/`. |
 | `notes/` | Notes techniques écrites par la nuit (preuves, dérivations), relues par un agent ; ex. `notes/preuve_P18.md`. |
 | `QUESTIONS.md` | Questions ouvertes à trancher avec Aug (débat). |
 | `LITTERATURE.md` | Papiers lus, résumés, ce qu'on peut en reprendre. |

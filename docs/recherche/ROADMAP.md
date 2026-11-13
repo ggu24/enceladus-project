@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Réécrite le 13 nov. 2026, cycle 1 (journal : `journal/2026-11-13.md`). L'historique est dans les journaux.*
+*Réécrite le 13 nov. 2026, cycle 2 (journal : `journal/2026-11-13.md`). L'historique est dans les journaux.*
 
 Sigles : HDA (Hazard Detection and Avoidance), TRN (Terrain Relative Navigation), RTI (Real-Time Iteration), DDTO (Deferred-Decision Trajectory Optimization), FDIR (Fault Detection, Isolation and Recovery), LCvx (Lossless Convexification), SCvx (Successive Convexification), MPC (Model Predictive Control), RL (Reinforcement Learning), BO (optimisation bayésienne), KKT (Karush-Kuhn-Tucker), IPOPT (Interior Point OPTimizer), CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), TCM (Trajectory Correction Maneuver), MC (Monte Carlo), DPP (Disciplined Parametrized Programming), T/W (rapport poussée/poids).
 
@@ -18,11 +18,13 @@ Sigles : HDA (Hazard Detection and Avoidance), TRN (Terrain Relative Navigation)
 | Freinage en RTI (une résolution par intervalle) | mesuré : ≤ 0,01 kg du convergé jusqu'à 20 km / 10 m/s, sans trust region étroite (P21) | journal 2026-11-13 |
 | Sensibilité aux erreurs de modèle | mesurée (gravité, poussée, Isp, excentricité) ; scripts dans le scratch de la session | journal 2026-11-12 |
 
-## Les 3 candidats pour `DECISION.md` (après le cycle 1 du 13)
+## Les 3 candidats pour `DECISION.md` (après le cycle 2 du 13)
 
-1. **P19, relevé–engagement** (nouveau, seul candidat non scalaire en trois nuits) : choisir ensemble où, quand et sous quelle inclinaison relever la carte de dangers, puis quand et sur quel site s'engager, avec divert LCvx sous contrainte de chance, pour le lander L4 (et ENCORE en cas de stress). Appui : Konstantinidis 2020 plafonne à 94,1 % de succès avec une relaxation réglée à la main. Verrou : le gain n'existe que si l'information dépend de la géométrie (portée oblique, angle) ; il faut un modèle de capteur sourcé (lidar TSL). [À CREUSER]
-2. **Papier d'ingénierie de bout en bout sur deux landers** (ENCORE 3 t, T/W 1,47 ; L4 ~600–800 kg, coupure + chute libre), avec une douzaine de sections chiffrées (dont, nouveau, la RTI du freinage à ≤ 0,01 kg du convergé). Risque faible, théorie mince. Socle de tout papier.
-3. **P18 en lemme de section** (LCvx sans perte avec borne dépendant de la masse) — ou, si Aug préfère l'estimation, **P20/P11 : coupure et freinage robustes à une panne franche** (altimètre, poussée), plutôt FDIR.
+Trois nuits d'exploration : **aucun problème de recherche ouvert ne survit**. P19 (relevé–engagement), le seul candidat non scalaire, est tombé en section au cycle 2 (gain ≤ 0,9 point dans deux bancs indépendants ; méthode générique publiée, AS-DDTO 2026). Classement unanime des agents :
+
+1. **Papier d'ingénierie de bout en bout, NRHO → sol d'Encelade, sur deux landers** (ENCORE 3 t, T/W 1,47 ; L4 ~600–800 kg, coupure + chute libre) : SCvx en CR3BP sur 4 orbites, RTI du freinage, divert terminal LCvx, avec une quinzaine de sections chiffrées. Risque faible, sourcé ; théorie mince.
+2. **Le même, avec un contenu théorique** : lemme P18 (LCvx sans perte avec borne de poussée dépendant de la masse) et sections de robustesse : réserve de poussée (P11), coupure + chute libre (P17), panne franche d'altimètre (P20), RTI et SCvx tronqué (P21), « quand l'ordonnancement HDA est trivial » (P19, conditions $\Phi_{\text{cov}}$ et $\Pi$).
+3. **P19 comme papier de méthode** : [NON PUBLIABLE] en l'état (trivial dans le régime sourcé) ; ne rouvrirait qu'avec une loi de détection sous Soleil rasant qui rende $\Phi_{\text{cov}} > 1$.
 
 ## Ce qui est acquis pour le papier (résultats de section)
 
@@ -31,6 +33,7 @@ Sigles : HDA (Hazard Detection and Avoidance), TRN (Terrain Relative Navigation)
 - **Nouveau (12 nov.)** : asymétrie excès / déficit de poussée ; un déficit tardif non couvert est irrattrapable même avec $t_f$ libre ; une réserve uniforme $\beta \approx \bar\delta$ suffit par monotonie (~0,3 kg par %, moins chère à T/W élevé) ; une baisse prévisible de $T_{\max}$ (blow-down) coûte +11 kg et impose $t_b$ ; gravité négligeable une fois $J_2$ corrigé.
 - **Nouveau (12 nov., cycle 4)** : blow-down de bout en bout : $k$ = 0,2 faisable à $t_b$ = 1800 s pour +8 kg, $k$ = 0,4 infaisable avec 500 N ; lander de 800 kg : 54,9 kg d'ergols ; lemme LCvx avec borne dépendant de la masse.
 - **Nouveau (12 nov., cycle 3)** : nombre de tirs limité par le T/W, pas par les réservoirs (2 tirs +0,4 à +1,4 kg, coût unimodal en l'instant de commutation) ; coupure + chute libre = une contrainte conique, l'altimétrie décide ($\sigma_h \lesssim$ 1 m pour 1 m/s).
+- **Nouveau (13 nov.)** : RTI du freinage à ≤ 0,01 kg du convergé (P21) ; SCvx tronqué inutilisable avant ~10 itérations ; HDA : un relevé au nadir suffit ($\Phi_{\text{cov}} \le 1$), le succès est fixé par la densité de dangers et $\sigma_{\text{rel}}$ (P19) ; Boole gaspille ×1,4–14 du budget de risque.
 - $T_{\min}=0$ justifié ; budget de calcul (solveur 1 %, ~20–50 min par SCvx sur RAD750).
 
 ## Ce qu'il faut pour un papier IAC 2027
@@ -41,9 +44,9 @@ Sigles : HDA (Hazard Detection and Avoidance), TRN (Terrain Relative Navigation)
 
 ## Recommandation
 
-**Après trois nuits** : la phase de freinage ne contient pas de problème de recherche pour nous (tout y est un réglage scalaire, et même le calcul embarqué suffit : P21). La raison structurelle est que **l'information y est indépendante de la trajectoire**. Le seul endroit où une décision non scalaire apparaît est la phase terminale, quand ce que le lander sait dépend de là où il va regarder : P19. Je recommande de l'emmener dans `DECISION.md` en n° 1, à condition que le cycle 2 de cette nuit montre un gain ≥ 5 % avec un modèle de capteur sourcé, et de garder le papier d'ingénierie comme socle (P19 en serait la contribution).
+**Constat après trois nuits** : notre cas est « facile » là où le convexe est fort (dynamique douce, gravité faible, calcul suffisant, carte saturée) et « dur » là où le convexe n'intervient pas (conception du lander et de ses capteurs, connaissance du terrain, détection de pannes). Chaque candidat s'est réduit à un réglage scalaire, parce que l'information y est saturée ou indépendante de la trajectoire. **Je recommande le candidat 2** : un papier IAC 2027 d'ingénierie de bout en bout, honnête et chiffré, dont le contenu théorique est le lemme P18 et les conditions de trivialité (P19, P21). MPC + RL n'a trouvé aucun contexte qui le justifie : à garder en perspective (Q22, Q24).
 
-**Cycle 2 de la nuit** : P19 dans le bon régime (valeurs de Konstantinidis, SPLICE, lidar TSL), comparé à trois références (engagement unique à altitude fixe, DDTO, relevé au nadir puis bissection) ; lecture de HALO / Adaptive-DDTO en entier. **À demander à Tomohiro** : capteur HDA de L4 et s'il est lié au corps (Q23), exigence de succès (Q25), lander de référence (Q21), et s'il accepte un problème de décision résolu par énumération + LCvx (Q24).
+**Nuit du 14** : écrire `DECISION.md` (grille du Reviewer : `scripts/2026-11-13/cycle2/reviewer/grille_decision_v2.md`) ; un dernier angle d'exploration, différent, pour ne rien laisser passer (par ex. la phase de désorbitation et la navigation à bord depuis la NRHO, ou un problème soulevé par Aug). **Nuits du 15–16 (faisabilité), première expérience du candidat n° 1** (Théoricien) : enveloppe de faisabilité terminale par LCvx pour les deux landers (ENCORE ne peut pas suivre 2,5 m/s sous ~100 m), puis MC de 1000 tirages de la chaîne complète (SCvx → RTI du freinage → LCvx terminal avec $h_c$ fixé hors ligne). **À demander à Tomohiro** : s'il accepte un papier d'ingénierie (Q21, Q24), le lander de référence (Q21), le capteur HDA et la taille de danger de L4 (Q23, Q27), $J_2$ (Q17).
 
 ## Notations ajoutées par la recherche quotidienne
 
@@ -104,3 +107,8 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $\sigma_{\text{rel}}$ | erreur de position relative au site dans la carte lidar (distincte de l'erreur de navigation absolue) | 2026-11-13 |
 | $\lambda_{\text{risk}}$ | prix d'un échec dans un coût pénalisé (distinct de $\lambda$ du virtual control) | 2026-11-13 |
 | $K$ | nombre d'itérations SCvx avant troncature | 2026-11-13 |
+| $\Phi_{\text{cov}}$ | rapport de couverture d'un relevé au nadir, $(D_s+\rho_{\text{ld}})/(\rho_{\max}\tan(\alpha/2))$ (distinct de la STM $\Phi$) | 2026-11-13 |
+| $\Pi$ | nombre d'autorité $aD_s/\bar v^2$ (inspecter peut battre « garder deux sites » seulement si $\Pi > 2$) | 2026-11-13 |
+| $\rho_{\max}$ | portée utile du lidar pour un danger de taille $d_h$ : $d_h\sin\gamma/(k_{px}\iota)$ | 2026-11-13 |
+| $d_h$, $k_{px}$, $\iota$, $N_{px}$, $\gamma$, $\alpha$ | taille de danger, pixels requis pour le détecter, IFOV, pixels sur le côté de l'empreinte, angle de visée sur le sol, champ du capteur | 2026-11-13 |
+| $\rho_{\text{ld}}$, $\bar v$, $a$, $h_R$, $p_h$ | rayon d'empreinte du lander, vitesse moyenne de descente, autorité latérale, dernière altitude où un site reste atteignable, prior « site dangereux » | 2026-11-13 |

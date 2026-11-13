@@ -11,6 +11,11 @@ Types d'accès :
 
 | Clé | Papier | Catégorie (dossier exact) | Nom de fichier | Type | Lien | Ajouté le |
 |---|---|---|---|---|---|---|
+| hayner2023halo | Hayner et al. 2023, HALO : HDA + Adaptive-DDTO (ICRA) | `01 LCvx - atterrissage propulse` | `2023_Hayner_halo-hazard-aware-landing.pdf` | ouvert | https://arxiv.org/pdf/2304.01583 | 2026-11-13 |
+| siahkali2026asddto | Siahkali, Hou, Gupta 2026, AS-DDTO : perception active + décision différée (L-CSS) | `04 Incertitude - robuste, covariance, chance constraints` | `2026_Siahkali_active-sensing-ddto.pdf` | ouvert | https://arxiv.org/pdf/2606.22277v1 | 2026-11-13 |
+| amzajerdian2022 | Amzajerdian et al. 2022, lidar flash à super-résolution pour l'HDA (SciTech) | `07 GNC systeme - hardware, autonomie, missions` | `2022_Amzajerdian_flash-lidar-super-resolution-hda.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20210024986/downloads/AIAA%20Scitech%202022_Flash%20Lidar_Manuscript.pdf | 2026-11-13 |
+| strahan2010 | Strahan & Johnson 2010, HDA d'Altair (ALHAT) | `07 GNC systeme - hardware, autonomie, missions` | `2010_Strahan_altair-hazard-detection-avoidance.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20100026556/downloads/20100026556.pdf | 2026-11-13 |
+| arora2017 | Arora et al. 2017, perception active pour choisir un site sur les lunes glacées (AIAA SPACE) | `07 GNC systeme - hardware, autonomie, missions` | `2017_Arora_active-perception-icy-moons-landing.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20170011648/downloads/20170011648.pdf | 2026-11-13 |
 | vanleeuwen2025 | van Leeuwen & Kolmanovsky 2025, MPC sous-optimal à gouverneur de calcul (OCAM) | `06 MPC et guidage embarque` | `2025_vanLeeuwen_suboptimal-mpc-computation-governor.pdf` | ouvert | https://arxiv.org/pdf/2411.07919 | 2026-11-13 |
 | amiri2025 | Amiri & Hosseinzadeh 2025, MPC robuste à l'arrêt anticipé (SCL) | `06 MPC et guidage embarque` | `2025_Amiri_robust-early-termination-mpc.pdf` | ouvert | https://arxiv.org/pdf/2501.13270 | 2026-11-13 |
 | kamath2025dqg | Kamath et al. 2025, guidage DQG embarqué (SPLICE) | `06 MPC et guidage embarque` | `2025_Kamath_onboard-dual-quaternion-guidance.pdf` | ouvert | https://arxiv.org/pdf/2508.10439 | 2026-11-13 |
