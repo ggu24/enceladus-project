@@ -122,10 +122,12 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - Tout le caractère non scalaire de P19 dépend du modèle de capteur : si le bruit ne dépend que de l'altitude, la décision se sépare en une bissection et une énumération (Théoricien, `hedge_robust.py` : gain nul) ; s'il dépend de la portée oblique et de l'angle de visée, le paysage est multimodal (Reviewer, gain jusqu'à 64 %) ; avec un plancher de 0,3 m, 2–9 %.
 - Faits : le JPL passe au lidar pour les lunes glacées (johnson2024europa ; atrn2025 §I : la TRN passive échoue quand l'éclairage diffère de l'imagerie orbitale) ; lidar TSL de Langley : HDA à 1,3 km sous 45° (NTRS 20260001799) ; Konstantinidis 2020 suppose des capteurs sur cardan (§III) ; NDL d'IM-1 à faisceaux fixes ; le lander L4 a une « descent camera » (EPSC2026-499).
 - **Avis** : demander à Tomohiro (ou à l'ESA à l'atelier L4 de décembre) le capteur envisagé ; à défaut, prendre le lidar TSL comme modèle sourcé. Si le capteur est sur cardan, P19 perd son couplage pointage–poussée et redevient une question de calendrier de relevés.
+- **Cycle 2 (largement tranchée)** : avec un lidar sourcé, la question ne change plus la conclusion : la carte est saturée dès 0,5–1,5 km et un relevé au nadir résout tous les sites ($\Phi_{\text{cov}} \approx 0{,}03$–$0{,}4$). Seule une loi de détection sous ombre rasante (caméra passive) pourrait rouvrir P19, et aucune n'est publiée (johnson2008hda, à trouver).
 
 ### Q24. Un problème de décision non convexe (relevé–engagement) au lieu de MPC + RL : acceptable pour toi ? (13 nov., cycle 1)
 - P19 se résout honnêtement par énumération (~2000 SOCP, ~10 s sur PC) et LCvx en boucle ouverte ; le RL ou la BO n'entrent que pour une **politique en boucle fermée sur la croyance** (plusieurs relevés séquentiels), où Patel et al. 2026 (Fig. 3) montrent un réglage qui dépend du régime (Reviewer, Théoricien).
 - **Avis** : c'est le premier contexte trouvé en trois nuits où le RL a une justification non artificielle ; mais il ne faut pas le vendre en boucle ouverte.
+- **Cycle 2 : la question tombe.** P19 est trivial dans le régime sourcé (gain ≤ 0,9 point, deux bancs) et la méthode générique est publiée (AS-DDTO, L-CSS 2026). Avec deux sites, une inspection suffit ($p_h^n(1-p_h)$) : rien à apprendre. **Avis franc** : aucun candidat trouvé en trois nuits ne justifie MPC + RL pour ce papier ; à garder comme perspective ou sujet distinct (Q22).
 
 ### Q25. Exigence de succès de l'atterrissage : contrainte de chance ou pénalité ? (13 nov., cycle 1)
 - Dans les jouets, le prix d'un échec (pénalité $\lambda_{\text{risk}}$, en kg équivalents ; distincte du poids $\lambda$ du virtual control) domine tout, et il est arbitraire (Reviewer). Konstantinidis 2020 (§VI) demande ≥ 99 % de succès ; Orbilander prend 0,66 comme probabilité historique (MacKenzie 2021, §3.4).
@@ -134,5 +136,10 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 ### Q26. La détection de pannes d'altimètre (P20) est-elle dans le périmètre ? (13 nov., cycle 1)
 - Les échecs récents viennent de pannes franches (IM-1, IM-2, ispace M1 et M2), pas de bruit gaussien ; côté guidage convexe, c'est une enveloppe de vitesse scalaire ; la partie non monotone est dans les seuils de la FDIR (ispace M1 : seuil trop serré ; IM-2 : trop lâche).
 - **Avis** : hors du cœur du sujet d'Aug (estimation, pas guidage) ; une section courte « coupure robuste à une panne d'altimètre » au plus.
+
+### Q27. Quelle densité de dangers au pôle Sud, et quelle exigence de succès ? (13 nov., cycle 2)
+- Ce qui fixe le succès de l'atterrissage n'est pas l'ordonnancement de la HDA mais la **densité de dangers** et l'erreur relative au site $\sigma_{\text{rel}}$ : 92–96 % à la densité de Konstantinidis 2020 (§IV, ~6·10⁴ obstacles par km², taille uniforme, « pessimiste ») quelle que soit la politique ; ≥ 99,7 % à densité ÷4 ; avec une marge de 4σ à pleine densité, presque aucun site n'est certifiable (banc du Théoricien, cycle 2).
+- Aucune statistique publiée de blocs métriques au pôle Sud (Martens et al. 2015 : blocs de la classe 10 m, abstract) ; l'ESA ne publie ni taille de danger ni probabilité de succès pour L4 (rapport du comité, relu par le Terrain).
+- **Avis** : pour le papier, traiter la densité et $\varepsilon_{\text{risk}}$ comme paramètres de scénario balayés, et le dire ; demander à l'ESA (atelier de décembre) la taille de danger tolérée par le lander L4.
 
 ## Tranchées
