@@ -153,5 +153,10 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 ### Q30. Le SCvx unique désorbitation + freinage apporte-t-il quelque chose ? (13 nov., cycle 3, objection O9 du Reviewer)
 - Le vol balistique de ~6 h n'a pas de commande ; une chaîne séquentielle (ciblage du point d'allumage, puis LCvx du freinage) pourrait donner le même résultat.
 - **Avis** : c'est la première expérience à faire en faisabilité (1 nuit) ; si le gain est ~0, le papier vend une « chaîne vérifiable de bout en bout », pas un « optimum joint ».
+- **Cycle 4 (largement tranchée)** : à instant d'allumage égal, le joint gagne 0,3–0,4 kg ; un réglage 1-D de l'allumage dans une chaîne séquentielle donne 215,4 kg contre 219,6 kg pour le joint du repo (P22). **Avis** : chaîne séquentielle comme méthode du papier, joint convergé comme vérification ; refaire la comparaison avec les deux chaînes convergées au même allumage et $t_f$ libre.
+
+### Q31. Miceli, Fossà, Beauregard & Lizy-Destrez (GLEX 2020) : comment s'y situer ? (13 nov., cycle 4)
+- Chaîne sol ↔ NRHO en CR3BP par programmation non linéaire (Dymos/IPOPT), code LaTOM, **co-écrite par l'encadrante d'Aug** (abstract seulement). C'est l'antériorité la plus proche de l'architecture du candidat n° 1 (avec Ivanyukhin 2020 et Mahajan & Condon 2022), en non convexe.
+- **Avis** : en parler à S. Lizy-Destrez avant toute phrase de nouveauté ; une comparaison convexe contre NLP (LaTOM) sur la même chaîne serait une figure naturelle du papier et répondrait à l'objection O4 (« référence IPOPT »).
 
 ## Tranchées
