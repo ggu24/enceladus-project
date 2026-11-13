@@ -11,6 +11,12 @@ Types d'accès :
 
 | Clé | Papier | Catégorie (dossier exact) | Nom de fichier | Type | Lien | Ajouté le |
 |---|---|---|---|---|---|---|
+| capolupo2026julia | Capolupo & Markus 2026, simulateur GNC d'Argonaut en Julia (ESA GNC) | `07 GNC systeme - hardware, autonomie, missions` | `2026_Capolupo_argonaut-gnc-julia.pdf` | ouvert | https://arxiv.org/pdf/2609.03843v2 | 2026-11-13 |
+| kumar2025ch3pdt | Kumar et al. 2025, descente de Chandrayaan-3 par collocation de Radau et ensembles commandables | `01 LCvx - atterrissage propulse` | `2025_Kumar_chandrayaan3-powered-descent-radau.pdf` | ouvert | https://arxiv.org/pdf/2511.03594v2 | 2026-11-13 |
+| eksi2026eros | Ekşi & Kumbasar 2026, SCP + BO pour des sauts sur Éros | `05 Petits corps et lunes - dynamique, 3 corps, NRHO` | `2026_Eksi_scp-bo-asteroid-hopping.pdf` | ouvert | https://arxiv.org/pdf/2608.20662v1 | 2026-11-13 |
+| craig2020 | Craig et al. 2020, HLS à ergols stockables : mission et GNC (AAS) | `07 GNC systeme - hardware, autonomie, missions` | `2020_Craig_hls-storable-mission-design-gnc.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20205004517/downloads/HLS%20Storable_paper.pdf | 2026-11-13 |
+| orphee2019 | Orphee et al. 2019, GNC du Lunar Pallet Lander (AAS) | `07 GNC systeme - hardware, autonomie, missions` | `2019_Orphee_lunar-pallet-lander-gnc.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20190002111/downloads/20190002111.pdf | 2026-11-13 |
+| anzalone2022 | Anzalone & Woffinden 2022, architectures de navigation cislunaire pour le HLS (AAS) | `07 GNC systeme - hardware, autonomie, missions` | `2022_Anzalone_cislunar-navigation-hls.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20210026628/downloads/LunarNavArch.pdf | 2026-11-13 |
 | hayner2023halo | Hayner et al. 2023, HALO : HDA + Adaptive-DDTO (ICRA) | `01 LCvx - atterrissage propulse` | `2023_Hayner_halo-hazard-aware-landing.pdf` | ouvert | https://arxiv.org/pdf/2304.01583 | 2026-11-13 |
 | siahkali2026asddto | Siahkali, Hou, Gupta 2026, AS-DDTO : perception active + décision différée (L-CSS) | `04 Incertitude - robuste, covariance, chance constraints` | `2026_Siahkali_active-sensing-ddto.pdf` | ouvert | https://arxiv.org/pdf/2606.22277v1 | 2026-11-13 |
 | amzajerdian2022 | Amzajerdian et al. 2022, lidar flash à super-résolution pour l'HDA (SciTech) | `07 GNC systeme - hardware, autonomie, missions` | `2022_Amzajerdian_flash-lidar-super-resolution-hda.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20210024986/downloads/AIAA%20Scitech%202022_Flash%20Lidar_Manuscript.pdf | 2026-11-13 |
