@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Réécrite le 13 nov. 2026, cycle 4 (journal : `journal/2026-11-13.md`). L'historique est dans les journaux.*
+*Réécrite le 13 nov. 2026, cycle 5 (journal : `journal/2026-11-13.md`). L'historique est dans les journaux.*
 
 Sigles : HDA (Hazard Detection and Avoidance), TRN (Terrain Relative Navigation), RTI (Real-Time Iteration), DDTO (Deferred-Decision Trajectory Optimization), FDIR (Fault Detection, Isolation and Recovery), LCvx (Lossless Convexification), SCvx (Successive Convexification), MPC (Model Predictive Control), RL (Reinforcement Learning), BO (optimisation bayésienne), KKT (Karush-Kuhn-Tucker), IPOPT (Interior Point OPTimizer), CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), TCM (Trajectory Correction Maneuver), MC (Monte Carlo), DPP (Disciplined Parametrized Programming), T/W (rapport poussée/poids).
 
@@ -46,7 +46,7 @@ Brouillon complet : `scripts/2026-11-13/cycle4/reviewer/DECISION_brouillon.md`. 
 
 **Je recommande le candidat 1.** Le cas Encelade est « facile » là où le convexe est fort et « dur » là où il n'intervient pas ; un papier IAC 2027 (session C1 GNC, résumé vers fin février 2027 avec des résultats chiffrés) d'application honnête et reproductible est réaliste en 10 nuits ; L4 en lander principal (l'ESA retient la NRHO et a lancé une étude G&C du lander, 1-13230) ; méthode séquentielle (O9 : le couplage ne vaut que ~0,3 kg) ; MPC + RL : aucun contexte trouvé, à dire franchement (Q22, Q24).
 
-**Nuit du 14** : finaliser `DECISION.md` à partir du brouillon. **Faisabilité (15–16), dans l'ordre** : (1) rejouer O9 avec les deux chaînes convergées au même allumage et $t_f$ libre ; (2) $J_2$ corrigé (Q17), défauts reproductibles (`iters=200 tb=1800 t_lead=900`), critère d'arrêt KKT, métrique de lossless qui exclut les nœuds de coast ; (3) enveloppe terminale refaite avec la masse à la porte issue de la chaîne. Ensuite : MC non linéaire de 1000 tirages par RTI, référence NLP (IPOPT, ou LaTOM de Miceli et al.). **À demander** : à Tomohiro, papier d'application acceptable ? (Q24) et L4 principal / lien avec 1-13230 (Q29) ; à S. Lizy-Destrez, Miceli et al. 2020 (Q31).
+**Nuit du 14** : finaliser `DECISION.md` à partir du brouillon. **Fait au cycle 5** : O9 équitable (couplage 0,2–0,4 kg), falaise = instant d'arrivée, $J_2$ Cassini (−1,17 kg), premier MC (85 % en vision, 43 % en inertiel + RF, budget jamais limitant) ; P18 = corollaire du Cor. 2 de Blackmore 2012 si $t_f$ libre. **Faisabilité (15–16), dans l'ordre** : (1) porte terminale verticale (cône d'approche) dans la chaîne, puis MC refait avec la navigation sourcée du Terrain (A 300 m / 0,1 m/s ; B ~400 m / 0,16 m/s) et L4 ; (2) $J_2$ corrigé (Q17), défauts reproductibles (`iters=200 tb=1800 t_lead=900`), critère d'arrêt KKT, métrique de lossless qui exclut les nœuds de coast ; (3) enveloppe terminale refaite avec la masse à la porte issue de la chaîne. Ensuite : MC non linéaire de 1000 tirages par RTI, référence NLP (IPOPT, ou LaTOM de Miceli et al.). **À demander** : à Tomohiro, papier d'application acceptable ? (Q24) et L4 principal / lien avec 1-13230 (Q29) ; à S. Lizy-Destrez, Miceli et al. 2020 (Q31).
 
 ## Notations ajoutées par la recherche quotidienne
 
@@ -113,3 +113,4 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $d_h$, $k_{px}$, $\iota$, $N_{px}$, $\gamma$, $\alpha$ | taille de danger, pixels requis pour le détecter, IFOV, pixels sur le côté de l'empreinte, angle de visée sur le sol, champ du capteur | 2026-11-13 |
 | $\rho_{\text{ld}}$, $\bar v$, $a$, $h_R$, $p_h$ | rayon d'empreinte du lander, vitesse moyenne de descente, autorité latérale, dernière altitude où un site reste atteignable, prior « site dangereux » | 2026-11-13 |
 | $h_p$ | altitude du périapse ciblé par la désorbitation, au-dessus du site | 2026-11-13 |
+| $t_{f,0}$ | instant d'arrivée nominal de la chaîne séquentielle (le coût n'en dépend que par lui) | 2026-11-13 |

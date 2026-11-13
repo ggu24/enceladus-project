@@ -1,0 +1,24 @@
+NRHO L2: periapse naturel 33.9 km du site a t=6.01 h ; DOI 4.15 m/s (Newton 3-D) -> 2.00 km a t_p=6.01 h ; t_c=5.73 h
+distance orbiteur-lander : 0-63 km
+B sans mesure (propagation seule de 1,5 km / 5 cm/s)       sigma_pos [m] x,y,z =   1606.9   8223.5   2131.0 | sigma_vel [m/s] = 1.081 2.824 2.077
+A sans mesure (propagation seule de 100 m / 2 cm/s)        sigma_pos [m] x,y,z =    234.5   1233.4    343.1 | sigma_vel [m/s] = 0.145 0.428 0.304
+B + RF range 1 m, Doppler 1 mm/s                           sigma_pos [m] x,y,z =      5.2      1.3      5.0 | sigma_vel [m/s] = 0.002 0.001 0.001
+B + RF range 10 m, Doppler 10 mm/s                         sigma_pos [m] x,y,z =     50.5     12.8     49.2 | sigma_vel [m/s] = 0.017 0.011 0.011
+B + RF range 100 m, Doppler 100 mm/s                       sigma_pos [m] x,y,z =    275.7    115.0    266.0 | sigma_vel [m/s] = 0.119 0.072 0.090
+B + Doppler seul 1 mm/s                                    sigma_pos [m] x,y,z =     21.0     11.6     25.4 | sigma_vel [m/s] = 0.008 0.002 0.008
+B + range seul 1 m                                         sigma_pos [m] x,y,z =     24.8      2.2     24.1 | sigma_vel [m/s] = 0.007 0.004 0.003
+RF seul (prior plat 100 km, 10 m/s), 10 m / 1 cm/s         sigma_pos [m] x,y,z =     51.7     12.9     50.4 | sigma_vel [m/s] = 0.017 0.011 0.011
+  [consider] ephemeride orbiteur 100 m par axe : ajouter ~100 m en RSS a la position relative (borne grossiere, non modelisee)
+  [consider] ephemeride orbiteur 1000 m par axe : ajouter ~1000 m en RSS a la position relative (borne grossiere, non modelisee)
+--- conjoint (orbiteur sans mesure propre apres t0) ---
+B + RF 1 m/1 mm/s, orbiteur 100 m / 2 cm/s                 sigma_pos [m] x,y,z =    100.1     93.5    151.9 | sigma_vel [m/s] = 0.046 0.014 0.059
+B + RF 10 m/10 mm/s, orbiteur 100 m / 2 cm/s               sigma_pos [m] x,y,z =    189.0    170.4    210.3 | sigma_vel [m/s] = 0.074 0.056 0.076
+B + RF 1 m/1 mm/s, orbiteur 300 m / 6 cm/s                 sigma_pos [m] x,y,z =    173.8    157.0    245.3 | sigma_vel [m/s] = 0.086 0.025 0.105
+B + RF 10 m/10 mm/s, orbiteur 300 m / 6 cm/s               sigma_pos [m] x,y,z =    379.0    296.6    411.1 | sigma_vel [m/s] = 0.164 0.073 0.161
+B + RF 1 m/1 mm/s, orbiteur 1,5 km / 5 cm/s                sigma_pos [m] x,y,z =    353.3    245.8    316.0 | sigma_vel [m/s] = 0.175 0.057 0.208
+B + RF 10 m/10 mm/s, orbiteur 1,5 km / 5 cm/s              sigma_pos [m] x,y,z =    587.2    344.1    442.4 | sigma_vel [m/s] = 0.276 0.087 0.242
+--- conjoint, RF coupe a < 100 km du site (masque type Orbilander) puis < 300 km ---
+B + RF 10 m/10 mm/s, orbiteur 300 m/6 cm/s, masque 100 km  sigma_pos [m] x,y,z =    379.0    296.6    411.1 | sigma_vel [m/s] = 0.164 0.073 0.161
+B + RF 10 m/10 mm/s, orbiteur 100 m/2 cm/s, masque 100 km  sigma_pos [m] x,y,z =    189.0    170.4    210.3 | sigma_vel [m/s] = 0.074 0.056 0.076
+B + RF 10 m/10 mm/s, orbiteur 300 m/6 cm/s, masque 300 km  sigma_pos [m] x,y,z =    422.7    312.0    412.5 | sigma_vel [m/s] = 0.172 0.083 0.164
+B + RF 10 m/10 mm/s, orbiteur 100 m/2 cm/s, masque 300 km  sigma_pos [m] x,y,z =    246.6    183.5    240.8 | sigma_vel [m/s] = 0.088 0.064 0.078

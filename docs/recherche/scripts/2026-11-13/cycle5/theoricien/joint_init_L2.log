@@ -1,0 +1,34 @@
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+Orbit initialized via its initial state
+SEQ {"dv_deorb_ms": 6.584, "fuel_deorb": 5.439, "T_peri": 20057.7, "tgt_err_m": 1e-05, "t_ign": 19067.7, "fuel_total": 215.366, "feas": true}
+Orbit initialized via its initial state
+it  0 J=60.9268 L=60.4990 rho=0.999 Delta=0.25 |nu|=2.94e-02 dx=2.49e-01 fuel=217.71 kg
+it  1 J=8.0004 L=7.4473 rho=0.990 Delta=0.5 |nu|=1.05e-10 dx=4.51e-01 fuel=215.30 kg
+it  2 J=8.5755 L=7.4415 rho=-1.029 Delta=1 |nu|=1.20e-10 dx=6.26e-01 fuel=215.14 kg
+it  3 J=7.7288 L=7.4444 rho=0.488 Delta=0.5 |nu|=3.73e-11 dx=3.14e-01 fuel=215.22 kg
+it  4 J=7.7293 L=7.4415 rho=-0.002 Delta=0.5 |nu|=7.00e-11 dx=3.15e-01 fuel=215.14 kg
+it  5 J=7.5200 L=7.4429 rho=0.730 Delta=0.25 |nu|=4.25e-11 dx=1.62e-01 fuel=215.18 kg
+it  6 J=7.7257 L=7.4401 rho=-2.577 Delta=0.5 |nu|=1.17e-10 dx=3.13e-01 fuel=215.10 kg
+it  7 J=7.5149 L=7.4415 rho=0.064 Delta=0.25 |nu|=5.70e-11 dx=1.59e-01 fuel=215.14 kg
+it  8 J=7.4686 L=7.4423 rho=0.662 Delta=0.125 |nu|=1.24e-10 dx=9.16e-02 fuel=215.16 kg
+it  9 J=7.4616 L=7.4416 rho=0.258 Delta=0.125 |nu|=9.89e-11 dx=8.14e-02 fuel=215.14 kg
+it 10 J=7.4599 L=7.4410 rho=0.083 Delta=0.125 |nu|=1.04e-10 dx=7.96e-02 fuel=215.13 kg
+it 11 J=7.4471 L=7.4413 rho=0.717 Delta=0.0625 |nu|=1.37e-10 dx=4.30e-02 fuel=215.14 kg
+it 12 J=7.4575 L=7.4407 rho=-1.623 Delta=0.125 |nu|=9.03e-11 dx=7.58e-02 fuel=215.12 kg
+it 13 J=7.4468 L=7.4410 rho=0.051 Delta=0.0625 |nu|=1.02e-10 dx=4.31e-02 fuel=215.13 kg
+it 14 J=7.4420 L=7.4412 rho=0.875 Delta=0.0312 |nu|=1.18e-10 dx=1.57e-02 fuel=215.13 kg
+it 15 J=7.4468 L=7.4409 rho=-4.549 Delta=0.0625 |nu|=8.31e-11 dx=4.37e-02 fuel=215.12 kg
+it 16 J=7.4422 L=7.4411 rho=-0.279 Delta=0.0312 |nu|=9.04e-11 dx=1.92e-02 fuel=215.13 kg
+it 17 J=7.4413 L=7.4412 rho=0.853 Delta=0.0156 |nu|=5.64e-10 dx=6.23e-03 fuel=215.13 kg
+it 18 J=7.4421 L=7.4411 rho=-3.498 Delta=0.0312 |nu|=1.07e-10 dx=1.83e-02 fuel=215.13 kg
+it 19 J=7.4414 L=7.4411 rho=-0.376 Delta=0.0156 |nu|=2.63e-10 dx=9.58e-03 fuel=215.13 kg
+it 20 J=7.4417 L=7.4413 rho=-40.068 Delta=0.00781 |nu|=3.27e-09 dx=1.13e-03 fuel=215.13 kg
+it 21 J=7.4442 L=7.4420 rho=-2869912938.637 Delta=0.00391 |nu|=1.97e-08 dx=8.01e-04 fuel=215.13 kg
+it 22 J=7.4446 L=7.4421 rho=-3287307987.125 Delta=0.00195 |nu|=2.26e-08 dx=3.16e-04 fuel=215.13 kg
+it 23 J=7.4465 L=7.4426 rho=-5223632296.609 Delta=0.000977 |nu|=3.58e-08 dx=1.32e-04 fuel=215.12 kg
+it 24 J=7.4466 L=7.4426 rho=-5345798285.026 Delta=0.000488 |nu|=3.64e-08 dx=1.22e-04 fuel=215.12 kg
+it 25 J=7.4458 L=7.4424 rho=-4465167009.170 Delta=0.000244 |nu|=3.06e-08 dx=4.41e-05 fuel=215.12 kg
+it 26 J=7.4457 L=7.4424 rho=-4424754784.909 Delta=0.000122 |nu|=3.95e-08 dx=1.74e-05 fuel=215.13 kg
+JOINT {"name": "NRHO L2", "where": "apo", "iters": 27.0, "cpu": 40.84762644767761, "nu": 3.948838061182417e-08, "err_r": 0.0017423841579399992, "err_v": 2.3256775801956464e-06, "fuel": 215.13107787005174, "fuel_replay": 215.1307612970536, "dur": 20867.7, "lossless": 0.18344179457110868, "burn0": 163.30892073345063, "dv0": 6.532356822650275, "Tmax_used": 499.99884601268064}
+DIFF joint - seq [kg] = -0.235
