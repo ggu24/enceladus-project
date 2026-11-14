@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Réécrite le 14 nov. 2026, cycles 1–2 (journal : `journal/2026-11-14.md`). L'historique est dans les journaux.*
+*Réécrite le 14 nov. 2026, cycles 1–3 (journal : `journal/2026-11-14.md`). L'historique est dans les journaux.*
 
 Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), RTI (Real-Time Iteration), MC (Monte Carlo), TRN (Terrain-Relative Navigation), RF (lien radio lander–orbiteur : distance et vitesse radiale), DOI (désorbitation), CS (covariance steering), CC (contrainte de chance), KKT (Karush-Kuhn-Tucker), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), NDL (Navigation Doppler Lidar), T/W (rapport poussée/poids).
 
@@ -15,7 +15,8 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 | Chaîne séquentielle (ciblage du périapse, freinage SCvx, $t_f$ libre par recherche 1-D) | [À CONSOLIDER] ; 215,37 kg (L2) ; ergols plats en $t_{\text{lead}}$ = 750–2500 s à arrivée fixe | `scripts/2026-11-13/cycle5/theoricien/`, `scripts/2026-11-14/cycle1/theoricien/` |
 | MC de la chaîne (NRHO L2, ENCORE) | A 85 %, B 43 % ; causes séparées le 14 : seuil en connaissance à l'allumage si la TRN est tardive ; aucun levier de guidage ne corrige B ; arrivée tangente (phase terminale à ajouter) | `scripts/2026-11-14/cycle1/reviewer/` |
 | Navigation pendant le vol balistique | jouets de Fisher (optique, RF, orbiteur estimé) ; information de rang 1 en $t_{\text{lead}}$ ; ×6–7 selon le déphasage orbiteur–lander | `scripts/2026-11-14/cycle1/{theoricien,terrain,veilleA}/` |
-| Phase terminale (porte à 50 m, plancher de 40 m, phase verticale) | 97,5 % (39/40) en A et en B + TRN 5 km, ~3 kg [À CONSOLIDER] ; trust region large indispensable face aux sauts d'estimé | `scripts/2026-11-14/cycle2/reviewer/mc_term.py` |
+| Phase terminale (porte à 50 m, plancher de 40 m, phase verticale) | 97/100 en B + TRN 5 km (Wilson ≥ 91,5 %), ~3 kg ; porte à 250 m + divert + stationnaire : 40/40, +12,6 kg ; L4 coupure à 10 m : 39/40 [À CONSOLIDER] | `scripts/2026-11-14/cycle2/reviewer/mc_term.py` |
+| Trust region de la RTI adaptée à l'innovation | $\Delta_j = \max(\Delta_0, \kappa\lVert S_x^{-1}(\hat x_j-\bar x_j)\rVert_\infty)$ : pire cas RF 1/12 → 19/20 (TRN 20 km) [À CONSOLIDER] | `scripts/2026-11-14/cycle3/theoricien/regle_TR.md` |
 | $J_2$ | 0,0025 ~2,2× trop petit (Q17) ; Cassini : −1,17 kg | `simulation/descent.py` |
 
 ## Les 3 candidats (`DECISION.md`)
@@ -32,7 +33,7 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 
 ## Recommandation
 
-**Candidat 1 avec le candidat 2 réduit en section.** Les trois tests de faisabilité ont été faits dès le 14 (cycle 2, `DECISION.md` §0bis). Faisabilité 15–16 nov., si Aug n'a pas choisi : (1) MC ≥ 150 tirages avec trust region adaptée à l'innovation, porte à 250 m avec divert et stationnaire, coupure + chute libre pour L4 ; (2) un vrai filtre RF + TRN dans le MC, ≥ 40 tirages par case de la grille $\tau \times h_{\text{TRN}}$ (Q35) ; (3) P18 discret : banc propre ($u \ge 0$, cas exacts faisables) seulement s'il reste du temps. À demander à Tomohiro : Q24, Q29, Q33 (capteurs, altitude de la TRN), Q34 (déphasage de l'orbiteur), Q36 (TRN optique ou lidar), Q37 (chute libre L4). Pas de MPC + RL : aucun contexte ne le justifie (`DECISION.md` §6).
+**Candidat 1 avec le candidat 2 réduit en section.** Les trois tests de faisabilité ont été faits dès le 14 (cycle 2, `DECISION.md` §0bis). Faisabilité 15–16 nov., si Aug n'a pas choisi : (1) refaire les 100 tirages avec la règle de trust region, puis ≥ 300 ; saut d'estimé injecté à mi-freinage ; cas « altimètre perdu » pour L4 ; relancer la variante « missions » après la correction du repère ; (2) un vrai filtre RF + TRN dans le MC, ≥ 40 tirages par case de la grille $\tau \times h_{\text{TRN}}$ (Q35) ; (3) P18 discret : banc propre ($u \ge 0$, cas exacts faisables) seulement s'il reste du temps. À demander à Tomohiro : Q24, Q29, Q33 (capteurs, altitude de la TRN), Q34 (déphasage de l'orbiteur), Q36 (TRN optique ou lidar), Q37 (chute libre L4), Q38 (seuils de contact). Pas de MPC + RL : aucun contexte ne le justifie (`DECISION.md` §6).
 
 ## Notations ajoutées par la recherche quotidienne
 
@@ -107,3 +108,7 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $q = R_E + h_p$ | rayon du périapse ciblé (profil de chute) | 2026-11-14 |
 | $\sigma_{h_p}$ | écart-type de l'altitude du périapse balistique prédite à l'allumage | 2026-11-14 |
 | $h_{\text{TRN}}$ | altitude à laquelle la TRN atteint le niveau de connaissance du scénario A | 2026-11-14 |
+| $\Delta_j$, $\Delta_0$, $\kappa$ | trust region de la replanification $j$, valeur plancher, gain sur l'innovation — **collision** : $\kappa$ est aussi une constante de Newton chez Frey et al. ; $\Delta$ est déjà le rayon de trust region (cohérent) | 2026-11-14 |
+| $\bar x_j$ | référence propagée à la replanification $j$ (distincte de $\hat x_j$, l'estimé) | 2026-11-14 |
+| $r_x$ | rayon de saut d'état sous lequel la RTI reste stable (Frey et al. 2024, Th. 6) | 2026-11-14 |
+| $v_{\max}$ | vitesse d'impact admissible (jambes) | 2026-11-14 |

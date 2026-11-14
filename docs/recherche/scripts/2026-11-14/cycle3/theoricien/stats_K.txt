@@ -1,0 +1,4 @@
+K_A.jsonl 19/20 (0.76, 0.99) Orbilander 19/20 fuel med/max 220.56 221.498 nu_max med 1.5e-04 replan med/max [s] 0.241 0.642 echecs [['vh']]
+K_tau0_TRN10.jsonl 17/20 (0.64, 0.95) Orbilander 17/20 fuel med/max 222.59 261.945 nu_max med 1.9e-03 replan med/max [s] 0.428 1.57 echecs [['surface_freinage', 'pas_pose'], ['surface_freinage', 'pas_pose'], ['surface_freinage', 'pas_pose']]
+K_tau0_TRN20.jsonl 19/20 (0.76, 0.99) Orbilander 19/20 fuel med/max 221.74 263.63 nu_max med 6.5e-04 replan med/max [s] 0.24 1.524 echecs [['surface_freinage', 'pas_pose']]
+K_tau0_TRN5.jsonl 10/20 (0.3, 0.7) Orbilander 11/20 fuel med/max 222.51 262.386 nu_max med 2.0e-02 replan med/max [s] 0.468 1.291 echecs [['vz'], ['surface_freinage', 'pas_pose'], ['vz', 'vh', 'rh'], ['vz', 'vh'], ['surface_freinage', 'pas_pose'], ['surface_freinage', 'pas_pose'], ['surface_freinage', 'pas_pose'], ['vz', 'vh'], ['surface_freinage', 'pas_pose'], ['surface_freinage', 'pas_pose']]

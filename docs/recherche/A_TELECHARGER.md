@@ -11,6 +11,8 @@ Types d'accès :
 
 | Clé | Papier | Catégorie (dossier exact) | Nom de fichier | Type | Lien | Ajouté le |
 |---|---|---|---|---|---|---|
+| frey2024asrti | Frey, Nurkanović & Diehl 2024, RTI à pas avancé, bornes d'erreur (arXiv) | `06 MPC et guidage embarque` | `2024_Frey_advanced-step-real-time-iterations.pdf` | ouvert | https://arxiv.org/pdf/2403.07101 | 2026-11-14 |
+| adams2025slant | Adams et al. 2025, navigation relative au site avec NDL sur MNT, SPLICE (planches SciTech, NTRS) | `07 GNC systeme - hardware, autonomie, missions` | `2025_Adams_topographic-slant-range-NDL.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20240016321/downloads/Site_Rel_Topo_NDL.pdf | 2026-11-14 |
 | ridderhof2020csof | Ridderhof et al. 2020, covariance steering à retour de sortie sous contraintes de chance (CDC, arXiv) | `04 Incertitude - robuste, covariance, chance constraints` | `2020_Ridderhof_chance-constrained-covariance-output-feedback.pdf` | ouvert | https://arxiv.org/pdf/2001.04544 | 2026-11-14 |
 | luo2025dlcvx | Luo, Echigo & Açıkmeşe 2025, LCvx en temps discret, garanties (arXiv) | `01 LCvx - atterrissage propulse` | `2025_Luo_lossless-convexification-discrete-time.pdf` | ouvert | https://arxiv.org/pdf/2410.09748 | 2026-11-14 |
 | rallapalli2026att | Rallapalli et al. 2026, attitude découplée de l'axe de poussée de Chandrayaan-3 (arXiv) | `07 GNC systeme - hardware, autonomie, missions` | `2026_Rallapalli_chandrayaan3-thrust-axis-attitude.pdf` | ouvert | https://arxiv.org/pdf/2605.29409v1 | 2026-11-14 |
