@@ -131,7 +131,7 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 ### Q25. Exigence de succès de l'atterrissage : contrainte de chance ou pénalité ? (13 nov., cycle 1)
 - Dans les jouets, le prix d'un échec (pénalité $\lambda_{\text{risk}}$, en kg équivalents ; distincte du poids $\lambda$ du virtual control) domine tout, et il est arbitraire (Reviewer). Konstantinidis 2020 (§VI) demande ≥ 99 % de succès ; Orbilander prend 0,66 comme probabilité historique (MacKenzie 2021, §3.4).
-- **Avis** : écrire $P(	ext{danger}) \le arepsilon$ comme contrainte de chance avec $arepsilon$ donné par l'exigence de mission, et balayer $arepsilon$.
+- **Avis** : écrire $P(	ext{danger}) \le \varepsilon$ comme contrainte de chance avec $\varepsilon$ donné par l'exigence de mission, et balayer $\varepsilon$.
 
 ### Q26. La détection de pannes d'altimètre (P20) est-elle dans le périmètre ? (13 nov., cycle 1)
 - Les échecs récents viennent de pannes franches (IM-1, IM-2, ispace M1 et M2), pas de bruit gaussien ; côté guidage convexe, c'est une enveloppe de vitesse scalaire ; la partie non monotone est dans les seuils de la FDIR (ispace M1 : seuil trop serré ; IM-2 : trop lâche).
@@ -183,6 +183,18 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 - **Débat** : le Reviewer mesure un seuil 75 % → 15 % entre 300 m et 1150 m à l'allumage (TRN à 5 km), mais une RTI à trust region large et 6 résolutions fait remonter le pire cas à 45 % (raté en position de 4,6 km à 10 m ; reste un raté en vitesse de 1,2 m/s). Le Théoricien attribue le reste à l'autorité (T/W 1,47, ~10 min de freinage restant).
 - **Mon avis** : les deux contribuent ; il faut refaire le seuil avec une RTI réglée selon la règle $\Delta \gtrsim \lVert\delta x_0/S_x\rVert_\infty$ (journal du 13) et sur L4 (T/W ~4× plus grand), où le seuil devrait reculer.
+
+- **Cycle 2** : avec la porte terminale et une trust region large ($\Delta$ = 5, ≤ 6 résolutions), le pire cas RF (1,27 km par axe) passe de 0/12 à 5/10 (TRN à 5 km) et de 1/12 à 9/10 (TRN à 20 km) (Reviewer). Le Théoricien, à RTI étroite et sans porte, voyait une marche en $\tau$ indépendante de $h_{\text{TRN}}$. **Mon avis** : la lecture du Reviewer est la plus complète (porte + RTI réglée) ; la part « navigation » qui reste est une marche en $h_{\text{TRN}}$. Encore 10–12 tirages par cas : à refaire avec ≥ 40 tirages et un vrai filtre.
+
+### Q36. TRN optique (avec contrainte d'heure locale) ou TRN lidar ? (14 nov., cycle 2)
+
+- **Question** : en 2054 (date visée par L4, équinoxe), le Soleil est à 0–3° au pôle Sud et 10–17° vers 75–80°S (calcul du Terrain, `scripts/2026-11-14/cycle2/terrain/saison.txt`). Orbilander suppose une imagerie de référence prise à la même heure locale que la descente (NTRS 20205008712, App. C.2.1). Faut-il une TRN lidar, indépendante de l'éclairage ?
+- **Mon avis** : la contrainte d'heure locale se règle en attendant quelques révolutions de la NRHO (l'heure locale d'arrivée revient à ±0,4 h en ~11 révolutions, ~5,5 jours ; estimation du Théoricien) : elle ne change pas le guidage. Mais la performance d'une TRN optique sous un Soleil à moins de 5° n'est chiffrée nulle part : je pencherais pour une TRN lidar (atrn2025, amzajerdian2026) dans le papier, à confirmer avec Tomohiro.
+
+### Q37. Phase verticale pilotée jusqu'au sol, ou coupure + chute libre comme L4 ? (14 nov., cycle 2)
+
+- **Question** : le MC du cycle 2 pilote la phase verticale jusqu'au contact ; le concept L4 impose une chute libre finale (rapport du comité, §4.3.2.1), avec coupure à $h \le v^2/(2g)$ : ~10 m pour 1,5 m/s, ~18 m pour 2 m/s. Et les missions placent la porte de décision plus haut (Orbilander 250 m avec divert de 25 m ; Chandrayaan-3 stationnaires à 800 m et 150 m).
+- **Mon avis** : faire les deux variantes dans le papier (L4 : coupure à 10–18 m, P17 déjà chiffré ; ENCORE : phase pilotée), et une porte à 250 m avec divert et stationnaire de 30 s (coût estimé 15–25 kg par la Veille B, à mesurer).
 
 ## Tranchées
 
