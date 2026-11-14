@@ -167,4 +167,22 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - Calibrage de la navigation (Terrain) : Orbilander (rapport NTRS 20205008712, annexe C.1.1) donne ~300 m 3σ et quelques cm/s par navigation optique par le limbe en halo ; une erreur prise à l'apoapse est amplifiée ~×5 en position et ~×50 en vitesse par le vol balistique (jouet `rf_cov.py`) : **les dispersions doivent être posées à l'allumage**, ou le lien RF doit être actif pendant le vol.
 - **Avis** : fixer l'horaire d'arrivée comme variable de conception (recherche 1-D) ; ajouter une porte terminale verticale (cône d'approche) avant tout MC du papier ; critère de succès : à décider avec Tomohiro (100 m / 1 m/s au contact, ou la précision de 1 km TBC de l'ESA plus la coupure P17).
 
+### Q33. Quels capteurs de navigation pour la descente, et à quelle altitude la TRN converge-t-elle ? (14 nov., cycle 1)
+
+- **Question** : le lander (L4 ou ENCORE) aura-t-il une caméra de navigation pendant le vol balistique, un lien RF de distance et de vitesse radiale avec l'orbiteur jusqu'à l'allumage, une TRN (lidar ou caméra, de jour au pôle Sud) et un vélocimètre (NDL, Navigation Doppler Lidar) ? À quelle altitude la TRN converge-t-elle ?
+- **Pourquoi** : c'est ce qui fixe le taux de succès de notre chaîne, par seuil (MC du Reviewer, `scripts/2026-11-14/cycle1/reviewer/` : TRN à 5 km → 90 / 75 / 15 % pour 50 / 300 / 1150 m à l'allumage ; TRN à 10 km → 90 %).
+- **Mon avis** : borner par $h_{\text{TRN}} \in [5, 30]$ km (Orbilander, annexe C.2.1 : TRN dès ~30 km, < 25 m à 5 km ; amzajerdian2026 : TRN lidar 18–5 km) et comparer B, B + NDL (karlgaard2025 : NDL d'IM-1 actif dès ~8 km, 0,36 m/s) et B + altimètre. À demander à Tomohiro.
+
+### Q34. L'orbiteur relais peut-il se déphaser du lander après le largage ? (14 nov., cycle 1)
+
+- **Question** : dans le concept L4, le lander est-il largué par l'orbiteur relais (déphasage $\tau = 0$ imposé), ou l'orbiteur peut-il manœuvrer pour se déphaser de 1–3 h sur la NRHO avant la descente ?
+- **Pourquoi** : la connaissance à l'allumage varie d'un facteur 6 à 7 avec $\tau$ quand le lien RF est coupé avant l'allumage (Terrain, Veille A, Théoricien), et $\tau = 0$ est le cas le moins informatif. Le rapport L4 prévoit l'orbiteur en relais pendant l'atterrissage (§4.3.1.1, via le Terrain au cycle 4 du 13), mais aucune source ne parle d'un phasage.
+- **Mon avis** : si $\tau = 0$ est imposé, il suffit de garder le lien RF jusqu'à l'allumage (149–317 m, sous le seuil) ; P24 se réduit alors à une exigence « lien RF continu ». À demander à Tomohiro.
+
+### Q35. Désaccord non résolu : le seuil de connaissance vient-il de la navigation ou de notre RTI ? (14 nov., cycle 1)
+
+- **Débat** : le Reviewer mesure un seuil 75 % → 15 % entre 300 m et 1150 m à l'allumage (TRN à 5 km), mais une RTI à trust region large et 6 résolutions fait remonter le pire cas à 45 % (raté en position de 4,6 km à 10 m ; reste un raté en vitesse de 1,2 m/s). Le Théoricien attribue le reste à l'autorité (T/W 1,47, ~10 min de freinage restant).
+- **Mon avis** : les deux contribuent ; il faut refaire le seuil avec une RTI réglée selon la règle $\Delta \gtrsim \lVert\delta x_0/S_x\rVert_\infty$ (journal du 13) et sur L4 (T/W ~4× plus grand), où le seuil devrait reculer.
+
 ## Tranchées
+
