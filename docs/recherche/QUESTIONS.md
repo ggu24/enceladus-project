@@ -131,7 +131,7 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 ### Q25. Exigence de succès de l'atterrissage : contrainte de chance ou pénalité ? (13 nov., cycle 1)
 - Dans les jouets, le prix d'un échec (pénalité $\lambda_{\text{risk}}$, en kg équivalents ; distincte du poids $\lambda$ du virtual control) domine tout, et il est arbitraire (Reviewer). Konstantinidis 2020 (§VI) demande ≥ 99 % de succès ; Orbilander prend 0,66 comme probabilité historique (MacKenzie 2021, §3.4).
-- **Avis** : écrire $P(	ext{danger}) \le \varepsilon$ comme contrainte de chance avec $\varepsilon$ donné par l'exigence de mission, et balayer $\varepsilon$.
+- **Avis** : écrire $P(\text{danger}) \le \varepsilon$ comme contrainte de chance avec $\varepsilon$ donné par l'exigence de mission, et balayer $\varepsilon$.
 
 ### Q26. La détection de pannes d'altimètre (P20) est-elle dans le périmètre ? (13 nov., cycle 1)
 - Les échecs récents viennent de pannes franches (IM-1, IM-2, ispace M1 et M2), pas de bruit gaussien ; côté guidage convexe, c'est une enveloppe de vitesse scalaire ; la partie non monotone est dans les seuils de la FDIR (ispace M1 : seuil trop serré ; IM-2 : trop lâche).
@@ -195,6 +195,12 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 - **Question** : le MC du cycle 2 pilote la phase verticale jusqu'au contact ; le concept L4 impose une chute libre finale (rapport du comité, §4.3.2.1), avec coupure à $h \le v^2/(2g)$ : ~10 m pour 1,5 m/s, ~18 m pour 2 m/s. Et les missions placent la porte de décision plus haut (Orbilander 250 m avec divert de 25 m ; Chandrayaan-3 stationnaires à 800 m et 150 m).
 - **Mon avis** : faire les deux variantes dans le papier (L4 : coupure à 10–18 m, P17 déjà chiffré ; ENCORE : phase pilotée), et une porte à 250 m avec divert et stationnaire de 30 s (coût estimé 15–25 kg par la Veille B, à mesurer).
+
+### Q38. Quels seuils de contact pour L4 et ENCORE ? (14 nov., cycle 3)
+
+- **Question** : quelle vitesse d'impact les jambes admettent-elles (verticale, horizontale, inclinaison) ? Le MC utilise le critère d'Orbilander (< 2 m/s vertical, < 0,5 m/s horizontal, NTRS 20205008712, Exh. 3-10).
+- **Pourquoi** : pour L4 (coupure + chute libre), la hauteur de coupure est fixée par $h_c \le (v_{\max}^2 - v_c^2)/(2g)$ : 10 m donne ≤ 1,54 m/s (39/40), 18 m donne 2,02 m/s (0/40 à 2 m/s, 40/40 à 2,5 m/s) (Reviewer, `scripts/2026-11-14/cycle3/reviewer/`). IM-1 a cassé une jambe à ~2,7 m/s (preuve faible, presse).
+- **Mon avis** : prendre 2 m/s avec $h_c$ ≈ 10 m comme nominal, et montrer la courbe succès($h_c$) ; ajouter le cas « altimètre perdu » (P20), où la coupure à 10 m devient délicate. À demander à Tomohiro.
 
 ## Tranchées
 
