@@ -1,0 +1,267 @@
+== Tableau de base : cad 60 s, qa 0, pas de TCM, hp 2 km
+Butterfly   none        tlead    600  sig_r_m=14413.0  sig_v_cms=656.06  sig_h_ign_m=5370.3  sig_hp_m=3621.1  sig_tp_s=79.64
+Butterfly   none        tlead    990  sig_r_m=12966.9  sig_v_cms=565.31  sig_h_ign_m=6046.2  sig_hp_m=3621.1  sig_tp_s=79.64
+Butterfly   none        tlead   1500  sig_r_m=11176.7  sig_v_cms=447.45  sig_h_ign_m=6426.2  sig_hp_m=3621.1  sig_tp_s=79.64
+Butterfly   none        tlead   2500  sig_r_m=8353.8  sig_v_cms=272.06  sig_h_ign_m=6152.9  sig_hp_m=3621.1  sig_tp_s=79.64
+Butterfly   none        tlead   4000  sig_r_m=5756.4  sig_v_cms=138.26  sig_h_ign_m=4999.1  sig_hp_m=3621.1  sig_tp_s=79.64
+Butterfly   opt1mrad    tlead    600  sig_r_m=144.5  sig_v_cms=7.88  sig_h_ign_m=106.3  sig_hp_m=112.8  sig_tp_s=0.67
+Butterfly   opt1mrad    tlead    990  sig_r_m=168.2  sig_v_cms=8.51  sig_h_ign_m=129.6  sig_hp_m=138.9  sig_tp_s=0.83
+Butterfly   opt1mrad    tlead   1500  sig_r_m=198.7  sig_v_cms=8.96  sig_h_ign_m=162.6  sig_hp_m=175.0  sig_tp_s=1.23
+Butterfly   opt1mrad    tlead   2500  sig_r_m=296.0  sig_v_cms=10.47  sig_h_ign_m=262.5  sig_hp_m=276.3  sig_tp_s=2.89
+Butterfly   opt1mrad    tlead   4000  sig_r_m=521.4  sig_v_cms=13.35  sig_h_ign_m=493.8  sig_hp_m=526.2  sig_tp_s=7.95
+Butterfly   opt0.1mrad  tlead    600  sig_r_m=19.9  sig_v_cms=1.17  sig_h_ign_m=16.6  sig_hp_m=19.0  sig_tp_s=0.1
+Butterfly   opt0.1mrad  tlead    990  sig_r_m=24.4  sig_v_cms=1.33  sig_h_ign_m=21.2  sig_hp_m=25.9  sig_tp_s=0.1
+Butterfly   opt0.1mrad  tlead   1500  sig_r_m=30.8  sig_v_cms=1.48  sig_h_ign_m=28.0  sig_hp_m=36.6  sig_tp_s=0.12
+Butterfly   opt0.1mrad  tlead   2500  sig_r_m=52.6  sig_v_cms=1.9  sig_h_ign_m=50.4  sig_hp_m=70.6  sig_tp_s=0.38
+Butterfly   opt0.1mrad  tlead   4000  sig_r_m=108.3  sig_v_cms=2.55  sig_h_ign_m=106.7  sig_hp_m=157.8  sig_tp_s=1.44
+Butterfly   opt1+limb   tlead    600  sig_r_m=79.8  sig_v_cms=4.0  sig_h_ign_m=45.2  sig_hp_m=52.0  sig_tp_s=0.59
+Butterfly   opt1+limb   tlead    990  sig_r_m=91.5  sig_v_cms=4.2  sig_h_ign_m=56.1  sig_hp_m=67.4  sig_tp_s=0.65
+Butterfly   opt1+limb   tlead   1500  sig_r_m=106.6  sig_v_cms=4.33  sig_h_ign_m=70.9  sig_hp_m=87.6  sig_tp_s=0.77
+Butterfly   opt1+limb   tlead   2500  sig_r_m=147.1  sig_v_cms=4.77  sig_h_ign_m=111.2  sig_hp_m=135.3  sig_tp_s=1.35
+Butterfly   opt1+limb   tlead   4000  sig_r_m=216.1  sig_v_cms=5.38  sig_h_ign_m=180.4  sig_hp_m=218.5  sig_tp_s=3.04
+Butterfly   rf10m_1cms  tlead    600  sig_r_m=2394.1  sig_v_cms=111.5  sig_h_ign_m=938.8  sig_hp_m=685.3  sig_tp_s=12.67
+Butterfly   rf10m_1cms  tlead    990  sig_r_m=2605.6  sig_v_cms=116.49  sig_h_ign_m=1242.9  sig_hp_m=819.4  sig_tp_s=15.14
+Butterfly   rf10m_1cms  tlead   1500  sig_r_m=2402.7  sig_v_cms=98.72  sig_h_ign_m=1375.6  sig_hp_m=874.3  sig_tp_s=15.94
+Butterfly   rf10m_1cms  tlead   2500  sig_r_m=1883.5  sig_v_cms=62.04  sig_h_ign_m=1341.5  sig_hp_m=889.4  sig_tp_s=16.92
+Butterfly   rf10m_1cms  tlead   4000  sig_r_m=1521.5  sig_v_cms=36.09  sig_h_ign_m=1242.1  sig_hp_m=956.5  sig_tp_s=19.91
+Butterfly   rf1m_1mms   tlead    600  sig_r_m=634.2  sig_v_cms=32.38  sig_h_ign_m=299.0  sig_hp_m=270.3  sig_tp_s=2.89
+Butterfly   rf1m_1mms   tlead    990  sig_r_m=885.8  sig_v_cms=41.41  sig_h_ign_m=427.3  sig_hp_m=329.4  sig_tp_s=4.77
+Butterfly   rf1m_1mms   tlead   1500  sig_r_m=1058.1  sig_v_cms=43.42  sig_h_ign_m=536.9  sig_hp_m=354.7  sig_tp_s=6.49
+Butterfly   rf1m_1mms   tlead   2500  sig_r_m=943.8  sig_v_cms=29.37  sig_h_ign_m=544.4  sig_hp_m=366.3  sig_tp_s=6.86
+Butterfly   rf1m_1mms   tlead   4000  sig_r_m=901.9  sig_v_cms=19.62  sig_h_ign_m=640.7  sig_hp_m=470.0  sig_tp_s=10.0
+Halo P3 L1  none        tlead    600  sig_r_m=10305.1  sig_v_cms=499.56  sig_h_ign_m=3978.4  sig_hp_m=1832.5  sig_tp_s=48.56
+Halo P3 L1  none        tlead    990  sig_r_m=9408.3  sig_v_cms=406.49  sig_h_ign_m=4774.7  sig_hp_m=1832.5  sig_tp_s=48.56
+Halo P3 L1  none        tlead   1500  sig_r_m=8332.1  sig_v_cms=300.53  sig_h_ign_m=5207.4  sig_hp_m=1832.5  sig_tp_s=48.56
+Halo P3 L1  none        tlead   2500  sig_r_m=6771.6  sig_v_cms=172.7  sig_h_ign_m=5084.9  sig_hp_m=1832.5  sig_tp_s=48.56
+Halo P3 L1  none        tlead   4000  sig_r_m=5411.0  sig_v_cms=91.84  sig_h_ign_m=4364.5  sig_hp_m=1832.5  sig_tp_s=48.56
+Halo P3 L1  opt1mrad    tlead    600  sig_r_m=151.8  sig_v_cms=8.34  sig_h_ign_m=113.9  sig_hp_m=112.7  sig_tp_s=0.52
+Halo P3 L1  opt1mrad    tlead    990  sig_r_m=186.4  sig_v_cms=8.8  sig_h_ign_m=148.4  sig_hp_m=140.1  sig_tp_s=0.8
+Halo P3 L1  opt1mrad    tlead   1500  sig_r_m=231.6  sig_v_cms=8.84  sig_h_ign_m=196.5  sig_hp_m=174.9  sig_tp_s=1.3
+Halo P3 L1  opt1mrad    tlead   2500  sig_r_m=357.3  sig_v_cms=9.38  sig_h_ign_m=325.1  sig_hp_m=253.9  sig_tp_s=2.86
+Halo P3 L1  opt1mrad    tlead   4000  sig_r_m=588.7  sig_v_cms=10.37  sig_h_ign_m=561.2  sig_hp_m=386.9  sig_tp_s=6.31
+Halo P3 L1  opt0.1mrad  tlead    600  sig_r_m=19.8  sig_v_cms=1.16  sig_h_ign_m=16.5  sig_hp_m=17.7  sig_tp_s=0.05
+Halo P3 L1  opt0.1mrad  tlead    990  sig_r_m=25.9  sig_v_cms=1.29  sig_h_ign_m=22.7  sig_hp_m=24.4  sig_tp_s=0.08
+Halo P3 L1  opt0.1mrad  tlead   1500  sig_r_m=34.6  sig_v_cms=1.37  sig_h_ign_m=31.9  sig_hp_m=34.4  sig_tp_s=0.16
+Halo P3 L1  opt0.1mrad  tlead   2500  sig_r_m=62.1  sig_v_cms=1.6  sig_h_ign_m=59.8  sig_hp_m=61.8  sig_tp_s=0.45
+Halo P3 L1  opt0.1mrad  tlead   4000  sig_r_m=123.8  sig_v_cms=1.96  sig_h_ign_m=122.1  sig_hp_m=118.0  sig_tp_s=1.25
+Halo P3 L1  opt1+limb   tlead    600  sig_r_m=76.2  sig_v_cms=3.6  sig_h_ign_m=37.9  sig_hp_m=44.6  sig_tp_s=0.38
+Halo P3 L1  opt1+limb   tlead    990  sig_r_m=95.7  sig_v_cms=3.93  sig_h_ign_m=57.8  sig_hp_m=65.8  sig_tp_s=0.45
+Halo P3 L1  opt1+limb   tlead   1500  sig_r_m=119.8  sig_v_cms=4.06  sig_h_ign_m=82.3  sig_hp_m=88.3  sig_tp_s=0.63
+Halo P3 L1  opt1+limb   tlead   2500  sig_r_m=177.1  sig_v_cms=4.37  sig_h_ign_m=140.0  sig_hp_m=129.9  sig_tp_s=1.28
+Halo P3 L1  opt1+limb   tlead   4000  sig_r_m=265.3  sig_v_cms=4.74  sig_h_ign_m=229.1  sig_hp_m=184.0  sig_tp_s=2.65
+Halo P3 L1  rf10m_1cms  tlead    600  sig_r_m=445.3  sig_v_cms=26.64  sig_h_ign_m=52.5  sig_hp_m=57.0  sig_tp_s=1.26
+Halo P3 L1  rf10m_1cms  tlead    990  sig_r_m=551.1  sig_v_cms=23.39  sig_h_ign_m=82.6  sig_hp_m=115.6  sig_tp_s=1.42
+Halo P3 L1  rf10m_1cms  tlead   1500  sig_r_m=636.9  sig_v_cms=18.71  sig_h_ign_m=158.0  sig_hp_m=198.1  sig_tp_s=1.54
+Halo P3 L1  rf10m_1cms  tlead   2500  sig_r_m=915.1  sig_v_cms=18.77  sig_h_ign_m=512.6  sig_hp_m=423.5  sig_tp_s=4.85
+Halo P3 L1  rf10m_1cms  tlead   4000  sig_r_m=1663.8  sig_v_cms=27.47  sig_h_ign_m=1312.0  sig_hp_m=667.1  sig_tp_s=14.89
+Halo P3 L1  rf1m_1mms   tlead    600  sig_r_m=193.6  sig_v_cms=13.44  sig_h_ign_m=14.3  sig_hp_m=13.8  sig_tp_s=0.18
+Halo P3 L1  rf1m_1mms   tlead    990  sig_r_m=299.3  sig_v_cms=14.15  sig_h_ign_m=17.5  sig_hp_m=26.5  sig_tp_s=0.3
+Halo P3 L1  rf1m_1mms   tlead   1500  sig_r_m=457.3  sig_v_cms=13.69  sig_h_ign_m=25.5  sig_hp_m=53.6  sig_tp_s=0.37
+Halo P3 L1  rf1m_1mms   tlead   2500  sig_r_m=580.1  sig_v_cms=9.29  sig_h_ign_m=98.8  sig_hp_m=119.8  sig_tp_s=0.91
+Halo P3 L1  rf1m_1mms   tlead   4000  sig_r_m=974.7  sig_v_cms=15.0  sig_h_ign_m=672.8  sig_hp_m=423.7  sig_tp_s=7.95
+NRHO L1     none        tlead    600  sig_r_m=9108.7  sig_v_cms=443.3  sig_h_ign_m=3544.8  sig_hp_m=1684.0  sig_tp_s=43.12
+NRHO L1     none        tlead    990  sig_r_m=8299.6  sig_v_cms=360.81  sig_h_ign_m=4231.6  sig_hp_m=1684.0  sig_tp_s=43.12
+NRHO L1     none        tlead   1500  sig_r_m=7331.9  sig_v_cms=266.76  sig_h_ign_m=4598.1  sig_hp_m=1684.0  sig_tp_s=43.12
+NRHO L1     none        tlead   2500  sig_r_m=5935.4  sig_v_cms=152.95  sig_h_ign_m=4470.2  sig_hp_m=1684.0  sig_tp_s=43.12
+NRHO L1     none        tlead   4000  sig_r_m=4735.5  sig_v_cms=80.73  sig_h_ign_m=3820.0  sig_hp_m=1684.0  sig_tp_s=43.12
+NRHO L1     opt1mrad    tlead    600  sig_r_m=158.7  sig_v_cms=8.84  sig_h_ign_m=120.2  sig_hp_m=120.4  sig_tp_s=0.54
+NRHO L1     opt1mrad    tlead    990  sig_r_m=186.7  sig_v_cms=8.95  sig_h_ign_m=150.6  sig_hp_m=146.8  sig_tp_s=0.79
+NRHO L1     opt1mrad    tlead   1500  sig_r_m=243.1  sig_v_cms=9.46  sig_h_ign_m=207.7  sig_hp_m=189.1  sig_tp_s=1.36
+NRHO L1     opt1mrad    tlead   2500  sig_r_m=365.7  sig_v_cms=9.85  sig_h_ign_m=335.0  sig_hp_m=274.6  sig_tp_s=2.96
+NRHO L1     opt1mrad    tlead   4000  sig_r_m=613.2  sig_v_cms=11.14  sig_h_ign_m=587.2  sig_hp_m=429.5  sig_tp_s=6.74
+NRHO L1     opt0.1mrad  tlead    600  sig_r_m=21.8  sig_v_cms=1.3  sig_h_ign_m=18.5  sig_hp_m=20.2  sig_tp_s=0.06
+NRHO L1     opt0.1mrad  tlead    990  sig_r_m=27.2  sig_v_cms=1.39  sig_h_ign_m=24.3  sig_hp_m=27.4  sig_tp_s=0.08
+NRHO L1     opt0.1mrad  tlead   1500  sig_r_m=38.9  sig_v_cms=1.57  sig_h_ign_m=36.2  sig_hp_m=40.9  sig_tp_s=0.17
+NRHO L1     opt0.1mrad  tlead   2500  sig_r_m=68.8  sig_v_cms=1.8  sig_h_ign_m=66.8  sig_hp_m=74.2  sig_tp_s=0.48
+NRHO L1     opt0.1mrad  tlead   4000  sig_r_m=141.3  sig_v_cms=2.24  sig_h_ign_m=139.8  sig_hp_m=145.7  sig_tp_s=1.42
+NRHO L1     opt1+limb   tlead    600  sig_r_m=78.1  sig_v_cms=3.7  sig_h_ign_m=39.0  sig_hp_m=46.7  sig_tp_s=0.4
+NRHO L1     opt1+limb   tlead    990  sig_r_m=94.5  sig_v_cms=3.89  sig_h_ign_m=56.0  sig_hp_m=66.6  sig_tp_s=0.46
+NRHO L1     opt1+limb   tlead   1500  sig_r_m=122.4  sig_v_cms=4.22  sig_h_ign_m=84.0  sig_hp_m=93.4  sig_tp_s=0.65
+NRHO L1     opt1+limb   tlead   2500  sig_r_m=175.6  sig_v_cms=4.46  sig_h_ign_m=138.1  sig_hp_m=136.5  sig_tp_s=1.29
+NRHO L1     opt1+limb   tlead   4000  sig_r_m=264.6  sig_v_cms=4.97  sig_h_ign_m=227.7  sig_hp_m=197.3  sig_tp_s=2.71
+NRHO L1     rf10m_1cms  tlead    600  sig_r_m=373.8  sig_v_cms=23.27  sig_h_ign_m=128.8  sig_hp_m=140.4  sig_tp_s=0.61
+NRHO L1     rf10m_1cms  tlead    990  sig_r_m=488.6  sig_v_cms=21.56  sig_h_ign_m=210.5  sig_hp_m=195.8  sig_tp_s=1.34
+NRHO L1     rf10m_1cms  tlead   1500  sig_r_m=795.3  sig_v_cms=26.24  sig_h_ign_m=450.8  sig_hp_m=264.4  sig_tp_s=3.97
+NRHO L1     rf10m_1cms  tlead   2500  sig_r_m=1514.7  sig_v_cms=34.95  sig_h_ign_m=1010.8  sig_hp_m=312.7  sig_tp_s=10.05
+NRHO L1     rf10m_1cms  tlead   4000  sig_r_m=1337.8  sig_v_cms=20.38  sig_h_ign_m=954.1  sig_hp_m=411.3  sig_tp_s=10.72
+NRHO L1     rf1m_1mms   tlead    600  sig_r_m=295.4  sig_v_cms=20.49  sig_h_ign_m=23.4  sig_hp_m=25.8  sig_tp_s=0.07
+NRHO L1     rf1m_1mms   tlead    990  sig_r_m=364.4  sig_v_cms=16.98  sig_h_ign_m=37.8  sig_hp_m=39.9  sig_tp_s=0.16
+NRHO L1     rf1m_1mms   tlead   1500  sig_r_m=443.6  sig_v_cms=13.27  sig_h_ign_m=85.4  sig_hp_m=68.0  sig_tp_s=0.63
+NRHO L1     rf1m_1mms   tlead   2500  sig_r_m=709.4  sig_v_cms=14.16  sig_h_ign_m=357.4  sig_hp_m=109.1  sig_tp_s=3.54
+NRHO L1     rf1m_1mms   tlead   4000  sig_r_m=1055.0  sig_v_cms=14.5  sig_h_ign_m=609.6  sig_hp_m=217.7  sig_tp_s=6.37
+NRHO L2     none        tlead    600  sig_r_m=9142.6  sig_v_cms=444.75  sig_h_ign_m=3545.7  sig_hp_m=1677.0  sig_tp_s=43.3
+NRHO L2     none        tlead    990  sig_r_m=8332.7  sig_v_cms=362.14  sig_h_ign_m=4237.2  sig_hp_m=1677.0  sig_tp_s=43.3
+NRHO L2     none        tlead   1500  sig_r_m=7362.6  sig_v_cms=267.86  sig_h_ign_m=4608.3  sig_hp_m=1677.0  sig_tp_s=43.3
+NRHO L2     none        tlead   2500  sig_r_m=5959.9  sig_v_cms=153.68  sig_h_ign_m=4484.6  sig_hp_m=1677.0  sig_tp_s=43.3
+NRHO L2     none        tlead   4000  sig_r_m=4752.0  sig_v_cms=81.17  sig_h_ign_m=3835.3  sig_hp_m=1677.0  sig_tp_s=43.3
+NRHO L2     opt1mrad    tlead    600  sig_r_m=155.1  sig_v_cms=8.64  sig_h_ign_m=117.8  sig_hp_m=118.5  sig_tp_s=0.53
+NRHO L2     opt1mrad    tlead    990  sig_r_m=190.8  sig_v_cms=9.15  sig_h_ign_m=153.5  sig_hp_m=148.3  sig_tp_s=0.81
+NRHO L2     opt1mrad    tlead   1500  sig_r_m=238.0  sig_v_cms=9.26  sig_h_ign_m=203.5  sig_hp_m=186.6  sig_tp_s=1.33
+NRHO L2     opt1mrad    tlead   2500  sig_r_m=371.5  sig_v_cms=10.01  sig_h_ign_m=340.0  sig_hp_m=276.1  sig_tp_s=3.01
+NRHO L2     opt1mrad    tlead   4000  sig_r_m=619.7  sig_v_cms=11.27  sig_h_ign_m=593.1  sig_hp_m=430.8  sig_tp_s=6.81
+NRHO L2     opt0.1mrad  tlead    600  sig_r_m=21.2  sig_v_cms=1.26  sig_h_ign_m=18.0  sig_hp_m=19.8  sig_tp_s=0.06
+NRHO L2     opt0.1mrad  tlead    990  sig_r_m=27.9  sig_v_cms=1.42  sig_h_ign_m=24.9  sig_hp_m=27.9  sig_tp_s=0.08
+NRHO L2     opt0.1mrad  tlead   1500  sig_r_m=37.9  sig_v_cms=1.53  sig_h_ign_m=35.3  sig_hp_m=40.1  sig_tp_s=0.16
+NRHO L2     opt0.1mrad  tlead   2500  sig_r_m=70.0  sig_v_cms=1.83  sig_h_ign_m=67.9  sig_hp_m=74.8  sig_tp_s=0.49
+NRHO L2     opt0.1mrad  tlead   4000  sig_r_m=142.7  sig_v_cms=2.27  sig_h_ign_m=141.2  sig_hp_m=146.3  sig_tp_s=1.43
+NRHO L2     opt1+limb   tlead    600  sig_r_m=76.8  sig_v_cms=3.63  sig_h_ign_m=37.7  sig_hp_m=45.4  sig_tp_s=0.4
+NRHO L2     opt1+limb   tlead    990  sig_r_m=96.3  sig_v_cms=3.97  sig_h_ign_m=57.7  sig_hp_m=67.9  sig_tp_s=0.47
+NRHO L2     opt1+limb   tlead   1500  sig_r_m=120.4  sig_v_cms=4.14  sig_h_ign_m=82.2  sig_hp_m=92.1  sig_tp_s=0.64
+NRHO L2     opt1+limb   tlead   2500  sig_r_m=178.2  sig_v_cms=4.53  sig_h_ign_m=140.4  sig_hp_m=137.5  sig_tp_s=1.31
+NRHO L2     opt1+limb   tlead   4000  sig_r_m=267.4  sig_v_cms=5.02  sig_h_ign_m=230.3  sig_hp_m=198.1  sig_tp_s=2.74
+NRHO L2     rf10m_1cms  tlead    600  sig_r_m=369.5  sig_v_cms=23.12  sig_h_ign_m=127.3  sig_hp_m=140.7  sig_tp_s=0.6
+NRHO L2     rf10m_1cms  tlead    990  sig_r_m=490.1  sig_v_cms=21.67  sig_h_ign_m=217.3  sig_hp_m=200.4  sig_tp_s=1.4
+NRHO L2     rf10m_1cms  tlead   1500  sig_r_m=774.6  sig_v_cms=25.51  sig_h_ign_m=438.0  sig_hp_m=263.5  sig_tp_s=3.83
+NRHO L2     rf10m_1cms  tlead   2500  sig_r_m=1510.0  sig_v_cms=34.77  sig_h_ign_m=1007.8  sig_hp_m=312.0  sig_tp_s=10.01
+NRHO L2     rf10m_1cms  tlead   4000  sig_r_m=1332.5  sig_v_cms=20.27  sig_h_ign_m=954.2  sig_hp_m=410.5  sig_tp_s=10.69
+NRHO L2     rf1m_1mms   tlead    600  sig_r_m=292.0  sig_v_cms=20.39  sig_h_ign_m=23.1  sig_hp_m=25.8  sig_tp_s=0.08
+NRHO L2     rf1m_1mms   tlead    990  sig_r_m=361.8  sig_v_cms=16.96  sig_h_ign_m=39.6  sig_hp_m=41.8  sig_tp_s=0.17
+NRHO L2     rf1m_1mms   tlead   1500  sig_r_m=440.8  sig_v_cms=13.25  sig_h_ign_m=85.5  sig_hp_m=70.2  sig_tp_s=0.62
+NRHO L2     rf1m_1mms   tlead   2500  sig_r_m=723.6  sig_v_cms=14.6  sig_h_ign_m=375.0  sig_hp_m=115.7  sig_tp_s=3.71
+NRHO L2     rf1m_1mms   tlead   4000  sig_r_m=1061.1  sig_v_cms=14.63  sig_h_ign_m=620.9  sig_hp_m=225.4  sig_tp_s=6.51
+
+== Rapports max/min a capteur fixe, sur (t_lead in {600..4000}, hp in {2,5}) [cout ~ +-1 kg : arrivee fixe, cf. API.md] cad 60, qa 0
+Butterfly   opt1mrad    sig_r_m: x3.61 (144.5-521.4)  sig_v_cms: x1.69 (7.88-13.35)  sig_h_ign_m: x4.65 (106.3-493.8)  sig_hp_m: x4.66 (112.8-526.2)  sig_tp_s: x11.87 (0.67-7.95)  | t_lead<=1500 : sig_hp x1.55, sig_r x1.38
+Butterfly   opt0.1mrad  sig_r_m: x5.44 (19.9-108.3)  sig_v_cms: x2.18 (1.17-2.55)  sig_h_ign_m: x6.43 (16.6-106.7)  sig_hp_m: x8.31 (19.0-157.8)  sig_tp_s: x14.40 (0.1-1.44)  | t_lead<=1500 : sig_hp x1.93, sig_r x1.55
+Butterfly   opt1+limb   sig_r_m: x2.71 (79.8-216.1)  sig_v_cms: x1.34 (4.0-5.38)  sig_h_ign_m: x3.99 (45.2-180.4)  sig_hp_m: x4.20 (52.0-218.5)  sig_tp_s: x5.15 (0.59-3.04)  | t_lead<=1500 : sig_hp x1.68, sig_r x1.34
+Butterfly   rf10m_1cms  sig_r_m: x1.72 (1521.5-2611.3)  sig_v_cms: x3.23 (36.09-116.7)  sig_h_ign_m: x1.47 (938.8-1380.6)  sig_hp_m: x1.40 (685.3-957.7)  sig_tp_s: x1.57 (12.67-19.92)  | t_lead<=1500 : sig_hp x1.28, sig_r x1.09
+Butterfly   rf1m_1mms   sig_r_m: x1.67 (632.6-1059.4)  sig_v_cms: x2.22 (19.62-43.47)  sig_h_ign_m: x2.15 (298.3-642.1)  sig_hp_m: x1.74 (270.1-471.2)  sig_tp_s: x3.48 (2.88-10.02)  | t_lead<=1500 : sig_hp x1.32, sig_r x1.67
+Halo P3 L1  opt1mrad    sig_r_m: x3.88 (151.8-588.7)  sig_v_cms: x1.25 (8.32-10.37)  sig_h_ign_m: x4.93 (113.9-561.2)  sig_hp_m: x3.43 (112.7-386.9)  sig_tp_s: x12.13 (0.52-6.31)  | t_lead<=1500 : sig_hp x1.56, sig_r x1.53
+Halo P3 L1  opt0.1mrad  sig_r_m: x6.25 (19.8-123.8)  sig_v_cms: x1.69 (1.16-1.96)  sig_h_ign_m: x7.40 (16.5-122.1)  sig_hp_m: x6.67 (17.7-118.0)  sig_tp_s: x25.00 (0.05-1.25)  | t_lead<=1500 : sig_hp x1.94, sig_r x1.75
+Halo P3 L1  opt1+limb   sig_r_m: x3.48 (76.2-265.5)  sig_v_cms: x1.32 (3.6-4.74)  sig_h_ign_m: x6.04 (37.9-229.1)  sig_hp_m: x4.13 (44.6-184.4)  sig_tp_s: x6.97 (0.38-2.65)  | t_lead<=1500 : sig_hp x2.00, sig_r x1.59
+Halo P3 L1  rf10m_1cms  sig_r_m: x4.26 (390.7-1663.8)  sig_v_cms: x1.65 (16.62-27.47)  sig_h_ign_m: x38.25 (34.3-1312.0)  sig_hp_m: x13.59 (49.1-667.1)  sig_tp_s: x18.38 (0.81-14.89)  | t_lead<=1500 : sig_hp x4.03, sig_r x1.63
+Halo P3 L1  rf1m_1mms   sig_r_m: x5.13 (190.0-974.7)  sig_v_cms: x1.69 (8.85-15.0)  sig_h_ign_m: x48.06 (14.0-672.8)  sig_hp_m: x30.70 (13.8-423.7)  sig_tp_s: x72.27 (0.11-7.95)  | t_lead<=1500 : sig_hp x3.88, sig_r x2.41
+NRHO L1     opt1mrad    sig_r_m: x3.96 (154.7-613.2)  sig_v_cms: x1.31 (8.51-11.14)  sig_h_ign_m: x4.99 (117.7-587.2)  sig_hp_m: x3.62 (118.8-429.5)  sig_tp_s: x12.96 (0.52-6.74)  | t_lead<=1500 : sig_hp x1.59, sig_r x1.57
+NRHO L1     opt0.1mrad  sig_r_m: x6.73 (21.0-141.3)  sig_v_cms: x1.81 (1.24-2.24)  sig_h_ign_m: x7.81 (17.9-139.8)  sig_hp_m: x7.40 (19.7-145.7)  sig_tp_s: x23.67 (0.06-1.42)  | t_lead<=1500 : sig_hp x2.08, sig_r x1.85
+NRHO L1     opt1+limb   sig_r_m: x3.42 (77.8-265.8)  sig_v_cms: x1.36 (3.65-4.98)  sig_h_ign_m: x5.86 (39.0-228.7)  sig_hp_m: x4.26 (46.6-198.3)  sig_tp_s: x6.77 (0.4-2.71)  | t_lead<=1500 : sig_hp x2.00, sig_r x1.57
+NRHO L1     rf10m_1cms  sig_r_m: x4.25 (373.8-1588.5)  sig_v_cms: x1.81 (20.38-36.95)  sig_h_ign_m: x8.44 (128.8-1086.6)  sig_hp_m: x3.14 (140.4-441.3)  sig_tp_s: x18.66 (0.61-11.38)  | t_lead<=1500 : sig_hp x2.06, sig_r x2.13
+NRHO L1     rf1m_1mms   sig_r_m: x3.70 (295.4-1093.3)  sig_v_cms: x1.54 (13.27-20.49)  sig_h_ign_m: x28.32 (23.4-662.7)  sig_hp_m: x9.45 (25.8-243.9)  sig_tp_s: x100.57 (0.07-7.04)  | t_lead<=1500 : sig_hp x3.07, sig_r x1.51
+NRHO L2     opt1mrad    sig_r_m: x4.00 (155.1-619.7)  sig_v_cms: x1.30 (8.64-11.27)  sig_h_ign_m: x5.03 (117.8-593.1)  sig_hp_m: x3.64 (118.5-430.8)  sig_tp_s: x12.85 (0.53-6.81)  | t_lead<=1500 : sig_hp x1.59, sig_r x1.55
+NRHO L2     opt0.1mrad  sig_r_m: x6.73 (21.2-142.7)  sig_v_cms: x1.80 (1.26-2.27)  sig_h_ign_m: x7.84 (18.0-141.2)  sig_hp_m: x7.39 (19.8-146.3)  sig_tp_s: x23.83 (0.06-1.43)  | t_lead<=1500 : sig_hp x2.03, sig_r x1.80
+NRHO L2     opt1+limb   sig_r_m: x3.48 (76.8-267.4)  sig_v_cms: x1.38 (3.63-5.02)  sig_h_ign_m: x6.11 (37.7-230.3)  sig_hp_m: x4.36 (45.4-198.1)  sig_tp_s: x6.85 (0.4-2.74)  | t_lead<=1500 : sig_hp x2.06, sig_r x1.59
+NRHO L2     rf10m_1cms  sig_r_m: x4.26 (369.5-1572.9)  sig_v_cms: x1.80 (20.27-36.52)  sig_h_ign_m: x8.45 (127.3-1075.9)  sig_hp_m: x3.10 (140.7-435.7)  sig_tp_s: x18.73 (0.6-11.24)  | t_lead<=1500 : sig_hp x2.08, sig_r x2.19
+NRHO L2     rf1m_1mms   sig_r_m: x3.77 (292.0-1101.1)  sig_v_cms: x1.54 (13.25-20.39)  sig_h_ign_m: x29.32 (23.1-677.4)  sig_hp_m: x9.71 (25.8-250.4)  sig_tp_s: x90.00 (0.08-7.2)  | t_lead<=1500 : sig_hp x3.26, sig_r x1.53
+
+== Rapports a t_lead, hp fixes (990, 2) sur l'orbite de depart (cad 60, qa 0)
+none        sig_r_m: x1.56  sig_v_cms: x1.57  sig_h_ign_m: x1.43  sig_hp_m: x2.16  sig_tp_s: x1.85   NRHO L1:1684.0, NRHO L2:1677.0, Halo P3 L1:1832.5, Butterfly:3621.1
+opt1mrad    sig_r_m: x1.13  sig_v_cms: x1.08  sig_h_ign_m: x1.18  sig_hp_m: x1.07  sig_tp_s: x1.05   NRHO L1:146.8, NRHO L2:148.3, Halo P3 L1:140.1, Butterfly:138.9
+opt0.1mrad  sig_r_m: x1.14  sig_v_cms: x1.10  sig_h_ign_m: x1.17  sig_hp_m: x1.14  sig_tp_s: x1.25   NRHO L1:27.4, NRHO L2:27.9, Halo P3 L1:24.4, Butterfly:25.9
+opt1+limb   sig_r_m: x1.05  sig_v_cms: x1.08  sig_h_ign_m: x1.03  sig_hp_m: x1.03  sig_tp_s: x1.44   NRHO L1:66.6, NRHO L2:67.9, Halo P3 L1:65.8, Butterfly:67.4
+rf10m_1cms  sig_r_m: x5.33  sig_v_cms: x5.40  sig_h_ign_m: x15.05  sig_hp_m: x7.09  sig_tp_s: x11.30   NRHO L1:195.8, NRHO L2:200.4, Halo P3 L1:115.6, Butterfly:819.4
+rf1m_1mms   sig_r_m: x2.96  sig_v_cms: x2.93  sig_h_ign_m: x24.42  sig_hp_m: x12.43  sig_tp_s: x29.81   NRHO L1:39.9, NRHO L2:41.8, Halo P3 L1:26.5, Butterfly:329.4
+
+== Cadence 60 -> 600 s, TCM, bruit de processus (NRHO L2/L1, hp 2, tlead 990)
+Butterfly   opt1mrad    qa=0 cad=  60 tcm=None  sig_r_m=168.2  sig_v_cms=8.51  sig_h_ign_m=129.6  sig_hp_m=138.9  sig_tp_s=0.83
+Butterfly   opt1mrad    qa=0 cad=  60 tcm=1.0  sig_r_m=169.5  sig_v_cms=8.61  sig_h_ign_m=131.0  sig_hp_m=141.2  sig_tp_s=0.84
+Butterfly   opt1mrad    qa=0 cad=  60 tcm=2.24  sig_r_m=169.0  sig_v_cms=8.56  sig_h_ign_m=130.4  sig_hp_m=139.9  sig_tp_s=0.84
+Butterfly   opt1mrad    qa=0 cad= 600 tcm=None  sig_r_m=371.3  sig_v_cms=18.09  sig_h_ign_m=266.7  sig_hp_m=265.9  sig_tp_s=2.02
+Butterfly   opt1mrad    qa=0 cad= 600 tcm=1.0  sig_r_m=371.8  sig_v_cms=18.13  sig_h_ign_m=267.3  sig_hp_m=267.2  sig_tp_s=2.02
+Butterfly   opt1mrad    qa=0 cad= 600 tcm=2.24  sig_r_m=372.0  sig_v_cms=18.13  sig_h_ign_m=267.4  sig_hp_m=267.1  sig_tp_s=2.02
+Butterfly   opt1mrad    qa=1e-11 cad=  60 tcm=None  sig_r_m=168.2  sig_v_cms=8.51  sig_h_ign_m=129.6  sig_hp_m=138.9  sig_tp_s=0.83
+Butterfly   opt1mrad    qa=1e-11 cad=  60 tcm=1.0  sig_r_m=169.5  sig_v_cms=8.61  sig_h_ign_m=131.0  sig_hp_m=141.2  sig_tp_s=0.84
+Butterfly   opt1mrad    qa=1e-11 cad=  60 tcm=2.24  sig_r_m=169.0  sig_v_cms=8.56  sig_h_ign_m=130.4  sig_hp_m=139.9  sig_tp_s=0.84
+Butterfly   opt1mrad    qa=1e-11 cad= 600 tcm=None  sig_r_m=371.3  sig_v_cms=18.09  sig_h_ign_m=266.7  sig_hp_m=265.9  sig_tp_s=2.02
+Butterfly   opt1mrad    qa=1e-11 cad= 600 tcm=1.0  sig_r_m=371.8  sig_v_cms=18.13  sig_h_ign_m=267.3  sig_hp_m=267.2  sig_tp_s=2.02
+Butterfly   opt1mrad    qa=1e-11 cad= 600 tcm=2.24  sig_r_m=372.0  sig_v_cms=18.13  sig_h_ign_m=267.4  sig_hp_m=267.1  sig_tp_s=2.02
+Butterfly   rf10m_1cms  qa=0 cad=  60 tcm=None  sig_r_m=2605.6  sig_v_cms=116.49  sig_h_ign_m=1242.9  sig_hp_m=819.4  sig_tp_s=15.14
+Butterfly   rf10m_1cms  qa=0 cad=  60 tcm=1.0  sig_r_m=2771.7  sig_v_cms=123.82  sig_h_ign_m=1321.9  sig_hp_m=867.1  sig_tp_s=16.13
+Butterfly   rf10m_1cms  qa=0 cad=  60 tcm=2.24  sig_r_m=2950.2  sig_v_cms=131.17  sig_h_ign_m=1416.7  sig_hp_m=921.0  sig_tp_s=17.44
+Butterfly   rf10m_1cms  qa=0 cad= 600 tcm=None  sig_r_m=3362.5  sig_v_cms=149.62  sig_h_ign_m=1613.4  sig_hp_m=1044.3  sig_tp_s=19.86
+Butterfly   rf10m_1cms  qa=0 cad= 600 tcm=1.0  sig_r_m=3376.7  sig_v_cms=150.28  sig_h_ign_m=1620.3  sig_hp_m=1049.0  sig_tp_s=19.94
+Butterfly   rf10m_1cms  qa=0 cad= 600 tcm=2.24  sig_r_m=3393.3  sig_v_cms=150.75  sig_h_ign_m=1632.0  sig_hp_m=1053.4  sig_tp_s=20.18
+Butterfly   rf10m_1cms  qa=1e-11 cad=  60 tcm=None  sig_r_m=2605.6  sig_v_cms=116.49  sig_h_ign_m=1242.9  sig_hp_m=819.4  sig_tp_s=15.14
+Butterfly   rf10m_1cms  qa=1e-11 cad=  60 tcm=1.0  sig_r_m=2771.7  sig_v_cms=123.82  sig_h_ign_m=1321.9  sig_hp_m=867.1  sig_tp_s=16.13
+Butterfly   rf10m_1cms  qa=1e-11 cad=  60 tcm=2.24  sig_r_m=2950.2  sig_v_cms=131.17  sig_h_ign_m=1416.7  sig_hp_m=921.0  sig_tp_s=17.44
+Butterfly   rf10m_1cms  qa=1e-11 cad= 600 tcm=None  sig_r_m=3362.5  sig_v_cms=149.62  sig_h_ign_m=1613.4  sig_hp_m=1044.3  sig_tp_s=19.86
+Butterfly   rf10m_1cms  qa=1e-11 cad= 600 tcm=1.0  sig_r_m=3376.7  sig_v_cms=150.28  sig_h_ign_m=1620.3  sig_hp_m=1049.0  sig_tp_s=19.94
+Butterfly   rf10m_1cms  qa=1e-11 cad= 600 tcm=2.24  sig_r_m=3393.3  sig_v_cms=150.75  sig_h_ign_m=1632.0  sig_hp_m=1053.4  sig_tp_s=20.18
+Butterfly   opt0.1mrad  qa=0 cad=  60 tcm=None  sig_r_m=24.4  sig_v_cms=1.33  sig_h_ign_m=21.2  sig_hp_m=25.9  sig_tp_s=0.1
+Butterfly   opt0.1mrad  qa=0 cad= 600 tcm=None  sig_r_m=56.6  sig_v_cms=3.05  sig_h_ign_m=49.1  sig_hp_m=61.0  sig_tp_s=0.27
+Butterfly   opt0.1mrad  qa=1e-11 cad=  60 tcm=None  sig_r_m=24.4  sig_v_cms=1.33  sig_h_ign_m=21.2  sig_hp_m=25.9  sig_tp_s=0.1
+Butterfly   opt0.1mrad  qa=1e-11 cad= 600 tcm=None  sig_r_m=56.6  sig_v_cms=3.05  sig_h_ign_m=49.1  sig_hp_m=61.0  sig_tp_s=0.27
+Halo P3 L1  opt1mrad    qa=0 cad=  60 tcm=None  sig_r_m=186.4  sig_v_cms=8.8  sig_h_ign_m=148.4  sig_hp_m=140.1  sig_tp_s=0.8
+Halo P3 L1  opt1mrad    qa=0 cad=  60 tcm=1.0  sig_r_m=187.7  sig_v_cms=8.9  sig_h_ign_m=149.8  sig_hp_m=142.3  sig_tp_s=0.8
+Halo P3 L1  opt1mrad    qa=0 cad=  60 tcm=2.97  sig_r_m=187.2  sig_v_cms=8.85  sig_h_ign_m=149.2  sig_hp_m=141.0  sig_tp_s=0.8
+Halo P3 L1  opt1mrad    qa=0 cad= 600 tcm=None  sig_r_m=395.1  sig_v_cms=17.94  sig_h_ign_m=298.9  sig_hp_m=268.5  sig_tp_s=1.81
+Halo P3 L1  opt1mrad    qa=0 cad= 600 tcm=1.0  sig_r_m=395.6  sig_v_cms=17.98  sig_h_ign_m=299.4  sig_hp_m=269.6  sig_tp_s=1.81
+Halo P3 L1  opt1mrad    qa=0 cad= 600 tcm=2.97  sig_r_m=395.8  sig_v_cms=17.98  sig_h_ign_m=299.7  sig_hp_m=269.6  sig_tp_s=1.81
+Halo P3 L1  opt1mrad    qa=1e-11 cad=  60 tcm=None  sig_r_m=186.4  sig_v_cms=8.8  sig_h_ign_m=148.4  sig_hp_m=140.1  sig_tp_s=0.8
+Halo P3 L1  opt1mrad    qa=1e-11 cad=  60 tcm=1.0  sig_r_m=187.7  sig_v_cms=8.9  sig_h_ign_m=149.8  sig_hp_m=142.3  sig_tp_s=0.8
+Halo P3 L1  opt1mrad    qa=1e-11 cad=  60 tcm=2.97  sig_r_m=187.2  sig_v_cms=8.85  sig_h_ign_m=149.2  sig_hp_m=141.0  sig_tp_s=0.8
+Halo P3 L1  opt1mrad    qa=1e-11 cad= 600 tcm=None  sig_r_m=395.1  sig_v_cms=17.94  sig_h_ign_m=298.9  sig_hp_m=268.5  sig_tp_s=1.81
+Halo P3 L1  opt1mrad    qa=1e-11 cad= 600 tcm=1.0  sig_r_m=395.6  sig_v_cms=17.98  sig_h_ign_m=299.4  sig_hp_m=269.6  sig_tp_s=1.81
+Halo P3 L1  opt1mrad    qa=1e-11 cad= 600 tcm=2.97  sig_r_m=395.8  sig_v_cms=17.98  sig_h_ign_m=299.7  sig_hp_m=269.6  sig_tp_s=1.81
+Halo P3 L1  rf10m_1cms  qa=0 cad=  60 tcm=None  sig_r_m=551.1  sig_v_cms=23.39  sig_h_ign_m=82.6  sig_hp_m=115.6  sig_tp_s=1.42
+Halo P3 L1  rf10m_1cms  qa=0 cad=  60 tcm=1.0  sig_r_m=564.3  sig_v_cms=23.66  sig_h_ign_m=83.5  sig_hp_m=124.4  sig_tp_s=1.5
+Halo P3 L1  rf10m_1cms  qa=0 cad=  60 tcm=2.97  sig_r_m=558.2  sig_v_cms=23.62  sig_h_ign_m=83.2  sig_hp_m=121.0  sig_tp_s=1.46
+Halo P3 L1  rf10m_1cms  qa=0 cad= 600 tcm=None  sig_r_m=691.6  sig_v_cms=27.99  sig_h_ign_m=143.2  sig_hp_m=201.5  sig_tp_s=2.14
+Halo P3 L1  rf10m_1cms  qa=0 cad= 600 tcm=1.0  sig_r_m=710.3  sig_v_cms=28.51  sig_h_ign_m=149.1  sig_hp_m=203.7  sig_tp_s=2.3
+Halo P3 L1  rf10m_1cms  qa=0 cad= 600 tcm=2.97  sig_r_m=707.5  sig_v_cms=28.38  sig_h_ign_m=147.0  sig_hp_m=203.4  sig_tp_s=2.26
+Halo P3 L1  rf10m_1cms  qa=1e-11 cad=  60 tcm=None  sig_r_m=551.1  sig_v_cms=23.39  sig_h_ign_m=82.6  sig_hp_m=115.6  sig_tp_s=1.42
+Halo P3 L1  rf10m_1cms  qa=1e-11 cad=  60 tcm=1.0  sig_r_m=564.3  sig_v_cms=23.66  sig_h_ign_m=83.5  sig_hp_m=124.4  sig_tp_s=1.5
+Halo P3 L1  rf10m_1cms  qa=1e-11 cad=  60 tcm=2.97  sig_r_m=558.2  sig_v_cms=23.62  sig_h_ign_m=83.2  sig_hp_m=121.0  sig_tp_s=1.46
+Halo P3 L1  rf10m_1cms  qa=1e-11 cad= 600 tcm=None  sig_r_m=691.6  sig_v_cms=27.99  sig_h_ign_m=143.2  sig_hp_m=201.5  sig_tp_s=2.14
+Halo P3 L1  rf10m_1cms  qa=1e-11 cad= 600 tcm=1.0  sig_r_m=710.3  sig_v_cms=28.51  sig_h_ign_m=149.1  sig_hp_m=203.7  sig_tp_s=2.3
+Halo P3 L1  rf10m_1cms  qa=1e-11 cad= 600 tcm=2.97  sig_r_m=707.5  sig_v_cms=28.38  sig_h_ign_m=147.0  sig_hp_m=203.4  sig_tp_s=2.26
+Halo P3 L1  opt0.1mrad  qa=0 cad=  60 tcm=None  sig_r_m=25.9  sig_v_cms=1.29  sig_h_ign_m=22.7  sig_hp_m=24.4  sig_tp_s=0.08
+Halo P3 L1  opt0.1mrad  qa=0 cad= 600 tcm=None  sig_r_m=59.0  sig_v_cms=2.91  sig_h_ign_m=52.0  sig_hp_m=58.7  sig_tp_s=0.19
+Halo P3 L1  opt0.1mrad  qa=1e-11 cad=  60 tcm=None  sig_r_m=25.9  sig_v_cms=1.29  sig_h_ign_m=22.7  sig_hp_m=24.4  sig_tp_s=0.08
+Halo P3 L1  opt0.1mrad  qa=1e-11 cad= 600 tcm=None  sig_r_m=59.0  sig_v_cms=2.91  sig_h_ign_m=52.0  sig_hp_m=58.7  sig_tp_s=0.19
+NRHO L1     opt1mrad    qa=0 cad=  60 tcm=None  sig_r_m=186.7  sig_v_cms=8.95  sig_h_ign_m=150.6  sig_hp_m=146.8  sig_tp_s=0.79
+NRHO L1     opt1mrad    qa=0 cad=  60 tcm=1.0  sig_r_m=187.8  sig_v_cms=9.04  sig_h_ign_m=151.8  sig_hp_m=148.8  sig_tp_s=0.79
+NRHO L1     opt1mrad    qa=0 cad=  60 tcm=2.64  sig_r_m=187.4  sig_v_cms=9.0  sig_h_ign_m=151.3  sig_hp_m=147.7  sig_tp_s=0.79
+NRHO L1     opt1mrad    qa=0 cad= 600 tcm=None  sig_r_m=403.6  sig_v_cms=18.6  sig_h_ign_m=307.5  sig_hp_m=281.5  sig_tp_s=1.83
+NRHO L1     opt1mrad    qa=0 cad= 600 tcm=1.0  sig_r_m=404.1  sig_v_cms=18.64  sig_h_ign_m=308.0  sig_hp_m=282.6  sig_tp_s=1.84
+NRHO L1     opt1mrad    qa=0 cad= 600 tcm=2.64  sig_r_m=404.3  sig_v_cms=18.64  sig_h_ign_m=308.3  sig_hp_m=282.6  sig_tp_s=1.84
+NRHO L1     opt1mrad    qa=1e-11 cad=  60 tcm=None  sig_r_m=186.7  sig_v_cms=8.95  sig_h_ign_m=150.6  sig_hp_m=146.8  sig_tp_s=0.79
+NRHO L1     opt1mrad    qa=1e-11 cad=  60 tcm=1.0  sig_r_m=187.8  sig_v_cms=9.04  sig_h_ign_m=151.8  sig_hp_m=148.8  sig_tp_s=0.79
+NRHO L1     opt1mrad    qa=1e-11 cad=  60 tcm=2.64  sig_r_m=187.4  sig_v_cms=9.0  sig_h_ign_m=151.3  sig_hp_m=147.7  sig_tp_s=0.79
+NRHO L1     opt1mrad    qa=1e-11 cad= 600 tcm=None  sig_r_m=403.6  sig_v_cms=18.6  sig_h_ign_m=307.5  sig_hp_m=281.5  sig_tp_s=1.83
+NRHO L1     opt1mrad    qa=1e-11 cad= 600 tcm=1.0  sig_r_m=404.1  sig_v_cms=18.64  sig_h_ign_m=308.0  sig_hp_m=282.6  sig_tp_s=1.84
+NRHO L1     opt1mrad    qa=1e-11 cad= 600 tcm=2.64  sig_r_m=404.3  sig_v_cms=18.64  sig_h_ign_m=308.3  sig_hp_m=282.6  sig_tp_s=1.84
+NRHO L1     rf10m_1cms  qa=0 cad=  60 tcm=None  sig_r_m=488.6  sig_v_cms=21.56  sig_h_ign_m=210.5  sig_hp_m=195.8  sig_tp_s=1.34
+NRHO L1     rf10m_1cms  qa=0 cad=  60 tcm=1.0  sig_r_m=496.2  sig_v_cms=21.78  sig_h_ign_m=217.7  sig_hp_m=204.9  sig_tp_s=1.35
+NRHO L1     rf10m_1cms  qa=0 cad=  60 tcm=2.64  sig_r_m=498.2  sig_v_cms=21.83  sig_h_ign_m=215.2  sig_hp_m=197.4  sig_tp_s=1.39
+NRHO L1     rf10m_1cms  qa=0 cad= 600 tcm=None  sig_r_m=691.0  sig_v_cms=30.19  sig_h_ign_m=342.2  sig_hp_m=256.0  sig_tp_s=2.76
+NRHO L1     rf10m_1cms  qa=0 cad= 600 tcm=1.0  sig_r_m=693.5  sig_v_cms=30.26  sig_h_ign_m=342.4  sig_hp_m=256.7  sig_tp_s=2.76
+NRHO L1     rf10m_1cms  qa=0 cad= 600 tcm=2.64  sig_r_m=698.4  sig_v_cms=30.3  sig_h_ign_m=344.0  sig_hp_m=257.1  sig_tp_s=2.77
+NRHO L1     rf10m_1cms  qa=1e-11 cad=  60 tcm=None  sig_r_m=488.6  sig_v_cms=21.56  sig_h_ign_m=210.5  sig_hp_m=195.8  sig_tp_s=1.34
+NRHO L1     rf10m_1cms  qa=1e-11 cad=  60 tcm=1.0  sig_r_m=496.2  sig_v_cms=21.78  sig_h_ign_m=217.7  sig_hp_m=204.9  sig_tp_s=1.35
+NRHO L1     rf10m_1cms  qa=1e-11 cad=  60 tcm=2.64  sig_r_m=498.2  sig_v_cms=21.83  sig_h_ign_m=215.2  sig_hp_m=197.4  sig_tp_s=1.39
+NRHO L1     rf10m_1cms  qa=1e-11 cad= 600 tcm=None  sig_r_m=691.0  sig_v_cms=30.19  sig_h_ign_m=342.2  sig_hp_m=256.0  sig_tp_s=2.76
+NRHO L1     rf10m_1cms  qa=1e-11 cad= 600 tcm=1.0  sig_r_m=693.5  sig_v_cms=30.26  sig_h_ign_m=342.4  sig_hp_m=256.7  sig_tp_s=2.76
+NRHO L1     rf10m_1cms  qa=1e-11 cad= 600 tcm=2.64  sig_r_m=698.4  sig_v_cms=30.3  sig_h_ign_m=344.0  sig_hp_m=257.1  sig_tp_s=2.77
+NRHO L1     opt0.1mrad  qa=0 cad=  60 tcm=None  sig_r_m=27.2  sig_v_cms=1.39  sig_h_ign_m=24.3  sig_hp_m=27.4  sig_tp_s=0.08
+NRHO L1     opt0.1mrad  qa=0 cad= 600 tcm=None  sig_r_m=62.7  sig_v_cms=3.15  sig_h_ign_m=56.0  sig_hp_m=65.1  sig_tp_s=0.2
+NRHO L1     opt0.1mrad  qa=1e-11 cad=  60 tcm=None  sig_r_m=27.2  sig_v_cms=1.39  sig_h_ign_m=24.3  sig_hp_m=27.4  sig_tp_s=0.08
+NRHO L1     opt0.1mrad  qa=1e-11 cad= 600 tcm=None  sig_r_m=62.7  sig_v_cms=3.15  sig_h_ign_m=56.0  sig_hp_m=65.1  sig_tp_s=0.2
+NRHO L2     opt1mrad    qa=0 cad=  60 tcm=None  sig_r_m=190.8  sig_v_cms=9.15  sig_h_ign_m=153.5  sig_hp_m=148.3  sig_tp_s=0.81
+NRHO L2     opt1mrad    qa=0 cad=  60 tcm=1.0  sig_r_m=192.0  sig_v_cms=9.24  sig_h_ign_m=154.7  sig_hp_m=150.4  sig_tp_s=0.81
+NRHO L2     opt1mrad    qa=0 cad=  60 tcm=2.65  sig_r_m=191.6  sig_v_cms=9.2  sig_h_ign_m=154.2  sig_hp_m=149.2  sig_tp_s=0.81
+NRHO L2     opt1mrad    qa=0 cad= 600 tcm=None  sig_r_m=405.9  sig_v_cms=18.7  sig_h_ign_m=308.4  sig_hp_m=281.5  sig_tp_s=1.85
+NRHO L2     opt1mrad    qa=0 cad= 600 tcm=1.0  sig_r_m=406.4  sig_v_cms=18.74  sig_h_ign_m=309.0  sig_hp_m=282.6  sig_tp_s=1.85
+NRHO L2     opt1mrad    qa=0 cad= 600 tcm=2.65  sig_r_m=406.6  sig_v_cms=18.74  sig_h_ign_m=309.2  sig_hp_m=282.5  sig_tp_s=1.85
+NRHO L2     opt1mrad    qa=1e-11 cad=  60 tcm=None  sig_r_m=190.8  sig_v_cms=9.15  sig_h_ign_m=153.5  sig_hp_m=148.3  sig_tp_s=0.81
+NRHO L2     opt1mrad    qa=1e-11 cad=  60 tcm=1.0  sig_r_m=192.0  sig_v_cms=9.24  sig_h_ign_m=154.7  sig_hp_m=150.4  sig_tp_s=0.81
+NRHO L2     opt1mrad    qa=1e-11 cad=  60 tcm=2.65  sig_r_m=191.6  sig_v_cms=9.2  sig_h_ign_m=154.2  sig_hp_m=149.2  sig_tp_s=0.81
+NRHO L2     opt1mrad    qa=1e-11 cad= 600 tcm=None  sig_r_m=405.9  sig_v_cms=18.7  sig_h_ign_m=308.4  sig_hp_m=281.5  sig_tp_s=1.85
+NRHO L2     opt1mrad    qa=1e-11 cad= 600 tcm=1.0  sig_r_m=406.4  sig_v_cms=18.74  sig_h_ign_m=309.0  sig_hp_m=282.6  sig_tp_s=1.85
+NRHO L2     opt1mrad    qa=1e-11 cad= 600 tcm=2.65  sig_r_m=406.6  sig_v_cms=18.74  sig_h_ign_m=309.2  sig_hp_m=282.5  sig_tp_s=1.85
+NRHO L2     rf10m_1cms  qa=0 cad=  60 tcm=None  sig_r_m=490.1  sig_v_cms=21.67  sig_h_ign_m=217.3  sig_hp_m=200.4  sig_tp_s=1.4
+NRHO L2     rf10m_1cms  qa=0 cad=  60 tcm=1.0  sig_r_m=497.2  sig_v_cms=21.87  sig_h_ign_m=224.5  sig_hp_m=209.0  sig_tp_s=1.41
+NRHO L2     rf10m_1cms  qa=0 cad=  60 tcm=2.65  sig_r_m=500.2  sig_v_cms=21.94  sig_h_ign_m=221.7  sig_hp_m=201.8  sig_tp_s=1.45
+NRHO L2     rf10m_1cms  qa=0 cad= 600 tcm=None  sig_r_m=687.0  sig_v_cms=30.01  sig_h_ign_m=340.5  sig_hp_m=255.7  sig_tp_s=2.75
+NRHO L2     rf10m_1cms  qa=0 cad= 600 tcm=1.0  sig_r_m=689.5  sig_v_cms=30.07  sig_h_ign_m=340.7  sig_hp_m=256.5  sig_tp_s=2.75
+NRHO L2     rf10m_1cms  qa=0 cad= 600 tcm=2.65  sig_r_m=694.0  sig_v_cms=30.1  sig_h_ign_m=342.0  sig_hp_m=256.6  sig_tp_s=2.76
+NRHO L2     rf10m_1cms  qa=1e-11 cad=  60 tcm=None  sig_r_m=490.1  sig_v_cms=21.67  sig_h_ign_m=217.3  sig_hp_m=200.4  sig_tp_s=1.4
+NRHO L2     rf10m_1cms  qa=1e-11 cad=  60 tcm=1.0  sig_r_m=497.2  sig_v_cms=21.87  sig_h_ign_m=224.5  sig_hp_m=209.0  sig_tp_s=1.41
+NRHO L2     rf10m_1cms  qa=1e-11 cad=  60 tcm=2.65  sig_r_m=500.2  sig_v_cms=21.94  sig_h_ign_m=221.7  sig_hp_m=201.8  sig_tp_s=1.45
+NRHO L2     rf10m_1cms  qa=1e-11 cad= 600 tcm=None  sig_r_m=687.0  sig_v_cms=30.01  sig_h_ign_m=340.5  sig_hp_m=255.7  sig_tp_s=2.75
+NRHO L2     rf10m_1cms  qa=1e-11 cad= 600 tcm=1.0  sig_r_m=689.5  sig_v_cms=30.07  sig_h_ign_m=340.7  sig_hp_m=256.5  sig_tp_s=2.75
+NRHO L2     rf10m_1cms  qa=1e-11 cad= 600 tcm=2.65  sig_r_m=694.0  sig_v_cms=30.1  sig_h_ign_m=342.0  sig_hp_m=256.6  sig_tp_s=2.76
+NRHO L2     opt0.1mrad  qa=0 cad=  60 tcm=None  sig_r_m=27.9  sig_v_cms=1.42  sig_h_ign_m=24.9  sig_hp_m=27.9  sig_tp_s=0.08
+NRHO L2     opt0.1mrad  qa=0 cad= 600 tcm=None  sig_r_m=62.7  sig_v_cms=3.15  sig_h_ign_m=55.9  sig_hp_m=64.9  sig_tp_s=0.2
+NRHO L2     opt0.1mrad  qa=1e-11 cad=  60 tcm=None  sig_r_m=27.9  sig_v_cms=1.42  sig_h_ign_m=24.9  sig_hp_m=27.9  sig_tp_s=0.08
+NRHO L2     opt0.1mrad  qa=1e-11 cad= 600 tcm=None  sig_r_m=62.7  sig_v_cms=3.15  sig_h_ign_m=55.9  sig_hp_m=64.9  sig_tp_s=0.2
+
+CPU : KF 12 etats 0.001-0.151 s/cas ; STM (2 arcs) 0.14-0.68 s ; deorbit [3.7, 3.8, 4.7, 5.3, 11.3, 13.6, 114.9, 123.8] s ; N lignes 2400

@@ -1,0 +1,33 @@
+Orbit initialized via its initial state
+NRHO L2: periapse naturel 33.9 km du site a t=6.01 h ; DOI 4.15 m/s (Newton 3-D) -> 2.00 km a t_p=6.01 h ; t_c=5.73 h
+arc[h]  rang/cond  RANGE seul(10 m)        |  RANGE+DOPPLER (10 m, 1 cm/s)
+  0.02  rang 1 cond  1.55e+21  |  rang 2 cond  3.15e+18
+  0.50  rang 4 cond  2.11e+15  |  rang 5 cond  1.43e+14
+  1.00  rang 5 cond  5.94e+12  |  rang 5 cond  1.00e+12
+  2.00  rang 6 cond  7.64e+10  |  rang 6 cond  7.54e+09
+  3.00  rang 6 cond  1.90e+09  |  rang 6 cond  3.58e+08
+  4.00  rang 6 cond  1.00e+08  |  rang 6 cond  2.68e+07
+  5.00  rang 6 cond  1.08e+07  |  rang 6 cond  4.13e+06
+  5.73  rang 6 cond  4.85e+06  |  rang 6 cond  3.80e+05
+--- geometrie : orbiteur decale de tau [h] le long de la NRHO (prior B 1,5 km / 5 cm/s, RF 10 m / 1 cm/s) ---
+tau[h]  dist min-max [km]   sig_pos_RSS[m] sig_vel_RSS[m/s] (range+Dop) | range seul
+  -24       47-    117        50.6   0.0208 |     102.4   0.0432
+  -12        6-     67        69.2   0.0292 |      98.2   0.0439
+   -6     1219-   1565        51.2   0.0204 |      97.7   0.0410
+   -3      718-   1184       239.4   0.0933 |     323.2   0.1256
+    0        0-     63        73.9   0.0233 |     219.1   0.0583
+    3      758-   1309        25.3   0.0100 |      45.5   0.0189
+    6     1222-   1566        51.0   0.0203 |      96.6   0.0406
+   12        6-     63        13.0   0.0046 |      28.7   0.0098
+   24       47-    208         9.7   0.0068 |      19.9   0.0115
+reference sans mesure : (np.float64(8645.738444511515), np.float64(3.6684957018736912))
+--- conjoint lander+orbiteur (ephemeride orbiteur 300 m / 6 cm/s par axe a t0, propagee par SA STM), RF 10 m / 1 cm/s ---
+  -24  sig_pos_RSS    873.0 m  sig_vel_RSS  0.3728 m/s
+  -12  sig_pos_RSS    631.0 m  sig_vel_RSS  0.2425 m/s
+   -6  sig_pos_RSS    538.6 m  sig_vel_RSS  0.2212 m/s
+   -3  sig_pos_RSS    509.8 m  sig_vel_RSS  0.2268 m/s
+    0  sig_pos_RSS    633.0 m  sig_vel_RSS  0.2412 m/s
+    3  sig_pos_RSS    179.5 m  sig_vel_RSS  0.0841 m/s
+    6  sig_pos_RSS    536.6 m  sig_vel_RSS  0.2202 m/s
+   12  sig_pos_RSS   1176.6 m  sig_vel_RSS  0.4752 m/s
+   24  sig_pos_RSS    580.3 m  sig_vel_RSS  0.2593 m/s

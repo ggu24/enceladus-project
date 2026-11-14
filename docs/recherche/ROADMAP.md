@@ -1,52 +1,37 @@
 # Feuille de route
 
-*Réécrite le 13 nov. 2026, cycle 5 (journal : `journal/2026-11-13.md`). L'historique est dans les journaux.*
+*Réécrite le 14 nov. 2026, cycle 1 (journal : `journal/2026-11-14.md`). L'historique est dans les journaux.*
 
-Sigles : HDA (Hazard Detection and Avoidance), TRN (Terrain Relative Navigation), RTI (Real-Time Iteration), DDTO (Deferred-Decision Trajectory Optimization), FDIR (Fault Detection, Isolation and Recovery), LCvx (Lossless Convexification), SCvx (Successive Convexification), MPC (Model Predictive Control), RL (Reinforcement Learning), BO (optimisation bayésienne), KKT (Karush-Kuhn-Tucker), IPOPT (Interior Point OPTimizer), CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), TCM (Trajectory Correction Maneuver), MC (Monte Carlo), DPP (Disciplined Parametrized Programming), T/W (rapport poussée/poids).
+Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), RTI (Real-Time Iteration), MC (Monte Carlo), TRN (Terrain-Relative Navigation), RF (lien radio lander–orbiteur : distance et vitesse radiale), DOI (désorbitation), CS (covariance steering), CC (contrainte de chance), KKT (Karush-Kuhn-Tucker), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), NDL (Navigation Doppler Lidar), T/W (rapport poussée/poids).
 
 ## Phase
 
-**Exploration** (11–14 nov.), puis faisabilité (15–16), décision d'Aug (~16), exécution jusqu'au 25, bilan le 26 (`CONSIGNES.md`). `DECISION.md` est attendu au run du 14.
+**Exploration terminée** (11–14 nov.). `DECISION.md` est écrit. Faisabilité les 15 et 16 nov., décision d'Aug vers le 16 dans `CONSIGNES.md` (sinon, le n° 1 au run du 17), exécution jusqu'au 25, bilan le 26.
 
 ## Où on en est
 
 | Brique | État | Où |
 |---|---|---|
-| Dynamique de descente au site, conversions CR3BP ↔ site | fait ; **$J_2$ = 0,0025 probablement ~2,2× trop petit** (Q17) | `simulation/descent.py` |
-| SCvx apoapse → repos au pôle Sud, CR3BP exact, $T_{\min}=0$, 4 orbites | [À CONSOLIDER] ; NRHO L2 219,6 kg (124 itérations, 116 s) | `autonomy/apoapsis_scvx.py` |
-| Profil du freinage nominal | mesuré : 7 intervalles à $T_{\max}$, 4 de coast, puis **28 à $T_{\max}$ jusqu'à $t_f$** ($\bar\eta$ = 87,5 %) | journal 2026-11-12 |
-| Freinage en RTI (une résolution par intervalle) | mesuré : ≤ 0,01 kg du convergé jusqu'à 20 km / 10 m/s, sans trust region étroite (P21) | journal 2026-11-13 |
-| Sensibilité aux erreurs de modèle | mesurée (gravité, poussée, Isp, excentricité) ; scripts dans le scratch de la session | journal 2026-11-12 |
+| Chaîne séquentielle (ciblage du périapse, freinage SCvx, $t_f$ libre par recherche 1-D) | [À CONSOLIDER] ; 215,37 kg (L2) ; ergols plats en $t_{\text{lead}}$ = 750–2500 s à arrivée fixe | `scripts/2026-11-13/cycle5/theoricien/`, `scripts/2026-11-14/cycle1/theoricien/` |
+| MC de la chaîne (NRHO L2, ENCORE) | A 85 %, B 43 % ; causes séparées le 14 : seuil en connaissance à l'allumage si la TRN est tardive ; aucun levier de guidage ne corrige B ; arrivée tangente (phase terminale à ajouter) | `scripts/2026-11-14/cycle1/reviewer/` |
+| Navigation pendant le vol balistique | jouets de Fisher (optique, RF, orbiteur estimé) ; information de rang 1 en $t_{\text{lead}}$ ; ×6–7 selon le déphasage orbiteur–lander | `scripts/2026-11-14/cycle1/{theoricien,terrain,veilleA}/` |
+| $J_2$ | 0,0025 ~2,2× trop petit (Q17) ; Cassini : −1,17 kg | `simulation/descent.py` |
 
-## Les 3 candidats pour `DECISION.md` (après le cycle 4 du 13)
+## Les 3 candidats (`DECISION.md`)
 
-Brouillon complet : `scripts/2026-11-13/cycle4/reviewer/DECISION_brouillon.md`. Trois nuits d'exploration : aucun problème de recherche ouvert ne survit (tous se réduisent à un réglage scalaire). Classement :
-
-1. **Chaîne convexe séquentielle vérifiable depuis les orbites de Boone jusqu'au sol du pôle Sud d'Encelade, deux landers** (L4 600–800 kg principal ; ENCORE 3 t, T/W 1,47, cas de stress) : ciblage Newton de la désorbitation, freinage LCvx/SCvx certifiable ($t_f$ libre, RTI), divert terminal LCvx et coupure robuste, plus une « carte de trivialité » (P11, P14, P17, P19, P20, P21, P22) et P18 en proposition de section (extension du Cor. 2 de Blackmore 2012). Revendication : application à Encelade, « à notre connaissance » première formulation convexe depuis des orbites CR3BP ; architecture identique à Orbilander (NASA, séquentiel). **Recommandé.**
-2. **Le même sans contenu théorique** (socle d'ingénierie).
-3. **Lemme LCvx en temps discret avec borne de poussée dépendant de la masse** (P18 discret) : sujet théorique distinct, risque élevé.
-
-## Ce qui est acquis pour le papier (résultats de section)
-
-- Un seul SCvx apoapse → repos au pôle Sud en CR3BP exact, 4 orbites de Boone ; coût fixé par la constante de Jacobi.
-- Étude en T/W (1,47 → 273 m/s ; 2,95 → 242 m/s ; saturation vers T/W ≈ 3) ; $t_f$ libre indispensable contre l'erreur d'horaire.
-- **Nouveau (12 nov.)** : asymétrie excès / déficit de poussée ; un déficit tardif non couvert est irrattrapable même avec $t_f$ libre ; une réserve uniforme $\beta \approx \bar\delta$ suffit par monotonie (~0,3 kg par %, moins chère à T/W élevé) ; une baisse prévisible de $T_{\max}$ (blow-down) coûte +11 kg et impose $t_b$ ; gravité négligeable une fois $J_2$ corrigé.
-- **Nouveau (12 nov., cycle 4)** : blow-down de bout en bout : $k$ = 0,2 faisable à $t_b$ = 1800 s pour +8 kg, $k$ = 0,4 infaisable avec 500 N ; lander de 800 kg : 54,9 kg d'ergols ; lemme LCvx avec borne dépendant de la masse.
-- **Nouveau (12 nov., cycle 3)** : nombre de tirs limité par le T/W, pas par les réservoirs (2 tirs +0,4 à +1,4 kg, coût unimodal en l'instant de commutation) ; coupure + chute libre = une contrainte conique, l'altimétrie décide ($\sigma_h \lesssim$ 1 m pour 1 m/s).
-- **Nouveau (13 nov.)** : RTI du freinage à ≤ 0,01 kg du convergé (P21) ; SCvx tronqué inutilisable avant ~10 itérations ; HDA : un relevé au nadir suffit ($\Phi_{\text{cov}} \le 1$), le succès est fixé par la densité de dangers et $\sigma_{\text{rel}}$ (P19) ; Boole gaspille ×1,4–14 du budget de risque.
-- $T_{\min}=0$ justifié ; budget de calcul (solveur 1 %, ~20–50 min par SCvx sur RAD750).
+1. **Papier d'application** : chaîne convexe séquentielle vérifiable des orbites de Boone au pôle Sud, L4 principal, ENCORE en stress, MC honnête, carte de trivialité, P18 en remarque citée. [PISTE SÉRIEUSE], **recommandé**.
+2. **Budget de navigation de bout en bout (P24)** : géométrie orbiteur–lander, coupure RF, altitude de la TRN → connaissance à l'allumage → succès, sous CC. [À CREUSER] ; probablement la section « navigation et incertitude » du n° 1. Conception de mission, pas guidage.
+3. **P18 en temps discret** : [À CREUSER], risque élevé, sans enjeu pour Encelade.
 
 ## Ce qu'il faut pour un papier IAC 2027
 
-- Nominal avec $t_f$ libre (dilatation du temps), critère d'arrêt KKT, $J_2$ corrigé.
-- Scénario de défaut moteur d'ENCORE (nombre de moteurs, modulation, alimentation) : sans lui, P11 reste une section.
-- MC non linéaire (≥ 1000 tirages) avec navigation et dispersion de poussée ; référence IPOPT ; balayage T/W.
+- Phase terminale verticale et critère de surface continu (tous les échecs de A sont des passages sous la surface).
+- Navigation filtrée (RF pendant le vol, TRN à $h_{\text{TRN}}$, NDL) au lieu du Gauss–Markov prescrit.
+- MC non linéaire ≥ 1000 tirages, deux landers ; référence IPOPT ; $J_2$ corrigé ; critère d'arrêt KKT.
 
 ## Recommandation
 
-**Je recommande le candidat 1.** Le cas Encelade est « facile » là où le convexe est fort et « dur » là où il n'intervient pas ; un papier IAC 2027 (session C1 GNC, résumé vers fin février 2027 avec des résultats chiffrés) d'application honnête et reproductible est réaliste en 10 nuits ; L4 en lander principal (l'ESA retient la NRHO et a lancé une étude G&C du lander, 1-13230) ; méthode séquentielle (O9 : le couplage ne vaut que ~0,3 kg) ; MPC + RL : aucun contexte trouvé, à dire franchement (Q22, Q24).
-
-**Nuit du 14** : finaliser `DECISION.md` à partir du brouillon. **Fait au cycle 5** : O9 équitable (couplage 0,2–0,4 kg), falaise = instant d'arrivée, $J_2$ Cassini (−1,17 kg), premier MC (85 % en vision, 43 % en inertiel + RF, budget jamais limitant) ; P18 = corollaire du Cor. 2 de Blackmore 2012 si $t_f$ libre. **Faisabilité (15–16), dans l'ordre** : (1) porte terminale verticale (cône d'approche) dans la chaîne, puis MC refait avec la navigation sourcée du Terrain (A 300 m / 0,1 m/s ; B ~400 m / 0,16 m/s) et L4 ; (2) $J_2$ corrigé (Q17), défauts reproductibles (`iters=200 tb=1800 t_lead=900`), critère d'arrêt KKT, métrique de lossless qui exclut les nœuds de coast ; (3) enveloppe terminale refaite avec la masse à la porte issue de la chaîne. Ensuite : MC non linéaire de 1000 tirages par RTI, référence NLP (IPOPT, ou LaTOM de Miceli et al.). **À demander** : à Tomohiro, papier d'application acceptable ? (Q24) et L4 principal / lien avec 1-13230 (Q29) ; à S. Lizy-Destrez, Miceli et al. 2020 (Q31).
+**Candidat 1 avec le candidat 2 réduit en section.** Faisabilité 15–16 nov. : (1) MC avec phase verticale et critère de surface continu (n° 1) ; (2) grille $\tau \times h_{\text{TRN}}$ avec un filtre RF qui inclut biais de distance et bruit de processus (n° 2) ; (3) banc de contre-exemple discret pour $\rho' < 0$ (n° 3). À demander à Tomohiro : Q24, Q29, Q33 (capteurs, altitude de la TRN), Q34 (déphasage de l'orbiteur). Pas de MPC + RL : aucun contexte ne le justifie (`DECISION.md` §6).
 
 ## Notations ajoutées par la recherche quotidienne
 
@@ -114,3 +99,10 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $\rho_{\text{ld}}$, $\bar v$, $a$, $h_R$, $p_h$ | rayon d'empreinte du lander, vitesse moyenne de descente, autorité latérale, dernière altitude où un site reste atteignable, prior « site dangereux » | 2026-11-13 |
 | $h_p$ | altitude du périapse ciblé par la désorbitation, au-dessus du site | 2026-11-13 |
 | $t_{f,0}$ | instant d'arrivée nominal de la chaîne séquentielle (le coût n'en dépend que par lui) | 2026-11-13 |
+| $\tau$ (journal du 14) | déphasage de l'orbiteur relais par rapport au lander sur l'orbite de Boone (h) — **collision** avec le temps normalisé et les $\tau$ des 11–12 ; à renommer $\delta t_o$ dans le papier | 2026-11-14 |
+| $\Lambda_0$, $\Lambda_i$ | matrice d'information de l'état à l'apoapse et à l'allumage | 2026-11-14 |
+| $H_k$, $R$ (journal du 14) | jacobienne et covariance du bruit de mesure au nœud $k$ — **collision** : $R$ est aussi le rayon d'Encelade ; à renommer $R_y$ dans le papier | 2026-11-14 |
+| $c$, $s$ (journal du 14) | direction de la contrainte de chance sur la covariance et sa borne — **collision** avec $s$ de la note ; local au journal | 2026-11-14 |
+| $q = R_E + h_p$ | rayon du périapse ciblé (profil de chute) | 2026-11-14 |
+| $\sigma_{h_p}$ | écart-type de l'altitude du périapse balistique prédite à l'allumage | 2026-11-14 |
+| $h_{\text{TRN}}$ | altitude à laquelle la TRN atteint le niveau de connaissance du scénario A | 2026-11-14 |

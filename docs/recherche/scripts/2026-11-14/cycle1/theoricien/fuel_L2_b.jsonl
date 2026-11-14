@@ -1,0 +1,2 @@
+{"orbit": "NRHO L2", "t_lead": 700.0, "tb": 1510.0, "fuel_total": 240.791, "feas": false, "iters": 10, "cpu": 10.4, "miss_r_m": 0.0003691462980978324, "hmin_km": -6.476571456914826e-08, "fuel_deorb": 5.439}
+{"orbit": "NRHO L2", "t_lead": 650.0, "tb": 1460.0, "fuel_total": 274.0, "feas": false, "iters": 9, "cpu": 8.8, "miss_r_m": 8026.71349909893, "hmin_km": -0.41825077162002344, "fuel_deorb": 5.439}

@@ -1,0 +1,5 @@
+Orbit initialized via its initial state
+{"orbit": "NRHO L2", "t_lead": 600.0, "tb": 1410.0, "fuel_total": 274.0, "feas": false, "iters": 9, "cpu": 19.4, "miss_r_m": 18662.47477424858, "hmin_km": -0.2972782178130444, "fuel_deorb": 5.439}
+{"orbit": "NRHO L2", "t_lead": 1500.0, "tb": 2310.0, "fuel_total": 215.376, "feas": true, "iters": 10, "cpu": 21.2, "miss_r_m": 2.8292674353345097e-06, "hmin_km": 3.228421974199591e-10, "fuel_deorb": 5.439}
+{"orbit": "NRHO L2", "t_lead": 750.0, "tb": 1560.0, "fuel_total": 215.363, "feas": true, "iters": 10, "cpu": 14.5, "miss_r_m": 5.252407248081705e-06, "hmin_km": -3.057323283428559e-10, "fuel_deorb": 5.439}
+{"orbit": "NRHO L2", "t_lead": 2500.0, "tb": 3310.0, "fuel_total": 215.395, "feas": true, "iters": 12, "cpu": 18.8, "miss_r_m": 1.1566988390139976e-05, "hmin_km": 1.0093259561472223e-08, "fuel_deorb": 5.439}

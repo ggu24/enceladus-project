@@ -1,0 +1,30 @@
+{"orbit": "NRHO L2", "t_lead": 750.0, "sens": "opt1mrad", "sig_r_m": 170.2, "sig_v_cms": 8.97, "sig_h_ign_m": 132.1, "sig_along_ign_m": 126.7, "sig_hp_m": 130.6, "sig_tp_s": 0.63, "hp_pred_km": 2.0}
+{"orbit": "NRHO L2", "t_lead": 750.0, "sens": "opt0.1mrad", "sig_r_m": 23.9, "sig_v_cms": 1.35, "sig_h_ign_m": 20.7, "sig_along_ign_m": 15.7, "sig_hp_m": 22.9, "sig_tp_s": 0.06, "hp_pred_km": 2.0}
+{"orbit": "NRHO L2", "t_lead": 750.0, "sens": "opt1+limb", "sig_r_m": 84.9, "sig_v_cms": 3.81, "sig_h_ign_m": 46.0, "sig_along_ign_m": 62.5, "sig_hp_m": 55.1, "sig_tp_s": 0.42, "hp_pred_km": 2.0}
+{"orbit": "NRHO L2", "t_lead": 750.0, "sens": "rf10m_1cms", "sig_r_m": 412.2, "sig_v_cms": 22.34, "sig_h_ign_m": 158.6, "sig_along_ign_m": 201.6, "sig_hp_m": 165.9, "sig_tp_s": 0.81, "hp_pred_km": 2.0}
+{"orbit": "NRHO L2", "t_lead": 750.0, "sens": "rf1m_1mms", "sig_r_m": 320.1, "sig_v_cms": 19.07, "sig_h_ign_m": 28.2, "sig_along_ign_m": 93.9, "sig_hp_m": 31.3, "sig_tp_s": 0.09, "hp_pred_km": 2.0}
+{"orbit": "NRHO L2", "t_lead": 990.0, "sens": "opt1mrad", "sig_r_m": 190.8, "sig_v_cms": 9.15, "sig_h_ign_m": 153.5, "sig_along_ign_m": 143.9, "sig_hp_m": 148.3, "sig_tp_s": 0.81, "hp_pred_km": 2.0}
+{"orbit": "NRHO L2", "t_lead": 990.0, "sens": "opt0.1mrad", "sig_r_m": 27.9, "sig_v_cms": 1.42, "sig_h_ign_m": 24.9, "sig_along_ign_m": 18.6, "sig_hp_m": 27.9, "sig_tp_s": 0.08, "hp_pred_km": 2.0}
+{"orbit": "NRHO L2", "t_lead": 990.0, "sens": "opt1+limb", "sig_r_m": 96.3, "sig_v_cms": 3.97, "sig_h_ign_m": 57.7, "sig_along_ign_m": 69.7, "sig_hp_m": 67.9, "sig_tp_s": 0.47, "hp_pred_km": 2.0}
+{"orbit": "NRHO L2", "t_lead": 990.0, "sens": "rf10m_1cms", "sig_r_m": 490.1, "sig_v_cms": 21.67, "sig_h_ign_m": 217.3, "sig_along_ign_m": 253.9, "sig_hp_m": 200.4, "sig_tp_s": 1.4, "hp_pred_km": 2.0}
+{"orbit": "NRHO L2", "t_lead": 990.0, "sens": "rf1m_1mms", "sig_r_m": 361.8, "sig_v_cms": 16.96, "sig_h_ign_m": 39.6, "sig_along_ign_m": 96.8, "sig_hp_m": 41.8, "sig_tp_s": 0.17, "hp_pred_km": 2.0}
+{"orbit": "NRHO L2", "t_lead": 2500.0, "sens": "opt1mrad", "sig_r_m": 371.5, "sig_v_cms": 10.01, "sig_h_ign_m": 340.0, "sig_along_ign_m": 293.8, "sig_hp_m": 276.1, "sig_tp_s": 3.01, "hp_pred_km": 2.0}
+{"orbit": "NRHO L2", "t_lead": 2500.0, "sens": "opt0.1mrad", "sig_r_m": 70.0, "sig_v_cms": 1.83, "sig_h_ign_m": 67.9, "sig_along_ign_m": 49.7, "sig_hp_m": 74.8, "sig_tp_s": 0.49, "hp_pred_km": 2.0}
+{"orbit": "NRHO L2", "t_lead": 2500.0, "sens": "opt1+limb", "sig_r_m": 178.2, "sig_v_cms": 4.53, "sig_h_ign_m": 140.4, "sig_along_ign_m": 131.5, "sig_hp_m": 137.5, "sig_tp_s": 1.31, "hp_pred_km": 2.0}
+{"orbit": "NRHO L2", "t_lead": 2500.0, "sens": "rf10m_1cms", "sig_r_m": 1510.0, "sig_v_cms": 34.77, "sig_h_ign_m": 1007.8, "sig_along_ign_m": 1341.6, "sig_hp_m": 312.0, "sig_tp_s": 10.01, "hp_pred_km": 2.0}
+{"orbit": "NRHO L2", "t_lead": 2500.0, "sens": "rf1m_1mms", "sig_r_m": 723.6, "sig_v_cms": 14.6, "sig_h_ign_m": 375.0, "sig_along_ign_m": 494.3, "sig_hp_m": 115.7, "sig_tp_s": 3.71, "hp_pred_km": 2.0}
+{"orbit": "Halo P3 L1", "t_lead": 750.0, "sens": "opt1mrad", "sig_r_m": 166.4, "sig_v_cms": 8.65, "sig_h_ign_m": 127.7, "sig_along_ign_m": 125.7, "sig_hp_m": 123.9, "sig_tp_s": 0.62, "hp_pred_km": 2.0}
+{"orbit": "Halo P3 L1", "t_lead": 750.0, "sens": "opt0.1mrad", "sig_r_m": 22.3, "sig_v_cms": 1.23, "sig_h_ign_m": 19.0, "sig_along_ign_m": 15.2, "sig_hp_m": 20.3, "sig_tp_s": 0.06, "hp_pred_km": 2.0}
+{"orbit": "Halo P3 L1", "t_lead": 750.0, "sens": "opt1+limb", "sig_r_m": 84.3, "sig_v_cms": 3.78, "sig_h_ign_m": 46.2, "sig_along_ign_m": 62.8, "sig_hp_m": 53.7, "sig_tp_s": 0.4, "hp_pred_km": 2.0}
+{"orbit": "Halo P3 L1", "t_lead": 750.0, "sens": "rf10m_1cms", "sig_r_m": 494.6, "sig_v_cms": 25.68, "sig_h_ign_m": 62.4, "sig_along_ign_m": 323.1, "sig_hp_m": 79.7, "sig_tp_s": 1.37, "hp_pred_km": 2.0}
+{"orbit": "Halo P3 L1", "t_lead": 750.0, "sens": "rf1m_1mms", "sig_r_m": 227.7, "sig_v_cms": 13.64, "sig_h_ign_m": 15.3, "sig_along_ign_m": 106.2, "sig_hp_m": 17.3, "sig_tp_s": 0.23, "hp_pred_km": 2.0}
+{"orbit": "Halo P3 L1", "t_lead": 990.0, "sens": "opt1mrad", "sig_r_m": 186.4, "sig_v_cms": 8.8, "sig_h_ign_m": 148.4, "sig_along_ign_m": 142.6, "sig_hp_m": 140.1, "sig_tp_s": 0.8, "hp_pred_km": 2.0}
+{"orbit": "Halo P3 L1", "t_lead": 990.0, "sens": "opt0.1mrad", "sig_r_m": 25.9, "sig_v_cms": 1.29, "sig_h_ign_m": 22.7, "sig_along_ign_m": 17.8, "sig_hp_m": 24.4, "sig_tp_s": 0.08, "hp_pred_km": 2.0}
+{"orbit": "Halo P3 L1", "t_lead": 990.0, "sens": "opt1+limb", "sig_r_m": 95.7, "sig_v_cms": 3.93, "sig_h_ign_m": 57.8, "sig_along_ign_m": 70.3, "sig_hp_m": 65.8, "sig_tp_s": 0.45, "hp_pred_km": 2.0}
+{"orbit": "Halo P3 L1", "t_lead": 990.0, "sens": "rf10m_1cms", "sig_r_m": 551.1, "sig_v_cms": 23.39, "sig_h_ign_m": 82.6, "sig_along_ign_m": 348.7, "sig_hp_m": 115.6, "sig_tp_s": 1.42, "hp_pred_km": 2.0}
+{"orbit": "Halo P3 L1", "t_lead": 990.0, "sens": "rf1m_1mms", "sig_r_m": 299.3, "sig_v_cms": 14.15, "sig_h_ign_m": 17.5, "sig_along_ign_m": 124.2, "sig_hp_m": 26.5, "sig_tp_s": 0.3, "hp_pred_km": 2.0}
+{"orbit": "Halo P3 L1", "t_lead": 2500.0, "sens": "opt1mrad", "sig_r_m": 357.3, "sig_v_cms": 9.38, "sig_h_ign_m": 325.1, "sig_along_ign_m": 286.3, "sig_hp_m": 253.9, "sig_tp_s": 2.86, "hp_pred_km": 2.0}
+{"orbit": "Halo P3 L1", "t_lead": 2500.0, "sens": "opt0.1mrad", "sig_r_m": 62.1, "sig_v_cms": 1.6, "sig_h_ign_m": 59.8, "sig_along_ign_m": 45.3, "sig_hp_m": 61.8, "sig_tp_s": 0.45, "hp_pred_km": 2.0}
+{"orbit": "Halo P3 L1", "t_lead": 2500.0, "sens": "opt1+limb", "sig_r_m": 177.1, "sig_v_cms": 4.37, "sig_h_ign_m": 140.0, "sig_along_ign_m": 133.0, "sig_hp_m": 129.9, "sig_tp_s": 1.28, "hp_pred_km": 2.0}
+{"orbit": "Halo P3 L1", "t_lead": 2500.0, "sens": "rf10m_1cms", "sig_r_m": 915.1, "sig_v_cms": 18.77, "sig_h_ign_m": 512.6, "sig_along_ign_m": 537.5, "sig_hp_m": 423.5, "sig_tp_s": 4.85, "hp_pred_km": 2.0}
+{"orbit": "Halo P3 L1", "t_lead": 2500.0, "sens": "rf1m_1mms", "sig_r_m": 580.1, "sig_v_cms": 9.29, "sig_h_ign_m": 98.8, "sig_along_ign_m": 222.1, "sig_hp_m": 119.8, "sig_tp_s": 0.91, "hp_pred_km": 2.0}
