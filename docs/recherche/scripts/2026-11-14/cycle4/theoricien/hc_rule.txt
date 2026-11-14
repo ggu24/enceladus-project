@@ -1,0 +1,13 @@
+H* = 17.22 m (v_c = 0.3 m/s, v_max = 2.0 m/s, g = 0.1135) ; z_99 = 2.326 ; sigma_h max (deux contraintes) = 3.70 m
+sigma_h=  0.5  h_c= 10.00  P(v_i<=2)=1.0000  P(coupure sous le sol)=0.0000  [h_c max 99 % = 16.06, h_c min 99 % = 1.16]
+sigma_h=  0.5  h_c= 16.06  P(v_i<=2)=0.9899  P(coupure sous le sol)=0.0000  [h_c max 99 % = 16.06, h_c min 99 % = 1.16]
+sigma_h=  2.0  h_c= 10.00  P(v_i<=2)=0.9999  P(coupure sous le sol)=0.0000  [h_c max 99 % = 12.57, h_c min 99 % = 4.65]
+sigma_h=  2.0  h_c= 12.57  P(v_i<=2)=0.9899  P(coupure sous le sol)=0.0000  [h_c max 99 % = 12.57, h_c min 99 % = 4.65]
+sigma_h=  3.7  h_c= 10.00  P(v_i<=2)=0.9747  P(coupure sous le sol)=0.0035  [h_c max 99 % = 8.62, h_c min 99 % = 8.61]
+sigma_h=  3.7  h_c=  8.62  P(v_i<=2)=0.9899  P(coupure sous le sol)=0.0100  [h_c max 99 % = 8.62, h_c min 99 % = 8.61]
+sigma_h=  5.0  h_c= 10.00  P(v_i<=2)=0.9258  P(coupure sous le sol)=0.0228  [h_c max 99 % = 5.59, h_c min 99 % = 11.63]
+sigma_h=  5.0  h_c=  5.59  P(v_i<=2)=0.9900  P(coupure sous le sol)=0.1315  [h_c max 99 % = 5.59, h_c min 99 % = 11.63]
+sigma_h= 10.0  h_c= 10.00  P(v_i<=2)=0.7647  P(coupure sous le sol)=0.1585  [h_c max 99 % = -6.04, h_c min 99 % = 23.26]
+sigma_h= 10.0  h_c=  0.00  P(v_i<=2)=0.9574  P(coupure sous le sol)=0.4997  [h_c max 99 % = -6.04, h_c min 99 % = 23.26]
+sigma_h= 20.0  h_c= 10.00  P(v_i<=2)=0.6415  P(coupure sous le sol)=0.3086  [h_c max 99 % = -29.30, h_c min 99 % = 46.53]
+sigma_h= 20.0  h_c=  0.00  P(v_i<=2)=0.8059  P(coupure sous le sol)=0.5007  [h_c max 99 % = -29.30, h_c min 99 % = 46.53]

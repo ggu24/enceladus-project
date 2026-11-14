@@ -1,0 +1,4 @@
+J_fixed.jsonl 38/38 (0.91, 1.0) Orbilander 38/38 fuel med/max 220.93 223.009 nu_max med 5.2e-04 replan med/max [s] 0.264 2.435 echecs []
+J_kappa.jsonl 40/40 (0.91, 1.0) Orbilander 40/40 fuel med/max 220.93 223.01 nu_max med 5.9e-04 replan med/max [s] 0.282 1.406 echecs []
+J28_fixed.jsonl 0/13 (0.0, 0.23) Orbilander 0/13 fuel med/max 220.37 221.21 nu_max med 1.1e-01 replan med/max [s] 0.739 1.334 echecs [['vz', 'vh', 'rh'], ['vz', 'vh', 'rh'], ['vz', 'vh', 'rh'], ['vz',
+J28_kappa.jsonl 0/13 (0.0, 0.23) Orbilander 0/13 fuel med/max 220.37 221.21 nu_max med 1.1e-01 replan med/max [s] 0.741 1.308 echecs [['vz', 'vh', 'rh'], ['vz', 'vh', 'rh'], ['vz', 'vh', 'rh'], ['vz',
