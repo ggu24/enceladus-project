@@ -1,0 +1,11 @@
+2035 -23.6 pole sud eclaire
+2039 -6.0 pole sud eclaire
+2040 -0.4 pole sud eclaire
+2045 23.2 pole sud nuit polaire (lat. au sud de 67 S sans soleil)
+2047 26.6 pole sud nuit polaire (lat. au sud de 63 S sans soleil)
+2050 22.8 pole sud nuit polaire (lat. au sud de 67 S sans soleil)
+2052 15.0 pole sud nuit polaire (lat. au sud de 75 S sans soleil)
+2054 4.5 pole sud nuit polaire (lat. au sud de 85 S sans soleil)
+2055 -1.2 pole sud eclaire
+2058 -16.9 pole sud eclaire
+2060 -23.9 pole sud eclaire

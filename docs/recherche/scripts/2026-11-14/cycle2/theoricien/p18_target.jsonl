@@ -1,0 +1,9 @@
+{"c": 0.05, "v0": -30.0, "relax_fuel": 80.0224, "relax_slack_max": 0.0, "exact_best_fuel": 80.0222, "gap_kg": -0.0002}
+{"c": 0.2, "v0": -20.0, "relax_fuel": 76.3855, "relax_slack_max": 0.5745, "exact_best_fuel": null, "gap_kg": null}
+{"c": 0.2, "v0": -25.0, "relax_fuel": 75.9969, "relax_slack_max": 0.0001, "exact_best_fuel": 75.9957, "gap_kg": -0.0012}
+{"c": 0.2, "v0": -30.0, "relax_fuel": 80.0222, "relax_slack_max": 0.0, "exact_best_fuel": 80.0222, "gap_kg": -0.0001}
+{"c": 0.5, "v0": -10.0, "relax_fuel": 77.8969, "relax_slack_max": 0.0001, "exact_best_fuel": 77.8955, "gap_kg": -0.0014}
+{"c": 0.5, "v0": -15.0, "relax_fuel": 73.2387, "relax_slack_max": 0.2454, "exact_best_fuel": 73.9806, "gap_kg": 0.7419}
+{"c": 0.5, "v0": -20.0, "relax_fuel": 71.9637, "relax_slack_max": 0.0, "exact_best_fuel": 71.9636, "gap_kg": -0.0001}
+{"c": 0.5, "v0": -25.0, "relax_fuel": 75.9966, "relax_slack_max": 0.0, "exact_best_fuel": 75.9957, "gap_kg": -0.0009}
+{"c": 0.5, "v0": -30.0, "relax_fuel": 80.0238, "relax_slack_max": 0.0, "exact_best_fuel": 80.0222, "gap_kg": -0.0017}

@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Réécrite le 14 nov. 2026, cycle 1 (journal : `journal/2026-11-14.md`). L'historique est dans les journaux.*
+*Réécrite le 14 nov. 2026, cycles 1–2 (journal : `journal/2026-11-14.md`). L'historique est dans les journaux.*
 
 Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), RTI (Real-Time Iteration), MC (Monte Carlo), TRN (Terrain-Relative Navigation), RF (lien radio lander–orbiteur : distance et vitesse radiale), DOI (désorbitation), CS (covariance steering), CC (contrainte de chance), KKT (Karush-Kuhn-Tucker), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), NDL (Navigation Doppler Lidar), T/W (rapport poussée/poids).
 
@@ -15,13 +15,14 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 | Chaîne séquentielle (ciblage du périapse, freinage SCvx, $t_f$ libre par recherche 1-D) | [À CONSOLIDER] ; 215,37 kg (L2) ; ergols plats en $t_{\text{lead}}$ = 750–2500 s à arrivée fixe | `scripts/2026-11-13/cycle5/theoricien/`, `scripts/2026-11-14/cycle1/theoricien/` |
 | MC de la chaîne (NRHO L2, ENCORE) | A 85 %, B 43 % ; causes séparées le 14 : seuil en connaissance à l'allumage si la TRN est tardive ; aucun levier de guidage ne corrige B ; arrivée tangente (phase terminale à ajouter) | `scripts/2026-11-14/cycle1/reviewer/` |
 | Navigation pendant le vol balistique | jouets de Fisher (optique, RF, orbiteur estimé) ; information de rang 1 en $t_{\text{lead}}$ ; ×6–7 selon le déphasage orbiteur–lander | `scripts/2026-11-14/cycle1/{theoricien,terrain,veilleA}/` |
+| Phase terminale (porte à 50 m, plancher de 40 m, phase verticale) | 97,5 % (39/40) en A et en B + TRN 5 km, ~3 kg [À CONSOLIDER] ; trust region large indispensable face aux sauts d'estimé | `scripts/2026-11-14/cycle2/reviewer/mc_term.py` |
 | $J_2$ | 0,0025 ~2,2× trop petit (Q17) ; Cassini : −1,17 kg | `simulation/descent.py` |
 
 ## Les 3 candidats (`DECISION.md`)
 
 1. **Papier d'application** : chaîne convexe séquentielle vérifiable des orbites de Boone au pôle Sud, L4 principal, ENCORE en stress, MC honnête, carte de trivialité, P18 en remarque citée. [PISTE SÉRIEUSE], **recommandé**.
 2. **Budget de navigation de bout en bout (P24)** : géométrie orbiteur–lander, coupure RF, altitude de la TRN → connaissance à l'allumage → succès, sous CC. [À CREUSER] ; probablement la section « navigation et incertitude » du n° 1. Conception de mission, pas guidage.
-3. **P18 en temps discret** : [À CREUSER], risque élevé, sans enjeu pour Encelade.
+3. **P18 en temps discret** : [À CREUSER] comme théorie pour plus tard ; à écarter pour l'IAC 2027 (pas de contre-exemple propre à $\rho'<0$, cycle 2).
 
 ## Ce qu'il faut pour un papier IAC 2027
 
@@ -31,7 +32,7 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 
 ## Recommandation
 
-**Candidat 1 avec le candidat 2 réduit en section.** Faisabilité 15–16 nov. : (1) MC avec phase verticale et critère de surface continu (n° 1) ; (2) grille $\tau \times h_{\text{TRN}}$ avec un filtre RF qui inclut biais de distance et bruit de processus (n° 2) ; (3) banc de contre-exemple discret pour $\rho' < 0$ (n° 3). À demander à Tomohiro : Q24, Q29, Q33 (capteurs, altitude de la TRN), Q34 (déphasage de l'orbiteur). Pas de MPC + RL : aucun contexte ne le justifie (`DECISION.md` §6).
+**Candidat 1 avec le candidat 2 réduit en section.** Les trois tests de faisabilité ont été faits dès le 14 (cycle 2, `DECISION.md` §0bis). Faisabilité 15–16 nov., si Aug n'a pas choisi : (1) MC ≥ 150 tirages avec trust region adaptée à l'innovation, porte à 250 m avec divert et stationnaire, coupure + chute libre pour L4 ; (2) un vrai filtre RF + TRN dans le MC, ≥ 40 tirages par case de la grille $\tau \times h_{\text{TRN}}$ (Q35) ; (3) P18 discret : banc propre ($u \ge 0$, cas exacts faisables) seulement s'il reste du temps. À demander à Tomohiro : Q24, Q29, Q33 (capteurs, altitude de la TRN), Q34 (déphasage de l'orbiteur), Q36 (TRN optique ou lidar), Q37 (chute libre L4). Pas de MPC + RL : aucun contexte ne le justifie (`DECISION.md` §6).
 
 ## Notations ajoutées par la recherche quotidienne
 

@@ -1,0 +1,8 @@
+{"v0": -10.0, "N": 8, "relax_fuel": 64.667, "n_slack": 2, "slack_max": 0.258, "exact_upos_fuel": null, "gap_upos_kg": null}
+{"v0": -10.0, "N": 16, "relax_fuel": 64.384, "n_slack": 1, "slack_max": 0.33, "exact_upos_fuel": null, "gap_upos_kg": null}
+{"v0": -10.0, "N": 32, "relax_fuel": 64.289, "n_slack": 15, "slack_max": 0.51, "exact_upos_fuel": null, "gap_upos_kg": null}
+{"v0": -10.0, "N": 64, "relax_fuel": 65.966, "n_slack": 64, "slack_max": 0.793, "exact_upos_fuel": null, "gap_upos_kg": null}
+{"v0": -5.0, "N": 8, "relax_fuel": 65.332, "n_slack": 2, "slack_max": 0.19, "exact_upos_fuel": null, "gap_upos_kg": null}
+{"v0": -5.0, "N": 16, "relax_fuel": 64.971, "n_slack": 6, "slack_max": 0.619, "exact_upos_fuel": null, "gap_upos_kg": null}
+{"v0": -5.0, "N": 32, "relax_fuel": 64.858, "n_slack": 14, "slack_max": 0.603, "exact_upos_fuel": null, "gap_upos_kg": null}
+{"v0": -5.0, "N": 64, "relax_fuel": 65.471, "n_slack": 64, "slack_max": 0.403, "exact_upos_fuel": null, "gap_upos_kg": null}

@@ -11,6 +11,9 @@ Types d'accès :
 
 | Clé | Papier | Catégorie (dossier exact) | Nom de fichier | Type | Lien | Ajouté le |
 |---|---|---|---|---|---|---|
+| ridderhof2020csof | Ridderhof et al. 2020, covariance steering à retour de sortie sous contraintes de chance (CDC, arXiv) | `04 Incertitude - robuste, covariance, chance constraints` | `2020_Ridderhof_chance-constrained-covariance-output-feedback.pdf` | ouvert | https://arxiv.org/pdf/2001.04544 | 2026-11-14 |
+| luo2025dlcvx | Luo, Echigo & Açıkmeşe 2025, LCvx en temps discret, garanties (arXiv) | `01 LCvx - atterrissage propulse` | `2025_Luo_lossless-convexification-discrete-time.pdf` | ouvert | https://arxiv.org/pdf/2410.09748 | 2026-11-14 |
+| rallapalli2026att | Rallapalli et al. 2026, attitude découplée de l'axe de poussée de Chandrayaan-3 (arXiv) | `07 GNC systeme - hardware, autonomie, missions` | `2026_Rallapalli_chandrayaan3-thrust-axis-attitude.pdf` | ouvert | https://arxiv.org/pdf/2605.29409v1 | 2026-11-14 |
 | wolf2026ssat | Wolf et al. 2026, planification par l'information pour la poursuite inter-satellites en cislunaire (arXiv) | `04 Incertitude - robuste, covariance, chance constraints` | `2026_Wolf_information-based-trajectory-cislunar-tracking.pdf` | ouvert | https://arxiv.org/pdf/2609.19012 | 2026-11-14 |
 | baweja2026obs | Baweja 2026, la navigation cislunaire comme problème d'observabilité (arXiv) | `05 Petits corps et lunes - dynamique, 3 corps, NRHO` | `2026_Baweja_cislunar-navigation-observability.pdf` | ouvert | https://arxiv.org/pdf/2610.23871 | 2026-11-14 |
 | qi2026csof | Qi & Oguri 2026, covariance steering à retour de sortie, erreurs non orthogonales (arXiv) | `04 Incertitude - robuste, covariance, chance constraints` | `2026_Qi_output-feedback-covariance-steering-nonorthogonal.pdf` | ouvert | https://arxiv.org/pdf/2603.29753 | 2026-11-14 |
