@@ -1,0 +1,9 @@
+{"c": 2.0, "tf": 260.0, "n_upper": 0, "n_lower": 1, "n_inter": 39, "N": 40}
+{"c": 2.0, "tf": 300.0, "n_upper": 0, "n_lower": 0, "n_inter": 40, "N": 40}
+{"c": 2.0, "tf": 400.0, "n_upper": 0, "n_lower": 0, "n_inter": 40, "N": 40}
+0.0 260.0 exact infaisable
+{"c": 0.0, "tf": 300.0, "n_upper": 0, "n_lower": 0, "n_inter": 40, "N": 40}
+{"c": 0.0, "tf": 400.0, "n_upper": 0, "n_lower": 0, "n_inter": 40, "N": 40}
+-1.0 260.0 exact infaisable
+-1.0 300.0 exact infaisable
+{"c": -1.0, "tf": 400.0, "n_upper": 0, "n_lower": 0, "n_inter": 40, "N": 40}
