@@ -186,6 +186,8 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 - **Cycle 2** : avec la porte terminale et une trust region large ($\Delta$ = 5, ≤ 6 résolutions), le pire cas RF (1,27 km par axe) passe de 0/12 à 5/10 (TRN à 5 km) et de 1/12 à 9/10 (TRN à 20 km) (Reviewer). Le Théoricien, à RTI étroite et sans porte, voyait une marche en $\tau$ indépendante de $h_{\text{TRN}}$. **Mon avis** : la lecture du Reviewer est la plus complète (porte + RTI réglée) ; la part « navigation » qui reste est une marche en $h_{\text{TRN}}$. Encore 10–12 tirages par cas : à refaire avec ≥ 40 tirages et un vrai filtre.
 
+- **15 nov., cycle 1 — tranché pour $h_{\text{TRN}} \in [5, 20]$ km** : avec un vrai filtre, la porte et la règle de trust region, 100 % dans les 3 cases ($\tau \in \{0, +2\text{ h}\}$, 40–42 tirages par case ; Théoricien, `scripts/2026-11-15/cycle1/theoricien/stats_kf.txt`) ; ni marche en $h_{\text{TRN}}$ ni en $\tau$. Ce qui reste est une affaire de **capteurs** (cadence, altitude d'activation de l'altimètre : 50–79 % avec des mesures à 45 s) et de **faisabilité en fin d'horizon** (P25). Une marche sous 3 km reste probable (orphee2023glass, Fig. 21), non testée.
+
 ### Q36. TRN optique (avec contrainte d'heure locale) ou TRN lidar ? (14 nov., cycle 2)
 
 - **Question** : en 2054 (date visée par L4, équinoxe), le Soleil est à 0–3° au pôle Sud et 10–17° vers 75–80°S (calcul du Terrain, `scripts/2026-11-14/cycle2/terrain/saison.txt`). Orbilander suppose une imagerie de référence prise à la même heure locale que la descente (NTRS 20205008712, App. C.2.1). Faut-il une TRN lidar, indépendante de l'éclairage ?
@@ -201,6 +203,24 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - **Question** : quelle vitesse d'impact les jambes admettent-elles (verticale, horizontale, inclinaison) ? Le MC utilise le critère d'Orbilander (< 2 m/s vertical, < 0,5 m/s horizontal, NTRS 20205008712, Exh. 3-10).
 - **Pourquoi** : pour L4 (coupure + chute libre), la hauteur de coupure est fixée par $h_c \le (v_{\max}^2 - v_c^2)/(2g)$ : 10 m donne ≤ 1,54 m/s (39/40), 18 m donne 2,02 m/s (0/40 à 2 m/s, 40/40 à 2,5 m/s) (Reviewer, `scripts/2026-11-14/cycle3/reviewer/`). IM-1 a cassé une jambe à ~2,7 m/s (preuve faible, presse).
 - **Mon avis** : prendre 2 m/s avec $h_c$ ≈ 10 m comme nominal, et montrer la courbe succès($h_c$) ; ajouter le cas « altimètre perdu » (P20), où la coupure à 10 m devient délicate. À demander à Tomohiro.
+
+### Q39. Quel σ TRN nominal pour Encelade ? (15 nov., cycle 1)
+
+- **Question** : capteur seul (< 1 m à 10 km, amzajerdian2026tsl §II ; le Théoricien prend max(5 m ; 0,5 % h)), système complet (~13 m à 1σ au contact chez GLASS, orphee2023glass Tab. 9 ; le Reviewer prend ≥ 20 m), ou dominé par l'erreur de la carte Cassini (50–300 m, [SUPPOSÉ], bland2018 non lu) ?
+- **Pourquoi** : le succès du guidage dépend surtout de la cadence et de l'altimètre, mais la **précision par rapport au site** dépend du biais de carte, qu'une cadence élevée ne moyenne pas. Avec 50 m à 1σ par axe, la porte de 50 m serait manquée dans ~61 % des cas (Veille B, biais gaussien supposé), alors que le critère ESA de 1 km TBC resterait tenu.
+- **Mon avis** : présenter deux critères (porte par rapport au terrain vu ; 1 km par rapport au site) et balayer $\sigma_{\text{carte}} \in \{0, 50, 300\}$ m. À demander à Tomohiro : quelle carte de référence suppose l'ESA pour L4 ?
+
+### Q40. Porte terminale molle et repli : réglage d'implémentation ou contribution ? (15 nov., cycle 1)
+
+- **Question** : le mode d'échec dominant avec des capteurs dégradés est l'infaisabilité des dernières replanifications (P25). Les remèdes standard (ensemble terminal, pénalité exacte, repli sur le plan précédent : buerger2025etube Alg. 1) relèvent-ils d'une sous-section d'implémentation, ou d'un résultat (faisabilité récursive avec horizon décroissant) ?
+- **Avis des agents** : Terrain : règle d'implémentation tant qu'il n'y a pas de garantie ; Veille A : explication structurelle compatible avec les données, non prouvée ; Reviewer : condition de survie du candidat 1.
+- **Mon avis** : la tester d'abord (40 tirages appariés avec les capteurs dégradés). Si elle remonte 50–79 % vers 100 %, une preuve de faisabilité récursive serait la partie « théorie » du papier qui manque à Aug ; c'est aussi la réponse côté guidage aux appels ESA 1-13392 et 1-13409 (preuves faibles).
+
+### Q41. Quelle taille de MC viser pour le papier ? (15 nov., cycle 1)
+
+- **Question** : afficher une borne de Wilson (≥ 300 tirages sans échec pour une borne basse de ~99 %) ou suivre la règle NASA « 99,73 % avec 10 % de risque consommateur » (2000 tirages ; orphee2023glass, d'après Hanson & Beard 2012) ?
+- **Contrainte** : 13–30 s par tirage sur cette machine à 2 cœurs, soit ~10 h pour 2000 tirages.
+- **Mon avis** : 300 tirages par variante pendant l'exécution, 2000 sur le cas final, lancés sur une nuit entière ou sur la machine d'Aug.
 
 ## Tranchées
 

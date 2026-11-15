@@ -10,6 +10,7 @@
 
 ## 0. En une minute
 
+- **Mise à jour du 15 nov. (§0ter)** : avec un vrai filtre dans la boucle, le succès du n° 1 vaut 100 % avec des capteurs sourcés (mesures toutes les 5 s, altimètre dès l'allumage) mais 50–79 % avec des mesures lentes ; les échecs viennent de la **faisabilité en fin d'horizon** du guidage, pas de la navigation elle-même. Le n° 2 a une antériorité NASA (orphee2023glass) : section du n° 1. Le n° 3 est écarté pour l'IAC 2027. Recommandation inchangée : **n° 1**.
 - Quatre nuits d'exploration (11–14 nov.), environ 25 candidats : **aucun problème ouvert de guidage au sens fort n'a survécu**. Tous se ramènent à un réglage scalaire monotone ou unimodal (§5). C'est un constat, pas un échec : notre cas est « facile » là où le convexe est fort, et « dur » là où il n'intervient pas.
 - **Cette nuit a changé une chose** : le mode d'échec mesuré de notre chaîne (43 % de succès en scénario « inertiel + RF ») vient de la **navigation**, avec un **effet de seuil** : avec une TRN qui ne converge qu'à 5 km d'altitude, le succès vaut 90 / 75 / 15 % pour 50 / 300 / 1150 m d'erreur par axe à l'allumage ; avec une TRN à 10 km, la connaissance à l'allumage ne compte plus (90 %) (§3.2). Et la connaissance à l'allumage dépend d'un facteur 6 à 7 de la géométrie orbiteur–lander (§3.2). Cela donne un **vrai candidat n° 2 distinct**, côté incertitude, mais qui relève de la **conception de mission / GNC système**, pas du guidage.
 - Les trois candidats, vraiment distincts cette fois (le brouillon du 13 en avait deux identiques) :
@@ -51,7 +52,29 @@ Lecture : le n° 1 est **[À CONSOLIDER], proche de publiable** (Reviewer). La r
 - Antériorité de la règle de trust region : **aucune** dans le texte complet de 7 papiers (kamath2025dqg, kamath2025, leeman2025, mao2016, oguri2023, bonalli2019, frey2024asrti ; Veille A). Elle reste présentée comme un **réglage d'implémentation** fondé (Théoricien et Reviewer d'accord), pas comme une contribution.
 - Plan des sections « navigation et phase terminale » du papier, avec les trous qu'un relecteur JGCD verrait : `scripts/2026-11-14/cycle4/veilleB/plan_section_nav.md`.
 
-**Verdicts après les tests** (avis à valider) : n° 1 [PISTE SÉRIEUSE], renforcé ; n° 2 [À CREUSER] **comme section du n° 1**, pas comme papier distinct ; n° 3 [À CREUSER] comme sujet de théorie pour plus tard, **à écarter pour l'IAC 2027** (Reviewer : [ÉCARTÉ] ; Veille A et Théoricien : utilité 2/5).
+## 0ter. Nuit du 15 nov. (faisabilité) : un vrai filtre dans la boucle
+
+*Journal : [`journal/2026-11-15.md`](journal/2026-11-15.md) ; scripts : `scripts/2026-11-15/cycle1/`.* Sigles : EKF (filtre de Kalman étendu), KF (filtre de Kalman linéaire), NEES (test de cohérence d'un filtre), NDL (Navigation Doppler Lidar).
+
+**Le 98/100 du cycle 4 reposait sur une erreur de navigation prescrite.** Avec un filtre dans la boucle (EKF non linéaire du Reviewer, KF du Théoricien, mêmes graines, réconciliés en critique croisée) :
+
+| Capteurs | Succès | Source |
+|---|---|---|
+| Mesures toutes les 5 s, altimètre dès l'allumage, TRN σ = 5–20 m, accrochée à 5 ou 20 km | **100 %** : 42/42, 41/41, 40/40 (KF, grille $\tau \times h_{\text{TRN}}$) ; 20/20 et 20/20 (EKF) | `theoricien/stats_kf.txt`, `reviewer/s_a.txt`, `s_b.txt` |
+| Une mesure toutes les 45 s (non sourcé), altimètre seulement sous 20 km, TRN σ ≥ 20 m | **50–79 %** : 10/20 (TRN < 5 km), 72/91 [69,7–86,2] (TRN dès 30 km) ; 15/20 avec le KF | `reviewer/stats_E_main.txt`, `s_orb.txt`, `theoricien/kf_rev_nobias.jsonl` |
+
+- **Cause des échecs** : une correction de navigation tardive (surtout verticale si l'altimètre s'active tard) rend **infaisables les dernières replanifications** (porte en 6 égalités dures, plancher de 40 m, 2–4 nœuds restants, T/W 1,47). La règle de trust region absorbe bien le saut ; c'est la **faisabilité récursive en fin d'horizon** qui manque. Remèdes à tester : porte en ensemble terminal ou pénalité, repli sur le plan précédent (comme Buerger & Cannon 2025, Alg. 1, et comme le demande l'appel ESA 1-13409), SCvx convergé aux 2 dernières replanifications.
+- **Capteurs sourcés** (Veille B, `scripts/2026-11-15/cycle1/veilleB/params_filtre.md`) : TRN à 1 Hz (GLASS, orphee2023glass Tab. 5) ; altimètre lidar de 60 km à 2 m (amzajerdian2026tsl Tab. 1) ; appels ESA sur l'altimètre de L4 à 20–100 km TBC (preuve faible). Les 5 s sont donc défendables ; les 45 s ne l'étaient pas.
+- **Q35 tranché** pour $h_{\text{TRN}} \in [5, 20]$ km : pas de marche en $h_{\text{TRN}}$ ni en $\tau$ ; $\tau$ ne coûte que des ergols (−0,39 kg médian). Marche probable **sous 3 km** (GLASS, Fig. 21 : ~87 % à 3 km, ~25 % à 1,8 km), non testée.
+- **Antériorité du candidat 2** : orphee2023glass (NASA MSFC, AAS 2023, lu en entier) publie déjà le succès en fonction de l'accrochage de la TRN, avec 2000 tirages et la règle « 99,73 % / 10 % de risque consommateur ». Le n° 2 n'est plus qu'une **section** du n° 1.
+- **Trou non couvert** : l'erreur de **carte** (Cassini, 50–300 m) est un biais corrélé que la cadence ne moyenne pas ; elle ne change pas le succès du guidage mais peut rendre la porte de 50 m inatteignable par rapport au site (Veille B, [SUPPOSÉ]).
+- **Candidat 3** : le banc 1-D vertical du 14 était dégénéré (comptages à jeter) ; bancs propres : 0 nœud lâche quand $\rho(z)$ est active, aucun contre-exemple.
+
+**Verdicts mis à jour (15 nov.)** : n° 1 [PISTE SÉRIEUSE], son chiffre de succès [À CONSOLIDER] (conditionnel aux capteurs, fin d'horizon à traiter) ; n° 2 section du n° 1, [ÉCARTÉ] comme papier distinct ; n° 3 [ÉCARTÉ] pour l'IAC 2027. **La recommandation ne change pas : candidat 1, avec le n° 2 en section « navigation » et une sous-section « faisabilité récursive en fin d'horizon ».**
+
+**Premiers pas d'exécution si Aug choisit le n° 1** : (1) porte molle + repli, 40 tirages appariés avec les capteurs dégradés (doit remonter 50–79 % vers 100 %) ; (2) courbe de succès en fonction de la cadence, de l'altitude d'activation de l'altimètre et de $h_{\text{TRN}} \in \{1, 2, 3, 5\}$ km ; (3) biais de carte $\sigma_{\text{carte}} \in \{0, 50, 300\}$ m avec deux critères (porte par rapport au terrain, 1 km par rapport au site) ; (4) ≥ 300 tirages sur le cas retenu.
+
+**Verdicts après les tests du 14** (avis à valider) : n° 1 [PISTE SÉRIEUSE], renforcé ; n° 2 [À CREUSER] **comme section du n° 1**, pas comme papier distinct ; n° 3 [À CREUSER] comme sujet de théorie pour plus tard, **à écarter pour l'IAC 2027** (Reviewer : [ÉCARTÉ] ; Veille A et Théoricien : utilité 2/5).
 
 **Deux faits de terrain du cycle 2 qui comptent pour la suite** : (i) L4 vise un atterrissage vers mi-2054 (équinoxe), avec un Soleil à 0–3° au pôle et 10–17° vers 75–80°S (calcul du Terrain, `terrain/saison.txt`) : la TRN optique sera difficile, et Orbilander suppose une imagerie de référence **à la même heure locale** que la descente (App. C.2.1) ; une TRN lidar lèverait la contrainte (Q36). (ii) L'ESA a un second appel d'offres sur Encelade en 2026, 1-13392 « Robust Navigation System for Planetary Landers » (réinitialisation du filtre après divergence ; preuve faible, agrégateur).
 
