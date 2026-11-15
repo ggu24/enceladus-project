@@ -1,0 +1,16 @@
+== E_orb (porte dure) : 819 replanifications (j >= 8)
+  variante A : [predit faisable & obs. faisable 335, predit faisable & obs. INFAISABLE 0, non garanti & obs. faisable 404, non garanti & obs. infaisable 80]
+  variante B : [predit faisable & obs. faisable 5, predit faisable & obs. INFAISABLE 0, non garanti & obs. faisable 734, non garanti & obs. infaisable 80]
+  contre-exemples (variante B) : []
+== R1 (boite, w_v=0) : 360 replanifications (j >= 8)
+  variante A : [predit faisable & obs. faisable 315, predit faisable & obs. INFAISABLE 4, non garanti & obs. faisable 37, non garanti & obs. infaisable 4]
+  variante B : [predit faisable & obs. faisable 23, predit faisable & obs. INFAISABLE 1, non garanti & obs. faisable 329, non garanti & obs. infaisable 7]
+  contre-exemples (variante B) : [(15, 36, 19.0, 0.016, 0.001354650997990059)]
+== R2 (boite + repli, w_v=0) : 360 replanifications (j >= 8)
+  variante A : [predit faisable & obs. faisable 311, predit faisable & obs. INFAISABLE 4, non garanti & obs. faisable 37, non garanti & obs. infaisable 8]
+  variante B : [predit faisable & obs. faisable 23, predit faisable & obs. INFAISABLE 1, non garanti & obs. faisable 325, non garanti & obs. infaisable 11]
+  contre-exemples (variante B) : [(15, 36, 19.0, 0.016, 0.001354650997990059)]
+== R1B (boite, beta const, w_v=0) : 180 replanifications (j >= 8)
+  variante A : [predit faisable & obs. faisable 62, predit faisable & obs. INFAISABLE 17, non garanti & obs. faisable 89, non garanti & obs. infaisable 12]
+  variante B : [predit faisable & obs. faisable 0, predit faisable & obs. INFAISABLE 0, non garanti & obs. faisable 151, non garanti & obs. infaisable 29]
+  contre-exemples (variante B) : []

@@ -1,0 +1,8 @@
+../../cycle1/reviewer/E_orb.jsonl: 33/40 = 82.5 % Wilson [68.0 ; 91.3] | r_h med 12.8 p95 26.4 max 41.1 m | v_h max 0.69 |v_z| max 1.22 | ergols med 221.0 p95 245.4 max 248.2 | nu>1e-3 par noeud {36: 13, 38: 22} | modes {'surface_freinage': 6, 'pas_pose': 6, 'vh': 1}
+../../cycle2/reviewer/R1.jsonl: 37/40 = 92.5 % Wilson [80.1 ; 97.4] | r_h med 13.1 p95 24.4 max 45.0 m | v_h max 1.50 |v_z| max 1.05 | ergols med 220.9 p95 223.4 max 223.8 | nu>1e-3 par noeud {36: 8} | modes {'vh': 3}
+   apparie contre ../../cycle1/reviewer/E_orb.jsonl : gagne 4, perd 0, McNemar p = 0.1250 ; ergols med +0.01 kg
+     ECHEC 14 ['vh'] porte 45.18 td {'vz': -1.002, 'vh': 1.098, 'rh': 17.83} hmin 18.84
+     ECHEC 21 ['vh'] porte 35.35 td {'vz': -1.03, 'vh': 0.943, 'rh': 14.92} hmin 20.89
+     ECHEC 26 ['vh'] porte 49.47 td {'vz': -1.039, 'vh': 1.504, 'rh': 21.7} hmin 19.75
+V1.jsonl: 40/40 = 100.0 % Wilson [91.2 ; 100.0] | r_h med 13.8 p95 37.8 max 46.2 m | v_h max 0.14 |v_z| max 1.05 | ergols med 220.8 p95 223.3 max 223.5 | nu>1e-3 par noeud {36: 8} | modes {}
+   apparie contre ../../cycle1/reviewer/E_orb.jsonl : gagne 7, perd 0, McNemar p = 0.0156 ; ergols med -0.03 kg

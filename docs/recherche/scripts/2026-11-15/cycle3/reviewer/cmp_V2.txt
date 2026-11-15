@@ -1,0 +1,3 @@
+V1.jsonl: 40/40 = 100.0 % Wilson [91.2 ; 100.0] | r_h med 13.8 p95 37.8 max 46.2 m | v_h max 0.14 |v_z| max 1.05 | ergols med 220.8 p95 223.3 max 223.5 | nu>1e-3 par noeud {36: 8} | modes {}
+V2.jsonl: 40/40 = 100.0 % Wilson [91.2 ; 100.0] | r_h med 13.6 p95 32.7 max 54.8 m | v_h max 0.14 |v_z| max 1.05 | ergols med 221.5 p95 225.8 max 227.5 | nu>1e-3 par noeud {28: 3, 32: 10, 36: 1} | modes {}
+   apparie contre V1.jsonl : gagne 0, perd 0, McNemar p = 1.0000 ; ergols med +0.78 kg

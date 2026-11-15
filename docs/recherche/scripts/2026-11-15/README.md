@@ -8,3 +8,6 @@ Copiés depuis le scratch de la session ; aucun ne modifie le projet. Les chemin
 - `cycle1/veilleA/`, `cycle1/veilleB/`, `cycle1/terrain/` : rapports et critiques ; `veilleB/params_filtre.md` = table « paramètre de capteur → valeur → source ».
 - `cycle2/reviewer/` : remèdes P25 sur le cas dégradé (`mc_ekf.py` options `soft`, `br`, `bv`, `wg`, `fb`, `kmaxl`, `bconst`), comparaisons appariées (`cmp2.py`, `cmp_*.txt`), lignes de commande exactes (`CMDS.txt`, `run_*.sh`).
 - `cycle2/theoricien/` : courbe de succès sous 5 km et biais de carte (`mc_kf.py`, `c2.jsonl`, `stats_c2.txt`), lemme de faisabilité (`t3_marge.py`, `t3_marge.txt`, `t3_box.txt`).
+- `cycle3/reviewer/` : V1 (porte molle + `kp=0`), V2 (`brel` : réserve libérée), comparaisons `cmp_V*.txt`, commandes `CMDS.txt`.
+- `cycle3/theoricien/` : lemme de faisabilité rédigé (`lemme_P25.md`), test sur les traces (`l2_test*.py/.txt`), version probabiliste (`l3_prob.py/.txt`).
+- `cycle3/veilleA/`, `cycle3/veilleB/` : rapports (antériorité de P25 ; précision des cartes d'Encelade).

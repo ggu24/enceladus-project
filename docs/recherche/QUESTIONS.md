@@ -208,7 +208,8 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 - **Question** : capteur seul (< 1 m à 10 km, amzajerdian2026tsl §II ; le Théoricien prend max(5 m ; 0,5 % h)), système complet (~13 m à 1σ au contact chez GLASS, orphee2023glass Tab. 9 ; le Reviewer prend ≥ 20 m), ou dominé par l'erreur de la carte Cassini (50–300 m, [SUPPOSÉ], bland2018 non lu) ?
 - **Pourquoi** : le succès du guidage dépend surtout de la cadence et de l'altimètre, mais la **précision par rapport au site** dépend du biais de carte, qu'une cadence élevée ne moyenne pas. Avec 50 m à 1σ par axe, la porte de 50 m serait manquée dans ~61 % des cas (Veille B, biais gaussien supposé), alors que le critère ESA de 1 km TBC resterait tenu.
-- **Mon avis** : présenter deux critères (porte par rapport au terrain vu ; 1 km par rapport au site) et balayer $\sigma_{\text{carte}} \in \{0, 50, 300\}$ m. À demander à Tomohiro : quelle carte de référence suppose l'ESA pour L4 ?
+- **Cycles 2–3** : le biais passe en entier dans la position vraie, le guidage reste intact (Théoricien) ; réseau Cassini 37 / 36 / 57 m à 1σ (bland2020shape, lu partiellement), rattachement au repère IAU ~10² m au pôle Sud ; Mars 2020 visait un site défini sur la carte (restrepo2022lunamaps).
+- **Mon avis** : $\sigma_{\text{carte}}$ nominal 40 m, balayage {0, 40, 100, 300} m ; critère principal dans le repère de la carte, critère secondaire de 1 km au site (IAU). À demander à Tomohiro : quelle carte de référence suppose l'ESA pour L4 ?
 
 ### Q40. Porte terminale molle et repli : réglage d'implémentation ou contribution ? (15 nov., cycle 1)
 
@@ -222,6 +223,11 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - **Question** : le lemme du cycle 2 donne $P(\text{faisable au nœud } j) \ge P\big(4\lVert\delta r\rVert/T^2+3\lVert\delta v\rVert/T\le\mu_j/\sqrt3\big)$, calculable avec la covariance d'innovation du filtre. Choisir le profil $\beta(t)$ du plan nominal sous cette contrainte (coût en ergols contre probabilité de faisabilité) est un problème de conception convexe.
 - **Pourquoi** : c'est le premier endroit depuis le 11 où l'incertitude (CC) entre naturellement dans le guidage, avec une variable non scalaire (le profil $\beta(t)$). Il contredirait en partie la « carte de trivialité » (`DECISION.md` §5).
 - **Mon avis** : à tester au début de l'exécution (profil « β = 3 % jusqu'au nœud 32 puis 0 » d'abord) ; si un profil optimisé bat nettement les profils simples, c'est la contribution théorique du papier. Avis à discuter avec Tomohiro.
+
+### Q43. Peut-on assumer « atterrir où l'on est » sous la porte ? (15 nov., cycle 3)
+
+- **Question** : avec $k_p$ = 0 sous la porte, le cas dégradé passe à 40/40, mais l'écart horizontal au contact atteint 46 m (p95 38 m). Accepte-t-on ce posé (règle de la porte de décision des missions), ou faut-il un divert LCvx à la porte pour viser < 20 m ?
+- **Mon avis** : l'assumer comme nominal et publier la distribution de l'écart ; garder le divert LCvx comme variante si Tomohiro veut un critère de précision plus strict.
 
 ### Q41. Quelle taille de MC viser pour le papier ? (15 nov., cycle 1)
 

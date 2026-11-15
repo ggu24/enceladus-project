@@ -1,0 +1,16 @@
+== E_orb (porte dure) : 819 replanifications (j >= 8)
+  variante A : [predit faisable & obs. faisable 335, predit faisable & obs. INFAISABLE 0, non garanti & obs. faisable 404, non garanti & obs. infaisable 80]
+  variante B : [predit faisable & obs. faisable 5, predit faisable & obs. INFAISABLE 0, non garanti & obs. faisable 734, non garanti & obs. infaisable 80]
+  contre-exemples (variante B) : []
+== R1 (boite) : 360 replanifications (j >= 8)
+  variante A : [predit faisable & obs. faisable 315, predit faisable & obs. INFAISABLE 4, non garanti & obs. faisable 37, non garanti & obs. infaisable 4]
+  variante B : [predit faisable & obs. faisable 314, predit faisable & obs. INFAISABLE 4, non garanti & obs. faisable 38, non garanti & obs. infaisable 4]
+  contre-exemples (variante B) : [(8, 36, 19.0, 0.05, 0.001173583577314662), (15, 36, 19.0, 0.016, 0.001354650997990059), (30, 36, 26.0, 0.055, 0.0028985041044750914), (32, 36, 18.0, 0.066, 0.002554095747909472)]
+== R2 (boite + repli) : 360 replanifications (j >= 8)
+  variante A : [predit faisable & obs. faisable 311, predit faisable & obs. INFAISABLE 4, non garanti & obs. faisable 37, non garanti & obs. infaisable 8]
+  variante B : [predit faisable & obs. faisable 310, predit faisable & obs. INFAISABLE 4, non garanti & obs. faisable 38, non garanti & obs. infaisable 8]
+  contre-exemples (variante B) : [(8, 36, 19.0, 0.05, 0.001173583577314662), (15, 36, 19.0, 0.016, 0.001354650997990059), (30, 36, 26.0, 0.055, 0.0028985041044750914), (32, 36, 18.0, 0.066, 0.002554095747909472)]
+== R1B (boite, beta const) : 180 replanifications (j >= 8)
+  variante A : [predit faisable & obs. faisable 62, predit faisable & obs. INFAISABLE 17, non garanti & obs. faisable 89, non garanti & obs. infaisable 12]
+  variante B : [predit faisable & obs. faisable 62, predit faisable & obs. INFAISABLE 17, non garanti & obs. faisable 89, non garanti & obs. infaisable 12]
+  contre-exemples (variante B) : [(0, 36, 28.0, 0.033, 0.005518195186510036), (0, 38, 17.0, 0.017, 0.003534907150197687), (2, 32, 28.0, 0.14, 0.001756317353851707), (2, 36, 19.0, 0.086, 0.0027635177699772886), (3, 28, 17.0, 0.112, 0.001133020469876547), (4, 36, 24.0, 0.109, 0.0022016915314536276), (5, 32, 17.0, 0.048, 0.0015526423248551583), (5, 36, 21.0, 0.028, 0.002992139987050419)]
