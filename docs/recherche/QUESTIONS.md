@@ -214,7 +214,14 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 - **Question** : le mode d'échec dominant avec des capteurs dégradés est l'infaisabilité des dernières replanifications (P25). Les remèdes standard (ensemble terminal, pénalité exacte, repli sur le plan précédent : buerger2025etube Alg. 1) relèvent-ils d'une sous-section d'implémentation, ou d'un résultat (faisabilité récursive avec horizon décroissant) ?
 - **Avis des agents** : Terrain : règle d'implémentation tant qu'il n'y a pas de garantie ; Veille A : explication structurelle compatible avec les données, non prouvée ; Reviewer : condition de survie du candidat 1.
+- **Cycle 2** : testée : 37/40 contre 33/40 (p = 0,125), 0 passage sous la surface ; le repli est nuisible ; un lemme de faisabilité vérifié explique l'effet et prédit (confirmé) qu'une réserve constante nuit. Les 3 échecs restants viennent de la loi verticale.
 - **Mon avis** : la tester d'abord (40 tirages appariés avec les capteurs dégradés). Si elle remonte 50–79 % vers 100 %, une preuve de faisabilité récursive serait la partie « théorie » du papier qui manque à Aug ; c'est aussi la réponse côté guidage aux appels ESA 1-13392 et 1-13409 (preuves faibles).
+
+### Q42. Faut-il dimensionner le profil de réserve de poussée par une contrainte de chance sur la faisabilité ? (15 nov., cycle 2)
+
+- **Question** : le lemme du cycle 2 donne $P(\text{faisable au nœud } j) \ge P\big(4\lVert\delta r\rVert/T^2+3\lVert\delta v\rVert/T\le\mu_j/\sqrt3\big)$, calculable avec la covariance d'innovation du filtre. Choisir le profil $\beta(t)$ du plan nominal sous cette contrainte (coût en ergols contre probabilité de faisabilité) est un problème de conception convexe.
+- **Pourquoi** : c'est le premier endroit depuis le 11 où l'incertitude (CC) entre naturellement dans le guidage, avec une variable non scalaire (le profil $\beta(t)$). Il contredirait en partie la « carte de trivialité » (`DECISION.md` §5).
+- **Mon avis** : à tester au début de l'exécution (profil « β = 3 % jusqu'au nœud 32 puis 0 » d'abord) ; si un profil optimisé bat nettement les profils simples, c'est la contribution théorique du papier. Avis à discuter avec Tomohiro.
 
 ### Q41. Quelle taille de MC viser pour le papier ? (15 nov., cycle 1)
 

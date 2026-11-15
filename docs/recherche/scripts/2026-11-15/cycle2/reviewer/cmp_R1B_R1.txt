@@ -1,0 +1,11 @@
+R1B.jsonl: 13/20 = 65.0 % Wilson [43.3 ; 81.9] | ergols med 221.5 p95 228.3 max 243.5 | porte med 33.7 max 144.7 m | rh contact med 12.4 max 150.3 m | |vz| max 1.86 | replis 0 | modes {'vh': 4, 'vz': 3, 'rh': 1, 'surface_freinage': 1, 'pas_pose': 1}
+R1.jsonl: 19/20 = 95.0 % Wilson [76.4 ; 99.1] | ergols med 221.0 p95 223.5 max 223.8 | porte med 14.2 max 45.2 m | rh contact med 10.8 max 45.0 m | |vz| max 1.03 | replis 0 | modes {'vh': 1}
+apparie n=20 : remede gagne 0, perd 6, McNemar exact p = 0.0312
+ergols apparies (succes des deux) remede - ref : med +0.68 kg, min -1.23, max +4.41 (n=13)
+  ECHEC remede 0 ['vh'] porte 59.72 nu 0.0055 replis 0 hmin 21.47 td {'vz': -1.272, 'vh': 1.821, 'rh': 35.34}
+  ECHEC remede 9 ['vz', 'rh'] porte 144.73 nu 0.0244 replis 0 hmin 13.42 td {'vz': -1.861, 'vh': 0.206, 'rh': 150.35}
+  ECHEC remede 12 ['vh'] porte 62.18 nu 0.0041 replis 0 hmin 21.88 td {'vz': -1.307, 'vh': 1.809, 'rh': 38.69}
+  ECHEC remede 14 ['vz', 'vh'] porte 57.38 nu 0.005 replis 0 hmin 9.57 td {'vz': -1.503, 'vh': 1.149, 'rh': 36.92}
+  ECHEC remede 15 ['surface_freinage', 'pas_pose'] porte 75.14 nu 0.0076 replis 0 hmin -1.81 td {'vz': nan, 'vh': nan, 'rh': nan}
+  ECHEC remede 16 ['vh'] porte 45.19 nu 0.0038 replis 0 hmin 36.92 td {'vz': -1.006, 'vh': 0.582, 'rh': 16.37}
+  ECHEC remede 19 ['vz'] porte 54.73 nu 0.003 replis 0 hmin 1.64 td {'vz': -1.834, 'vh': 0.374, 'rh': 25.36}

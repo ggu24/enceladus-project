@@ -1,0 +1,7 @@
+R1.jsonl: 37/40 = 92.5 % Wilson [80.1 ; 97.4] | ergols med 220.9 p95 223.4 max 223.8 | porte med 17.9 max 49.5 m | rh contact med 13.1 max 45.0 m | |vz| max 1.05 | replis 0 | modes {'vh': 3}
+../../cycle1/reviewer/E_orb.jsonl: 33/40 = 82.5 % Wilson [68.0 ; 91.3] | ergols med 221.0 p95 245.4 max 248.2 | porte med 20.7 max 109.0 m | rh contact med 12.8 max 41.1 m | |vz| max 1.22 | replis 0 | modes {'surface_freinage': 6, 'pas_pose': 6, 'vh': 1}
+apparie n=40 : remede gagne 4, perd 0, McNemar exact p = 0.1250
+ergols apparies (succes des deux) remede - ref : med +0.01 kg, min -2.48, max +2.38 (n=33)
+  ECHEC remede 14 ['vh'] porte 45.18 nu 0.0034 replis 0 hmin 18.84 td {'vz': -1.002, 'vh': 1.098, 'rh': 17.83}
+  ECHEC remede 21 ['vh'] porte 35.35 nu 0.0037 replis 0 hmin 20.89 td {'vz': -1.03, 'vh': 0.943, 'rh': 14.92}
+  ECHEC remede 26 ['vh'] porte 49.47 nu 0.0043 replis 0 hmin 19.75 td {'vz': -1.039, 'vh': 1.504, 'rh': 21.7}

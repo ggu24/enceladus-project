@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Réécrite le 15 nov. 2026, cycle 1 (journal : `journal/2026-11-15.md`). L'historique est dans les journaux.*
+*Réécrite le 15 nov. 2026, cycles 1–2 (journal : `journal/2026-11-15.md`). L'historique est dans les journaux.*
 
 Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), RTI (Real-Time Iteration), MC (Monte Carlo), TRN (Terrain-Relative Navigation), RF (lien radio lander–orbiteur : distance et vitesse radiale), DOI (désorbitation), CS (covariance steering), CC (contrainte de chance), KKT (Karush-Kuhn-Tucker), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), NDL (Navigation Doppler Lidar), T/W (rapport poussée/poids), EKF (filtre de Kalman étendu), KF (filtre de Kalman linéaire), NEES (test de cohérence d'un filtre).
 
@@ -15,7 +15,8 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 | Chaîne séquentielle (ciblage du périapse, freinage SCvx, $t_f$ libre par recherche 1-D) | [À CONSOLIDER] ; 215,37 kg (L2) | `scripts/2026-11-13/cycle5/theoricien/`, `scripts/2026-11-14/cycle1/theoricien/` |
 | Phase terminale (porte à 50 m, plancher de 40 m, phase verticale) + trust region adaptée à l'innovation | 98/100 avec erreur **prescrite** (14 nov.) | `scripts/2026-11-14/cycle4/reviewer/` |
 | **Navigation filtrée dans la boucle** (nouveau) | EKF 9 états (Reviewer) et KF (Théoricien), cohérents (NEES 8,96 pour 9) ; **100 %** avec mesures toutes les 5 s et altimètre dès l'allumage ; **50–79 %** avec mesures à 45 s et altimètre sous 20 km [À CONSOLIDER : n = 20–91] | `scripts/2026-11-15/cycle1/{reviewer,theoricien}/` |
-| Mode d'échec restant : infaisabilité en fin d'horizon (P25) | mesuré ; remèdes (porte molle, repli, SCvx convergé en fin) non testés | `PROBLEMES.md` P25 |
+| Mode d'échec restant : infaisabilité en fin d'horizon (P25) | cycle 2 : porte molle 37/40 contre 33/40 [À CONSOLIDER], repli nuisible, SCvx convergé sans effet ; lemme de faisabilité (marge = poussée libérée) vérifié ; réserve constante nuisible | `scripts/2026-11-15/cycle2/`, `PROBLEMES.md` P25 |
+| Succès en fonction de $h_{\text{TRN}}$ sous 5 km ; biais de carte | 100 → 73 → 53 → 40 % (5 → 1 km, n = 15) ; biais transmis en entier, $\sigma_{\text{carte}} \lesssim 30$ m pour 100 m vrais | `scripts/2026-11-15/cycle2/theoricien/` |
 | Q35 (marche en $h_{\text{TRN}}$ ou en $\tau$ ?) | tranché pour $h_{\text{TRN}} \in [5, 20]$ km : pas de marche ; $\tau$ ne coûte que des kg ; sous 3 km non testé | `QUESTIONS.md` Q35 |
 | Paramètres de capteurs sourcés | table (TRN 1 Hz, altimètre lidar 60 km → 2 m, NDL < 1 cm/s, Doghouse du LM) | `scripts/2026-11-15/cycle1/veilleB/params_filtre.md` |
 | $J_2$ | 0,0025 ~2,2× trop petit (Q17) ; Cassini : −1,17 kg | `simulation/descent.py` |
@@ -36,7 +37,7 @@ Nouveau sous-problème du n° 1 : **P25, faisabilité récursive en fin d'horizo
 
 ## Recommandation
 
-**Candidat 1, avec le n° 2 en section « navigation » et P25 en sous-section.** Prochaines expériences, dans l'ordre : (1) porte molle + repli, 40 tirages appariés avec les capteurs dégradés ; (2) $h_{\text{TRN}} \in \{1, 2, 3\}$ km et balayage de la cadence et de $h_{\text{alt}}$ ; (3) biais de carte $\sigma_{\text{carte}} \in \{0, 50, 300\}$ m ; (4) 300 tirages sur le cas retenu. À demander à Tomohiro : Q24, Q29, Q33, Q36, Q38, Q39 (carte de référence), Q40. Pas de MPC + RL : aucun contexte ne le justifie (`DECISION.md` §6).
+**Candidat 1, avec le n° 2 en section « navigation » et P25 en sous-section.** Prochaines expériences, dans l'ordre : (1) porte molle + « atterrir où l'on est » ($k_p$ = 0 sous la porte) + réserve libérée en fin d'horizon (β = 3 % jusqu'au nœud 32 puis 0), 40 tirages appariés sur le cas dégradé ; (2) rédiger le lemme de faisabilité (une page) et sa version probabiliste ; (3) case de référence à 5 km avec la TRN à 20 m, puis n ≥ 40 sur la courbe sous 5 km ; balayage de la cadence et de $h_{\text{alt}}$ ; (4) 300 tirages sur le cas retenu. À demander à Tomohiro : Q24, Q29, Q33, Q36, Q38, Q39 (carte de référence), Q40. Pas de MPC + RL : aucun contexte ne le justifie (`DECISION.md` §6).
 
 ## Notations ajoutées par la recherche quotidienne
 
@@ -119,3 +120,6 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $h_{\text{alt}}$ | altitude à partir de laquelle l'altimètre fournit des mesures | 2026-11-15 |
 | $\sigma_{\text{carte}}$ | écart-type du biais de la carte de référence de la TRN (biais corrélé, distinct du bruit de mesure TRN) | 2026-11-15 |
 | $\mathcal S$ | région de perturbation de Buerger & Cannon 2025 (équivalent de notre trust region) ; local au journal du 15 | 2026-11-15 |
+| $\mu_j$ | marge d'accélération de poussée libérée au nœud $j$ par rapport au plan de référence : $(\beta_{j-4}-\beta_j)\rho$ avec la réserve décroissante | 2026-11-15 |
+| $w_r$, $w_v$ (alias $B_r$, $B_v$) | demi-largeurs de la porte en boîte (30 m, 0,5 m/s) | 2026-11-15 |
+| $w_g$ | poids de la pénalité ℓ1 sur l'écart à la porte (relatif à $\lambda$) | 2026-11-15 |

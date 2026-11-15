@@ -1,0 +1,6 @@
+graines communes : 15
+h_TRN=3.0 km carte=0 m : succes 11/15 [48.0 ; 89.1] | crit. carte 11/15 [48.0 ; 89.1] | crit. 1 km 11/15 [48.0 ; 89.1] | causes {'vz': 4, 'vh': 3, 'rh': 3} | porte med 8.2 m | nu_max med 6.9e-03 | eN med 4.1 m
+h_TRN=2.0 km carte=0 m : succes 8/15 [30.1 ; 75.2] | crit. carte 8/15 [30.1 ; 75.2] | crit. 1 km 8/15 [30.1 ; 75.2] | causes {'vz': 3, 'rh': 1, 'surface_freinage': 3, 'pas_pose': 3, 'vh': 3} | porte med 15.5 m | nu_max med 1.1e-02 | eN med 5.3 m
+h_TRN=1.0 km carte=0 m : succes 6/15 [19.8 ; 64.3] | crit. carte 6/15 [19.8 ; 64.3] | crit. 1 km 6/15 [19.8 ; 64.3] | causes {'surface_freinage': 6, 'pas_pose': 6, 'vz': 3, 'vh': 3, 'rh': 1} | porte med 26.7 m | nu_max med 2.1e-02 | eN med 5.2 m
+h_TRN=5.0 km carte=50 m : succes 12/15 [54.8 ; 93.0] | crit. carte 15/15 [79.6 ; 100.0] | crit. 1 km 15/15 [79.6 ; 100.0] | causes {'rh': 3} | porte med 60.5 m | nu_max med 6.4e-05 | eN med 57.0 m
+h_TRN=5.0 km carte=300 m : succes 0/15 [-0.0 ; 20.4] | crit. carte 14/15 [70.2 ; 98.8] | crit. 1 km 14/15 [70.2 ; 98.8] | causes {'rh': 14, 'surface_freinage': 1, 'pas_pose': 1} | porte med 340.4 m | nu_max med 1.3e-03 | eN med 334.2 m

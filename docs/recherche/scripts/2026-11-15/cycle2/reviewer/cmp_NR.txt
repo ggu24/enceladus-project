@@ -1,0 +1,4 @@
+NR_R1.jsonl: 20/20 = 100.0 % Wilson [83.9 ; 100.0] | ergols med 221.2 p95 224.6 max 225.5 | porte med 4.5 max 8.2 m | rh contact med 1.8 max 4.3 m | |vz| max 1.01 | replis 0 | modes {}
+../../cycle1/reviewer/R_a.jsonl: 20/20 = 100.0 % Wilson [83.9 ; 100.0] | ergols med 221.0 p95 224.7 max 224.9 | porte med 5.0 max 35.6 m | rh contact med 2.0 max 4.3 m | |vz| max 1.16 | replis 0 | modes {}
+apparie n=20 : remede gagne 0, perd 0, McNemar exact p = 1.0000
+ergols apparies (succes des deux) remede - ref : med +0.06 kg, min -0.39, max +3.51 (n=20)

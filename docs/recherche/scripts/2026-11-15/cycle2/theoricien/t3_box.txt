@@ -1,0 +1,13 @@
+36 beta decroissant mu 0.00053 dr_box 32.5 dr_bas(plancher: 10 m) 12.5 dv_box 0.518
+36 beta constant mu 0.00534 dr_box 55.0 dr_bas(plancher: 10 m) 35.0 dv_box 0.685
+38 beta decroissant mu 0.00027 dr_box 30.3 dr_bas(plancher: 10 m) 10.3 dv_box 0.505
+38 beta constant mu 0.00534 dr_box 36.2 dr_bas(plancher: 10 m) 16.2 dv_box 0.592
+kp 0.02 v_h a 50 s 0.06 v_h max 2.25 x final 0.6
+kp 0.0 v_h a 50 s 0.0 v_h max 0 x final 45.0
+20 1.05
+30 0.43
+35 0.26
+40 0.16
+45 0.1
+v0 -0.5 v_h tous les 5 s: [2.22, 2.04, 1.5, 1.0, 0.64, 0.4, 0.25, 0.15, 0.09, 0.06]
+v0 -0.7 v_h tous les 5 s: [2.24, 2.02, 1.47, 0.98, 0.63, 0.39, 0.24, 0.15, 0.09, 0.06]
