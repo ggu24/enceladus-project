@@ -1,0 +1,6 @@
+# depuis W = ce dossier (nominal.pkl regenere par mc_term_TR.nominal())
+nice python mc_ekf.py scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 n=40 i0=0 kp=0 out=V1t.jsonl
+nice python mc_ekf.py scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 n=40 i0=0 kp=0 beta=0.02995 bprof=bstar.json out=VB.jsonl
+# bstar.json = bstar_B0.03_j28.json, issu de : python l4_alloc.py eps=0.05 eN=0 B0=0.03 jmin=28
+# tests : python l2_exact.py V1t.jsonl alloc=alloc_eps0.05_eN0_B0.03_j28.json ; python l2_exact.py VB.jsonl beta0=0.02995 alloc=... ; python cmp.py V1t.jsonl VB.jsonl
+nice python mc_ekf.py scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.070 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 ids=0,8,14,15,21,26,30,32,1,2,3,4 out=VBR70.jsonl   # critique (c) : boite 70 m

@@ -1,0 +1,4 @@
+Ecrit AVANT le MC VB (16 nov. ~02:25 Paris).
+Lemme (F_j = P(garanti) au noeud j, modele KF lineaire, boite 30 m) : V1 F_28..38 = 0.037/0.034/0.014/0.002 ; VB = 0.30/0.31/0.20/0.19.
+Prediction : VB reduit le nombre de nu>1e-3 au noeud 36 (V1 : 8/40) ; le lemme ne dit RIEN des noeuds 4-24 (F~0 pour les deux profils),
+donc le maintien de beta=3 % jusqu'au noeud 24 peut y creer des nu>1e-3 non predits. Succes : le lemme ne predit pas le succes (V1 40/40 malgre F~0).

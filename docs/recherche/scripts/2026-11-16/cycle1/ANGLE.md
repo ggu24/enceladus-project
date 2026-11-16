@@ -1,0 +1,3 @@
+Nuit du 16 nov. 2026, cycle 1, phase FAISABILITE (dernier run avant choix forcé du n°1 le 17).
+Angle : "Le candidat n°1 (+ P25) tient-il à l'échelle d'un papier ?" : (a) V1 (porte molle + atterrir où l'on est) sur de nouvelles graines avec biais de carte 40 m, et sur au moins une autre orbite de Boone (consigne : les 4 orbites sont à tester) ; (b) profil de réserve beta(t) optimisé par le programme convexe du lemme P25 contre V1, test exact du lemme (traçage de dv et e_N) ; (c) antériorité et preuves de terrain de P25.
+Critère : V1 >= 95 % sur >= 80 nouvelles graines avec biais 40 m (borne de Wilson >= 88 %) ; un 2e orbite testée (>= 20 tirages) ; beta(t) optimisé testé apparié sur 40 graines ; <= 7 papiers lus en entier ; 2-4 actus.

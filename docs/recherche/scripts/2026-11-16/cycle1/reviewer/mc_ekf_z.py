@@ -1,0 +1,194 @@
+"""Reviewer, nuit du 15 nov. 2026, cycle 1 : cas principal (NRHO L2, ENCORE, scen. B, porte 50 m, regle TR kappa) avec
+NAVIGATION PAR FILTRE en boucle a la place du Gauss-Markov prescrit de mc_term_TR.py (importe tel quel pour sub/scvx/step_dense/terminal).
+nav=gm  : modele prescrit d'origine (pour rejouer les graines du 14 avec traces).
+nav=ekf : EKF a etat d'erreur (9 etats, repere du site, SI) : dr, dv, biais accelerometre b.
+  - Allumage : erreur d'estime tiree de la covariance du filtre RF (tau_bias.py, tau=0, a=1e-8 km/s^2, biais 10 m, RF continu :
+    0,491 km / 0,229 m/s par axe) [diagonale : correlations du filtre RF NON reprises, SUPPOSE].
+  - Mecanisation inertielle : l'estime est propage NON LINEAIREMENT dans le modele complet (CR3BP + Encelade) avec l'acceleration
+    de poussee MESUREE = commandee + (b - b_hat) + bruit blanc ; b ~ N(0, sb^2) tenu constant (biais residuel apres calibration en croisiere).
+  - Covariance : F = [[0,I,0],[G(r),0,-I],[0,0,0]], G = gradient de gravite d'Encelade (point masse) ; Q = densite qa (VRW) et qb (marche du biais).
+  - Mesures a chaque noeud (45 s) : altimetre (h < halt km), sigma = 1 m + palt*h, H = radiale ; TRN position 3D sigma strn des h < htrn.
+    Residus calcules non lineairement (h(x_vrai)+bruit - h(x_hat)) -> EKF. Mise a jour de Joseph.
+  - Phase verticale : biais tenu = erreur du filtre a la porte (comme l'original tient un biais tire de sig(N-1)).
+  - NEES par noeud (9 etats et 6 etats) enregistre.
+Usage : python mc_ekf.py scen=B kappa=1.5 nav=ekf n=150 i0=0 out=E_main.jsonl [trace=1]"""
+import sys, os, json, time, numpy as np
+from scipy.linalg import expm
+from scipy.integrate import solve_ivp
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mc_term_TR as M
+model, ld, L, Sx, A = M.model, M.ld, M.L, M.Sx, M.A
+kw = M.kw
+NAV = kw.get('nav', 'ekf'); TRACE = int(kw.get('trace', 0))
+SER0 = float(kw.get('ser0n', 491.1)); SEV0 = float(kw.get('sev0n', 0.2291))      # m, m/s par axe (tau_bias.jsonl, tau=0, a=1e-8, biais 10 m, cut 0)
+SB = float(kw.get('sb', 3e-4)); QA = float(kw.get('qa', 2.5e-7)); QB = float(kw.get('qb', 1e-12))   # m/s^2 ; m^2/s^3 ; m^2/s^5 [SUPPOSE]
+HALT = float(kw.get('halt', 20.0)); PALT = float(kw.get('palt', 0.01)); HTRN = float(kw.get('htrn', 5.0)); STRN = float(kw.get('strn', 20.0)); PTRN = float(kw.get('ptrn', 0.0))   # sigma TRN = max(strn, ptrn*h) par axe
+MU = float(kw.get('mu', 7.211e9))   # m^3/s^2, GM d'Encelade
+C = model.C; Ci = np.linalg.inv(C)
+# [cycle1 16 nov., Reviewer] BIAIS DE CARTE : erreur constante (par graine) du repere de la carte, vue par la mesure TRN seule.
+# coord. carte d'un point = coord. vraies + BMAP ; le site cible est l'origine de la carte (vrai : -BMAP).
+SMAP = float(kw.get('smap', 0.0)); SMAPZ = float(kw.get('smapz', 0.0))   # m, sigma par axe horizontal / vertical
+UHs = model.r_site / np.linalg.norm(model.r_site); PHs = np.eye(3) - np.outer(UHs, UHs)
+BMAP = [np.zeros(3)]
+
+
+def site(x):   # etat modele -> position/vitesse repere du site (m, m/s)
+    return C @ x[:3] * L, C @ x[3:6] * L
+
+
+def prop_est(x, w, t0, t1):
+    p = np.exp(x[6]) * np.asarray(w, float)
+    sol = solve_ivp(lambda s_, y: model.f(y, p / np.exp(y[6])), (t0, t1), np.asarray(x, float), method='DOP853', rtol=1e-10, atol=1e-12)
+    return sol.y[:, -1]
+
+
+def Phi_Q(xh, dt):
+    p = model.r_site + C @ xh[:3] * L; r = np.linalg.norm(p); u = p / r
+    G = MU / r ** 3 * (3 * np.outer(u, u) - np.eye(3))
+    F = np.zeros((9, 9)); F[:3, 3:6] = np.eye(3); F[3:6, :3] = G; F[3:6, 6:9] = -np.eye(3)
+    Phi = expm(F * dt)
+    Qc = np.zeros((9, 9)); Qc[3:6, 3:6] = QA * np.eye(3); Qc[6:9, 6:9] = QB * np.eye(3)
+    # Van Loan
+    n = 9; Mv = np.zeros((2 * n, 2 * n)); Mv[:n, :n] = -F; Mv[:n, n:] = Qc; Mv[n:, n:] = F.T
+    E = expm(Mv * dt); Qd = E[n:, n:].T @ E[:n, n:]
+    return Phi, 0.5 * (Qd + Qd.T)
+
+
+SUB = int(kw.get('sub', 1)); ALTMAX = int(kw.get('altmax', 0))
+
+
+def MEAS(xt, xh, P, bh, rn):
+    h_true = M.hgt(xt) * L; h_est = M.hgt(xh) * L; Hs = []; ys = []; Rs = []
+    if h_true < HALT * 1e3:
+        p = model.r_site + C @ xh[:3] * L; u = p / np.linalg.norm(p)
+        s_ = max(1.0, PALT * max(h_true, 0)) if ALTMAX else 1.0 + PALT * max(h_true, 0)
+        Hs.append(np.r_[u, np.zeros(6)]); ys.append(h_true + s_ * rn.standard_normal() - h_est); Rs.append(s_ ** 2)
+    if h_true < HTRN * 1e3:
+        rt, _ = site(xt); rh_, _ = site(xh); st_ = max(STRN, PTRN * h_true)
+        for a in range(3):
+            hh = np.zeros(9); hh[a] = 1; Hs.append(hh); ys.append(rt[a] + BMAP[0][a] + st_ * rn.standard_normal() - rh_[a]); Rs.append(st_ ** 2)
+    if Hs:
+        H = np.array(Hs); y = np.array(ys); R = np.diag(Rs)
+        K = P @ H.T @ np.linalg.inv(H @ P @ H.T + R); dx = K @ y; I_ = np.eye(9) - K @ H; P = I_ @ P @ I_.T + K @ R @ K.T
+        xh = xh.copy(); xh[:3] += Ci @ dx[:3] / L; xh[3:6] += Ci @ dx[3:6] / L; bh = bh + dx[6:9]
+    return xh, P, bh
+
+
+def run(i, nom):
+    seed, scen = M.seed, M.scen; SC = M.SC; kwm = kw
+    rng = np.random.default_rng(1000 * seed + i + (0 if scen == 'A' else 500000))
+    t = nom['t']; N = len(t) - 1
+    xt = nom['xi'].copy(); xt[:3] += SC['sr'] * rng.standard_normal(3); xt[3:6] += SC['sv'] * rng.standard_normal(3)   # meme vrai etat que TR_main
+    XT0 = xt.copy()
+    d0 = (float(np.linalg.norm(xt[:3] - nom['xi'][:3]) * L), float(np.linalg.norm(xt[3:6] - nom['xi'][3:6]) * L))
+    rn = np.random.default_rng(7000000 + 1000 * seed + i)   # flux separe pour la navigation
+    rm = np.random.default_rng(9000000 + 1000 * seed + i)   # flux separe pour la carte (ne perturbe pas les autres flux : appariement exact smap=0 / smap>0)
+    zz = rm.standard_normal(4); BMAP[0] = SMAP * (PHs @ zz[:3]) + SMAPZ * zz[3] * UHs
+    TRC = []
+    if NAV == 'gm':
+        sig = lambda j: (SC['ser0'] + (SC['serf'] - SC['ser0']) * j / (N - 1), SC['sev0'] + (SC['sevf'] - SC['sev0']) * j / (N - 1))
+        RHO = 0.9; E = dict(e=None)
+
+        def est(x, j):
+            sr, sv = sig(j); s = np.r_[sr * np.ones(3), sv * np.ones(3)]
+            if E['e'] is None: e = s * rng.standard_normal(6)
+            else: e = RHO * E['e'] * s / E['s'] + np.sqrt(1 - RHO ** 2) * s * rng.standard_normal(6)
+            E['e'], E['s'] = e, s; xh = x.copy(); xh[:6] += e; return xh
+        xh0 = est(xt, 0)
+    else:
+        P = np.diag(np.r_[[SER0 ** 2] * 3, [SEV0 ** 2] * 3, [SB ** 2] * 3])
+        e0 = np.sqrt(np.diag(P)) * rn.standard_normal(9)      # e = vrai - estime (site, SI)
+        b = e0[6:9].copy(); bh = np.zeros(3)                 # biais vrai, biais estime
+        xh = xt.copy(); xh[:3] -= Ci @ e0[:3] / L; xh[3:6] -= Ci @ e0[3:6] / L
+        xh0 = xh.copy(); NEES9 = []; NEES6 = []
+    TF = M.TF; BETA = M.BETA; TF[0] = 1.0 - BETA
+    tic = time.time()
+    X, W, it0, nu0 = M.scvx(t, xh0, nom['X'], nom['W'], iters=int(kwm.get('it0', 12)))
+    fuel_plan0 = float(ld.m0 - np.exp(X[-1, 6]))
+    replan = set(range(4, N - 3, 4)) | {N - 2}
+    NFB = [0]; nfail = 0; nrti = 0; hmin = 1e9; nus = [nu0]; INNOV = []; TREP = []
+    for j in range(N):
+        if NAV == 'ekf' and j > 0:
+            # ---------- mesures au noeud j ----------
+            if SUB == 1: xh, P, bh = MEAS(xt, xh, P, bh, rn)
+            rt, vt = site(xt); rh_, vh_ = site(xh); e = np.r_[rt - rh_, vt - vh_, b - bh]
+            NEES9.append(float(e @ np.linalg.solve(P, e))); NEES6.append(float(e[:6] @ np.linalg.solve(P[:6, :6], e[:6])))
+        if j in replan:
+            BREL = int(kwm.get('brel', 0))   # V2 : reserve beta tenue jusqu'au noeud BREL inclus, puis liberee (0)
+            TF[0] = (1.0 - BETA if j <= BREL else 1.0) if BREL > 0 else 1.0 - BETA * (1.0 if M.BCONST else (1 - j / N))
+            xhj = est(xt, j) if NAV == 'gm' else xh.copy()
+            xref = X[0].copy(); Xs = X.copy(); Xs[0] = xhj
+            innov = float(np.abs((xhj - xref) / Sx).max()); D0 = float(kwm.get('Delta', 0.5)); KAP = float(kwm.get('kappa', 0))
+            Dj = max(D0, KAP * innov) if KAP > 0 else D0; INNOV.append(innov); tic_r = time.time(); kk = 0; nuv = np.nan
+            Xo, Wo = X.copy(), W.copy()   # plan precedent (decale), pour le repli R2
+            KM = int(kwm.get('kmaxl', kwm.get('kmax', 3))) if j >= N - 4 else int(kwm.get('kmax', 3))   # R3 : SCvx (kmaxl iterations) aux 2 dernieres replanifications (36, 38)
+            for k_ in range(KM):
+                st, Xn, Wn, nuv, _ = M.sub(t[j:], xhj, Xs, W, Dj)
+                if Xn is None: nfail += 1; break
+                X, W = Xn, Wn; Xs = X.copy(); nrti += 1; kk += 1
+                if nuv < 1e-6: break
+            FB = float(kwm.get('fb', 0))
+            if FB > 0 and (Xn is None or not (nuv <= FB)): X, W = Xo, Wo; NFB[0] += 1   # R2 : repli sur le plan precedent si commande virtuelle > FB
+            nus.append(nuv); TREP.append(time.time() - tic_r)
+            if TRACE:
+                er = (xhj - xt)[:6]
+                TRC.append(dict(j=j, h_m=round(M.hgt(xt) * L, 1), innov=round(innov, 3), Dj=round(Dj, 3), k=kk, nu=float(nuv) if nuv == nuv else None,
+                                err_r_m=round(float(np.linalg.norm(er[:3]) * L), 1), err_v=round(float(np.linalg.norm(er[3:]) * L), 3),
+                                ez_m=round(float(UHs @ (C @ er[:3]) * L), 2), evz=round(float(UHs @ (C @ er[3:6]) * L), 3), sz_m=round(float(np.sqrt(UHs @ P[:3,:3] @ UHs)), 2) if NAV == 'ekf' else None))
+        wj = W[0].copy()
+        if NAV == 'ekf' and SUB > 1:   # cadence fine : propagation + mesures toutes les dt/SUB secondes
+            ts_ = np.linspace(t[j], t[j + 1], SUB + 1); xs_ = xt
+            for q in range(SUB):
+                xn_, hs_ = M.step_dense(xs_, wj, ts_[q], ts_[q + 1], ns=12); hmin = min(hmin, hs_)
+                dt = ts_[q + 1] - ts_[q]; Phi, Qd = Phi_Q(xh, dt); P = Phi @ P @ Phi.T + Qd
+                wm = wj.copy(); wm[:3] = wj[:3] + Ci @ (b - bh) / L
+                xh = prop_est(xh, wm, ts_[q], ts_[q + 1])
+                nz = np.linalg.cholesky(Qd[:6, :6] + 1e-18 * np.eye(6)) @ rn.standard_normal(6)
+                xh[:3] += Ci @ nz[:3] / L; xh[3:6] += Ci @ nz[3:6] / L
+                b = b + np.sqrt(QB * dt) * rn.standard_normal(3); xh[6] = xn_[6]; xs_ = xn_
+                xh, P, bh = MEAS(xs_, xh, P, bh, rn)
+            xt = xs_; X, W = X[1:], W[1:]; continue
+        xt_new, hseg = M.step_dense(xt, wj, t[j], t[j + 1]); hmin = min(hmin, hseg)
+        if NAV == 'ekf':
+            dt = t[j + 1] - t[j]
+            Phi, Qd = Phi_Q(xh, dt); P = Phi @ P @ Phi.T + Qd
+            wm = wj.copy(); wm[:3] = wj[:3] + Ci @ (b - bh) / L        # acceleration de poussee mesuree moins biais estime (km/s^2, modele)
+            xh = prop_est(xh, wm, t[j], t[j + 1])
+            nz = np.linalg.cholesky(Qd[:6, :6] + 1e-18 * np.eye(6)) @ rn.standard_normal(6)   # bruit accelerometre integre
+            xh[:3] += Ci @ nz[:3] / L; xh[3:6] += Ci @ nz[3:6] / L
+            b = b + np.sqrt(QB * dt) * rn.standard_normal(3)
+            xh[6] = xt_new[6]   # masse connue
+        xt = xt_new
+        X, W = X[1:], W[1:]
+    fuel_brk = float(ld.m0 - np.exp(xt[6]))
+    gr = C @ xt[:3] - M.HG * M.UH; gv = C @ xt[3:6] + M.VG * M.UH
+    gate_err = (float(np.linalg.norm(gr) * L), float(np.linalg.norm(gv) * L))
+    if NAV == 'gm':
+        sr, sv = sig(N - 1); eb = np.r_[sr * rng.standard_normal(3), sv * rng.standard_normal(3)]; nav_gate = None
+    else:
+        eb = (xh - xt)[:6]; nav_gate = dict(r_m=round(float(np.linalg.norm(eb[:3]) * L), 2), v=round(float(np.linalg.norm(eb[3:]) * L), 4),
+                                            sig_r_m=round(float(np.sqrt(np.trace(P[:3, :3]))), 2), sig_v=round(float(np.sqrt(np.trace(P[3:6, 3:6]))), 4))
+    xt, td = M.terminal(xt, t[-1], eb, kp=float(kw.get('kp', 0.02)))   # V1 : kp=0 -> 'atterrir ou l'on est' (amortissement de v_h seul)
+    fuel = float(ld.m0 - np.exp(xt[6]))
+    vz, vh, rh = td['vz'], td['vh'], td['rh']
+    ok = bool(td['landed'] and hmin > 0 and abs(vz) <= 1.5 and vh <= 0.5 and rh < 100 and fuel <= 274.0)
+    why = [] if ok else [w for w, c in (('surface_freinage', hmin <= 0), ('pas_pose', not td['landed']), ('vz', abs(vz) > 1.5), ('vh', vh > 0.5), ('rh', rh >= 100), ('ergols', fuel > 274)) if c]
+    out = dict(nav=NAV, i=i, ok=ok, why=why, gate_err_m=round(gate_err[0], 2), gate_err_v=round(gate_err[1], 3), fuel=round(fuel, 3), fuel_brk=round(fuel_brk, 3),
+               td=td, hmin_cont_m=round(hmin * L, 2), d0_r_m=round(d0[0], 1), d0_v_ms=round(d0[1], 3), e_ign_r_m=round(float(np.linalg.norm((xh0 - XT0)[:3]) * L), 1), e_ign_v=round(float(np.linalg.norm((xh0 - XT0)[3:6]) * L), 3),
+               it0=it0, fuel_plan0=round(fuel_plan0, 3), n_rti_fail=nfail, n_rti=nrti, nu_max=float(np.nanmax(nus)), innov_max=round(max(INNOV), 3),
+               t_replan_med_s=round(float(np.median(TREP)), 3), nav_gate=nav_gate, n_fallback=NFB[0], cpu=round(time.time() - tic, 1))
+    xs_f = C @ xt[:3] * L; bm = BMAP[0]
+    out['gate_ez_m'] = round(float(UHs @ (C @ eb[:3]) * L), 2); out['gate_evz'] = round(float(UHs @ (C @ eb[3:6]) * L), 3); out['gate_h_true_m'] = round(M.hgt(xt) * L, 2) if False else None
+    out.update(orb=M.ORB, bmap_h_m=round(float(np.linalg.norm(PHs @ bm)), 2), bmap_z_m=round(float(UHs @ bm), 2),
+               rh_map_m=round(float(np.linalg.norm(PHs @ (xs_f + bm))), 2))   # distance horizontale au site DE LA CARTE (dans le repere carte)
+    if NAV == 'ekf': out.update(nees9=[round(v, 2) for v in NEES9], nees6=[round(v, 2) for v in NEES6])
+    if TRACE: out['trace'] = TRC
+    return out
+
+
+if __name__ == '__main__':
+    nom = M.nominal()
+    f = open(os.path.dirname(os.path.abspath(__file__)) + '/' + kw.get('out', 'E.jsonl'), 'a')
+    i0 = int(kw.get('i0', 0)); ids = [int(s) for s in kw['ids'].split(',')] if 'ids' in kw else range(i0, i0 + int(kw.get('n', 1)))
+    for i in ids:
+        r = run(i, nom); print(json.dumps(r)[:400], flush=True); f.write(json.dumps(r) + '\n'); f.flush()

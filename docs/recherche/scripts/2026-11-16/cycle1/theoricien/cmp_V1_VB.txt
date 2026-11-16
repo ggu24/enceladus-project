@@ -1,0 +1,5 @@
+V1t.jsonl: 40/40 Wilson [0.912, 1.000] | ergols moy 220.58 kg (max 223.47) | ecart contact med 13.8 m, p95 37.8, max 46.2 m | echecs [] | nu>1e-3 par noeud {36: 8} | n_fallback 0
+VB.jsonl: 40/40 Wilson [0.912, 1.000] | ergols moy 221.56 kg (max 227.29) | ecart contact med 13.3 m, p95 32.7, max 54.6 m | echecs [] | nu>1e-3 par noeud {36: 2} | n_fallback 0
+McNemar exact : A seul ok = 0, B seul ok = 0, p = 1.000
+ergols B - A : moy +0.979 kg, ET 1.148, IC95 [+0.623, +1.335]
+ecart contact B - A : med -0.07 m, moy -1.05 m

@@ -1,0 +1,7 @@
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+hfloor=40 m : ergols freinage 216.434 kg, iters 12, nu 8.4e-13, h min aux noeuds 119.9 m
+hfloor=52 m : ergols freinage 216.434 kg, iters 21, nu 5.2e-13, h min aux noeuds 119.9 m
+hfloor=65 m : ergols freinage 216.434 kg, iters 17, nu 5.3e-13, h min aux noeuds 119.9 m
+hfloor=80 m : ergols freinage 216.434 kg, iters 12, nu 3.6e-13, h min aux noeuds 119.9 m
+hfloor=100 m : ergols freinage 216.434 kg, iters 12, nu 7.5e-13, h min aux noeuds 119.9 m

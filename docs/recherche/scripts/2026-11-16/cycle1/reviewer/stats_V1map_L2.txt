@@ -1,0 +1,7 @@
+== V1map_L2.jsonl (orb NRHO L2) ids 40..119 n=80
+  succes site vrai : 73/80 = 91.2 % Wilson [83.0 ; 95.7] | modes {'rh': 7}
+  succes repere carte : 80/80 = 100.0 % Wilson [95.4 ; 100.0]
+  r_h vrai med/p95/max 55.5 / 107.7 / 129.2 m | r_h carte 20.4 / 40.8 / 44.0 m | |b_h| 55.4 / 99.2 / 131.6 m
+  hmin freinage min 0.87 m, p5 13.15 m | |v_z| max 1.31 | v_h max 0.43 | t_term min 0.7 s
+  ergols med/p95/max 220.8 / 225.6 / 230.7 kg | porte (vrai) 59.0 / 105.7 / 134.1 m | nav porte r 56.1 / 101.1 / 137.8 m | nu>1e-3 par noeud {36: 17, 38: 3}
+  echecs : 42 ['rh'] rh=129.25 rh_map=2.44 bh=131.58 bz=-51.18 hmin=13.45 vz=-1.148; 57 ['rh'] rh=105.14 rh_map=22.46 bh=83.43 bz=-84.82 hmin=44.85 vz=-1.168; 62 ['rh'] rh=126.37 rh_map=4.56 bh=122.13 bz=-6.66 hmin=43.16 vz=-1.011; 80 ['rh'] rh=110.02 rh_map=2.81 bh=112.36 bz=63.27 hmin=56.4 vz=-0.887; 82 ['rh'] rh=113.69 rh_map=24.7 bh=98.63 bz=-9.92 hmin=50.4 vz=-1.045; 96 ['rh'] rh=101.97 rh_map=22.89 bh=82.92 bz=93.51 hmin=45.48 vz=-0.836; 105 ['rh'] rh=107.58 rh_map=43.01 bh=90.38 bz=-8.16 hmin=57.21 vz=-1.01
