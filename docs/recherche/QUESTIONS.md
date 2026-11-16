@@ -234,6 +234,27 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - **Question** : afficher une borne de Wilson (≥ 300 tirages sans échec pour une borne basse de ~99 %) ou suivre la règle NASA « 99,73 % avec 10 % de risque consommateur » (2000 tirages ; orphee2023glass, d'après Hanson & Beard 2012) ?
 - **Contrainte** : 13–30 s par tirage sur cette machine à 2 cœurs, soit ~10 h pour 2000 tirages.
 - **Mon avis** : 300 tirages par variante pendant l'exécution, 2000 sur le cas final, lancés sur une nuit entière ou sur la machine d'Aug.
+- **16 nov.** : Hanson & Beard lu en version ouverte (hanson2010mctp, §4.1 Tab. 2) : démontrer 95 % avec 10 % de risque consommateur demande 45 tirages sans échec (77 avec un échec), 99 % en demande 230 (388), 99,73 % en demande 852 (1440). Avis inchangé, avec une précision : viser **99 % dans le repère de la carte** (≥ 230 tirages sans échec) ; au site vrai, publier le calcul analytique (Veille B, `scripts/2026-11-16/cycle1/veilleB/CRITIQUE.md`).
+
+### Q44. Quel critère de précision principal : site vrai ou repère de la carte ? (16 nov., cycle 1)
+
+- **Constat** : avec $\sigma_{\text{carte}}$ = 40 m par axe horizontal, « < 100 m du site vrai » plafonne à 95,6 % par le biais seul et ~93 % avec l'erreur de guidage (91,2 % mesuré, 73/80) ; dans le repère de la carte, 80/80 (Reviewer, `scripts/2026-11-16/cycle1/reviewer/stats_V1map_L2.txt`).
+- **Mon avis** : critère principal dans le repère de la carte (c'est là que les dangers sont cartographiés ; Mars 2020 vise sa carte, restrepo2022lunamaps §III.C), critère secondaire au site vrai avec $\sigma_{\text{carte}}$ affiché, et le « 1 km TBC » de l'ESA (1-13230, preuve faible) en troisième. Biais tiré par graine pour la statistique principale, plus deux lots figés à 98 et 121 m dans des directions défavorables (Hanson §2.1–2.2, Veille B). À valider avec Tomohiro (Q39).
+
+### Q45. Ajouter une marge de hauteur au critère de succès ? (16 nov., cycle 1)
+
+- **Constat** : $h_{\min}$ pendant le freinage descend à 0,87 m (avec biais) et 3,25 m (sans), toujours quand $\nu > 10^{-3}$ aux nœuds 36/38 ; le critère actuel ($h_{\min} > 0$) ne le voit pas ; avec $h_{\min} > 10$ m, V1 perdrait 4 tirages de plus sur 80 (Reviewer).
+- **Mon avis** : oui, $h_{\min} > \max(10\ \text{m}, 3\sigma_z)$, pré-enregistré avant le prochain MC ; c'est le critère sous lequel $\beta^\star$ peut gagner. Aucune exigence chiffrée publiée trouvée (Terrain). Le plancher en contrainte de chance sur l'estimé n'est **pas** le bon remède : il agit là où l'on est déjà ~80 m au-dessus (Théoricien) ; mieux vaut imposer le plancher sur la trajectoire continue jusqu'à la porte et supprimer la cause ($\nu$ aux nœuds 36/38).
+
+### Q46. Supprimer la replanification du nœud 38 ? (16 nov., cycle 1)
+
+- **Constat** : le saut d'estimé au nœud 38 est endogène (8 graines sur 8 où $\nu_{36} > 10^{-3}$, aucune autre au-delà de 0,1 m/s ; Théoricien A3) ; le garantir demanderait $\Delta\beta \approx$ 9,6 % (Reviewer).
+- **Mon avis** : oui, à tester : figer le plan au nœud 36 et passer à une loi terminale (comme le P66 d'Apollo, Terrain). Cela rend aussi la contrainte de chance nœud par nœud bien posée (sauts exogènes).
+
+### Q47. Quelle masse de référence pour T/W ? (16 nov., cycle 1)
+
+- **Constat** : 500 N / 3000 kg / $g_E$ = 0,1135 m/s² donne T/W = 1,47 à l'allumage ; le Théoricien utilise $\rho$ = 0,178 m/s², soit 1,57 (masse en fin de freinage, ~2810 kg [SUPPOSÉ]). La borne 1-D $\beta(h) = (1-1/N_0)\Delta h/h$ a un coefficient de 0,32 ou 0,36 selon le choix.
+- **Mon avis** : écrire T/W à l'allumage dans le papier (1,47) et utiliser la masse instantanée dans le lemme ; le dire explicitement.
 
 ## Tranchées
 

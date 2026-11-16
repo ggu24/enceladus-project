@@ -82,6 +82,24 @@ Lecture : le n° 1 est **[À CONSOLIDER], proche de publiable** (Reviewer). La r
 
 **Deux faits de terrain du cycle 2 qui comptent pour la suite** : (i) L4 vise un atterrissage vers mi-2054 (équinoxe), avec un Soleil à 0–3° au pôle et 10–17° vers 75–80°S (calcul du Terrain, `terrain/saison.txt`) : la TRN optique sera difficile, et Orbilander suppose une imagerie de référence **à la même heure locale** que la descente (App. C.2.1) ; une TRN lidar lèverait la contrainte (Q36). (ii) L'ESA a un second appel d'offres sur Encelade en 2026, 1-13392 « Robust Navigation System for Planetary Landers » (réinitialisation du filtre après divergence ; preuve faible, agrégateur).
 
+
+## 0quater. Nuit du 16 nov. (faisabilité, dernier run avant le choix) : le n° 1 à l'échelle d'un papier
+
+*Journal : [`journal/2026-11-16.md`](journal/2026-11-16.md) ; scripts : `scripts/2026-11-16/cycle1/`.* Sigles : MC (Monte Carlo), TRN (Terrain-Relative Navigation), EKF (filtre de Kalman étendu).
+
+Les candidats 2 et 3 n'ont plus de test à faire (section du n° 1, écarté) ; la nuit a testé le n° 1 et sa sous-section P25 sur de **nouvelles graines**, avec un **biais de carte** et une **deuxième orbite**.
+
+| Test | Résultat | Ce que ça change |
+|---|---|---|
+| V1 (porte molle + atterrir où l'on est), cas dégradé, NRHO L2, biais de carte 40 m (60 m vertical), graines 40–119 (Reviewer) | **80/80 dans le repère de la carte** [Wilson 95,4–100] ; **73/80 au site vrai** [83,0–95,7] ; les 7 échecs sont posés à 102–129 m du site vrai et 2–43 m du site de la carte | Le guidage tient sur de nouvelles graines. « 95 % au site vrai » est **impossible par construction** avec 40 m de biais (plafond ~93–96 %) : le critère principal doit être dans le repère de la carte (Q44) |
+| Contrôle apparié sans biais, graines 40–98 | 59/59 [93,9–100] ; le biais coûte 6 tirages au site vrai, 0 au guidage (p = 0,031) | Biais de carte = question de carte, pas de guidage |
+| V1, **NRHO L1**, graines 40–59 | 20/20 (carte), 18/20 (site vrai), mêmes graines en échec que L2 | L1 ≈ miroir de L2 (Δv de désorbitation 6,50 contre 6,58 m/s) : un relecteur ne la comptera pas comme une orbite différente ; **P3 et butterfly restent à faire** (~1 h de mise au point : borne de recherche du périapse, côté du pôle, $t_{\text{lead}}$, $h_p$) |
+| Hauteur minimale pendant le freinage | **0,87 m** (avec biais) et 3,25 m (sans), toujours quand $\nu > 10^{-3}$ aux nœuds 36/38 | P25 est aussi un **mode de sûreté** ; il faut un critère $h_{\min} > 10$ m (Q45) |
+| Allocation de la réserve $\beta^\star$ (budget 3 %, log-concave) contre V1, graines 0–39 (Théoricien) | succès 40/40 des deux côtés ; $\nu_{36} > 10^{-3}$ : 8 → 2 (p = 0,031) ; +0,98 kg ; sur 3 graines critiques, $h_{\min}$ 3,25 / 4,6 / 15,1 → 20,7 / 43,1 / 32,5 m | Effet réel mais sous le critère actuel invisible ; à rejouer avec $h_{\min} > 10$ m |
+| Garantie à 95 % par la seule réserve | infaisable : 37,4 % de poussée à libérer | Résultat négatif utile : à T/W ≈ 1,5, P25 ne se règle pas par une marge de manette ; il faut la porte molle (et supprimer la replanification du nœud 38, Q46) |
+
+**Antériorités nouvelles** : farina2014smpcof (resserrement par la covariance d'estimation, classique), Apollo et Everett & Iyer (réserve libérée pratiquée), mahajan2024vert (saturation finale = optimum). La part nouvelle de P25 se réduit au lemme sur horizon décroissant avec saut d'innovation, au lien avec la hauteur vraie, et à une règle de dimensionnement réserve ↔ altitude de la correction. **Lecture** : le n° 1 reste [PISTE SÉRIEUSE] et **recommandé** ; P25 reste une sous-section, plus mince qu'annoncé le 15. **Sans choix d'Aug au run du 17, la nuit prendra le n° 1.**
+
 ---
 
 ## 1. Tableau comparatif
