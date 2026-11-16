@@ -1,0 +1,22 @@
+== BS_L2.jsonl
+  CRITERE PRE-ENREGISTRE (ok et h_min > 10 m) : 72/80 = 90.0 % Wilson [81.5 ; 94.8]
+  idem, r_h dans le repere de la carte : 79/80 = 98.8 % Wilson [93.3 ; 99.8] | h_min<=10 : [109]
+== BS_L2.jsonl (orb NRHO L2) ids 40..119 n=80
+  succes site vrai : 73/80 = 91.2 % Wilson [83.0 ; 95.7] | modes {'rh': 7}
+  succes repere carte : 80/80 = 100.0 % Wilson [95.4 ; 100.0]
+  r_h vrai med/p95/max 56.0 / 107.6 / 128.7 m | r_h carte 19.3 / 36.0 / 43.7 m | |b_h| 55.4 / 99.2 / 131.6 m
+  hmin freinage min 5.93 m, p5 28.62 m | |v_z| max 1.24 | v_h max 0.12 | t_term min 5.1 s
+  ergols med/p95/max 221.6 / 227.5 / 233.7 kg | porte (vrai) 58.3 / 105.6 / 132.3 m | nav porte r 56.2 / 101.4 / 137.5 m | nu>1e-3 par noeud {36: 5}
+  echecs : 42 ['rh'] rh=128.73 rh_map=3.05 bh=131.58 bz=-51.18 hmin=19.68 vz=-1.132; 57 ['rh'] rh=105.57 rh_map=22.87 bh=83.43 bz=-84.82 hmin=44.54 vz=-1.159; 62 ['rh'] rh=126.19 rh_map=4.27 bh=122.13 bz=-6.66 hmin=43.85 vz=-1.012; 80 ['rh'] rh=109.5 rh_map=3.57 bh=112.36 bz=63.27 hmin=55.0 vz=-0.909; 82 ['rh'] rh=116.43 rh_map=20.86 bh=98.63 bz=-9.92 hmin=56.3 vz=-0.989; 96 ['rh'] rh=106.09 rh_map=23.18 bh=82.92 bz=93.51 hmin=74.7 vz=-0.838; 105 ['rh'] rh=107.52 rh_map=43.06 bh=90.38 bz=-8.16 hmin=57.32 vz=-1.011
+== N38_L2.jsonl
+  CRITERE PRE-ENREGISTRE (ok et h_min > 10 m) : 71/80 = 88.8 % Wilson [80.0 ; 94.0]
+  idem, r_h dans le repere de la carte : 77/80 = 96.2 % Wilson [89.5 ; 98.7] | h_min<=10 : [40, 95, 98]
+== N38_L2.jsonl (orb NRHO L2) ids 40..119 n=80
+  succes site vrai : 71/80 = 88.8 % Wilson [80.0 ; 94.0] | modes {'surface_freinage': 3, 'pas_pose': 3, 'rh': 6}
+  succes repere carte : 77/80 = 96.2 % Wilson [89.5 ; 98.7]
+  r_h vrai med/p95/max 60.2 / 105.5 / 140.0 m | r_h carte 25.9 / 49.0 / 61.3 m | |b_h| 55.4 / 99.2 / 131.6 m
+  hmin freinage min -23.64 m, p5 12.75 m | |v_z| max 1.29 | v_h max 0.12 | t_term min 11.2 s
+  ergols med/p95/max 221.2 / 229.4 / 243.9 kg | porte (vrai) 61.6 / 112.3 / 142.9 m | nav porte r 56.1 / 101.1 / 137.8 m | nu>1e-3 par noeud {36: 17}
+  echecs : 40 ['surface_freinage', 'pas_pose'] rh=nan rh_map=38.62 bh=31.34 bz=28.49 hmin=-0.98 vz=nan; 42 ['rh'] rh=140.01 rh_map=8.79 bh=131.58 bz=-51.18 hmin=19.5 vz=-1.147; 57 ['rh'] rh=109.47 rh_map=27.41 bh=83.43 bz=-84.82 hmin=53.31 vz=-1.168; 60 ['rh'] rh=104.53 rh_map=22.6 bh=87.15 bz=156.26 hmin=68.97 vz=-0.763; 62 ['rh'] rh=127.23 rh_map=7.2 bh=122.13 bz=-6.66 hmin=53.44 vz=-1.011; 91 ['rh'] rh=103.81 rh_map=22.7 bh=81.45 bz=71.91 hmin=52.84 vz=-0.907; 95 ['surface_freinage', 'pas_pose'] rh=nan rh_map=52.84 bh=79.28 bz=23.77 hmin=-4.21 vz=nan; 98 ['surface_freinage', 'pas_pose'] rh=nan rh_map=15.09 bh=32.01 bz=10.74 hmin=-23.64 vz=nan; 105 ['rh'] rh=122.99 rh_map=57.75 bh=90.38 bz=-8.16 hmin=65.57 vz=-1.01
+  [critere h_min>10] apparie : gagne 4, perd 5, McNemar exact p = 1.0000 ; d(h_min) med +0.47 m
+  apparie contre BS_L2.jsonl sur 80 ids : ce fichier gagne 3, perd 5, McNemar exact p = 0.7266 ; d(ergols) med -0.49 kg ; d(hmin) med +0.47 m

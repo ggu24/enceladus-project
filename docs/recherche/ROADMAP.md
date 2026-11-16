@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Réécrite le 16 nov. 2026, cycle 1 (journal : `journal/2026-11-16.md`). L'historique est dans les journaux.*
+*Réécrite le 16 nov. 2026, cycles 1–2 (journal : `journal/2026-11-16.md`). L'historique est dans les journaux.*
 
 Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), RTI (Real-Time Iteration), MC (Monte Carlo), TRN (Terrain-Relative Navigation), RF (lien radio lander–orbiteur), EKF (filtre de Kalman étendu), KF (filtre de Kalman linéaire), CC (contrainte de chance), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids).
 
@@ -15,7 +15,8 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 | Chaîne séquentielle (ciblage du périapse, freinage SCvx, $t_f$ libre) | [À CONSOLIDER] ; 215,37 kg (L2) | `scripts/2026-11-13/cycle5/`, `scripts/2026-11-14/cycle1/` |
 | Navigation filtrée dans la boucle (EKF 9 états) | 100 % avec capteurs sourcés (5 s) ; cas dégradé (45 s) traité par V1 | `scripts/2026-11-15/cycle1/` |
 | **V1** (porte molle + atterrir où l'on est), nouvelles graines + biais de carte 40 m | **80/80 repère carte**, 73/80 site vrai (plafond ~93–96 %), 59/59 sans biais [À CONSOLIDER : n = 80] | `scripts/2026-11-16/cycle1/reviewer/` |
-| Orbites de Boone | NRHO L2 et L1 (20/20 carte ; L1 ≈ miroir de L2) ; **P3 et butterfly à faire** | idem |
+| Orbites de Boone | NRHO L2 et L1 (L1 ≈ miroir de L2) ; **halo P3** : V1 19/20 sous le critère pré-enregistré, 20/20 carte, mais nominal sur une mauvaise branche de désorbitation (28,7 m/s, marge d'ergols 9 kg) ; butterfly à faire | `scripts/2026-11-16/cycle{1,2}/` |
+| **V1 + $\beta^\star$** (référence proposée) | hors échantillon : $\nu_{36}$ 17 → 5 / 80 ; succès + $h_{\min}$ > 10 m 72/80 contre 69/80 (non significatif) ; carte 79/80 ; +1,1 kg ; plan figé au nœud 36 : 3 crashs ([ÉCARTÉ]) | `scripts/2026-11-16/cycle2/reviewer/` |
 | P25 : sûreté | $h_{\min}$ jusqu'à 0,87 m pendant le freinage, cause $\nu$ aux nœuds 36/38 | `reviewer/CRITIQUE.md` |
 | P25 : lemme | exact : 0 faux « faisable » / 800 ; couverture 3–21 % ; preuve de Grönwall encore esquissée | `scripts/2026-11-16/cycle1/theoricien/`, `scripts/2026-11-15/cycle3/theoricien/lemme_P25.md` |
 | P25 : réserve | garantie à 95 % impossible (37 %) ; $\beta^\star$ à budget 3 % : $\nu_{36}$ 8 → 2 / 40, +1 kg, succès égal | `theoricien/l4_alloc.py` |
@@ -30,12 +31,12 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 - Critère pré-enregistré : succès au contact, $h_{\min} > 10$ m, précision dans le repère de la carte (principal) et au site vrai (secondaire) (Q44, Q45).
 - Les 4 orbites de Boone (P3 et butterfly manquent), L4 en lander principal, ENCORE en stress.
 - MC : ≥ 230 tirages sans échec par variante pour démontrer 99 % (repère carte), 2000 sur le cas final.
-- P25 : supprimer la replanification du nœud 38 (Q46), $\beta^\star$ contre V1 sous $h_{\min} > 10$ m, lemme avec tolérance en vitesse et preuve de Grönwall rédigée.
+- P25 : garder la replanification du nœud 38 (Q46 tranchée), $\beta^\star$ en référence, lemme avec tolérance en vitesse et preuve de Grönwall rédigée, situé par rapport à vanleeuwen2025shmpc et Leung & Kolmanovsky 2023.
 - Référence IPOPT ; $J_2$ corrigé ; comparaison à Lu & Davami 2024 (à trouver).
 
 ## Recommandation
 
-**Candidat 1**. Prochaines expériences : (1) $\beta^\star$ contre V1 apparié sur les graines 40–119 avec biais, critère $h_{\min} > 10$ m ; (2) variante « plan figé au nœud 36 + loi terminale » ; (3) mise au point de la halo P3 ; (4) lots figés de biais à 98 et 121 m. À demander à Tomohiro : Q39, Q44, Q45, Q47 (et Q24, Q29, Q33, Q36, Q38, Q40). Pas de MPC + RL (`DECISION.md` §6).
+**Candidat 1** (pris par défaut au run du 17 si Aug n'a pas choisi). Prochaines expériences : (1) corriger la branche du nominal P3 (homotopie comme `o9.py` du 13 nov.), refaire P3 ; (2) pré-enregistrer le critère (Q48) puis MC confirmatoire V1 + $\beta^\star$, 388 tirages par orbite (L2, P3), graines ≥ 120 ; (3) lots figés de biais à 98 et 121 m ; (4) butterfly ; (5) lire leung2023tdo (antériorité du lemme). À demander à Tomohiro : Q39, Q44, Q45, Q47 (et Q24, Q29, Q33, Q36, Q38, Q40). Pas de MPC + RL (`DECISION.md` §6).
 
 ## Notations ajoutées par la recherche quotidienne
 

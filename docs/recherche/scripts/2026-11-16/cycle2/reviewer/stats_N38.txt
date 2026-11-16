@@ -1,0 +1,32 @@
+== /tmp/claude-0/-home-claude-enceladus-project/7fb8998e-7a10-5221-8941-afb24a69729b/scratchpad/cycle1/reviewer/V1map_L2.jsonl
+  CRITERE PRE-ENREGISTRE (ok et h_min > 10 m) : 69/80 = 86.2 % Wilson [77.0 ; 92.1]
+  idem, r_h dans le repere de la carte : 76/80 = 95.0 % Wilson [87.8 ; 98.0] | h_min<=10 : [40, 66, 98, 109]
+== /tmp/claude-0/-home-claude-enceladus-project/7fb8998e-7a10-5221-8941-afb24a69729b/scratchpad/cycle1/reviewer/V1map_L2.jsonl (orb NRHO L2) ids 40..119 n=80
+  succes site vrai : 73/80 = 91.2 % Wilson [83.0 ; 95.7] | modes {'rh': 7}
+  succes repere carte : 80/80 = 100.0 % Wilson [95.4 ; 100.0]
+  r_h vrai med/p95/max 55.5 / 107.7 / 129.2 m | r_h carte 20.4 / 40.8 / 44.0 m | |b_h| 55.4 / 99.2 / 131.6 m
+  hmin freinage min 0.87 m, p5 13.15 m | |v_z| max 1.31 | v_h max 0.43 | t_term min 0.7 s
+  ergols med/p95/max 220.8 / 225.6 / 230.7 kg | porte (vrai) 59.0 / 105.7 / 134.1 m | nav porte r 56.1 / 101.1 / 137.8 m | nu>1e-3 par noeud {36: 17, 38: 3}
+  echecs : 42 ['rh'] rh=129.25 rh_map=2.44 bh=131.58 bz=-51.18 hmin=13.45 vz=-1.148; 57 ['rh'] rh=105.14 rh_map=22.46 bh=83.43 bz=-84.82 hmin=44.85 vz=-1.168; 62 ['rh'] rh=126.37 rh_map=4.56 bh=122.13 bz=-6.66 hmin=43.16 vz=-1.011; 80 ['rh'] rh=110.02 rh_map=2.81 bh=112.36 bz=63.27 hmin=56.4 vz=-0.887; 82 ['rh'] rh=113.69 rh_map=24.7 bh=98.63 bz=-9.92 hmin=50.4 vz=-1.045; 96 ['rh'] rh=101.97 rh_map=22.89 bh=82.92 bz=93.51 hmin=45.48 vz=-0.836; 105 ['rh'] rh=107.58 rh_map=43.01 bh=90.38 bz=-8.16 hmin=57.21 vz=-1.01
+== N38_L2.jsonl
+  CRITERE PRE-ENREGISTRE (ok et h_min > 10 m) : 71/80 = 88.8 % Wilson [80.0 ; 94.0]
+  idem, r_h dans le repere de la carte : 77/80 = 96.2 % Wilson [89.5 ; 98.7] | h_min<=10 : [40, 95, 98]
+== N38_L2.jsonl (orb NRHO L2) ids 40..119 n=80
+  succes site vrai : 71/80 = 88.8 % Wilson [80.0 ; 94.0] | modes {'surface_freinage': 3, 'pas_pose': 3, 'rh': 6}
+  succes repere carte : 77/80 = 96.2 % Wilson [89.5 ; 98.7]
+  r_h vrai med/p95/max 60.2 / 105.5 / 140.0 m | r_h carte 25.9 / 49.0 / 61.3 m | |b_h| 55.4 / 99.2 / 131.6 m
+  hmin freinage min -23.64 m, p5 12.75 m | |v_z| max 1.29 | v_h max 0.12 | t_term min 11.2 s
+  ergols med/p95/max 221.2 / 229.4 / 243.9 kg | porte (vrai) 61.6 / 112.3 / 142.9 m | nav porte r 56.1 / 101.1 / 137.8 m | nu>1e-3 par noeud {36: 17}
+  echecs : 40 ['surface_freinage', 'pas_pose'] rh=nan rh_map=38.62 bh=31.34 bz=28.49 hmin=-0.98 vz=nan; 42 ['rh'] rh=140.01 rh_map=8.79 bh=131.58 bz=-51.18 hmin=19.5 vz=-1.147; 57 ['rh'] rh=109.47 rh_map=27.41 bh=83.43 bz=-84.82 hmin=53.31 vz=-1.168; 60 ['rh'] rh=104.53 rh_map=22.6 bh=87.15 bz=156.26 hmin=68.97 vz=-0.763; 62 ['rh'] rh=127.23 rh_map=7.2 bh=122.13 bz=-6.66 hmin=53.44 vz=-1.011; 91 ['rh'] rh=103.81 rh_map=22.7 bh=81.45 bz=71.91 hmin=52.84 vz=-0.907; 95 ['surface_freinage', 'pas_pose'] rh=nan rh_map=52.84 bh=79.28 bz=23.77 hmin=-4.21 vz=nan; 98 ['surface_freinage', 'pas_pose'] rh=nan rh_map=15.09 bh=32.01 bz=10.74 hmin=-23.64 vz=nan; 105 ['rh'] rh=122.99 rh_map=57.75 bh=90.38 bz=-8.16 hmin=65.57 vz=-1.01
+  [critere h_min>10] apparie : gagne 5, perd 3, McNemar exact p = 0.7266 ; d(h_min) med +2.72 m
+  apparie contre /tmp/claude-0/-home-claude-enceladus-project/7fb8998e-7a10-5221-8941-afb24a69729b/scratchpad/cycle1/reviewer/V1map_L2.jsonl sur 80 ids : ce fichier gagne 3, perd 5, McNemar exact p = 0.7266 ; d(ergols) med +0.20 kg ; d(hmin) med +2.72 m
+40 V1 True 0.87 215.762 | N38 False ['surface_freinage', 'pas_pose'] -0.98 242.004
+60 V1 True 49.09 222.016 | N38 False ['rh'] 68.97 223.998
+66 V1 True 7.17 223.293 | N38 True [] 11.65 223.737
+80 V1 False 56.4 222.067 | N38 True [] 57.27 222.348
+82 V1 False 50.4 221.495 | N38 True [] 66.49 222.867
+91 V1 True 42.76 220.79 | N38 False ['rh'] 52.84 221.717
+95 V1 True 24.66 219.858 | N38 False ['surface_freinage', 'pas_pose'] -4.21 243.914
+96 V1 False 45.48 230.72 | N38 True [] 22.9 228.579
+98 V1 True 7.44 216.042 | N38 False ['surface_freinage', 'pas_pose'] -23.64 241.748
+109 V1 True 5.32 214.475 | N38 True [] 16.32 215.29

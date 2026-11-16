@@ -1,0 +1,4 @@
+Nuit du 16 nov. 2026, cycle 2 (approfondissement), phase FAISABILITE.
+Angle : "P25 comme problème de sûreté : un critère pré-enregistré (h_min > 10 m) départage-t-il les remèdes, et le n°1 tient-il sur une vraie autre orbite (halo P3) ?"
+Critère pré-enregistré de succès (à appliquer partout ce cycle) : succès au contact (critère existant) ET h_min > 10 m pendant tout le vol ; précision rapportée dans le repère de la carte (< 100 m) et au site vrai.
+Critère de réussite du cycle : (1) beta* contre V1 apparié sur les graines 40-119 avec biais de carte 40 m, sous ce critère ; (2) variante "plan figé au nœud 36 + loi terminale" (pas de replanification au nœud 38) testée appariée ; (3) halo P3 : nominal faisable + >= 20 tirages V1 ; (4) <= 5 papiers lus en entier (Veille A 3, Veille B 2, pas un de plus) ; (5) preuves de terrain sur les marges d'altitude.

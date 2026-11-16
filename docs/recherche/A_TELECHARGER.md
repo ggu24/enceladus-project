@@ -11,6 +11,9 @@ Types d'accès :
 
 | Clé | Papier | Catégorie (dossier exact) | Nom de fichier | Type | Lien | Ajouté le |
 |---|---|---|---|---|---|---|
+| schitz2024moveblock | Schitz, Dauer & Mercorelli 2024, planification robuste par move blocking (L-CSS) | `06 MPC et guidage embarque` | `2024_Schitz_move-blocking-scalable-horizon.pdf` | ouvert | https://arxiv.org/pdf/2408.08020 | 2026-11-16 |
+| vanleeuwen2025shmpc | van Leeuwen & Kolmanovsky 2025, MPC à horizon décroissant à coût terminal ajustable (arXiv) | `06 MPC et guidage embarque` | `2025_vanLeeuwen_shrinking-horizon-terminal-cost.pdf` | ouvert | https://arxiv.org/pdf/2512.03410 | 2026-11-16 |
+| everett2020throttle | Everett & Iyer 2020, plage de manette en descente lunaire (NASA MSFC) | `07 GNC systeme - hardware, autonomie, missions` | `2020_Everett_lunar-descent-throttle.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20230009339/downloads/M20-7880_Paper.pdf | 2026-11-16 |
 | schitz2026shmpc | Schitz, Mercorelli & Dauer 2026, appontage d'hélicoptère par MPC à horizon décroissant (arXiv) | `04 Incertitude - robuste, covariance, chance constraints` | `2026_Schitz_shrinking-horizon-ship-landing.pdf` | ouvert | https://arxiv.org/pdf/2602.22714 | 2026-11-16 |
 | doodeman2026rvhmpc | Doodeman et al. 2026, MPC robuste à horizon variable pour atterrir un drone sur plateforme mobile (arXiv) | `04 Incertitude - robuste, covariance, chance constraints` | `2026_Doodeman_variable-horizon-MPC-UAV-landing.pdf` | ouvert | https://arxiv.org/pdf/2609.34574 | 2026-11-16 |
 | shimane2025skmpc | Shimane, Di Cairano, Ho & Weiss 2025, MPC à retour de sortie pour le maintien en NRHO (arXiv) | `05 Petits corps et lunes - dynamique, 3 corps, NRHO` | `2025_Shimane_output-feedback-MPC-NRHO.pdf` | ouvert | https://arxiv.org/pdf/2502.05013 | 2026-11-16 |

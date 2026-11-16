@@ -1,0 +1,4 @@
+P3 n=20 succes vrai+hmin 19 (np.float64(0.764), np.float64(0.991)) | carte+hmin 20 (np.float64(0.839), np.float64(1.0)) | hmin min 17.9 m | rh vrai med/max 56.7/147.2 | rh carte med/max 21.5/46.7 | ergols med/max 244.1/265.1 | echecs [(42, ['rh'], 36.9)]
+L2 n=20 succes vrai+hmin 17 (np.float64(0.64), np.float64(0.948)) | carte+hmin 19 (np.float64(0.764), np.float64(0.991)) | hmin min 0.9 m | rh vrai med/max 62.3/129.2 | rh carte med/max 20.6/40.8 | ergols med/max 219.7/224.4 | echecs [(40, [], 0.9), (42, ['rh'], 13.4), (57, ['rh'], 44.9)]
+McNemar L2 seul 0 P3 seul 2 p 0.5
+P3 nu>1e-3 par noeud {36: 4}
