@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Réécrite le 16 nov. 2026, cycles 1–3 (journal : `journal/2026-11-16.md`). L'historique est dans les journaux.*
+*Réécrite le 16 nov. 2026, cycles 1–4 (journal : `journal/2026-11-16.md`). L'historique est dans les journaux.*
 
 Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), RTI (Real-Time Iteration), MC (Monte Carlo), TRN (Terrain-Relative Navigation), RF (lien radio lander–orbiteur), EKF (filtre de Kalman étendu), KF (filtre de Kalman linéaire), CC (contrainte de chance), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids).
 
@@ -37,7 +37,7 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 
 ## Recommandation
 
-**Candidat 1** (pris par défaut au run du 17 si Aug n'a pas choisi). Prochaines expériences (run du 17, exécution) : (1) homotopie par défaut + test de convergence dans `seq.target` (Q51) ; (2) critère figé avant le run (repère carte ET $h_{\min}$ > 10 m ET aucun crash, règle d'arrêt écrite), puis V1 + $\beta^\star$ sur graines ≥ 190, 230 tirages sans échec par orbite (L2, P3 ; 1 à 2,5 h par orbite et par processus), V1 apparié sur ≥ 150 graines ; (3) règle de repli si $\nu_{38}$ > 1e-3 rejouée sur 158 et 161 (Q49) ; (4) contrefactuel `smapz=0` et états de biais TRN sur la graine 109 (Q50) ; (5) lots figés de biais à 98 et 121 m ; (6) butterfly ; (7) leung2023tdo dès qu'Aug le dépose. Convention commune : Clopper-Pearson **unilatérale à 90 %**. À demander à Tomohiro : Q39, Q44, Q45, Q47 (et Q24, Q29, Q33, Q36, Q38, Q40). Pas de MPC + RL (`DECISION.md` §6).
+**Candidat 1** (pris par défaut au run du 17 si Aug n'a pas choisi). Prochaines expériences (run du 17, exécution) : (1) homotopie par défaut + test de convergence dans `seq.target` (Q51) ; (2) critère figé avant le run (repère carte ET $h_{\min}$ > 10 m ET aucun crash, règle d'arrêt écrite), puis V1 + $\beta^\star$ sur graines ≥ 190, 230 tirages sans échec par orbite (L2, P3 ; 1 à 2,5 h par orbite et par processus), V1 apparié sur ≥ 150 graines ; (3) EKF à biais de carte (`ebias=1`, cycle 4 : NEES 6,9 au lieu de 143) par défaut, avec balayage de $q_c$ (Q50) ; (4) filet `fb38=5` pré-enregistré tel quel, confirmé sur graines neuves + test forcé sur ≥ 50 graines (Q49 ; la loi P66 simple a échoué) ; (5) lots figés de biais à 98 et 121 m ; (6) butterfly ; (7) leung2023tdo dès qu'Aug le dépose. Convention commune : Clopper-Pearson **unilatérale à 90 %**. À demander à Tomohiro : Q39, Q44, Q45, Q47 (et Q24, Q29, Q33, Q36, Q38, Q40). Pas de MPC + RL (`DECISION.md` §6).
 
 ## Notations ajoutées par la recherche quotidienne
 
@@ -137,3 +137,6 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $b$, $b_h$, $b_z$ | biais de carte tiré par graine (horizontal, vertical) | 2026-11-16 |
 | $e_z$, $e_{v_z}$ | erreur verticale d'estimation (position, vitesse) à la porte | 2026-11-16 |
 | $h_{\min}$ | hauteur vraie minimale pendant le freinage | 2026-11-16 |
+| $b_c$, $\hat b_c$ | biais de carte vrai (3 composantes, repère du site ; `BMAP` dans le code) et son estimée par l'EKF à 12 états (distinct de $b$ du cycle 1 : même objet, notation à unifier en $b_c$ dans le papier) | 2026-11-16 |
+| $\sigma_{b_h}$, $\sigma_{b_z}$ | écarts-types estimés du biais de carte, horizontal et vertical | 2026-11-16 |
+| $q_c$ | densité spectrale de la marche aléatoire du biais de carte (m²/s) | 2026-11-16 |

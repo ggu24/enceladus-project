@@ -266,11 +266,13 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 - **Constat** : les 2 crashs de V1 sur 70 graines neuves ont $\nu_{36}$ et $\nu_{38}$ > 1e-3 à la fois (les deux plus grands $\nu_{36}$ de la série) ; les 12 autres cas à $\nu_{36}$ élevé ont $\nu_{38} \le 2\cdot10^{-9}$ et se posent (critique du cycle 3). Apollo refusait une correction d'altitude trop forte et abandonnait si la poussée commandée divergeait (Bennett 1970, NTRS 19700024568, Terrain) ; Chandrayaan-3 et SLIM refont leur ciblage en stationnaire à 150/60 m et 50 m (Terrain).
 - **Mon avis** : garder $\beta^\star$ (qui supprime presque tous les $\nu_{36}$ élevés) et ajouter une règle de repli testable : si $\nu_{38} > 10^{-3}$, passer à une loi de vitesse verticale type P66 ou à un court stationnaire ; rejouer 158 et 161 avec cette règle avant de l'adopter. Ne pas refuser la correction de navigation (HAKUTO-R M1).
+- **Cycle 4 (16 nov.)** : la loi P66 pré-enregistrée **échoue** (5 contacts durs sur 5 déclenchements : à 200–240 m le véhicule file encore à 9–11 m/s, une loi pensée pour une faible vitesse horizontale ne suffit pas à T/W 1,5) ; une variante post hoc (`fb38=5` : reciblage en descente, palier à 40 m) pose 5/5 et 20/20 en déclenchement forcé, +1,5 à +21 kg. **Avis mis à jour** : $\beta^\star$ d'abord (la règle ne s'y déclenche jamais), `fb38=5` en filet, à pré-enregistrer tel quel et confirmer sur graines neuves avec un test forcé sur ≥ 50 graines (Reviewer, `scripts/2026-11-16/cycle4/reviewer/`).
 
 ### Q50. Estimer le biais de carte dans l'EKF ? (16 nov., cycle 3)
 
 - **Constat** : graine 109 : l'EKF, qui ne modélise pas le biais TRN, est incohérent (NEES 135–194 pour 6) et convertit la bascule TRN → altimètre en erreur de vitesse verticale (+0,21 m/s), d'où $h_{\min}$ ≈ 5,3–5,9 m, que la réserve ne corrige pas (Théoricien, `scripts/2026-11-16/cycle3/theoricien/t2.txt`).
 - **Mon avis** : oui, ajouter 3 états de biais TRN (marche aléatoire très lente) à l'EKF ; tester d'abord le contrefactuel `smapz=0` sur la graine 109. Mécanisme [SUPPOSÉ] tant que ce n'est pas fait.
+- **Cycle 4 (16 nov.)** : contrefactuel fait ($h_{\min}$ 5,9 → 37,1 m sans biais vertical : mécanisme confirmé) ; EKF à biais (`ebias=1`) cohérent (NEES6 6,9 contre 142,7 sur 20 graines), $h_{\min}$ min 31,8 contre 19,7 m, +0,3 kg ; cas favorable (covariance initiale du biais = vraie), $q_c$ non balayé. **Avis** : `ebias=1` par défaut au run du 17, avec un balayage de $q_c$ et de la covariance initiale (Théoricien, `scripts/2026-11-16/cycle4/theoricien/`).
 
 ### Q51. Corriger `seq.target` dans les scripts ? (16 nov., cycle 3)
 

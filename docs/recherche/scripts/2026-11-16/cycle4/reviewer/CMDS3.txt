@@ -1,0 +1,9 @@
+#!/bin/sh
+# Cycle 4 Reviewer, POST HOC (amendement PREREG) : variante fb38=3 (P66 + stationnaire, priorite verticale) sur les graines declenchees.
+cd /home/claude/enceladus-project
+D=/tmp/claude-0/-home-claude-enceladus-project/7fb8998e-7a10-5221-8941-afb24a69729b/scratchpad/cycle4/reviewer
+C="scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60"
+while pgrep -f "CMDS2.txt" > /dev/null; do sleep 3; done
+echo "FB3 $(TZ=Europe/Paris date +%T)" >> $D/progress.txt
+nice -n 10 python $D/mc_ekf.py $C orb="NRHO L2" fb38=3 ids=158,161,40,66,98 out=FB3_V1.jsonl > $D/log_fb3.txt 2>&1
+echo "FIN3 $(TZ=Europe/Paris date +%T)" >> $D/progress.txt

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Cycle 4 Reviewer : apres CMDS.txt, V1+regle (fb38=1) sur les autres graines nu_36>1e-3 (d'abord celles a nu_38>1e-3 : 40,66,98),
+# puis V13 (cycle 3) et V1map (cycle 1) restantes ; enfin V1+beta*+regle sur 149,161. Un seul MC a la fois.
+cd /home/claude/enceladus-project
+D=/tmp/claude-0/-home-claude-enceladus-project/7fb8998e-7a10-5221-8941-afb24a69729b/scratchpad/cycle4/reviewer
+C="scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60"
+while pgrep -f "CMDS.txt" > /dev/null; do sleep 3; done
+echo "FB 40,66,98 $(TZ=Europe/Paris date +%T)" >> $D/progress.txt
+nice -n 10 python $D/mc_ekf.py $C orb="NRHO L2" fb38=1 ids=40,66,98 out=FB_V1.jsonl >> $D/log_fb.txt 2>&1
+echo "FB V13 reste $(TZ=Europe/Paris date +%T)" >> $D/progress.txt
+nice -n 10 python $D/mc_ekf.py $C orb="NRHO L2" fb38=1 ids=135,142,143,145,147,149,154,162,170,179,180,181 out=FB_V1.jsonl >> $D/log_fb.txt 2>&1
+echo "FB V1map reste $(TZ=Europe/Paris date +%T)" >> $D/progress.txt
+nice -n 10 python $D/mc_ekf.py $C orb="NRHO L2" fb38=1 ids=50,52,67,72,75,79,80,88,90,95,96,97,100,106 out=FB_V1.jsonl >> $D/log_fb.txt 2>&1
+echo "FB BS 149,161 $(TZ=Europe/Paris date +%T)" >> $D/progress.txt
+nice -n 10 python $D/mc_ekf.py $C orb="NRHO L2" beta=0.02995 bprof=$D/bstar.json fb38=1 ids=149,161 out=FB_BS.jsonl >> $D/log_fbbs.txt 2>&1
+echo "FIN2 $(TZ=Europe/Paris date +%T)" >> $D/progress.txt

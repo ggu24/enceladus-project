@@ -1,0 +1,62 @@
+== Non-regression (ebias absent) vs BS_L2
+  graine 109: champs differents (hors cpu, t_replan) : []
+  graine 40: champs differents (hors cpu, t_replan) : []
+== Z0 (apparie a BS_L2)
+  Z0      41 ok=1 crit=1 hmin= 46.02 ez=  0.14 evz=+0.006 rh=  63.1 rh_map=  9.5 |bh|=  59.0 bz=   0.0 fuel=220.36 nu=8.6e-10 NEES6(28-39)=86.0
+  BS      41 ok=1 crit=1 hmin= 37.96 ez=  4.48 evz=+0.089 rh=  62.4 rh_map=  9.3 |bh|=  59.0 bz= -58.5 fuel=219.27 nu=1.8e-09 NEES6(28-39)=132.3
+  Z0      42 ok=0 crit=0 hmin= 41.09 ez=  6.03 evz=+0.058 rh= 128.8 rh_map=  3.4 |bh|= 131.6 bz=   0.0 fuel=220.09 nu=7.3e-08 NEES6(28-39)=431.2
+  BS      42 ok=0 crit=0 hmin= 19.68 ez=  9.65 evz=+0.132 rh= 128.7 rh_map=  3.0 |bh|= 131.6 bz= -51.2 fuel=218.13 nu=5.7e-08 NEES6(28-39)=499.0
+  Z0     109 ok=1 crit=1 hmin= 37.12 ez= -1.61 evz=-0.023 rh=  45.2 rh_map= 12.1 |bh|=  33.2 bz=   0.0 fuel=217.97 nu=1.1e-08 NEES6(28-39)=50.3
+  BS     109 ok=1 crit=0 hmin=  5.93 ez=  6.67 evz=+0.149 rh=  41.6 rh_map=  9.2 |bh|=  33.2 bz= -95.8 fuel=214.73 nu=9.4e-09 NEES6(28-39)=168.8
+  Z0     111 ok=1 crit=1 hmin= 47.60 ez=  3.37 evz=+0.006 rh=  50.4 rh_map=  0.9 |bh|=  49.7 bz=   0.0 fuel=223.78 nu=5.9e-10 NEES6(28-39)=62.7
+  BS     111 ok=1 crit=1 hmin= 52.50 ez=  1.22 evz=-0.036 rh=  46.6 rh_map=  6.5 |bh|=  49.7 bz=  68.4 fuel=224.38 nu=2.2e-09 NEES6(28-39)=107.5
+== EB (apparie a BS_L2)
+  EB      40 ok=1 crit=1 hmin= 31.76 ez= -1.53 evz=-0.039 rh=  28.2 rh_map= 25.6 |bh|=  31.3 bz=  28.5 fuel=218.85 nu=1.5e-03 NEES6(28-39)=6.6 bz_hat=23.6 |bh_hat|=3.0 |bh-bh_hat|=33.5 NEES12(28-39)=10.5
+  BS      40 ok=1 crit=1 hmin= 41.64 ez= -3.38 evz=-0.074 rh=  25.9 rh_map= 26.1 |bh|=  31.3 bz=  28.5 fuel=219.97 nu=9.0e-04 NEES6(28-39)=38.6
+  EB      41 ok=1 crit=1 hmin= 47.07 ez= -0.27 evz=-0.001 rh=  37.9 rh_map= 67.7 |bh|=  59.0 bz= -58.5 fuel=220.39 nu=3.7e-09 NEES6(28-39)=3.5 bz_hat=-64.7 |bh_hat|=69.5 |bh-bh_hat|=30.9 NEES12(28-39)=11.1
+  BS      41 ok=1 crit=1 hmin= 37.96 ez=  4.48 evz=+0.089 rh=  62.4 rh_map=  9.3 |bh|=  59.0 bz= -58.5 fuel=219.27 nu=1.8e-09 NEES6(28-39)=132.3
+  EB      42 ok=0 crit=0 hmin= 35.20 ez=  6.60 evz=+0.070 rh= 100.9 rh_map= 37.5 |bh|= 131.6 bz= -51.2 fuel=219.63 nu=2.0e-08 NEES6(28-39)=19.2 bz_hat=-42.9 |bh_hat|=38.6 |bh-bh_hat|=99.8 NEES12(28-39)=25.5
+  BS      42 ok=0 crit=0 hmin= 19.68 ez=  9.65 evz=+0.132 rh= 128.7 rh_map=  3.0 |bh|= 131.6 bz= -51.2 fuel=218.13 nu=5.7e-08 NEES6(28-39)=499.0
+  EB      43 ok=1 crit=1 hmin= 57.99 ez=  0.01 evz=-0.009 rh=   4.2 rh_map= 29.1 |bh|=  30.4 bz=  10.7 fuel=222.55 nu=2.6e-09 NEES6(28-39)=5.4 bz_hat=9.8 |bh_hat|=15.8 |bh-bh_hat|=21.0 NEES12(28-39)=9.8
+  BS      43 ok=1 crit=1 hmin= 59.58 ez= -0.80 evz=-0.025 rh=  21.9 rh_map= 21.0 |bh|=  30.4 bz=  10.7 fuel=222.80 nu=2.1e-09 NEES6(28-39)=29.2
+  EB      44 ok=1 crit=1 hmin= 51.97 ez=  0.41 evz=+0.029 rh=  17.3 rh_map=  5.8 |bh|=  13.9 bz=  29.9 fuel=224.09 nu=5.8e-09 NEES6(28-39)=6.3 bz_hat=35.6 |bh_hat|=8.1 |bh-bh_hat|=6.0 NEES12(28-39)=12.0
+  BS      44 ok=1 crit=1 hmin= 54.86 ez= -1.04 evz=+0.003 rh=  27.2 rh_map= 13.5 |bh|=  13.9 bz=  29.9 fuel=224.50 nu=2.3e-09 NEES6(28-39)=11.9
+  EB      45 ok=1 crit=1 hmin= 49.13 ez=  0.04 evz=+0.005 rh=  32.1 rh_map= 11.7 |bh|=  42.9 bz=  25.9 fuel=222.66 nu=1.4e-09 NEES6(28-39)=4.2 bz_hat=21.1 |bh_hat|=13.3 |bh-bh_hat|=36.4 NEES12(28-39)=12.4
+  BS      45 ok=1 crit=1 hmin= 52.65 ez= -1.64 evz=-0.027 rh=  38.2 rh_map= 15.3 |bh|=  42.9 bz=  25.9 fuel=223.52 nu=2.6e-09 NEES6(28-39)=44.0
+  EB      46 ok=1 crit=1 hmin= 45.55 ez= -0.33 evz=-0.006 rh=  39.1 rh_map= 30.0 |bh|=  68.8 bz=  44.0 fuel=219.82 nu=1.2e-09 NEES6(28-39)=6.2 bz_hat=49.0 |bh_hat|=21.9 |bh-bh_hat|=59.7 NEES12(28-39)=9.8
+  BS      46 ok=1 crit=1 hmin= 52.21 ez= -4.19 evz=-0.081 rh=  48.5 rh_map= 24.8 |bh|=  68.8 bz=  44.0 fuel=220.83 nu=2.0e-09 NEES6(28-39)=152.4
+  EB      47 ok=1 crit=1 hmin= 51.84 ez=  4.97 evz=+0.032 rh=  72.6 rh_map=  5.0 |bh|=  72.1 bz= -18.7 fuel=220.11 nu=4.4e-08 NEES6(28-39)=9.0 bz_hat=-8.1 |bh_hat|=12.1 |bh-bh_hat|=83.2 NEES12(28-39)=15.2
+  BS      47 ok=1 crit=1 hmin= 51.00 ez=  5.60 evz=+0.045 rh=  60.5 rh_map= 11.6 |bh|=  72.1 bz= -18.7 fuel=219.84 nu=2.8e-08 NEES6(28-39)=145.6
+  EB      48 ok=1 crit=1 hmin= 53.70 ez= -5.34 evz=-0.033 rh=  66.8 rh_map= 14.7 |bh|=  71.8 bz= -44.2 fuel=220.87 nu=6.5e-09 NEES6(28-39)=5.9 bz_hat=-45.1 |bh_hat|=17.2 |bh-bh_hat|=59.0 NEES12(28-39)=11.5
+  BS      48 ok=1 crit=1 hmin= 45.50 ez= -1.66 evz=+0.038 rh=  82.7 rh_map= 24.2 |bh|=  71.8 bz= -44.2 fuel=219.91 nu=1.9e-09 NEES6(28-39)=196.4
+  EB      49 ok=1 crit=1 hmin= 44.25 ez= -0.95 evz=-0.014 rh=  28.4 rh_map= 36.4 |bh|=  36.6 bz= -18.9 fuel=222.48 nu=9.0e-10 NEES6(28-39)=5.5 bz_hat=-22.2 |bh_hat|=20.2 |bh-bh_hat|=26.6 NEES12(28-39)=12.8
+  BS      49 ok=1 crit=1 hmin= 41.54 ez=  0.94 evz=+0.025 rh=  28.0 rh_map= 20.1 |bh|=  36.6 bz= -18.9 fuel=222.07 nu=4.4e-09 NEES6(28-39)=69.4
+  EB      50 ok=1 crit=1 hmin= 55.41 ez= -2.27 evz=-0.005 rh=  67.8 rh_map= 35.2 |bh|=  36.8 bz=   5.8 fuel=221.82 nu=8.4e-04 NEES6(28-39)=12.4 bz_hat=4.8 |bh_hat|=13.7 |bh-bh_hat|=35.9 NEES12(28-39)=15.0
+  BS      50 ok=1 crit=1 hmin= 55.29 ez= -2.27 evz=-0.005 rh=  61.6 rh_map= 27.2 |bh|=  36.8 bz=   5.8 fuel=221.95 nu=4.6e-04 NEES6(28-39)=50.1
+  EB      51 ok=1 crit=1 hmin= 46.97 ez=  0.52 evz=+0.009 rh=  64.0 rh_map= 20.0 |bh|=  79.5 bz=  46.5 fuel=223.15 nu=1.3e-09 NEES6(28-39)=5.5 bz_hat=46.1 |bh_hat|=25.3 |bh-bh_hat|=61.5 NEES12(28-39)=8.7
+  BS      51 ok=1 crit=1 hmin= 53.43 ez= -3.12 evz=-0.062 rh=  84.2 rh_map=  7.0 |bh|=  79.5 bz=  46.5 fuel=224.09 nu=2.3e-08 NEES6(28-39)=188.4
+  EB      52 ok=1 crit=1 hmin= 48.51 ez= -1.15 evz=-0.012 rh=  52.1 rh_map= 37.3 |bh|=  71.8 bz= -41.3 fuel=220.74 nu=6.1e-04 NEES6(28-39)=7.2 bz_hat=-34.6 |bh_hat|=21.5 |bh-bh_hat|=53.6 NEES12(28-39)=15.1
+  BS      52 ok=1 crit=1 hmin= 44.63 ez=  0.12 evz=+0.015 rh=  67.1 rh_map= 34.6 |bh|=  71.8 bz= -41.3 fuel=220.35 nu=3.3e-04 NEES6(28-39)=126.4
+  EB      53 ok=1 crit=1 hmin= 40.89 ez=  8.53 evz=+0.054 rh=  64.5 rh_map= 22.8 |bh|=  72.4 bz= -77.3 fuel=218.75 nu=3.5e-08 NEES6(28-39)=9.4 bz_hat=-70.4 |bh_hat|=5.2 |bh-bh_hat|=73.9 NEES12(28-39)=11.5
+  BS      53 ok=1 crit=1 hmin= 30.73 ez= 14.05 evz=+0.169 rh=  66.7 rh_map= 28.0 |bh|=  72.4 bz= -77.3 fuel=217.62 nu=4.3e-08 NEES6(28-39)=237.3
+  EB      54 ok=1 crit=1 hmin= 51.28 ez=  2.82 evz=+0.039 rh=  53.9 rh_map=  6.3 |bh|=  55.5 bz=  24.7 fuel=222.44 nu=1.5e-09 NEES6(28-39)=6.4 bz_hat=30.8 |bh_hat|=6.6 |bh-bh_hat|=53.2 NEES12(28-39)=9.3
+  BS      54 ok=1 crit=1 hmin= 54.31 ez=  1.21 evz=+0.011 rh=  52.4 rh_map=  3.8 |bh|=  55.5 bz=  24.7 fuel=222.84 nu=7.4e-10 NEES6(28-39)=68.4
+  EB      55 ok=1 crit=1 hmin= 50.37 ez=  2.71 evz=+0.011 rh=  35.5 rh_map=  8.2 |bh|=  29.9 bz= -70.0 fuel=226.36 nu=1.5e-08 NEES6(28-39)=3.2 bz_hat=-69.6 |bh_hat|=13.9 |bh-bh_hat|=43.2 NEES12(28-39)=12.4
+  BS      55 ok=1 crit=1 hmin= 41.31 ez=  7.47 evz=+0.101 rh=  23.7 rh_map= 13.5 |bh|=  29.9 bz= -70.0 fuel=225.22 nu=4.1e-09 NEES6(28-39)=80.4
+  EB      56 ok=1 crit=1 hmin= 55.58 ez= -2.87 evz=-0.025 rh=  89.8 rh_map= 33.5 |bh|=  56.5 bz= -10.9 fuel=219.72 nu=7.0e-09 NEES6(28-39)=5.4 bz_hat=-8.3 |bh_hat|=15.5 |bh-bh_hat|=67.4 NEES12(28-39)=9.8
+  BS      56 ok=1 crit=1 hmin= 54.52 ez= -2.20 evz=-0.011 rh=  81.7 rh_map= 25.9 |bh|=  56.5 bz= -10.9 fuel=219.56 nu=6.8e-09 NEES6(28-39)=79.6
+  EB      57 ok=1 crit=1 hmin= 45.97 ez= -1.45 evz=+0.012 rh=  94.1 rh_map= 11.8 |bh|=  83.4 bz= -84.8 fuel=220.82 nu=2.4e-03 NEES6(28-39)=6.8 bz_hat=-83.5 |bh_hat|=14.9 |bh-bh_hat|=68.6 NEES12(28-39)=16.3
+  BS      57 ok=0 crit=0 hmin= 44.54 ez=  5.48 evz=+0.159 rh= 105.6 rh_map= 22.9 |bh|=  83.4 bz= -84.8 fuel=220.08 nu=3.0e-09 NEES6(28-39)=244.2
+  EB      58 ok=1 crit=1 hmin= 48.07 ez=  2.52 evz=+0.004 rh=  24.3 rh_map= 59.0 |bh|=  80.7 bz= -82.1 fuel=218.01 nu=4.0e-10 NEES6(28-39)=5.9 bz_hat=-82.5 |bh_hat|=38.2 |bh-bh_hat|=42.4 NEES12(28-39)=11.0
+  BS      58 ok=1 crit=1 hmin= 36.95 ez=  8.84 evz=+0.133 rh=  62.7 rh_map= 21.2 |bh|=  80.7 bz= -82.1 fuel=216.58 nu=4.2e-10 NEES6(28-39)=290.2
+  EB      59 ok=1 crit=1 hmin= 54.25 ez=  1.19 evz=+0.004 rh=  57.3 rh_map= 19.6 |bh|=  50.2 bz= -90.0 fuel=221.57 nu=7.7e-09 NEES6(28-39)=5.0 bz_hat=-94.5 |bh_hat|=23.5 |bh-bh_hat|=38.9 NEES12(28-39)=10.2
+  BS      59 ok=1 crit=1 hmin= 40.12 ez=  9.88 evz=+0.191 rh=  66.9 rh_map= 17.1 |bh|=  50.2 bz= -90.0 fuel=219.68 nu=2.2e-09 NEES6(28-39)=169.6
+  EB     109 ok=1 crit=1 hmin= 19.33 ez= -1.06 evz=-0.011 rh=  30.3 rh_map= 30.2 |bh|=  33.2 bz= -95.8 fuel=216.08 nu=1.5e-08 NEES6(28-39)=2.8 bz_hat=-89.3 |bh_hat|=25.9 |bh-bh_hat|=19.9 NEES12(28-39)=9.2
+  BS     109 ok=1 crit=0 hmin=  5.93 ez=  6.67 evz=+0.149 rh=  41.6 rh_map=  9.2 |bh|=  33.2 bz= -95.8 fuel=214.73 nu=9.4e-09 NEES6(28-39)=168.8
+== EB vs BS_L2, graines 40-59 (n=20)
+  EB: ok 19/20 ; crit(ok & hmin>10) 19/20 ; hmin min/med 31.76/48.82 ; fuel med/max 220.85/226.36 ; NEES6(28-39) med/max 6.1/19.2 (moyenne des graines 6.9) ; |ez| rms 3.27 max 8.53 ; |evz| rms 0.028 max 0.070 ; rh med/max 53.0/100.9 ; rh_map med/max 24.2/67.7
+  BS: ok 18/20 ; crit(ok & hmin>10) 18/20 ; hmin min/med 19.68/45.06 ; fuel med/max 220.21/225.22 ; NEES6(28-39) med/max 129.3/499.0 (moyenne des graines 142.7) ; |ez| rms 5.75 max 14.05 ; |evz| rms 0.091 max 0.191 ; rh med/max 62.0/128.7 ; rh_map med/max 20.6/34.6
+  apparie : d(hmin) med +1.24 m, min -9.88, max +15.52 ; d(fuel) moy +0.302 kg (sd 0.919)
+  EB NEES12(28-39) med/max 11.5/25.5 (attendu 12)
+  biais horizontal : |b_h| med 57.8 ; |b_h - b_hat_h| med 48.2 ; corr(rh, |b_h|) = 0.69
+  biais vertical : rms(bz - bz_hat) a la fin = 4.97 m (rms bz 50.3)

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Cycle 4 Reviewer (Q49). Un seul MC a la fois, nice. (1) controle de non-regression sans fb38 ; (2) V1+regle sur 158,161.
+cd /home/claude/enceladus-project
+D=/tmp/claude-0/-home-claude-enceladus-project/7fb8998e-7a10-5221-8941-afb24a69729b/scratchpad/cycle4/reviewer
+C="scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60"
+echo "REPRO $(TZ=Europe/Paris date +%T)" >> $D/progress.txt
+nice -n 10 python $D/mc_ekf.py $C orb="NRHO L2" ids=120,158 out=REPRO_V1.jsonl > $D/log_repro.txt 2>&1
+echo "FB 158,161 $(TZ=Europe/Paris date +%T)" >> $D/progress.txt
+nice -n 10 python $D/mc_ekf.py $C orb="NRHO L2" fb38=1 ids=158,161 out=FB_V1.jsonl > $D/log_fb.txt 2>&1
+echo "FIN1 $(TZ=Europe/Paris date +%T)" >> $D/progress.txt

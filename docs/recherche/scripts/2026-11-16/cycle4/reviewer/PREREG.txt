@@ -1,0 +1,41 @@
+PREREG cycle 4 Reviewer (Q49) -- ecrit le 2026-11-16 05:14:57 CET AVANT tout test de la regle.
+Config : identique a cycle3/reviewer/CMDS.txt (NRHO L2, scen=B, kappa=1.5, nav=ekf, smap=40 smapz=60, kp=0), variante V1 (sans bprof).
+REGLE (option fb38=1, primaire) : au noeud 38 (N-2), apres la replanification RTI (kmax=3), si nu_38 > 1e-3 (ou sous-probleme
+ sans solution) : abandon du plan, passage IMMEDIAT a une loi de vitesse type P66 jusqu'au contact = M.terminal() existant
+ (consigne de vitesse verticale -1 m/s, amortissement de la vitesse horizontale kv=0.3 s^-1, kp=0 : pas de rappel en position,
+ poussee saturee a T_max), estime = vrai + erreur EKF au declenchement tenue constante (meme hypothese que la phase verticale V1).
+Justification (3 lignes) : (1) le noeud 38 est le dernier controle et les 2 crashs y ont deja nu_38 ~ 1e-2 a h vrai = 210 / 200 m
+ (seeds_crash.txt cycle 3), soit ~90 s avant la porte ; (2) une loi de vitesse saturee a T_max (Apollo P66) ne peut pas etre
+ infaisable : elle freine au maximum (marge 0,47 g_E ~ 0,053 m/s^2, arret en v^2/0,106 m : sur 200 m si |v_z| < ~4,6 m/s [SUPPOSE]) ;
+ (3) pas de stationnaire long (ergols, T/W 1,47) ; on accepte de se poser hors site plutot que de percuter.
+Variante secondaire (fb38=2, a lancer seulement si fb38=1 echoue sur 158/161) : meme regle declenchee aussi au noeud 36 si nu_36 > 1e-3.
+CRITERE (V1+regle vs V1, appariement par graine) :
+ (a) AUCUN crash sur 158, 161 et toutes les graines V1 a nu_36 > 1e-3 (V13_L2 : 14 ; cycle1 V1map_L2 : 17).
+     crash = passage sous la surface (hmin_cont <= 0) OU contact avec |v_z| > 1,5 m/s OU v_h > 0,5 m/s OU pas de contact.
+ (b) h_min > 10 m : altitude vraie min avant la phase finale (porte, ou declenchement de la regle).
+ (c) non-degradation : toute graine 'ok' sous V1 reste 'ok' (rh < 100 m site vrai, |vz|<=1,5, vh<=0,5, ergols <= 274 kg) ;
+     graines non declenchees : resultat identique a V1 (controle de non-regression).
+ Rapportes : declenchements, h_min, v_z/v_h au contact, ergols, rh vrai / rh carte.
+Controle prealable : sans fb38, la copie reproduit V13_L2.jsonl sur 2 graines (120, 158).
+
+AMENDEMENT 2026-11-16 05:18:26 CET (POST HOC, apres echec de fb38=1 sur 158,161,40,66 : au noeud 38, v_z ~ -3,5 m/s mais v_h ~ 9,5-10,7 m/s ;
+ la saturation par la norme donne la poussee surtout a l'horizontale -> contact a v_z ~ -4,2 m/s, v_h ~ 2,6-3,0 m/s, FB_V1.jsonl).
+ Variante EXPLORATOIRE fb38=3 (NON pre-enregistree au sens strict) : meme declenchement (nu_38 > 1e-3) ; loi type P66 + stationnaire :
+ consigne v_z = 0 tant que v_h estimee > 0,2 m/s (puis -1 m/s ; sous 2 m, -1 m/s quoi qu'il arrive), amortissement horizontal kv=0,3,
+ PRIORITE VERTICALE dans la saturation (la composante verticale, gravite comprise, est servie d'abord ; l'horizontale prend le reste de T_max).
+ Meme critere (a)(b)(c) ; resultat a lire comme hypothese a confirmer sur graines neuves.
+
+AMENDEMENT 2 2026-11-16 05:27:38 CET (POST HOC, apres fb38=3 : 0 crash / 5 mais contact a 386-506 m du site vrai, ergols 230-242 kg, FB3_V1.jsonl).
+ Variante EXPLORATOIRE fb38=4 = fb38=3 + reciblage en stationnaire (type SLIM / Chandrayaan-3) : consigne horizontale
+ v_h,cmd = -min(0,01 s^-1 * r_h, 2 m/s) vers le site (repere carte via l'estime), v_z = 0 tant que |r_h| > 20 m ou |v_h - v_h,cmd| > 0,2 m/s,
+ puis descente a -1 m/s ; priorite verticale ; t_max 700 s. Critere : (a) + rh < 100 m + ergols <= 274 kg sur 158,161,40,66,98.
+
+AMENDEMENT 3 2026-11-16 05:30:15 CET (POST HOC, apres fb38=4 : 4/5 poses a 27-84 m du site, mais stationnaire 453-511 s, ergols 265-269 kg ; 158 : pas de contact
+ en 700 s, 279,5 kg > 274 ; FB4_V1.jsonl). Cause : la priorite verticale fige l'horizontale ~50 s, le vehicule (9-11 m/s vers le site) depasse le site.
+ Variante EXPLORATOIRE fb38=5 : reciblage en descente : v_h,cmd = vers le site, min(0,01 r_h, sqrt(2*0,05*r_h), 10 m/s) ;
+ v_z,cmd = -clip((h-40)/40, 0, 2) m/s tant que occupe, puis -1 m/s ; correction verticale (au-dela de la gravite) bornee a +-0,04 m/s^2,
+ horizontale prend le reste de T_max. Meme critere que l'amendement 2.
+
+AMENDEMENT 4 2026-11-16 05:32:22 CET : fb38=5 donne 5/5 poses (FB5_V1.jsonl). Test de robustesse de la LOI de repli (pas du declencheur) : declenchement
+ FORCE au noeud 38 (fbth=-1) sur les graines 120-129 de V13 (non utilisees pour regler fb38=5). Critere : aucun crash, rh < 100 m, ergols <= 274 kg.
+AMENDEMENT 5 2026-11-16 05:36:03 CET : meme test force (fb38=5 fbth=-1) etendu a 130-139.

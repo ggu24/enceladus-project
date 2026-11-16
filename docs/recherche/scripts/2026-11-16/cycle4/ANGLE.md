@@ -1,0 +1,3 @@
+Nuit du 16 nov. 2026, cycle 4 (approfondissement, cycle court : 2 agents de calcul + critique ; pas de veille, les papiers prioritaires sont inaccessibles).
+Angle : "Fermer les deux trous du mode de sûreté avant l'exécution : (a) règle de repli quand la replanification du nœud 38 est infaisable (Q49) ; (b) graine 109 : contrefactuel sans biais vertical et EKF avec états de biais TRN (Q50)."
+Critère : (a) une règle de repli définie AVANT le test (écrite dans PREREG.txt), rejouée sur V1 graines 158 et 161 (crashs) et sur toutes les graines où nu_36 > 1e-3 sous V1 (cycles 2-3), sans créer de crash ni dégrader ces cas ; (b) graine 109 avec smapz=0 (contrefactuel), puis EKF à biais TRN sur 109 et >= 20 graines appariées à BS3_L2 / BS_L2, NEES rapporté.

@@ -1,0 +1,60 @@
+graine | V1 | V1+fb38=1 | V1+fb38=3 | V1+fb38=4 | V1+fb38=5
+40 | ok h=0.9 vz=-1.314 vh=0.427 rh=38.4 rhc=34.0 m=215.8 | KO['vz', 'vh'] CRASH h=225.8 vz=-4.097 vh=2.287 rh=75.59 rhc=82.9 m=210.6 [FB j=38 h=226 vz=-3.52 vh=9.82 hdesc=None thov=None]  | KO['rh'] h=225.8 vz=-0.938 vh=0.045 rh=492.3 rhc=485.5 m=232.7 [FB j=38 h=226 vz=-3.52 vh=9.82 hdesc=135.7 thov=123.0] | ok h=225.8 vz=-0.938 vh=0.045 rh=27.41 rhc=32.2 m=268.6 [FB j=38 h=226 vz=-3.52 vh=9.82 hdesc=159.0 thov=508.0] | ok h=225.8 vz=-0.938 vh=0.045 rh=26.88 rhc=26.9 m=236.6 [FB j=38 h=226 vz=-3.52 vh=9.82 hdesc=39.3 thov=275.5]
+50 | ok h=56.5 vz=-0.99 vh=0.046 rh=77.52 rhc=40.8 m=220.8 | ok h=56.5 vz=-0.99 vh=0.046 rh=77.52 rhc=40.8 m=220.8 (IDENTIQUE a V1) | — | — | —
+52 | ok h=18.7 vz=-1.037 vh=0.073 rh=75.62 rhc=36.7 m=216.4 | ok h=18.7 vz=-1.037 vh=0.073 rh=75.62 rhc=36.7 m=216.4 (IDENTIQUE a V1) | — | — | —
+66 | ok h=7.2 vz=-0.972 vh=0.043 rh=77.67 rhc=26.6 m=223.3 | KO['vz', 'vh', 'rh'] CRASH h=201.0 vz=-4.176 vh=2.924 rh=118.24 rhc=97.2 m=217.2 [FB j=38 h=201 vz=-2.80 vh=10.74 hdesc=None thov=None]  | KO['rh'] h=201.0 vz=-0.985 vh=0.031 rh=432.78 rhc=419.8 m=238.8 [FB j=38 h=201 vz=-2.80 vh=10.74 hdesc=142.6 thov=117.5] | ok h=201.0 vz=-0.985 vh=0.031 rh=70.53 rhc=16.8 m=268.7 [FB j=38 h=201 vz=-2.80 vh=10.74 hdesc=147.4 thov=453.0] | ok h=201.0 vz=-0.985 vh=0.031 rh=74.28 rhc=17.3 m=239.7 [FB j=38 h=201 vz=-2.80 vh=10.74 hdesc=34.4 thov=240.0]
+67 | ok h=29.0 vz=-1.069 vh=0.092 rh=46.82 rhc=17.1 m=219.2 | ok h=29.0 vz=-1.069 vh=0.092 rh=46.82 rhc=17.1 m=219.2 (IDENTIQUE a V1) | — | — | —
+72 | ok h=73.2 vz=-0.664 vh=0.028 rh=52.37 rhc=20.9 m=225.6 | ok h=73.2 vz=-0.664 vh=0.028 rh=52.37 rhc=20.9 m=225.6 (IDENTIQUE a V1) | — | — | —
+75 | ok h=38.1 vz=-0.987 vh=0.023 rh=64.59 rhc=18.3 m=220.2 | ok h=38.1 vz=-0.987 vh=0.023 rh=64.59 rhc=18.3 m=220.2 (IDENTIQUE a V1) | — | — | —
+79 | ok h=24.1 vz=-1.051 vh=0.072 rh=52.33 rhc=39.9 m=220.1 | ok h=24.1 vz=-1.051 vh=0.072 rh=52.33 rhc=39.9 m=220.1 (IDENTIQUE a V1) | — | — | —
+80 | KO['rh'] h=56.4 vz=-0.887 vh=0.021 rh=110.02 rhc=2.8 m=222.1 | KO['rh'] h=56.4 vz=-0.887 vh=0.021 rh=110.02 rhc=2.8 m=222.1 (IDENTIQUE a V1) | — | — | —
+88 | ok h=51.4 vz=-0.779 vh=0.059 rh=86.63 rhc=13.7 m=223.7 | ok h=51.4 vz=-0.779 vh=0.059 rh=86.63 rhc=13.7 m=223.7 (IDENTIQUE a V1) | — | — | —
+90 | ok h=44.2 vz=-0.931 vh=0.057 rh=93.05 rhc=21.5 m=224.4 | ok h=44.2 vz=-0.931 vh=0.057 rh=93.05 rhc=21.5 m=224.4 (IDENTIQUE a V1) | — | — | —
+95 | ok h=24.7 vz=-0.935 vh=0.068 rh=79.3 rhc=14.1 m=219.9 | ok h=24.7 vz=-0.935 vh=0.068 rh=79.3 rhc=14.1 m=219.9 (IDENTIQUE a V1) | — | — | —
+96 | KO['rh'] h=45.5 vz=-0.836 vh=0.054 rh=101.97 rhc=22.9 m=230.7 | KO['rh'] h=45.5 vz=-0.836 vh=0.054 rh=101.97 rhc=22.9 m=230.7 (IDENTIQUE a V1) | — | — | —
+97 | ok h=29.8 vz=-0.952 vh=0.079 rh=27.8 rhc=13.0 m=219.4 | ok h=29.8 vz=-0.952 vh=0.079 rh=27.8 rhc=13.0 m=219.4 (IDENTIQUE a V1) | — | — | —
+98 | ok h=7.4 vz=-0.971 vh=0.041 rh=65.96 rhc=41.2 m=216.0 | KO['vz', 'vh'] CRASH h=235.9 vz=-4.109 vh=2.002 rh=81.2 rhc=94.3 m=210.2 [FB j=38 h=236 vz=-4.08 vh=9.03 hdesc=None thov=None]  | KO['rh'] h=235.9 vz=-0.973 vh=0.036 rh=505.76 rhc=483.8 m=230.0 [FB j=38 h=236 vz=-4.08 vh=9.03 hdesc=111.1 thov=125.0] | ok h=235.9 vz=-0.973 vh=0.036 rh=56.32 rhc=31.7 m=264.9 [FB j=38 h=236 vz=-4.08 vh=9.03 hdesc=120.9 thov=511.0] | ok h=235.9 vz=-0.973 vh=0.036 rh=54.41 rhc=28.7 m=231.8 [FB j=38 h=236 vz=-4.08 vh=9.03 hdesc=31.1 thov=235.0]
+100 | ok h=39.0 vz=-0.793 vh=0.049 rh=24.99 rhc=31.0 m=220.5 | ok h=39.0 vz=-0.793 vh=0.049 rh=24.99 rhc=31.0 m=220.5 (IDENTIQUE a V1) | — | — | —
+106 | ok h=23.0 vz=-0.986 vh=0.032 rh=20.46 rhc=20.6 m=217.6 | ok h=23.0 vz=-0.986 vh=0.032 rh=20.46 rhc=20.6 m=217.6 (IDENTIQUE a V1) | — | — | —
+135 | ok h=42.4 vz=-0.939 vh=0.023 rh=18.94 rhc=5.4 m=219.8 | ok h=42.4 vz=-0.939 vh=0.023 rh=18.94 rhc=5.4 m=219.8 (IDENTIQUE a V1) | — | — | —
+142 | ok h=48.9 vz=-0.93 vh=0.029 rh=31.71 rhc=7.9 m=222.0 | ok h=48.9 vz=-0.93 vh=0.029 rh=31.71 rhc=7.9 m=222.0 (IDENTIQUE a V1) | — | — | —
+143 | ok h=43.6 vz=-0.951 vh=0.055 rh=35.05 rhc=35.5 m=223.1 | ok h=43.6 vz=-0.951 vh=0.055 rh=35.05 rhc=35.5 m=223.1 (IDENTIQUE a V1) | — | — | —
+145 | ok h=20.6 vz=-1.004 vh=0.074 rh=39.33 rhc=51.5 m=219.1 | ok h=20.6 vz=-1.004 vh=0.074 rh=39.33 rhc=51.5 m=219.1 (IDENTIQUE a V1) | — | — | —
+147 | ok h=36.3 vz=-1.014 vh=0.056 rh=67.73 rhc=15.6 m=218.1 | ok h=36.3 vz=-1.014 vh=0.056 rh=67.73 rhc=15.6 m=218.1 (IDENTIQUE a V1) | — | — | —
+149 | ok h=17.1 vz=-1.023 vh=0.06 rh=58.6 rhc=15.9 m=217.7 | ok h=17.1 vz=-1.023 vh=0.06 rh=58.6 rhc=15.9 m=217.7 (IDENTIQUE a V1) | — | — | —
+154 | ok h=30.0 vz=-0.872 vh=0.109 rh=55.12 rhc=48.6 m=223.2 | ok h=30.0 vz=-0.872 vh=0.109 rh=55.12 rhc=48.6 m=223.2 (IDENTIQUE a V1) | — | — | —
+158 | KO['surface_freinage', 'pas_pose'] CRASH h=-9.1 vz=nan vh=nan rh=nan rhc=66.6 m=251.3 | KO['vz', 'vh', 'rh'] CRASH h=210.2 vz=-4.193 vh=2.58 rh=110.1 rhc=117.9 m=219.3 [FB j=38 h=210 vz=-3.72 vh=9.52 hdesc=None thov=None]  | KO['rh'] h=210.2 vz=-0.813 vh=0.127 rh=479.81 rhc=470.2 m=242.3 [FB j=38 h=210 vz=-3.72 vh=9.52 hdesc=118.3 thov=125.0] | KO['pas_pose', 'ergols'] CRASH h=210.2 vz=nan vh=nan rh=nan rhc=58.5 m=279.5 [FB j=38 h=210 vz=-3.72 vh=9.52 hdesc=186.0 thov=489.0] | ok h=210.2 vz=-0.813 vh=0.127 rh=30.94 rhc=41.8 m=244.8 [FB j=38 h=210 vz=-3.72 vh=9.52 hdesc=48.8 thov=248.5]
+161 | KO['surface_freinage', 'pas_pose'] CRASH h=-28.7 vz=nan vh=nan rh=nan rhc=43.4 m=243.4 | KO['vz', 'vh', 'rh'] CRASH h=200.0 vz=-4.345 vh=2.979 rh=202.33 rhc=113.7 m=211.0 [FB j=38 h=200 vz=-3.54 vh=9.85 hdesc=None thov=None]  | KO['rh'] h=200.0 vz=-0.931 vh=0.072 rh=386.2 rhc=469.0 m=231.7 [FB j=38 h=200 vz=-3.54 vh=9.85 hdesc=108.9 thov=124.0] | ok h=200.0 vz=-0.931 vh=0.072 rh=83.59 rhc=27.2 m=265.4 [FB j=38 h=200 vz=-3.54 vh=9.85 hdesc=133.1 thov=480.5] | ok h=200.0 vz=-0.931 vh=0.072 rh=81.84 rhc=21.9 m=237.5 [FB j=38 h=200 vz=-3.54 vh=9.85 hdesc=39.5 thov=269.5]
+162 | ok h=28.7 vz=-0.957 vh=0.023 rh=90.26 rhc=17.0 m=218.3 | ok h=28.7 vz=-0.957 vh=0.023 rh=90.26 rhc=17.0 m=218.3 (IDENTIQUE a V1) | — | — | —
+170 | ok h=59.4 vz=-0.822 vh=0.085 rh=55.47 rhc=21.5 m=224.5 | ok h=59.4 vz=-0.822 vh=0.085 rh=55.47 rhc=21.5 m=224.5 (IDENTIQUE a V1) | — | — | —
+179 | ok h=55.4 vz=-0.955 vh=0.049 rh=69.95 rhc=33.8 m=225.4 | ok h=55.4 vz=-0.955 vh=0.049 rh=69.95 rhc=33.8 m=225.4 (IDENTIQUE a V1) | — | — | —
+180 | ok h=29.3 vz=-0.948 vh=0.049 rh=13.21 rhc=25.4 m=219.2 | ok h=29.3 vz=-0.948 vh=0.049 rh=13.21 rhc=25.4 m=219.2 (IDENTIQUE a V1) | — | — | —
+181 | KO['rh'] h=61.0 vz=-0.923 vh=0.038 rh=122.74 rhc=18.4 m=222.7 | KO['rh'] h=61.0 vz=-0.923 vh=0.038 rh=122.74 rhc=18.4 m=222.7 (IDENTIQUE a V1) | — | — | —
+fb38=1 n=31 declench=5 crashs V1=2 regle=5 ; ok V1=26 regle=23 ; ok V1 -> KO regle : [40, 66, 98]
+fb38=3 n=5 declench=5 crashs V1=2 regle=0 ; ok V1=3 regle=0 ; ok V1 -> KO regle : [40, 66, 98]
+fb38=4 n=5 declench=5 crashs V1=2 regle=1 ; ok V1=3 regle=4 ; ok V1 -> KO regle : []
+fb38=5 n=5 declench=5 crashs V1=2 regle=0 ; ok V1=3 regle=5 ; ok V1 -> KO regle : []
+BS+fb38=1 149 | ok h=39.1 vz=-1.025 vh=0.058 rh=58.81 rhc=16.9 m=219.7 | ok h=39.1 vz=-1.025 vh=0.058 rh=58.81 rhc=16.9 m=219.7 (IDENTIQUE a BS3)
+BS+fb38=1 161 | ok h=32.4 vz=-0.968 vh=0.094 rh=74.47 rhc=24.9 m=221.1 | ok h=32.4 vz=-0.968 vh=0.094 rh=74.47 rhc=24.9 m=221.1 (IDENTIQUE a BS3)
+--- fb38=5 FORCE au noeud 38 (fbth=-1), graines V13 ---
+120 | ok h=29.0 vz=-1.19 vh=0.066 rh=71.35 rhc=28.7 m=217.4 | ok h=262.6 vz=-1.197 vh=0.06 rh=84.08 rhc=42.5 m=228.6 [FB j=38 h=263 vz=-3.94 vh=9.65 hdesc=24.7 thov=212.5]
+121 | ok h=42.7 vz=-1.04 vh=0.032 rh=44.72 rhc=11.6 m=219.5 | ok h=269.7 vz=-1.068 vh=0.054 rh=42.94 rhc=17.7 m=227.1 [FB j=38 h=270 vz=-3.54 vh=9.48 hdesc=40.2 thov=169.5]
+122 | ok h=49.9 vz=-1.019 vh=0.063 rh=27.14 rhc=15.9 m=221.2 | ok h=238.1 vz=-1.032 vh=0.08 rh=48.13 rhc=11.7 m=223.1 [FB j=38 h=238 vz=-2.81 vh=10.62 hdesc=67.7 thov=94.0]
+123 | ok h=38.5 vz=-1.041 vh=0.027 rh=27.36 rhc=8.5 m=220.8 | ok h=278.4 vz=-1.08 vh=0.028 rh=42.03 rhc=25.8 m=230.2 [FB j=38 h=278 vz=-3.92 vh=9.67 hdesc=36.4 thov=188.5]
+124 | ok h=49.4 vz=-0.953 vh=0.037 rh=39.8 rhc=29.7 m=220.2 | ok h=279.1 vz=-0.957 vh=0.095 rh=51.38 rhc=43.0 m=225.8 [FB j=38 h=279 vz=-3.52 vh=10.01 hdesc=45.9 thov=148.0]
+125 | ok h=40.9 vz=-1.093 vh=0.088 rh=57.91 rhc=30.5 m=221.0 | ok h=260.1 vz=-1.091 vh=0.084 rh=63.64 rhc=27.0 m=227.9 [FB j=38 h=260 vz=-3.59 vh=10.11 hdesc=42.3 thov=157.0]
+126 | ok h=38.2 vz=-1.118 vh=0.042 rh=83.18 rhc=23.4 m=221.5 | ok h=271.9 vz=-1.136 vh=0.043 rh=65.78 rhc=16.6 m=227.6 [FB j=38 h=272 vz=-3.95 vh=9.40 hdesc=41.0 thov=148.0]
+127 | ok h=49.0 vz=-0.918 vh=0.05 rh=37.09 rhc=24.0 m=219.5 | ok h=254.0 vz=-0.954 vh=0.044 rh=28.17 rhc=38.5 m=224.4 [FB j=38 h=254 vz=-3.45 vh=9.87 hdesc=43.7 thov=144.5]
+128 | ok h=26.4 vz=-0.979 vh=0.036 rh=4.65 rhc=8.8 m=220.5 | ok h=239.5 vz=-0.964 vh=0.025 rh=14.72 rhc=17.5 m=232.4 [FB j=38 h=240 vz=-3.41 vh=9.83 hdesc=41.6 thov=199.0]
+129 | ok h=31.2 vz=-1.181 vh=0.059 rh=44.49 rhc=15.5 m=218.0 | ok h=282.6 vz=-1.188 vh=0.043 rh=30.93 rhc=30.8 m=226.8 [FB j=38 h=283 vz=-4.19 vh=9.61 hdesc=30.5 thov=181.0]
+130 | ok h=33.8 vz=-1.206 vh=0.116 rh=79.2 rhc=35.5 m=220.0 | ok h=294.5 vz=-1.202 vh=0.097 rh=55.74 rhc=10.5 m=222.7 [FB j=38 h=294 vz=-4.18 vh=9.27 hdesc=62.8 thov=95.5]
+131 | ok h=53.2 vz=-0.891 vh=0.063 rh=65.31 rhc=32.0 m=220.0 | ok h=240.9 vz=-0.902 vh=0.08 rh=57.78 rhc=32.9 m=221.5 [FB j=38 h=241 vz=-3.14 vh=9.79 hdesc=69.8 thov=88.5]
+132 | ok h=27.3 vz=-1.1 vh=0.068 rh=77.96 rhc=8.0 m=218.4 | ok h=273.2 vz=-1.135 vh=0.04 rh=78.09 rhc=23.8 m=228.6 [FB j=38 h=273 vz=-4.16 vh=9.34 hdesc=31.0 thov=195.0]
+133 | ok h=41.4 vz=-1.066 vh=0.063 rh=32.35 rhc=12.7 m=220.9 | ok h=277.2 vz=-1.076 vh=0.046 rh=38.09 rhc=14.3 m=223.7 [FB j=38 h=277 vz=-3.57 vh=9.57 hdesc=76.8 thov=88.0]
+134 | ok h=58.5 vz=-0.988 vh=0.041 rh=54.06 rhc=12.6 m=221.6 | ok h=291.6 vz=-0.948 vh=0.043 rh=59.87 rhc=27.9 m=225.6 [FB j=38 h=292 vz=-4.03 vh=9.10 hdesc=57.4 thov=128.0]
+135 | ok h=42.4 vz=-0.939 vh=0.023 rh=18.94 rhc=5.4 m=219.8 | ok h=242.9 vz=-0.933 vh=0.038 rh=3.04 rhc=16.4 m=226.8 [FB j=38 h=243 vz=-3.29 vh=9.90 hdesc=47.8 thov=155.0]
+136 | ok h=54.0 vz=-0.995 vh=0.099 rh=54.46 rhc=23.9 m=221.4 | ok h=256.7 vz=-0.98 vh=0.067 rh=63.44 rhc=33.9 m=226.3 [FB j=38 h=257 vz=-3.51 vh=9.53 hdesc=50.2 thov=140.0]
+137 | ok h=42.3 vz=-1.092 vh=0.018 rh=50.35 rhc=9.0 m=217.4 | ok h=254.3 vz=-1.081 vh=0.024 rh=52.97 rhc=8.4 m=219.6 [FB j=38 h=254 vz=-3.34 vh=9.75 hdesc=69.0 thov=89.0]
+138 | ok h=44.3 vz=-0.928 vh=0.033 rh=66.66 rhc=18.7 m=218.6 | ok h=235.6 vz=-0.964 vh=0.048 rh=85.23 rhc=29.4 m=225.0 [FB j=38 h=236 vz=-3.19 vh=9.96 hdesc=43.4 thov=157.5]
+139 | ok h=33.4 vz=-1.131 vh=0.021 rh=69.29 rhc=12.9 m=217.9 | ok h=267.5 vz=-1.148 vh=0.013 rh=60.63 rhc=8.5 m=224.7 [FB j=38 h=268 vz=-4.09 vh=9.27 hdesc=36.9 thov=155.5]
+force n=20 crashs=0 ok=20 (V1 ok=20) ; rh max 85.2 ; ergols max 232.4 ; h_desc min 24.7

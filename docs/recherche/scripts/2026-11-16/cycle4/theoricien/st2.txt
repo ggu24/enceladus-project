@@ -1,0 +1,12 @@
+d(rh vrai) EB-BS : med -9.5 m ; 13/20 negatifs ; signe bilateral p = 0.263
+d(rh carte) med +2.7 m
+sigma biais final (noeud 39) : horizontal par axe med 37.69 [36.69, 38.16] m (P0 40) ; vertical med 6.29 m (P0 60)
+(bz - bz_hat)/sbz : rms 0.81
+EB nu36>1e-3 : [40, 57]  nu_max>1e-3 : [40, 57]
+BS nu36>1e-3 : []  nu_max>1e-3 : []
+BS 57 why ['rh'] {'landed': True, 't_term': 38.3, 'vz': -1.159, 'vh': 0.081, 'rh': 105.57, 'hmin_before': 0.00036764170300784826} | EB 57 {'landed': True, 't_term': 45.5, 'vz': -1.012, 'vh': 0.083, 'rh': 94.06, 'hmin_before': 1.364342162446519e-05}
+42 why ['rh'] ['rh'] 100.89
+EB NEES6 moyen sur 20 graines, noeuds 28..39 : [8.2, 7.1, 6.3, 6.6, 6.9, 7.9, 7.1, 6.9, 6.7, 6.5, 6.3, 6.7]  moyenne 6.9
+BS NEES6 moyen sur 20 graines, noeuds 28..39 : [121.8, 130.2, 133.8, 139.3, 142.1, 147.3, 149.7, 151.1, 149.9, 149.5, 149.1, 148.3]  moyenne 142.7
+ergols EB max 226.358 marge a 274 : 47.64
+109 btrace (j, bz_hat, sbz, sbh): [(8, 5.62, 55.8, 39.67), (16, -101.02, 35.38, 39.36), (24, -67.42, 19.1, 39.21), (28, -80.15, 14.22, 38.93), (32, -94.99, 10.58, 38.53), (36, -81.61, 7.83, 38.08), (39, -89.34, 6.47, 37.85)]
