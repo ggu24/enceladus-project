@@ -110,6 +110,19 @@ Les candidats 2 et 3 n'ont plus de test à faire (section du n° 1, écarté) ; 
 
 **Recommandation pour le run du 17 (exécution)** : guidage de référence V1 + $\beta^\star$ ; corriger la branche du nominal P3 ; puis un MC confirmatoire pré-enregistré (388 tirages par orbite, L2 et P3, graines ≥ 120) pour démontrer 99 % dans le repère de la carte.
 
+**Cycle 3 (même nuit, `scripts/2026-11-16/cycle3/`), critère pré-enregistré avant tout MC** (succès ET $h_{\min}$ > 10 m ; borne de Clopper-Pearson à 90 % sur $P(h_{\min} < 10$ m$)$ ; $\nu_{36}$ apparié) :
+
+| Test | V1 + $\beta^\star$ | V1 | Apparié |
+|---|---|---|---|
+| L2, 70 graines neuves (120–189), repère carte | **70/70** (fiabilité démontrée ≥ 96,8 %) | 68/70 | +2/−0, p = 0,5 |
+| idem, site vrai | 67/70 | 65/70 | — |
+| Crashs | **0** | **2** (double infaisabilité aux nœuds 36 et 38) | p = 0,5 |
+| $P(h_{\min} < 10$ m$)$, borne sup. CP 90 % | 3,2 % | 7,4 % | — |
+| $\nu_{36} > 10^{-3}$ | 2 | 14 | 12/0, **p = 4,9e-4** |
+| **Halo P3**, nominal corrigé, 40 graines : carte / site vrai / marge d'ergols | 40/40 / 37/40 / 43 kg | 40/40 / 37/40 / 44 kg | $\nu_{36}$ 7/0, p = 0,016 |
+
+**Lecture pour le choix d'Aug** : le n° 1 a maintenant un guidage de référence (V1 + $\beta^\star$) testé sur deux orbites distinctes, un mode de crash identifié et supprimé sur graines neuves, et un résultat répliqué trois fois ($\nu_{36}$). Ce qui manque pour [PUBLIABLE] : 230 tirages sans échec par orbite (99 % à 90 % de confiance), la règle de repli si $\nu_{38}$ > 1e-3 (Q49), le biais de carte dans l'EKF (Q50), et la lecture de Leung & Kolmanovsky 2023.
+
 ---
 
 ## 1. Tableau comparatif

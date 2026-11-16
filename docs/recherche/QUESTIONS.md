@@ -262,5 +262,20 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - **Constat** : le critère binaire $h_{\min} > 10$ m n'a pas de puissance à n = 80 (4 cas sous le seuil : p ≥ 0,125 même si tout est gagné) ; le Wilcoxon sur $h_{\min}$ est un mauvais test de sûreté (la variante qui percute le sol 3 fois le « gagne », p = 0,014) ; les gains de $\beta^\star$ dépendent du seuil (3/0 à 10 m, 13/0 à 30 m) (critique du cycle 2, `scripts/2026-11-16/cycle2/CRITIQUE.md`).
 - **Mon avis** : pré-enregistrer, avant le run de 388 tirages sur graines neuves : (i) le critère binaire (succès ET $h_{\min}$ > 10 m) ; (ii) une borne supérieure de Clopper-Pearson sur $P(h_{\min} < 10\ \text{m})$ et le quantile 1 % de $h_{\min}$ avec bootstrap apparié ; (iii) le test apparié sur $\nu_{36}$. Plus de seuil choisi après coup.
 
+### Q49. Quelle règle quand les deux dernières replanifications sont infaisables ? (16 nov., cycle 3)
+
+- **Constat** : les 2 crashs de V1 sur 70 graines neuves ont $\nu_{36}$ et $\nu_{38}$ > 1e-3 à la fois (les deux plus grands $\nu_{36}$ de la série) ; les 12 autres cas à $\nu_{36}$ élevé ont $\nu_{38} \le 2\cdot10^{-9}$ et se posent (critique du cycle 3). Apollo refusait une correction d'altitude trop forte et abandonnait si la poussée commandée divergeait (Bennett 1970, NTRS 19700024568, Terrain) ; Chandrayaan-3 et SLIM refont leur ciblage en stationnaire à 150/60 m et 50 m (Terrain).
+- **Mon avis** : garder $\beta^\star$ (qui supprime presque tous les $\nu_{36}$ élevés) et ajouter une règle de repli testable : si $\nu_{38} > 10^{-3}$, passer à une loi de vitesse verticale type P66 ou à un court stationnaire ; rejouer 158 et 161 avec cette règle avant de l'adopter. Ne pas refuser la correction de navigation (HAKUTO-R M1).
+
+### Q50. Estimer le biais de carte dans l'EKF ? (16 nov., cycle 3)
+
+- **Constat** : graine 109 : l'EKF, qui ne modélise pas le biais TRN, est incohérent (NEES 135–194 pour 6) et convertit la bascule TRN → altimètre en erreur de vitesse verticale (+0,21 m/s), d'où $h_{\min}$ ≈ 5,3–5,9 m, que la réserve ne corrige pas (Théoricien, `scripts/2026-11-16/cycle3/theoricien/t2.txt`).
+- **Mon avis** : oui, ajouter 3 états de biais TRN (marche aléatoire très lente) à l'EKF ; tester d'abord le contrefactuel `smapz=0` sur la graine 109. Mécanisme [SUPPOSÉ] tant que ce n'est pas fait.
+
+### Q51. Corriger `seq.target` dans les scripts ? (16 nov., cycle 3)
+
+- **Constat** : `seq.target` (`scripts/2026-11-13/cycle4/theoricien/seq.py`) s'arrête à 59 itérations sans signaler la non-convergence (erreur au périapse 1,6 km renvoyée sans alerte) ; c'est ce qui a faussé les ergols de P3 au cycle 2. Code de recherche, pas du projet.
+- **Mon avis** : au run du 17, faire de l'homotopie (`target_homot` dans `scripts/2026-11-16/cycle3/theoricien/mc_term_TR.py`) la valeur par défaut et ajouter un test de convergence qui lève une erreur.
+
 ## Tranchées
 
