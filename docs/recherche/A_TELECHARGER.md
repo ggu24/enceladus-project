@@ -11,7 +11,6 @@ Types d'accès :
 
 | Clé | Papier | Catégorie (dossier exact) | Nom de fichier | Type | Lien | Ajouté le |
 |---|---|---|---|---|---|---|
-| leung2023tdo | Leung & Kolmanovsky 2023, optimisation distribuée dans le temps pour le MPC à horizon décroissant (IFAC-PapersOnLine 56(2)) — **à lire en priorité** (antériorité du lemme P25) | `06 MPC et guidage embarque` | `2023_Leung_time-distributed-shrinking-horizon-MPC.pdf` | elsevier | https://www.sciencedirect.com/science/article/pii/S2405896323005876 | 2026-11-16 |
 | lu2024rethink | Lu & Davami 2024, repenser le guidage de descente optimal en ergols (JGCD 47(10)) | `01 LCvx - atterrissage propulse` | `2024_Lu_rethinking-propellant-optimal-PDG.pdf` | payant | https://login.gorgone.univ-toulouse.fr/login?url=https://arc.aiaa.org/doi/10.2514/1.G008343 | 2026-11-16 |
 | schitz2024moveblock | Schitz, Dauer & Mercorelli 2024, planification robuste par move blocking (L-CSS) | `06 MPC et guidage embarque` | `2024_Schitz_move-blocking-scalable-horizon.pdf` | ouvert | https://arxiv.org/pdf/2408.08020 | 2026-11-16 |
 | vanleeuwen2025shmpc | van Leeuwen & Kolmanovsky 2025, MPC à horizon décroissant à coût terminal ajustable (arXiv) | `06 MPC et guidage embarque` | `2025_vanLeeuwen_shrinking-horizon-terminal-cost.pdf` | ouvert | https://arxiv.org/pdf/2512.03410 | 2026-11-16 |
