@@ -1,0 +1,40 @@
+== cycle1/reviewer/Z_map.jsonl | hmin 5.32 | bmap_z -95.81 | porte ez/evz 6.87 0.149
+  j  4-> 8 h   26058-> 17295 m | ez -118.95->-82.35 | d(ez)/dt +0.203 m/s | evz(j2) +0.260 | ez/sz(j2) -1.8
+     borne 1-D beta=(1-1/N0)dh/h, dh=36.6 m, h=26058 : 0.04 % (N0 1,47) / 0.05 % (1,57) ; libere V1 2.70 %, beta* 2.99 %
+  j  8->12 h   17295-> 11344 m | ez  -82.35->-111.37 | d(ez)/dt -0.161 m/s | evz(j2) +0.028 | ez/sz(j2) -3.4
+     borne 1-D beta=(1-1/N0)dh/h, dh=29.0 m, h=17295 : 0.05 % (N0 1,47) / 0.06 % (1,57) ; libere V1 2.40 %, beta* 2.99 %
+  j 12->16 h   11344->  7758 m | ez -111.37->-78.94 | d(ez)/dt +0.180 m/s | evz(j2) +0.125 | ez/sz(j2) -3.5
+     borne 1-D beta=(1-1/N0)dh/h, dh=32.4 m, h=11344 : 0.09 % (N0 1,47) / 0.10 % (1,57) ; libere V1 2.10 %, beta* 2.99 %
+  j 16->20 h    7758->  5703 m | ez  -78.94->-75.20 | d(ez)/dt +0.021 m/s | evz(j2) +0.096 | ez/sz(j2) -4.6
+     borne 1-D beta=(1-1/N0)dh/h, dh=3.7 m, h=7758 : 0.02 % (N0 1,47) / 0.02 % (1,57) ; libere V1 1.80 %, beta* 2.99 %
+  j 20->24 h    5703->  4352 m | ez  -75.20->-76.49 | d(ez)/dt -0.007 m/s | evz(j2) +0.056 | ez/sz(j2) -6.2
+     borne 1-D beta=(1-1/N0)dh/h, dh=1.3 m, h=5703 : 0.01 % (N0 1,47) / 0.01 % (1,57) ; libere V1 1.50 %, beta* 2.99 %
+  j 24->28 h    4352->  3164 m | ez  -76.49->-70.75 | d(ez)/dt +0.032 m/s | evz(j2) +0.047 | ez/sz(j2) -6.8
+     borne 1-D beta=(1-1/N0)dh/h, dh=5.7 m, h=4352 : 0.04 % (N0 1,47) / 0.05 % (1,57) ; libere V1 1.20 %, beta* 2.99 %
+  j 28->32 h    3164->  1887 m | ez  -70.75->-45.68 | d(ez)/dt +0.139 m/s | evz(j2) +0.108 | ez/sz(j2) -5.2
+     borne 1-D beta=(1-1/N0)dh/h, dh=25.1 m, h=3164 : 0.25 % (N0 1,47) / 0.29 % (1,57) ; libere V1 0.90 %, beta* 2.31 %
+  j 32->36 h    1887->   702 m | ez  -45.68-> -3.58 | d(ez)/dt +0.234 m/s | evz(j2) +0.206 | ez/sz(j2) -0.7
+     borne 1-D beta=(1-1/N0)dh/h, dh=42.1 m, h=1887 : 0.71 % (N0 1,47) / 0.81 % (1,57) ; libere V1 0.60 %, beta* 1.60 %
+  j 36->38 h     702->   252 m | ez   -3.58-> -0.46 | d(ez)/dt +0.035 m/s | evz(j2) +0.168 | ez/sz(j2) -0.2
+     borne 1-D beta=(1-1/N0)dh/h, dh=3.1 m, h=702 : 0.14 % (N0 1,47) / 0.16 % (1,57) ; libere V1 0.30 %, beta* 0.81 %
+  derive evz(38) x 90 s = 15.1 m ; evz(36) x 180 s = 37.1 m
+== cycle2/reviewer/BS_L2.jsonl | hmin 5.93 | bmap_z -95.81 | porte ez/evz 6.67 0.149
+  j  4-> 8 h   26058-> 17074 m | ez -118.95->-82.56 | d(ez)/dt +0.202 m/s | evz(j2) +0.259 | ez/sz(j2) -1.8
+     borne 1-D beta=(1-1/N0)dh/h, dh=36.4 m, h=26058 : 0.04 % (N0 1,47) / 0.05 % (1,57) ; libere V1 2.70 %, beta* 2.99 %
+  j  8->12 h   17074-> 11075 m | ez  -82.56->-111.24 | d(ez)/dt -0.159 m/s | evz(j2) +0.026 | ez/sz(j2) -3.5
+     borne 1-D beta=(1-1/N0)dh/h, dh=28.7 m, h=17074 : 0.05 % (N0 1,47) / 0.06 % (1,57) ; libere V1 2.40 %, beta* 2.99 %
+  j 12->16 h   11075->  7462 m | ez -111.24->-78.91 | d(ez)/dt +0.180 m/s | evz(j2) +0.124 | ez/sz(j2) -3.6
+     borne 1-D beta=(1-1/N0)dh/h, dh=32.3 m, h=11075 : 0.09 % (N0 1,47) / 0.11 % (1,57) ; libere V1 2.10 %, beta* 2.99 %
+  j 16->20 h    7462->  5356 m | ez  -78.91->-75.31 | d(ez)/dt +0.020 m/s | evz(j2) +0.094 | ez/sz(j2) -4.9
+     borne 1-D beta=(1-1/N0)dh/h, dh=3.6 m, h=7462 : 0.02 % (N0 1,47) / 0.02 % (1,57) ; libere V1 1.80 %, beta* 2.99 %
+  j 20->24 h    5356->  4047 m | ez  -75.31->-76.60 | d(ez)/dt -0.007 m/s | evz(j2) +0.053 | ez/sz(j2) -6.6
+     borne 1-D beta=(1-1/N0)dh/h, dh=1.3 m, h=5356 : 0.01 % (N0 1,47) / 0.01 % (1,57) ; libere V1 1.50 %, beta* 2.99 %
+  j 24->28 h    4047->  3007 m | ez  -76.60->-68.76 | d(ez)/dt +0.044 m/s | evz(j2) +0.052 | ez/sz(j2) -6.8
+     borne 1-D beta=(1-1/N0)dh/h, dh=7.8 m, h=4047 : 0.06 % (N0 1,47) / 0.07 % (1,57) ; libere V1 1.20 %, beta* 2.99 %
+  j 28->32 h    3007->  1875 m | ez  -68.76->-44.66 | d(ez)/dt +0.134 m/s | evz(j2) +0.107 | ez/sz(j2) -5.2
+     borne 1-D beta=(1-1/N0)dh/h, dh=24.1 m, h=3007 : 0.26 % (N0 1,47) / 0.29 % (1,57) ; libere V1 0.90 %, beta* 2.31 %
+  j 32->36 h    1875->   721 m | ez  -44.66-> -4.10 | d(ez)/dt +0.225 m/s | evz(j2) +0.200 | ez/sz(j2) -0.8
+     borne 1-D beta=(1-1/N0)dh/h, dh=40.6 m, h=1875 : 0.69 % (N0 1,47) / 0.79 % (1,57) ; libere V1 0.60 %, beta* 1.60 %
+  j 36->38 h     721->   263 m | ez   -4.10-> -0.81 | d(ez)/dt +0.037 m/s | evz(j2) +0.165 | ez/sz(j2) -0.3
+     borne 1-D beta=(1-1/N0)dh/h, dh=3.3 m, h=721 : 0.15 % (N0 1,47) / 0.17 % (1,57) ; libere V1 0.30 %, beta* 0.81 %
+  derive evz(38) x 90 s = 14.9 m ; evz(36) x 180 s = 36.0 m

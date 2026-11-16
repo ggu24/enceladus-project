@@ -1,0 +1,19 @@
+ids apparies : 70 (120..189) ; BS seul 70 ; V1 seul 70
+== V1+beta* n=70
+  (i) vrai  : 67/70 Wilson [88.1 ; 98.5] | H&B R90 >= 90.7 %
+  (i) carte : 70/70 Wilson [94.8 ; 100.0] | H&B R90 >= 96.8 %
+  (ii) hmin<10 : 0/70 -> CP90 sup 3.24 % ; ids []
+  hmin min 30.75 p5 33.00 med 47.3 | nu36>1e-3 : 2 | crashs 0 | ok vrai 67 carte 70
+  ergols med/p95/max 221.7 / 227.2 / 232.2 kg | echecs [(152, ['rh'], 47.05), (163, ['rh'], 45.71), (181, ['rh'], 58.89)]
+== V1 n=70
+  (i) vrai  : 65/70 Wilson [84.3 ; 96.9] | H&B R90 >= 87.2 %
+  (i) carte : 68/70 Wilson [90.2 ; 99.2] | H&B R90 >= 92.6 %
+  (ii) hmin<10 : 2/70 -> CP90 sup 7.42 % ; ids [158, 161]
+  hmin min -28.73 p5 23.23 med 43.7 | nu36>1e-3 : 14 | crashs 2 | ok vrai 65 carte 68
+  ergols med/p95/max 220.9 / 225.5 / 251.3 kg | echecs [(152, ['rh'], 47.4), (158, ['surface_freinage', 'pas_pose'], -9.1), (161, ['surface_freinage', 'pas_pose'], -28.73), (163, ['rh'], 38.28), (181, ['rh'], 60.97)]
+apparie (i) vrai : BS gagne 2, perd 0, McNemar p = 0.5000
+apparie (i) carte : BS gagne 2, perd 0, McNemar p = 0.5000
+apparie hmin>=10 : BS gagne 2, perd 0, McNemar p = 0.5000
+(iii) nu36>1e-3 discordants : V1 seul 12, BS seul 0, McNemar p = 0.0004883
+d(ergols) BS-V1 moy +0.37 kg IC95 [-0.52 ; +1.27] med +0.71
+d(hmin) BS-V1 med +1.23 m (secondaire, non pre-enregistre)

@@ -1,0 +1,19 @@
+BS_P3 n=40 graines 40-79 | succes vrai+hmin 37/40 Wilson95 (0.801, 0.974) | carte+hmin 40/40 (0.912, 1.0)
+  ergols med/p95/max 222.29/226.09/230.83 kg, marge a 274 : 43.17 kg
+  hmin min/med 19.44/47.52 m ; P(hmin<10) 0/40 Wilson95 (-0.0, 0.088) CP90 (0.0, 0.0722)
+  nu36>1e-3 : 2/40 ; nu_max>1e-3 : 3
+  rh vrai med/max 54.2/140.7 m (>=100 : 3) | rh carte med/max 19.7/35.9 m (>=100 : 0)
+  echecs critere : [(42, ['rh'], 42.54), (57, ['rh'], 44.7), (62, ['rh'], 43.04)]
+V1_P3 n=40 graines 40-79 | succes vrai+hmin 37/40 Wilson95 (0.801, 0.974) | carte+hmin 40/40 (0.912, 1.0)
+  ergols med/p95/max 221.21/224.13/229.64 kg, marge a 274 : 44.36 kg
+  hmin min/med 10.60/42.91 m ; P(hmin<10) 0/40 Wilson95 (-0.0, 0.088) CP90 (0.0, 0.0722)
+  nu36>1e-3 : 9/40 ; nu_max>1e-3 : 9
+  rh vrai med/max 53.9/138.0 m (>=100 : 3) | rh carte med/max 20.0/41.5 m (>=100 : 0)
+  echecs critere : [(42, ['rh'], 38.68), (57, ['rh'], 44.67), (62, ['rh'], 42.79)]
+apparie n=40 : nu36 V1 9 -> beta* 2, discordants V1 seul 7 / beta* seul 0, p exact 0.016
+  ergols beta*-V1 : moy +1.31 kg, IC95 [+0.86 ; +1.75]
+  hmin V1/beta* par graine (<15 m d'un cote) : [(41, 14.99, 28.59), (60, 10.6, 71.26)]
+  critere : V1 seul 0, beta* seul 0
+nu36 V1: [40, 41, 54, 60, 66, 68, 70, 72, 78] beta*: [41, 60]
+rh carte V1 vs b* 20.025 19.7
+fail 3 3 rti fail 0 0

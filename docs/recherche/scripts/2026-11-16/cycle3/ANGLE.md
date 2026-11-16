@@ -1,0 +1,4 @@
+Nuit du 16 nov. 2026, cycle 3 (approfondissement), phase FAISABILITE (le run du 17 passe en exécution sur le n°1).
+Angle : "Préparer l'exécution : corriger le nominal P3 (branche de désorbitation), étendre V1+β* à de nouvelles graines sous un critère pré-enregistré, isoler le second mécanisme de perte d'altitude (graine 109), et vérifier l'antériorité du lemme (Leung & Kolmanovsky 2023)."
+Critère pré-enregistré (écrit AVANT tout MC de ce cycle) : (i) succès existant ET h_min > 10 m ; (ii) borne supérieure de Clopper-Pearson 90 % sur P(h_min < 10 m) ; (iii) nu_36 > 1e-3 apparié ; précision rapportée dans le repère de la carte et au site vrai.
+Critère du cycle : P3 avec désorbitation ~6,4 m/s (comme le 13 nov.) et >= 20 tirages V1+β* ; L2 V1+β* graines 120+ (>= 60 tirages, graines jamais vues) ; mécanisme graine 109 ; Leung 2023 lu en entier ou bloqué documenté ; <= 2 papiers ; preuves terrain sur les lois terminales.

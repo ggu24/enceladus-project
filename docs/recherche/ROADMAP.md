@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Réécrite le 16 nov. 2026, cycles 1–2 (journal : `journal/2026-11-16.md`). L'historique est dans les journaux.*
+*Réécrite le 16 nov. 2026, cycles 1–3 (journal : `journal/2026-11-16.md`). L'historique est dans les journaux.*
 
 Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), RTI (Real-Time Iteration), MC (Monte Carlo), TRN (Terrain-Relative Navigation), RF (lien radio lander–orbiteur), EKF (filtre de Kalman étendu), KF (filtre de Kalman linéaire), CC (contrainte de chance), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids).
 
@@ -15,7 +15,8 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 | Chaîne séquentielle (ciblage du périapse, freinage SCvx, $t_f$ libre) | [À CONSOLIDER] ; 215,37 kg (L2) | `scripts/2026-11-13/cycle5/`, `scripts/2026-11-14/cycle1/` |
 | Navigation filtrée dans la boucle (EKF 9 états) | 100 % avec capteurs sourcés (5 s) ; cas dégradé (45 s) traité par V1 | `scripts/2026-11-15/cycle1/` |
 | **V1** (porte molle + atterrir où l'on est), nouvelles graines + biais de carte 40 m | **80/80 repère carte**, 73/80 site vrai (plafond ~93–96 %), 59/59 sans biais [À CONSOLIDER : n = 80] | `scripts/2026-11-16/cycle1/reviewer/` |
-| Orbites de Boone | NRHO L2 et L1 (L1 ≈ miroir de L2) ; **halo P3** : V1 19/20 sous le critère pré-enregistré, 20/20 carte, mais nominal sur une mauvaise branche de désorbitation (28,7 m/s, marge d'ergols 9 kg) ; butterfly à faire | `scripts/2026-11-16/cycle{1,2}/` |
+| Orbites de Boone | NRHO L2 et L1 (L1 ≈ miroir de L2) ; **halo P3** : nominal corrigé au cycle 3 (le Newton du cycle 2 n'avait pas convergé), 40/40 carte ; butterfly à faire | `scripts/2026-11-16/cycle{1,2}/` |
+| **Confirmatoire pré-enregistré** (cycle 3, L2, 70 graines neuves) | V1 + $\beta^\star$ : 70/70 carte, 0 crash, $h_{\min}$ ≥ 30,8 m ; V1 : 2 crashs ; $\nu_{36}$ 14 → 2 (p = 4,9e-4) ; halo P3 corrigée (6,417 m/s, 217,29 kg) : 40/40 carte, marge 43 kg [À CONSOLIDER : n < 230] | `scripts/2026-11-16/cycle3/` |
 | **V1 + $\beta^\star$** (référence proposée) | hors échantillon : $\nu_{36}$ 17 → 5 / 80 ; succès + $h_{\min}$ > 10 m 72/80 contre 69/80 (non significatif) ; carte 79/80 ; +1,1 kg ; plan figé au nœud 36 : 3 crashs ([ÉCARTÉ]) | `scripts/2026-11-16/cycle2/reviewer/` |
 | P25 : sûreté | $h_{\min}$ jusqu'à 0,87 m pendant le freinage, cause $\nu$ aux nœuds 36/38 | `reviewer/CRITIQUE.md` |
 | P25 : lemme | exact : 0 faux « faisable » / 800 ; couverture 3–21 % ; preuve de Grönwall encore esquissée | `scripts/2026-11-16/cycle1/theoricien/`, `scripts/2026-11-15/cycle3/theoricien/lemme_P25.md` |
@@ -36,7 +37,7 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 
 ## Recommandation
 
-**Candidat 1** (pris par défaut au run du 17 si Aug n'a pas choisi). Prochaines expériences : (1) corriger la branche du nominal P3 (homotopie comme `o9.py` du 13 nov.), refaire P3 ; (2) pré-enregistrer le critère (Q48) puis MC confirmatoire V1 + $\beta^\star$, 388 tirages par orbite (L2, P3), graines ≥ 120 ; (3) lots figés de biais à 98 et 121 m ; (4) butterfly ; (5) lire leung2023tdo (antériorité du lemme). À demander à Tomohiro : Q39, Q44, Q45, Q47 (et Q24, Q29, Q33, Q36, Q38, Q40). Pas de MPC + RL (`DECISION.md` §6).
+**Candidat 1** (pris par défaut au run du 17 si Aug n'a pas choisi). Prochaines expériences (run du 17, exécution) : (1) homotopie par défaut + test de convergence dans `seq.target` (Q51) ; (2) critère figé avant le run (repère carte ET $h_{\min}$ > 10 m ET aucun crash, règle d'arrêt écrite), puis V1 + $\beta^\star$ sur graines ≥ 190, 230 tirages sans échec par orbite (L2, P3 ; 1 à 2,5 h par orbite et par processus), V1 apparié sur ≥ 150 graines ; (3) règle de repli si $\nu_{38}$ > 1e-3 rejouée sur 158 et 161 (Q49) ; (4) contrefactuel `smapz=0` et états de biais TRN sur la graine 109 (Q50) ; (5) lots figés de biais à 98 et 121 m ; (6) butterfly ; (7) leung2023tdo dès qu'Aug le dépose. Convention commune : Clopper-Pearson **unilatérale à 90 %**. À demander à Tomohiro : Q39, Q44, Q45, Q47 (et Q24, Q29, Q33, Q36, Q38, Q40). Pas de MPC + RL (`DECISION.md` §6).
 
 ## Notations ajoutées par la recherche quotidienne
 

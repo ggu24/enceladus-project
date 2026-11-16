@@ -1,0 +1,7 @@
+PREREG cycle 3 Reviewer -- ecrit le 2026-11-16 04:28:41 CET AVANT tout MC.
+Source critere : scratchpad/cycle3/ANGLE.md
+Config : NRHO L2, scen=B (E_orb degrade), kappa=1.5, nav=ekf, smap=40 smapz=60, memes options que cycle2/CMDS.txt.
+Variantes appariees : V1+beta* (bprof=bstar.json, beta=0.02995) vs V1 (sans bprof). Graines 120+ (jamais vues), blocs de 20, V1+beta* puis V1.
+Critere : (i) succes existant ET h_min > 10 m (site vrai, repere carte) -> Wilson 95 % + borne Hanson&Beard (fiabilite demontree, confiance 90 %) ;
+ (ii) borne sup Clopper-Pearson 90 % sur P(h_min<10 m) ; (iii) nu_36>1e-3 apparie, McNemar exact ; ergols ; crashs.
+Objectif >= 60 graines/variante. Cumul 40-119 (cycle1/2) rapporte separement comme NON pre-enregistre.

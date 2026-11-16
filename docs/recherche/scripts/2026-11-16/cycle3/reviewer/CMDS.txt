@@ -1,0 +1,12 @@
+#!/bin/sh
+# Cycle 3 Reviewer : V1+beta* puis V1 par blocs de 20, graines 120+. Un seul MC a la fois, nice.
+cd /home/claude/enceladus-project
+D=/tmp/claude-0/-home-claude-enceladus-project/7fb8998e-7a10-5221-8941-afb24a69729b/scratchpad/cycle3/reviewer
+C="scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60"
+for i0 in 120 140 160 180 200; do
+  echo "BS $i0 $(TZ=Europe/Paris date +%T)" >> $D/progress.txt
+  nice -n 10 python $D/mc_ekf.py $C orb="NRHO L2" beta=0.02995 bprof=$D/bstar.json i0=$i0 n=20 out=BS3_L2.jsonl >> $D/log_BS3.txt 2>&1
+  echo "V1 $i0 $(TZ=Europe/Paris date +%T)" >> $D/progress.txt
+  nice -n 10 python $D/mc_ekf.py $C orb="NRHO L2" i0=$i0 n=20 out=V13_L2.jsonl >> $D/log_V13.txt 2>&1
+done
+echo "FIN $(TZ=Europe/Paris date +%T)" >> $D/progress.txt

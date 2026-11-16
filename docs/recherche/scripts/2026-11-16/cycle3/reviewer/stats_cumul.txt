@@ -1,0 +1,19 @@
+ids apparies : 150 (40..189) ; BS seul 150 ; V1 seul 150
+== V1+beta* n=150
+  (i) vrai  : 139/150 Wilson [87.3 ; 95.9] | H&B R90 >= 89.1 %
+  (i) carte : 149/150 Wilson [96.3 ; 99.9] | H&B R90 >= 97.4 %
+  (ii) hmin<10 : 1/150 -> CP90 sup 2.57 % ; ids [109]
+  hmin min 5.93 p5 30.74 med 47.8 | nu36>1e-3 : 7 | crashs 0 | ok vrai 140 carte 150
+  ergols med/p95/max 221.6 / 227.4 / 233.7 kg | echecs [(42, ['rh'], 19.68), (57, ['rh'], 44.54), (62, ['rh'], 43.85), (80, ['rh'], 55.0), (82, ['rh'], 56.3), (96, ['rh'], 74.7), (105, ['rh'], 57.32), (109, [], 5.93), (152, ['rh'], 47.05), (163, ['rh'], 45.71), (181, ['rh'], 58.89)]
+== V1 n=150
+  (i) vrai  : 134/150 Wilson [83.4 ; 93.3] | H&B R90 >= 85.4 %
+  (i) carte : 144/150 Wilson [91.5 ; 98.2] | H&B R90 >= 93.1 %
+  (ii) hmin<10 : 6/150 -> CP90 sup 6.92 % ; ids [40, 66, 98, 109, 158, 161]
+  hmin min -28.73 p5 17.83 med 43.4 | nu36>1e-3 : 31 | crashs 2 | ok vrai 138 carte 148
+  ergols med/p95/max 220.8 / 225.6 / 251.3 kg | echecs [(40, [], 0.87), (42, ['rh'], 13.45), (57, ['rh'], 44.85), (62, ['rh'], 43.16), (66, [], 7.17), (80, ['rh'], 56.4), (82, ['rh'], 50.4), (96, ['rh'], 45.48), (98, [], 7.44), (105, ['rh'], 57.21), (109, [], 5.32), (152, ['rh'], 47.4), (158, ['surface_freinage', 'pas_pose'], -9.1), (161, ['surface_freinage', 'pas_pose'], -28.73), (163, ['rh'], 38.28), (181, ['rh'], 60.97)]
+apparie (i) vrai : BS gagne 5, perd 0, McNemar p = 0.0625
+apparie (i) carte : BS gagne 5, perd 0, McNemar p = 0.0625
+apparie hmin>=10 : BS gagne 5, perd 0, McNemar p = 0.0625
+(iii) nu36>1e-3 discordants : V1 seul 24, BS seul 0, McNemar p = 1.192e-07
+d(ergols) BS-V1 moy +0.75 kg IC95 [+0.30 ; +1.19] med +0.63
+d(hmin) BS-V1 med +1.23 m (secondaire, non pre-enregistre)
