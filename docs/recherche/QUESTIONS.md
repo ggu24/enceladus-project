@@ -250,11 +250,17 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 - **Constat** : le saut d'estimé au nœud 38 est endogène (8 graines sur 8 où $\nu_{36} > 10^{-3}$, aucune autre au-delà de 0,1 m/s ; Théoricien A3) ; le garantir demanderait $\Delta\beta \approx$ 9,6 % (Reviewer).
 - **Mon avis** : oui, à tester : figer le plan au nœud 36 et passer à une loi terminale (comme le P66 d'Apollo, Terrain). Cela rend aussi la contrainte de chance nœud par nœud bien posée (sauts exogènes).
+- **Tranché au cycle 2 (16 nov.) : non.** Sans replanification au nœud 38, 3 crashs sur 80 (graines 40, 95, 98), tous parmi les cas où $\nu_{36} > 10^{-3}$ : la dernière replanification rattrape un plan infaisable (Reviewer, `scripts/2026-11-16/cycle2/reviewer/stats_N38.txt`, recalculé par le critique). Apollo figeait bien le guidage vers 46–150 m (Kraft et al. 1970), mais après une phase d'approche qui gardait de l'autorité. On garde le nœud 38 et on réduit $\nu_{36}$ par $\beta^\star$.
 
 ### Q47. Quelle masse de référence pour T/W ? (16 nov., cycle 1)
 
 - **Constat** : 500 N / 3000 kg / $g_E$ = 0,1135 m/s² donne T/W = 1,47 à l'allumage ; le Théoricien utilise $\rho$ = 0,178 m/s², soit 1,57 (masse en fin de freinage, ~2810 kg [SUPPOSÉ]). La borne 1-D $\beta(h) = (1-1/N_0)\Delta h/h$ a un coefficient de 0,32 ou 0,36 selon le choix.
 - **Mon avis** : écrire T/W à l'allumage dans le papier (1,47) et utiliser la masse instantanée dans le lemme ; le dire explicitement.
+
+### Q48. Quel critère de sûreté pré-enregistrer pour le grand MC ? (16 nov., cycle 2)
+
+- **Constat** : le critère binaire $h_{\min} > 10$ m n'a pas de puissance à n = 80 (4 cas sous le seuil : p ≥ 0,125 même si tout est gagné) ; le Wilcoxon sur $h_{\min}$ est un mauvais test de sûreté (la variante qui percute le sol 3 fois le « gagne », p = 0,014) ; les gains de $\beta^\star$ dépendent du seuil (3/0 à 10 m, 13/0 à 30 m) (critique du cycle 2, `scripts/2026-11-16/cycle2/CRITIQUE.md`).
+- **Mon avis** : pré-enregistrer, avant le run de 388 tirages sur graines neuves : (i) le critère binaire (succès ET $h_{\min}$ > 10 m) ; (ii) une borne supérieure de Clopper-Pearson sur $P(h_{\min} < 10\ \text{m})$ et le quantile 1 % de $h_{\min}$ avec bootstrap apparié ; (iii) le test apparié sur $\nu_{36}$. Plus de seuil choisi après coup.
 
 ## Tranchées
 

@@ -100,6 +100,16 @@ Les candidats 2 et 3 n'ont plus de test à faire (section du n° 1, écarté) ; 
 
 **Antériorités nouvelles** : farina2014smpcof (resserrement par la covariance d'estimation, classique), Apollo et Everett & Iyer (réserve libérée pratiquée), mahajan2024vert (saturation finale = optimum). La part nouvelle de P25 se réduit au lemme sur horizon décroissant avec saut d'innovation, au lien avec la hauteur vraie, et à une règle de dimensionnement réserve ↔ altitude de la correction. **Lecture** : le n° 1 reste [PISTE SÉRIEUSE] et **recommandé** ; P25 reste une sous-section, plus mince qu'annoncé le 15. **Sans choix d'Aug au run du 17, la nuit prendra le n° 1.**
 
+**Cycle 2 (même nuit, `scripts/2026-11-16/cycle2/`)** : critère pré-enregistré = succès ET $h_{\min}$ > 10 m.
+
+| Test | Résultat | Lecture |
+|---|---|---|
+| $\beta^\star$ contre V1, graines 40–119 (hors échantillon), biais 40 m | 72/80 contre 69/80 (+3/−0, p = 0,25) ; repère carte 79/80 (démontre 95 % au sens de Hanson) contre 76/80 ; $\nu_{36}$ 17 → 5 (p = 4,9e-4) ; $h_{\min}$ min 0,87 → 5,93 m ; +1,1 kg | Effet réel et répliqué sur $\nu$ ; sur la sûreté, plausible mais pas démontré (test sans puissance) |
+| Plan figé au nœud 36 (sans replanification au nœud 38) | 3 crashs sur 80 | [ÉCARTÉ] : la dernière replanification est un filet de sécurité |
+| **Halo P3 L1** (vraie autre orbite), 20 graines | 19/20 (critère pré-enregistré), 20/20 (carte), $h_{\min}$ min 17,9 m ; mais ergols jusqu'à 265 kg pour 274 | Le guidage tient ; le **nominal est sur une mauvaise branche** de désorbitation (28,7 m/s au lieu de ~6,4 m/s le 13 nov.) : à corriger avant tout chiffre d'ergols |
+
+**Recommandation pour le run du 17 (exécution)** : guidage de référence V1 + $\beta^\star$ ; corriger la branche du nominal P3 ; puis un MC confirmatoire pré-enregistré (388 tirages par orbite, L2 et P3, graines ≥ 120) pour démontrer 99 % dans le repère de la carte.
+
 ---
 
 ## 1. Tableau comparatif
