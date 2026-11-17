@@ -1,0 +1,21 @@
+READY trace=2 (Ingenieur cycle 2, 03:48 Paris)
+Script : /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle2/ingenieur/mc_final_v3.py  (importe mc_term_TR.py + seq.py LOCAUX de ce dossier ; mc_term_TR.py ne differe de cycle1 que par le dict M.LAST, lecture seule)
+Defaut trace=1 inchange : identite verifiee sur 190, 191 (NRHO L2) contre FINAL_L2.jsonl (tous champs sauf cpu/t_replan_med_s ; trace=1 identique) -> cmp_ident.py, T1_v3.jsonl, T2_v3.jsonl.
+Commande (depuis /home/claude/enceladus-project) :
+  I=/tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle2/ingenieur
+  C="scen=B kappa=1.5 nav=ekf trace=2 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60"
+  F="beta=0.02995 bprof=$I/bstar.json ebias=1 fb38=5"
+  nice -n 19 python $I/mc_final_v3.py $C orb="NRHO L2" $F ids=190,191 tracedir=<ABS_DIR_PKL> out=../theoricien/T2.jsonl
+  (out= relatif au dossier du script ; tracedir= chemin absolu ; sans tracedir pas de pickle)
+Champs ajoutes a chaque entree de trace (replanification j) :
+  dr_m, dv   : saut delta = x_hat_j - x_ref_j (x_ref = X[0] du plan precedent decale), repere du site, m et m/s (3 composantes) ; dz_log = saut en z = ln m
+  eNr_r_m, eNr_v : ecart terminal de la reference X_ref[N] - x_G (repere du site)
+  its : liste par iteration RTI/SCvx k : st, nu_max (|nu|_inf normalise, = 'nu' de trace=1), k_nu (noeud ABSOLU du max), nu_r_m / nu_v / nu_z (composantes
+        PHYSIQUES Sx*nu au noeud k_nu : |.| position m, vitesse m/s, z), nu_r_max_m / nu_v_max (max sur l'horizon), eN_r_m / eN_v (ecart terminal de la
+        solution), m_end (kg)
+Pickle par graine (tracedir/<orb>_<i>.pkl, ~285 Ko) : replans = [dict(j, it, Ad (N,7,7), Bd (N,7,4), cd (N,7), Xref, Wref, t, x0, Delta, TF, status, nu, Xsol, Wsol)]
+  unites modele (km, km/s, z = ln m) ; x_{k+1} = Ad x_k + Bd [u, sigma] + cd + Sx*nu_k ; verifie : residu 0 a la precision du solveur (voir RAPPORT).
+  NB : Xref[0] = x_hat_j (l'estime remplace le 1er noeud de la reference dans sub) ; la reference propagee x_ref_j est Xref d'avant remplacement -> utiliser dr_m/dv de la trace.
+Exemples deja produits : /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle2/ingenieur/T2_v3.jsonl, /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle2/ingenieur/trace_pkl/NRHO_L2_19{0,1}.pkl
+MAJ 04:06 : identite trace=1 re-verifiee apres TOUTES les modifs (guid=eg, reprop, floorfix) : T1_final_v3.jsonl == FINAL_L2 (190, 191).
+Q53 : reprop=1 floorfix=1 disponibles ; ATTENTION reprop=1 naif -> sous-problemes infaisables (e_N^r ref re-propagee 0,85-3,3 km), voir Q53_smoke.jsonl (trace=2) et RAPPORT.md.

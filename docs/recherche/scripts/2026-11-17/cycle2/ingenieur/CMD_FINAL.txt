@@ -1,0 +1,18 @@
+# Ingenieur, 17 nov. 2026, cycle 1 : commande de la configuration finale (V1 + beta* + EKF a biais de carte ebias=1 + filet fb38=5 (fbth=1e-3 par defaut), scen=B).
+# Script : /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle1/ingenieur/mc_final.py (importe mc_term_TR.py et seq.py du MEME dossier ; nominal par homotopie, TargetingError si erreur au periapse > 1 m).
+# Nominaux deja en cache dans /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle1/ingenieur : nominal_NRHO_L2.pkl (6,584 m/s ; 216,774 kg) et nominal_Halo_P3_L1.pkl (6,417 m/s ; 217,292 kg).
+# Lancer depuis la racine du repo (autonomy/ et sempy/ importables). La sortie out= est ecrite DANS /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle1/ingenieur (dossier du script), en mode ajout.
+#   Pour ecrire ailleurs : out= est relatif au dossier du script ; utiliser p.ex. out=../experimentateur/F_L2.jsonl
+# Graines : L2 deja utilisees 0-189 ; P3 deja utilisees 0-79. Suggestion (a figer dans le PREREG) : L2 i0=190 n=230 ; P3 i0=190 n=150.
+# Option nominal : homot=1 (defaut). Les 2 flux peuvent tourner en parallele (cache en lecture seule, ecriture atomique s'il manque).
+
+cd /home/claude/enceladus-project
+I=/tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle1/ingenieur
+C="scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60"
+F="beta=0.02995 bprof=$I/bstar.json ebias=1 fb38=5"
+
+# NRHO L2
+nice -n 10 python $I/mc_final.py $C orb="NRHO L2" $F i0=190 n=230 out=../experimentateur/FINAL_L2.jsonl
+
+# Halo P3 L1
+nice -n 10 python $I/mc_final.py $C orb="Halo P3 L1" $F i0=190 n=150 out=../experimentateur/FINAL_P3.jsonl

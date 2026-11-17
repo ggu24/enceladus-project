@@ -1,0 +1,17 @@
+graines [190, 191, 192, 193, 194, 195, 196, 197, 198, 199]
+i | cvx: carte vrai ergols rh_map | eg: carte vrai ergols rh_map vz vh hmin why
+190 | True False 221.054 24.69 | False False 311.652 21.48 -1.027 0.008 42.87 ['rh', 'ergols']
+191 | True True 222.575 17.37 | False False 310.996 8.08 -0.994 0.027 45.94 ['ergols']
+192 | True True 221.984 14.52 | False False 310.657 38.26 -1.063 0.007 39.34 ['ergols']
+193 | True True 220.066 20.48 | False False 311.017 37.16 -0.996 0.007 45.21 ['ergols']
+194 | True True 222.242 31.64 | False False 309.428 31.93 -1.512 0.138 37.11 ['vz', 'ergols']
+195 | True True 222.993 11.74 | False False 310.158 22.08 -1.009 0.038 48.83 ['ergols']
+196 | True True 223.389 24.89 | False False 309.841 8.75 -1.055 0.043 37.44 ['ergols']
+197 | True True 223.581 17.14 | False False 309.993 58.38 -1.895 0.483 41.36 ['vz', 'ergols']
+198 | True True 222.698 11.28 | False False 309.454 12.08 -1.05 0.032 39.11 ['ergols']
+199 | True True 220.677 16.08 | False False 309.715 13.79 -1.001 0.054 42.71 ['ergols']
+succes carte cvx 10/10, eg 0/10 ; site vrai cvx 9, eg 0
+ergols cvx moy 222.13 kg, eg moy 310.29 kg ; ecart apparie moy 88.17 kg (min 86.41, max 90.95)
+carte SANS le critere ergols <= 274 kg : cvx 10/10, eg 8/10
+h_min freinage (m) eg : [42.87, 45.94, 39.34, 45.21, 37.11, 48.83, 37.44, 41.36, 39.11, 42.71] ; cvx : [42.51, 51.0, 53.43, 45.71, 49.95, 53.6, 56.84, 47.0, 46.12, 53.21]
+saturations eg (pas de 5 s) : [12, 21, 19, 20, 22, 31, 26, 30, 10, 26] ; duree de freinage eg (s) : [2415.0, 2405.0, 2410.0, 2405.0, 2405.0, 2390.0, 2400.0, 2405.0, 2405.0, 2395.0]

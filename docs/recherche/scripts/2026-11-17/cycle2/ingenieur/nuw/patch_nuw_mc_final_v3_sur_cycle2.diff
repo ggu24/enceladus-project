@@ -1,0 +1,12 @@
+diff --git a/tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle2/ingenieur/mc_final_v3.py b/tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle2/ingenieur/nuw/mc_final_v3.py
+index 9dd82db..a99093d 100644
+--- a/tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle2/ingenieur/mc_final_v3.py
++++ b/tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle2/ingenieur/nuw/mc_final_v3.py
+@@ -413,6 +413,7 @@ def run(i, nom):
+                                          bh_err_m=round(float(np.linalg.norm(PHs @ (BMAP[0] - BMH[0]))), 2))
+     if FB38: out['fb38'] = fbinfo if TRIG[0] is not None else None
+     if TRACE: out['trace'] = TRC
++    if 'nuw' in kw: out.update(nuw=M.NUW, nutau=M.NUTAU, nu_j={int(d_['j']): d_['nu'] for d_ in TRC} if TRACE else None)
+     if 'reprop' in kw or 'floorfix' in kw: out.update(reprop=REPROP, floorfix=M.FLOORFIX, n_floor_skip=M.NSKIP[0])   # absent par defaut (sorties identiques)
+     if TRACE >= 2 and TRDIR:
+         import pickle; os.makedirs(TRDIR, exist_ok=True); fn_ = os.path.join(TRDIR, '%s_%d.pkl' % (M.ORB.replace(' ', '_'), i))

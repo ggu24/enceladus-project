@@ -1,0 +1,14 @@
+PREDICTION (Ingenieur, cycle 2, critique croisee), ecrite AVANT tout tirage avec nuw : 04:35 Paris, 17 nov. 2026.
+Test : Prop. 6 du Theoricien en BOUCLE FERMEE. Option nuw=2 nutau=90 (poids de nu x2 sur les intervalles k tels que tau_k = t_N - t_{k+1} > 90 s,
+y compris dans le SCvx initial ; defaut nuw=1 = code d'origine). Configuration finale L2 (C + F de CMD_FINAL.txt), trace=2.
+Graines : nu36>1e-3 dans FINAL_L2 : 216 238 242 243 249 279 326 355 362 399 ; temoins : 190-199. Reference appariee : cycle1/experimentateur/FINAL_L2.jsonl.
+Controle d'identite : nuw absent, graine 191, doit reproduire FINAL_L2 (tous champs sauf cpu, t_replan_med_s).
+Predictions :
+ P1 nu36 <= 1e-3 sur 10/10 graines nu36 ; nu36 <= 1e-6 sur >= 8/10.
+ P2 nu38 <= 1e-3 sur 20/20 ; filet fb38 jamais declenche.
+ P3 0 crash ; critere carte 20/20 ; h_min >= 20 m partout.
+ P4 temoins 190-199 : sorties quasi identiques a FINAL_L2 (|d ergols| < 0,05 kg, |d r_h carte| < 0,5 m) sur >= 9/10, car un optimum a nu = 0 reste
+    optimal quand on augmente le poids de nu (exception possible : 190, nu = 1,5e-3 au noeud 20).
+ P5 graines nu36 : |d ergols| apparie mediane < 0,3 kg (max < 1 kg) ; |d r_h carte| mediane < 3 m ; d h_min mediane dans [-5, +5] m.
+ P6 graines nu36 : |dv_38| (saut au noeud 38, norme) mediane < 0,08 m/s (contre 0,12-0,22 m/s sur la composante dominante d'apres le Theoricien).
+Falsification : P1 fausse si un seul nu36 > 1e-3 ; P3 fausse si un crash ou un echec carte.

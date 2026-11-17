@@ -1,0 +1,62 @@
+PREREG2_REVIEW -- Reviewer cycle 2, nuit du 17 nov. 2026 -- ecrit a 03:47-03:55 CET (horloge TZ=Europe/Paris date), APRES lecture
+de cycle2/experimentateur/PREREG2.txt (horodate 03:44:28 CET) et AVANT tout resultat de (a) ou (b) (progress.txt : lanceurs en attente
+de la fin du balayage q_c a 03:44:36 ; aucun FB5F_L2.jsonl ni AIM1_L2_*.jsonl present quand j'ai lu).
+
+VERDICT GLOBAL : PREREG2 acceptable pour lancer, sans amendement bloquant. Trois reserves d'INTERPRETATION a ecrire dans le rapport
+(pas de changement de critere) + deux amendements recommandes (non bloquants, a dater s'ils sont pris).
+
+(a) FILET fb38=5 FORCE (fbth=-1), graines 440..499
+ A1. Le forcage est bien code [VERIFIE : mc_final_v2.py l.202 `if j in fbn and (Xn is None or not (nuv <= FBTH))` ; FBTH=-1 => toujours vrai
+     au noeud 38 ; l.248 FB38==5 -> terminal_pv(..., tmax=700, retarget=True, desc=True)].
+ A2. RESERVE MAJEURE (interpretation) : le test force mesure P(crash | filet active depuis un etat TYPIQUE du noeud 38), pas
+     P(crash | filet active NATURELLEMENT). Les etats ne sont pas les memes :
+       declenchements naturels (V1 seul, 16 nov., cycle4/reviewer/FB5_V1.jsonl, n=5, nu38 = 1,7e-3 .. 1,1e-2) : h au declenchement
+       200,0 .. 235,9 m, mediane 210,2 m ;
+       declenchements forces (cycle4/reviewer/FB5F_V1.jsonl, n=20, nu38 ~ 1e-11) : h 235,6 .. 294,5 m, mediane 265,1 m.
+     [VERIFIE : champ fb38.h_m des deux fichiers, script ad hoc]. Les deux plages se touchent a peine (235,6 vs 235,9) : le forcage
+     teste le filet sur des etats PLUS HAUTS (plus faciles) que ceux ou il servira. v_z (-2,8..-4,1 m/s) et v_h (9..10,7 m/s) sont
+     comparables. Les ergols naturels (231,8..244,8 kg) sont aussi plus eleves que les forces (219,6..232,4 kg).
+     => Ecrire : "0 crash sur n tirages forces => P(crash | activation depuis un etat typique) <= 1-0,1^(1/n) a 90 %
+        (3,8 % pour n=60, 4,5 % pour n=50)". Ne PAS ecrire "le filet est valide" sans cette qualification ; Q49 reste ouverte
+        pour les etats durs.
+     Amendement recommande (exploratoire, a pre-declarer separement) : forcer plus bas pour couvrir 200-235 m, p. ex. declenchement
+     au noeud 39 si l'option existe, ou V1 seul (beta=0) sur graines neuves avec fb38=5 non force (taux naturel ~ 5/?? tirages ; peu
+     efficace), ou reporter dans le rapport l'histogramme fb38.h_m des 60 forces contre les 5 naturels.
+ A3. h_min ne voit pas la descente du filet (PREREG2 le dit, bien). Mais alors le critere "h_min > 10 m" n'a AUCUN pouvoir sur la partie
+     testee : la surete du filet repose sur le seul contact (|v_z| <= 1,5, v_h <= 0,5), juge contre une Encelade SPHERIQUE
+     [VERIFIE : terminal_pv l.123-128, evenement M.hgt(y)=0]. A rapporter : min de td.hmin_before (pendant le filet) et h_desc,
+     en plus de h_min. Les 20 forces du 16 avaient |v_z| contact max 1,202 m/s (marge 0,3 m/s) [VERIFIE : FB5F_V1.jsonl].
+ A4. Artefact de simulation a declarer : pendant le filet (jusqu'a 700 s) l'erreur de navigation est GELEE a sa valeur au declenchement
+     (terminal_pv recoit `eb` constant, l.105 ; aucune mesure ni derive) [VERIFIE : code]. Optimiste (pas de derive inertielle sur
+     ~100-700 s de stationnaire) ; deja signale cycle 1 (MANQUES n. 12). Le rapport doit le dire.
+ A5. Comparaison des ergols a FINAL_L2 non appariee (Mann-Whitney) : correcte comme descriptif. Mieux et peu couteux : rejouer
+     440..499 SANS forcage (14 min sur 1 coeur) -> cout du filet APPARIE + 60 tirages confirmatoires L2 de plus. Non bloquant.
+
+(b) AIMMAP=1 apparie sur 210..419
+ B1. "Vrai confirmatoire ou test apparie ?" -> C'est un test apparie PRE-ENREGISTRE dont le bras temoin est HISTORIQUE (deja observe).
+     C'est legitime ici a deux conditions, que PREREG2 remplit en partie :
+       - determinisme : meme graine => meme tirage du temoin. Verifie seulement sur 2 graines (190, 213 ; cmp_v2_a0.txt, 464 champs).
+         Recommande (non bloquant) : rejouer aimmap=0 avec v2 sur 3-5 graines de 210..419 tirees au hasard APRES coup de des
+         (ou les 3 premieres de chaque bloc) et exiger l'identite ; sinon le temoin n'est pas le bon.
+       - hypothese et statistique fixees avant de voir le bras traite : oui (direction aim1 < aim0 venant de l'exploratoire 190..209,
+         -6,4 m ; 190..209 exclus). Le fait d'avoir vu le temoin (rh_map med 20,5 / p99 55,3 / max 74,0 m [VERIFIE : stats.py sur
+         FINAL_L2]) n'a pas pu orienter le choix du critere, fixe par Q52 avant le confirmatoire.
+     => Ecrire "test apparie pre-enregistre (temoin = confirmatoire du cycle 1, deterministe par graine)", pas "second confirmatoire".
+ B2. Le McNemar sur le critere principal est quasi degenere : le temoin est 230/230 (donc 210/210 sur la plage), les seules discordances
+     possibles sont "aim0 seul" ; le test n'a pas de puissance pour montrer un gain. Le presenter comme NON-INFERIORITE :
+     k_aim1/210 + borne CP inf 90 % (0 echec => >= 98,9 %). C'est la vraie question (aimmap=1 ne casse rien).
+ B3. Le critere de la prevision (Wilcoxon p < 0,05, difference mediane < 0) est un critere de SIGNIFICATION, pas d'IMPORTANCE : avec 210
+     paires, -2 m deviendra "significatif". Ajouter au rapport (sans changer la prevision) : difference mediane avec IC 90 % (Hodges-Lehmann
+     ou bootstrap apparie) et les p99/max par bras (ANGLE.md les exige ; stats2 les donne).
+ B4. Effet attendu sur le site VRAI : viser la carte rapproche la pose du site de la carte, donc l'erreur au site vrai tend vers |b_h|
+     (voir fig_confirmatoire.png panneau (b) : erreur au site vrai ~ biais de carte, correlation 0,77 L2 / 0,74 P3 [VERIFIE : numpy
+     corrcoef sur FINAL_*.jsonl]). aimmap=1 peut donc DEGRADER le site vrai (215/230 aujourd'hui). PREREG2 le met en descriptif
+     (McNemar site vrai) : bien ; le rapport doit le mettre a cote du gain carte, et la question "quel site vise le papier" (carte ou
+     ephemerides) va a Aug.
+ B5. Interaction avec (a) : (b) tourne avec fb38=5 fbth=1e-3 (naturel) ; si le filet se declenche, terminal_pv vise l'estime corrigee
+     par b_hat (l.241) : coherent. Pas d'objection.
+ B6. Ordonnancement : 60 + 60 + 150 tirages a ~14 s sur 2 coeurs partages avec le prototype de l'Ingenieur => (b) ne sera probablement
+     PAS complet a 04:35. PREREG2 prevoit des stats partielles par blocs dans l'ordre des graines : correct ; rapporter n et ne
+     conclure sur (b) qu'avec >= 150 paires (critere ANGLE.md).
+
+Regle generale : les deux series (a) et (b) restent L2 seules ; aucune extrapolation a P3.

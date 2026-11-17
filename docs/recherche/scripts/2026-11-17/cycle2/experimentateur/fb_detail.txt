@@ -1,0 +1,11 @@
+|vz| contact m/s               min 0.938 med 1.000 max 1.050
+vh contact m/s                 min 0.004 med 0.056 max 0.126
+h_desc m                       min 39.700 med 57.650 max 93.300
+t_hover s                      min 80.000 med 102.000 max 193.500
+t_term s                       min 149.800 med 168.400 max 246.100
+h declenchement m              min 172.300 med 244.450 max 300.800
+vh declenchement m/s           min 8.434 med 9.950 max 11.450
+rh declenchement m             min 328.800 med 437.250 max 554.000
+fuel_term kg (fuel-fuel_brk)   min 17.173 med 19.069 max 25.828
+hors site vrai: [(446, 113.34), (456, 100.47)]
+ergols>232: [(453, 237.201)]

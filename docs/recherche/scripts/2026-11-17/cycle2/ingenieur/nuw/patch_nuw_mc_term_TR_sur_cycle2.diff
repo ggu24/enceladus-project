@@ -1,0 +1,25 @@
+diff --git a/docs/recherche/scripts/2026-11-17/cycle1/ingenieur/mc_term_TR.py
+index e4aa8e8..495898e 100644
+--- a/docs/recherche/scripts/2026-11-17/cycle1/ingenieur/mc_term_TR.py
++++ b/docs/recherche/scripts/2026-11-17/cycle1/ingenieur/mc_term_TR.py
+@@ -95,6 +95,7 @@ UH = model.r_site / np.linalg.norm(model.r_site)
+ XG = np.r_[np.linalg.solve(model.C, HG * UH), np.linalg.solve(model.C, -VG * UH)] if HG > 0 else np.zeros(6)
+ GATE = float(kw.get("gate", 0)); BCONST = int(kw.get("bconst", 0)); GK = int(kw.get("gk", 6))
+ SOFT = int(kw.get('soft', 0)); BR = float(kw.get('br', 0.030)); BV = float(kw.get('bv', 0.5e-3)); WG = float(kw.get('wg', 0.1))   # km, km/s
++NUW = float(kw.get('nuw', 1.0)); NUTAU = float(kw.get('nutau', 90.0))   # defaut nuw=1 : code d'origine
+ NSKIP = [0]; FLOORFIX = int(kw.get('floorfix', 0))   # [Ingenieur 17 nov. cycle 2, Q53] compteur des sauts du plancher ; floorfix=1 : correction
+ LAST = {}   # [Ingenieur 17 nov. cycle 2, trace=2] internes du dernier appel a sub (lecture seule, ne change aucun calcul)
+ TF = [1.0 - BETA]   # reserve de poussee vue par le planificateur, decroissante lineairement avec le temps (0 au dernier noeud)
+@@ -128,7 +129,11 @@ def sub(t, x0, X, W, Delta, lam=1e3):
+         Jg = WG * lam * (cp.sum(cp.abs(dr)) / Sx[0] + cp.sum(cp.abs(dv)) / Sx[3])
+     else:
+         cons += [xx[N, :6] == XG]; Jg = 0
+-    p = cp.Problem(cp.Minimize(-(xx[N, 6] - x0[6]) * 100 + lam * cp.sum(cp.abs(nu)) + Jg), cons)
++    if NUW != 1.0:   # [Ingenieur 17 nov. cycle 2, Prop. 6 Theoricien] poids de nu x NUW sur les intervalles k tels que tau_k = t_N - t_{k+1} > NUTAU s
++        wk = np.where(t[-1] - np.asarray(t[1:]) > NUTAU, NUW, 1.0)
++        Jnu = lam * cp.sum(cp.multiply(wk, cp.sum(cp.abs(nu), axis=1)))
++    else: Jnu = lam * cp.sum(cp.abs(nu))
++    p = cp.Problem(cp.Minimize(-(xx[N, 6] - x0[6]) * 100 + Jnu + Jg), cons)
+     try:
+         p.solve(solver='CLARABEL')
+     except Exception:

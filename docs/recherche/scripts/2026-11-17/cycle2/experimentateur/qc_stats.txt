@@ -1,0 +1,31 @@
+== balayage q_c (EXPLORATOIRE, NRHO L2, graines 420..439, apparie entre couples)
+      qm  ebs   n  prim  site crash exc hmin_min rhmap_med rhmap_max  rh_med  rh_max fuel_med NEES12_porte NEES12_maxnoeud
+    1e-7   20  20    20    19     0   0    32.32      17.5      32.8    47.4   111.2   221.50        15.75           19.20
+    1e-7   40  20    20    19     0   0    23.25      17.3      55.8    49.3   113.2   221.45        10.81           14.10
+    1e-7   80  20    20    18     0   0    17.69      36.1      92.2    51.2   118.5   221.35         9.85           12.84
+    1e-6   20  20    20    19     0   0    32.32      17.5      32.8    47.4   111.2   221.50        15.75           19.20
+    1e-6   40  20    20    19     0   0    23.25      17.3      55.8    49.3   113.2   221.45        10.81           14.10
+    1e-6   80  20    20    18     0   0    17.69      36.1      92.2    51.2   118.5   221.35         9.85           12.84
+    1e-5   20  20    20    19     0   0    32.32      17.5      32.8    47.4   111.2   221.50        15.75           19.20
+    1e-5   40  20    20    19     0   0    23.25      17.3      55.8    49.3   113.2   221.45        10.81           14.10
+    1e-5   80  20    20    18     0   0    17.69      36.1      92.2    51.2   118.5   221.35         9.85           12.84
+  NEES12 : dimension 12 attendue pour un filtre coherent ; moyenne sur les tirages, au dernier noeud (porte) et max sur les noeuds de la moyenne.
+
+== qm sans effet ? ecart max entre qm (meme ebs, apparie par graine) :
+  ebs=20 qm ['1e-7', '1e-6', '1e-5'] : max |diff| rh_map_m = 0.000
+  ebs=20 qm ['1e-7', '1e-6', '1e-5'] : max |diff| fuel = 0.001
+  ebs=20 qm ['1e-7', '1e-6', '1e-5'] : max |diff| hmin_cont_m = 0.000
+  ebs=20 qm ['1e-7', '1e-6', '1e-5'] : max |diff| bh_hat_m = 0.000
+  ebs=40 qm ['1e-7', '1e-6', '1e-5'] : max |diff| rh_map_m = 0.010
+  ebs=40 qm ['1e-7', '1e-6', '1e-5'] : max |diff| fuel = 0.000
+  ebs=40 qm ['1e-7', '1e-6', '1e-5'] : max |diff| hmin_cont_m = 0.000
+  ebs=40 qm ['1e-7', '1e-6', '1e-5'] : max |diff| bh_hat_m = 0.010
+  ebs=80 qm ['1e-7', '1e-6', '1e-5'] : max |diff| rh_map_m = 0.010
+  ebs=80 qm ['1e-7', '1e-6', '1e-5'] : max |diff| fuel = 0.000
+  ebs=80 qm ['1e-7', '1e-6', '1e-5'] : max |diff| hmin_cont_m = 0.000
+  ebs=80 qm ['1e-7', '1e-6', '1e-5'] : max |diff| bh_hat_m = 0.010
+== ebs (qm=1e-6, apparie) : rh_map med/max par ebs
+  ebs=20: med 17.5 max 32.8 ; bh_err med 49.2
+  ebs=40: med 17.3 max 55.8 ; bh_err med 47.5
+  ebs=80: med 36.1 max 92.2 ; bh_err med 48.4
+== verification : QC_qm1e-6_ebs40 vs FINAL_L2 ? (graines differentes 420-439 vs 190-419 : non comparable)

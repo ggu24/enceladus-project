@@ -1,0 +1,33 @@
+stats partielles 04:48:37
+== (a) filet fb38=5 FORCE (fbth=-1) FB5F_L2.jsonl
+  CONTIGUITE : attendues 440..499 (60), presentes 60, doublons [], hors plage [], manquantes 0
+  [FB5F] n=60 | PRINCIPAL 60/60 | CP inf 90 % 96.24 % | H&B R>=96.24 %
+  [FB5F] site vrai 58/60 (96.7 %) | crashs 0 (CP sup 90 % 3.76 %) [] | exceptions 0 []
+  [FB5F] h_min min 172.28 / q1 % 176.27 / med 244.4 m | ergols med 224.63 p99 233.56 max 237.20 kg
+  [FB5F] rh_map med/p99/max 25.2/60.2/69.4 m | rh vrai 46.0/105.7/113.3 m
+  [FB5F] nu36>1e-3 : 1 [442] | nu38>1e-3 : 0 | filet declenche : 60/60
+  tirages ou le filet ne s'est PAS declenche (noeud 38 non atteint ?) : 0 []
+  ERGOLS vs FINAL_L2.jsonl (NON apparie, graines differentes) : med 224.63 vs 221.81 kg -> +2.83 kg ; moy +2.87 kg ; p99 233.56 vs 227.85 ; max 237.20 vs 230.64 ; Mann-Whitney p=3.4e-13
+  VERDICT PRE-ENREGISTRE (provisoire si n<60) : filet VALIDE (0 crash, n>=50)
+
+== (b) aimmap=1 apparie a FINAL_L2.jsonl
+  CONTIGUITE : attendues 210..419 (210), presentes 210, doublons [], hors plage [], manquantes 0
+  [aim0 ref] n=210 | PRINCIPAL 210/210 | CP inf 90 % 98.91 % | H&B R>=98.91 %
+  [aim0 ref] site vrai 196/210 (93.3 %) | crashs 0 (CP sup 90 % 1.09 %) [] | exceptions 0 []
+  [aim0 ref] h_min min 23.84 / q1 % 33.19 / med 48.7 m | ergols med 221.67 p99 227.95 max 230.64 kg
+  [aim0 ref] rh_map med/p99/max 21.1/55.4/74.0 m | rh vrai 49.0/125.6/137.7 m
+  [aim0 ref] nu36>1e-3 : 10 [216, 238, 242, 243, 249, 279, 326, 355, 362, 399] | nu38>1e-3 : 0 | filet declenche : 0/210
+  [aim1] n=210 | PRINCIPAL 210/210 | CP inf 90 % 98.91 % | H&B R>=98.91 %
+  [aim1] site vrai 192/210 (91.4 %) | crashs 0 (CP sup 90 % 1.09 %) [] | exceptions 0 []
+  [aim1] h_min min 24.43 / q1 % 32.94 / med 48.9 m | ergols med 221.57 p99 227.93 max 230.63 kg
+  [aim1] rh_map med/p99/max 17.7/45.7/53.8 m | rh vrai 51.0/132.7/142.8 m
+  [aim1] nu36>1e-3 : 9 [216, 238, 242, 243, 250, 326, 390, 399, 414] | nu38>1e-3 : 0 | filet declenche : 0/210
+  principal discordants : aim0 seul 0, aim1 seul 0 (McNemar exact p=1)
+  site vrai discordants : aim0 seul 5, aim1 seul 1 (McNemar exact p=0.219)
+  SECONDAIRE PRINCIPAL r_h carte  aim0 med/p99/max 21.08/55.42/73.99 | aim1 17.66/45.7/53.78 | diff moy -4.878 med -3.48 | aim1<aim0 134/210 non nuls | Wilcoxon p=6.98e-08 | signe p=7.6e-05
+  r_h site vrai                   aim0 med/p99/max 49.02/125.6/137.7 | aim1 51.03/132.7/142.8 | diff moy +3.098 med +1.925 | aim1<aim0 89/210 non nuls | Wilcoxon p=0.00112 | signe p=0.0322
+  h_min                           aim0 med/p99/max 48.71/60.04/60.57 | aim1 48.9/60.04/60.46 | diff moy +0.08695 med +0 | aim1<aim0 81/169 non nuls | Wilcoxon p=0.673 | signe p=0.645
+  ergols                          aim0 med/p99/max 221.7/227.9/230.6 | aim1 221.6/227.9/230.6 | diff moy -0.001148 med +0.0015 | aim1<aim0 98/207 non nuls | Wilcoxon p=0.804 | signe p=0.487
+  innov_max                       aim0 med/p99/max 0.591/1.43/1.545 | aim1 0.593/1.43/1.545 | diff moy +0.00261 med +0.0025 | aim1<aim0 0/132 non nuls | Wilcoxon p=1.57e-23 | signe p=3.67e-40
+  nu36                            aim0 med/p99/max 1.654e-10/0.001753/0.002579 | aim1 1.407e-10/0.001818/0.002874 | diff moy -1.538e-05 med -4.628e-12 | aim1<aim0 111/210 non nuls | Wilcoxon p=0.51 | signe p=0.448
+  n apparies 210 (dont 210 sans exception des deux cotes)

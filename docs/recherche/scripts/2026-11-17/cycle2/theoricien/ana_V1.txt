@@ -1,0 +1,8 @@
+graine 158 : reproduction R_V13 (fuel 251.282/251.282, hmin -9.1/-9.1) ok=False
+  j=32 E=optimal C=optimal m=0.0022 rho=0.0031 nu_fin=8.89e-11 nu_v_site=[0.0, 0.0, 0.0] nu_r_site=[0.0, 0.0, 0.0] dv_site=[0.0611, -0.0298, 0.0064] dr_site=[35.14, -9.62, 0.91]
+  j=36 E=infeasible C=infeasible m=0.0251 rho=0.0030 nu_fin=5.82e-03 nu_v_site=[0.0, 0.0, 0.5823] nu_r_site=[0.0, 0.0, 0.0] dv_site=[-0.0145, -0.0289, 0.2248] dr_site=[5.93, -14.79, 66.51]
+  j=38 E=infeasible C=infeasible m=0.0846 rho=0.0015 nu_fin=1.06e-02 nu_v_site=[0.0, 0.0, 1.0567] nu_r_site=[0.0, 0.0, 0.0] dv_site=[-0.0268, 0.0773, 0.5875] dr_site=[-3.07, 24.96, 23.15]
+graine 161 : reproduction R_V13 (fuel 243.409/243.409, hmin -28.73/-28.73) ok=False
+  j=32 E=optimal C=optimal m=0.0038 rho=0.0032 nu_fin=2.58e-10 nu_v_site=[0.0, 0.0, 0.0] nu_r_site=[0.0, 0.0, 0.0] dv_site=[-0.0223, -0.1019, -0.0175] dr_site=[-7.63, -38.93, 5.9]
+  j=36 E=infeasible C=infeasible m=0.0047 rho=0.0030 nu_fin=5.51e-03 nu_v_site=[0.0, 0.0, 0.5507] nu_r_site=[0.0, 0.0, 0.0] dv_site=[-0.0674, 0.0689, 0.0966] dr_site=[-21.24, 27.68, 34.17]
+  j=38 E=infeasible C=infeasible m=0.0909 rho=0.0015 nu_fin=1.15e-02 nu_v_site=[0.0, 0.0, 1.1472] nu_r_site=[0.0, 0.0, 0.0] dv_site=[-0.0056, 0.0517, 0.5926] dr_site=[0.64, 16.66, 34.44]

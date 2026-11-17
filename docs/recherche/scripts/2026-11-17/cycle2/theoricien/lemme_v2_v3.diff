@@ -1,0 +1,116 @@
+--- /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle1/theoricien/lemme_P25_v2.md	2026-11-17 01:28:39.897001237 +0000
++++ /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle2/theoricien/lemme_P25_v3.md	2026-11-17 03:08:44.217358151 +0000
+@@ -1,4 +1,10 @@
+-# P25 — Faisabilité d'une replanification RTI sous réserve de poussée décroissante (v2)
++# P25 — Faisabilité d'une replanification RTI sous réserve de poussée décroissante (v3)
++
++> **v3 (Théoricien, nuit du 17 nov. 2026, cycle 2).** Diff avec la v2, qui suit inchangée sauf aux endroits marqués **[v3]** :
++> 1. Proposition 4 : borne de Boole au lieu du produit (§3).
++> 2. §5.3 (nouveau) : certificat $m_j$ et restriction $\mathcal C_j$ calculés avec les **vraies** matrices du code ($A_k,B_k,c_k$ de `A.zoh_holdT`, borne $(1-\beta_j)\bar a_k(1-(z_k-\bar z_k))$, boîte, plancher, trust region), sur 20 graines L2 de la configuration finale (200 replanifications) et les 2 crashs V1 (158, 161).
++> 3. Proposition 6 (nouvelle, §3 et §4.6) : la pénalité $\ell_1$ sur $\nu$ **n'est pas exacte** face à la porte molle dès que l'horizon restant dépasse $S_{x,r}/(w_G S_{x,v})=100$ s. Conséquence : « $\nu_{36}>10^{-3}$ » n'est pas un indicateur d'infaisabilité.
++> 4. Test de la prédiction du cycle 1 ($\nu_{36}S_{x,v}\gtrsim w_v$) : §5.4.
+ 
+ Théoricien, nuit du 17 nov. 2026, cycle 1. Remplace `scripts/2026-11-15/cycle3/theoricien/lemme_P25.md` (esquisse du 15). Rédigé pour la sous-section P25 du papier ; les preuves sont complètes sauf mention [SUPPOSÉ].
+ 
+@@ -104,7 +110,9 @@
+ $$r_j\ \ge\ q_j(1-\varepsilon_{\text{risk}})$$
+ garantit la faisabilité avec probabilité au moins $1-\varepsilon_{\text{risk}}$, où $q_j(p)$ est le quantile d'ordre $p$ de $m_j(\delta_j)(1+\alpha\bar a_{\max}T)/\min_k\bar a_k$. Dans le modèle linéaire-gaussien de l'EKF,
+ $$\delta_j=\sum_{i\in(j',j]}\Phi(t_j,t_i)K_i\tilde y_i,\qquad \Sigma_j=\sum_{i}\Phi K_iS_iK_i^\top\Phi^\top,$$
+-où les $\tilde y_i\sim\mathcal N(0,S_i)$ sont les innovations, blanches. Les sauts de deux replanifications distinctes portent sur des fenêtres d'innovations disjointes : ils sont indépendants. On a alors $P(\text{toutes faisables})\ge\prod_jF_j(r_j)$, sous la réserve que la référence elle-même dépend des sauts passés (voir §4.5).
++où les $\tilde y_i\sim\mathcal N(0,S_i)$ sont les innovations, blanches. **[v3]** On utilise la borne de Boole, qui ne demande aucune indépendance :
++$$P(\text{toutes faisables})\ \ge\ 1-\sum_{j\in\mathcal J}\big(1-F_j(r_j)\big).$$
++Le produit $\prod_jF_j(r_j)$ de la v2 supposait des sauts indépendants **et** une référence indépendante des sauts passés ; la seconde condition est fausse dès que $\nu_{j'}\neq0$ (proposition 3 : le défaut de la replanification précédente entre dans $\delta^{\text{eff}}_j$), et elle est fausse dans le code (§5.3). Le produit est retiré (critique du Reviewer, cycle 1, A7/A8). Pour l'allocation (proposition 5), la borne de Boole donne le programme $\min\sum_j(1-F_j(r_j))$ s.c. $\sum_jr_j\le B_0$ : il n'est plus garanti convexe ($1-F_j$ n'est pas convexe en général) ; la forme $\max\sum_j\log F_j$ reste un substitut, exact seulement sous indépendance.
+ 
+ ### Proposition 5 (allocation à budget fixe)
+ 
+@@ -112,8 +120,28 @@
+ $$\max_{r\ge0}\ \sum_{j\in\mathcal J}\log F_j(r_j)\quad\text{s.c.}\quad\sum_{j\in\mathcal J}r_j\le B_0$$
+ est donc convexe (objectif concave séparable, contraintes polyédrales). Tout maximum local est global, et les conditions de KKT s'écrivent : $\lambda_B\in\partial(\log F_j)(r_j)$ si $r_j>0$, et $\sup\partial(\log F_j)(0)\le\lambda_B$ sinon.
+ 
++### Proposition 6 [v3] (pénalité de $\nu$ non exacte face à la porte molle)
++
++Nouveaux symboles : $w_G$ (poids de la porte molle, option `wg`, 0,1) ; $S_{x,r}=1$ km et $S_{x,v}=0{,}1$ km/s (composantes de $S_x$, `seq.py:10`) ; $\tau_k:=t_N-t_{k+1}$.
++
++Le coût de $\mathcal P_j$ (`soft=1`, `mc_term_TR.py:79-84`) est
++$$J=-100\,(z_N-z_j)+\lambda\lVert\nu\rVert_1+w_G\lambda\Big(\frac{\lVert d_r\rVert_1}{S_{x,r}}+\frac{\lVert d_v\rVert_1}{S_{x,v}}\Big),\qquad \lambda=10^3,$$
++avec $\nu$ normalisé ($x_{k+1}=\dots+S_x\odot\nu_k$) et $(d_r,d_v)$ l'écart terminal à $x_G$ dans le repère du site. Soit $x^0$ un optimum de $\mathcal P_j$ restreint à $\nu=0$. Si, pour un intervalle $k$ et une composante $i$, (a) $d_{r,i}(x^0)\neq0$, (b) les contraintes de plancher, de trust region et de boîte sont inactives aux nœuds $k+1,\dots,N$ le long de la perturbation, et (c)
++$$w_G\Big(\frac{S_{x,v}}{S_{x,r}}\,\tau_k-1\Big)>1\quad(\Leftrightarrow\ \tau_k>110\ \text{s}),$$
++alors $x^0$ n'est pas optimal pour $\mathcal P_j$ : l'optimum utilise $\nu\neq0$ **alors que $\mathcal P_j$ est faisable sans $\nu$**. Si de plus $d_{v,i}$ est non nul et de même signe que $d_{r,i}$, le seuil devient $w_G(\tau_kS_{x,v}/S_{x,r}+1)>1$, soit $\tau_k>90$ s.
++
++Au nœud 36 : $\tau_{36}=135$ s (intervalle $k=36$), rapport 1,25 à 1,45 > 1 (non exact). Au nœud 38 : $\tau_{38}=45$ s, rapport ≤ 0,55 (exact au sens de la condition nécessaire ci-dessus). Aux nœuds $j\le32$, (c) est vraie mais (a) est en général fausse (l'optimum sans $\nu$ atteint $x_G$ : la poussée a le temps de corriger).
++
++**Correctif** (post-confirmatoire) : poids de $\nu$ par intervalle $\lambda_k\ge\lambda\,w_G(\tau_kS_{x,v}/S_{x,r}+1)$, ou porte molle hors de la compétition avec $\nu$ (p. ex. $\lambda=10^5$ sur $\nu$ seulement).
++
+ ## 4. Preuves
+ 
++### 4.6 [v3] Preuve de la proposition 6
++
++On part de $x^0$ (avec sa commande) et on ajoute $\nu_k=\epsilon\,s\,e_{3+i}$ (vitesse, composante $i$ du repère du site ramenée au repère du modèle), $s=-\operatorname{sign}(d_{r,i})$, commande inchangée. La masse ne bouge pas, donc le terme d'ergols est inchangé. Les états aux nœuds $>k$ se déplacent de $\epsilon S_{x,v}\Phi(t_\cdot,t_{k+1})e_{3+i}$ ; dans le modèle linéarisé, au premier ordre en $\tau_k$ (double intégrateur ; la gravité corrige de moins de 1 % à $T\le180$ s, §5.1), l'écart terminal devient $d_{r,i}+s\,\epsilon S_{x,v}\tau_k$ et $d_{v,i}+s\,\epsilon S_{x,v}$. Par (b) le point reste admissible pour $\epsilon$ petit. La variation du coût vaut
++$$\Delta J=\lambda\epsilon-w_G\lambda\,\epsilon\Big(\frac{S_{x,v}\tau_k}{S_{x,r}}+\eta\Big)+o(\epsilon),\qquad \eta=\begin{cases}+1&d_{v,i}\ne0\ \text{de même signe que}\ d_{r,i}\\ -1&\text{sinon,}\end{cases}$$
++qui est $<0$ sous (c) (pire cas $\eta=-1$). ∎ La condition n'est que suffisante pour la non-exactitude ; l'exactitude elle-même demande $\lambda>\lVert y^\star\rVert_\infty$ (multiplicateurs de la dynamique du problème sans $\nu$), théorème classique de pénalité exacte [SUPPOSÉ : cité de mémoire, pas relu].
++
+ ### 4.1 Lemme de Grönwall pour (H1)
+ 
+ En coordonnées réduites, $\xi'=(A^0+E(\tau))\xi+\tilde B\alpha(\tau)$, avec
+@@ -255,7 +283,7 @@
+ 
+ [VÉRIFIÉ : `calc_p25.txt` (b) ; SUPPOSÉ : représentativité du modèle à coefficients constants (orientation $\vec\omega$ approchée)]
+ 
+-**Recommandation pour le papier.** Énoncer le lemme 1 (certificat exact) comme résultat principal. Le corollaire 2 sert d'illustration qualitative et de borne au nœud 38. Le test exact du 16 (0 faux « faisable » sur 800) doit être refait avec $m_j$ et les $A_k,B_k$ du code : sans le facteur $(1+\gamma_T)$, la couverture passait de 11 à 59 sur 392, et avec la tolérance $w_v$ de 55 à 84.
++**Recommandation pour le papier.** Énoncer le lemme 1 (certificat exact) comme résultat principal. Le corollaire 2 sert d'illustration qualitative et de borne au nœud 38. Le test exact du 16 (0 faux « faisable » sur 800) doit être refait avec $m_j$ et les $A_k,B_k$ du code : sans le facteur $(1+\gamma_T)$, la couverture passait de 11 à 59 sur 392, et avec la tolérance $w_v$ de 55 à 84. **[v3]** Fait : §5.3 (0 faux positif hors nœud 36 sur 180 replanifications ; nœud 36 expliqué par la proposition 6).
+ 
+ ### 5.2 Tolérance en vitesse de la boîte
+ 
+@@ -263,6 +291,52 @@
+ 
+ En 3-D, cela reste à mesurer sur les traces : refaire `l2_exact.py` avec $g_j$ ou $m_j$.
+ 
++### 5.3 [v3] Certificat avec les vraies matrices du code (`cert_run.py`, `CERT_L2.jsonl`, `ana_L2.txt`, `ana_extra.txt`)
++
++**Ce qui est calculé.** À chaque replanification $j$ (1re itération RTI), sur les données exactes que reçoit `sub` (même $t$, $\hat x_j$, référence $\bar x$ = plan précédent décalé, $\bar w=W$, $\Delta_j$, $1-\beta_j$ = `TF[0]`), trois programmes CLARABEL, avec $A_k,B_k,c_k$ = `A.zoh_holdT(t, X, W)` comme dans `sub` :
++- $\mathcal E_j$ : $\mathcal P_j$ avec $\nu\equiv0$ (même dynamique, même borne $(1-\beta_j)\bar a_k(1-(z_k-\bar z_k))$, plancher, boîte $w_r=30$ m / $w_v=0{,}5$ m/s, masse sèche, trust region) ;
++- $\mathcal C_j$ : restriction de $\mathcal E_j$ à $u_k=\bar u_k+a_k$, $\sigma_k=\bar\sigma_k+s_k$, $s_k\ge\lVert a_k\rVert$. Comme $\lVert\bar u_k\rVert\le\bar\sigma_k$ (vérifié : $\max_k(\lVert\bar u_k\rVert-\bar\sigma_k)=-5\cdot10^{-14}$), $\mathcal C_j$ faisable $\Rightarrow$ $\mathcal E_j$ faisable. Les défauts $D_k$ de la référence (proposition 3) sont pris en compte d'office : les états sont libres sous la dynamique affine exacte depuis $x_j=\hat x_j$ ; (H1), (H2), (H5) ne sont plus des hypothèses mais des contraintes du programme ;
++- $m_j(\delta)=\min\max_k\lVert a_k\rVert/\bar a_k$ (sans la borne de poussée, mêmes autres contraintes), comparé à la marge $\rho_j:=\min_k\big((1-\beta_j)\bar a_k-\bar\sigma_k\big)/\bar a_k$ ; test « L » : $m_j\le\rho_j$ (forme du lemme 1, facteur de masse omis : extra-poussée ⇒ masse plus faible ⇒ borne linéarisée plus lâche).
++
++**Validation préalable** [VÉRIFIÉ] : graines 216 et 191 (`CERT_val.jsonl`) puis les 20 graines : (fuel, $h_{\min}$, ok) identiques à `FINAL_L2.jsonl` sur 20/20, $\nu_{\max}$ à $7{,}5\cdot10^{-5}$ près en relatif (l'instrumentation ne change pas le guidage) ; sauts $\delta$ identiques à la trace `trace=2` de l'Ingénieur (`ingenieur/T2_v3.jsonl`, graine 191, 10/10 replanifications, au cm et au mm/s près).
++
++**Résultats, 20 graines × 10 replanifications** (10 graines à $\nu_{36}>10^{-3}$ dans FINAL_L2 : 216, 238, 242, 243, 249, 279, 326, 355, 362, 399 ; 10 sans : 190, 200, 210, 220, 250, 280, 300, 330, 370, 410). « OK » = $\nu$ final (après les $k_{\max}$ itérations) $\le10^{-3}$ ; 189 OK, 11 non (10 au nœud 36, 1 au nœud 20, graine 190).
++
++| test | certifiés | dont OK | **faux « faisable »** | couverture des OK |
++|---|---|---|---|---|
++| $\mathcal E_j$ ($\mathcal P_j$ sans $\nu$) | 185 | 175 | 10 (tous nœud 36) | 92,6 % |
++| $\mathcal C_j$ (certificat) | 91 | 82 | 9 (tous nœud 36) | 43,4 % |
++| L ($m_j\le\rho_j$) | 78 | 69 | 9 (tous nœud 36) | 36,5 % |
++
++Inclusions vérifiées : L ⊂ $\mathcal C$ ⊂ $\mathcal E$ sur les 200 cas. **Hors nœud 36 : 0 faux positif sur 180 replanifications** pour les trois tests ; le seul $\nu>10^{-3}$ hors 36 (graine 190, nœud 20) est bien refusé par $\mathcal E$, $\mathcal C$ et L.
++
++Par nœud (couverture de $\mathcal C$ parmi les OK) : nœud 4 55 % ; nœuds 8–24 0 à 5 % ; nœud 28 95 % ; nœuds 32, 36, 38 100 %. La médiane de $\rho_j$ est **nulle jusqu'au nœud 24** ($\beta^\star$ est constant de 0 à 24 : aucune marge libérée, la référence est saturée quelque part) et vaut 0,69–0,81 % ensuite ; la médiane de $m_j$ est 0,17–0,31 % aux nœuds 8–24 et ≤ 0,13 % de 28 à 38. Le certificat ne sert donc que là où $\beta^\star$ libère de la marge, ce qui est exactement sa fonction.
++
++**Les 9–10 faux positifs du nœud 36 ne sont pas des erreurs du certificat.** $\mathcal E_{36}$ est faisable dans les 10 cas où $\nu_{36}>10^{-3}$ : le sous-problème du code est faisable sans commande virtuelle, et l'optimiseur utilise $\nu$ quand même. C'est la proposition 6 : au nœud 36, un $\nu$ de vitesse sur l'intervalle 36→37 achète plus de pénalité de porte qu'il ne coûte. Signature observée : la composante dominante de $\nu_{36}$ est une **vitesse** dans 10/10 cas (verticale 7/10, horizontale 3/10), position nulle ; dans 5 cas sur 10, $m_{36}\le10^{-4}$ (le plan précédent passait déjà sans correction ; 238, 242, 249, 279, 399), et $\mathcal C_{36}$ n'échoue que pour la graine 216 ($m_{36}=0{,}85\,\%>\rho_{36}=0{,}79\,\%$). Test direct (poids de $\nu$ multiplié par FAC) : §5.5.
++
++**Conséquence pour le papier.** Le critère « $\nu_j\le10^{-3}$ » utilisé depuis le 15 comme indicateur de faisabilité est valide aux nœuds 4–32 et 38, mais **pas au nœud 36** : la statistique « $\nu_{36}>10^{-3}$ sur 10/230 » du confirmatoire mesure l'inexactitude de la pénalité, pas une infaisabilité. Le bon indicateur est $\mathcal E_j$ (un SOCP de plus par replanification) ou le correctif de la proposition 6.
++
++### 5.4 [v3] Prédiction du cycle 1 : $\nu_{36}S_{x,v}\gtrsim w_v$
++
++Sur les 10 graines de la configuration finale à $\nu_{36}>10^{-3}$ : $\lvert\nu_{36}\rvert$ en vitesse physique vaut 0,10 à 0,26 m/s, soit 0,2 à 0,5 $w_v$ ; $\nu_{38}\le10^{-9}$ dans les 10 cas, boîte jamais cassée. Le défaut se retrouve dans le saut suivant : $\lvert\delta v_{38}\rvert$ sur la même composante vaut 0,12 à 0,22 m/s (corrélation 0,83 avec $\nu_{36}$), contre une médiane de 0,036 m/s (max 0,082) sans $\nu_{36}$ [VÉRIFIÉ : `ana_extra.txt`]. C'est la proposition 3 mesurée : un $\nu_{j'}$ devient un saut endogène au nœud suivant. Graines 158/161 (V1 seul, crashs ; `CERT_V1_158_161.jsonl`, `ana_V1.txt` ; reproduction exacte de `R_V13_158_161.jsonl` : fuel 251,282 / 243,409 kg, $h_{\min}$ −9,1 / −28,7 m) : $\nu_{36}$ est une vitesse verticale de **0,58 et 0,55 m/s** ($\ge w_v=0{,}5$ m/s), et cette fois $\mathcal E_{36}$ est **infaisable** (vraie infaisabilité, pas l'effet de la proposition 6). Au nœud 38 : $\delta v_{38,z}$ = 0,59 m/s $>w_v$, $\mathcal E_{38}$ infaisable, $m_{38}$ = 8,5 et 9,1 % contre $\rho_{38}$ = 0,15 % (V1 : $\beta_{38}=0{,}03(1-38/40)$), $\nu_{38}$ = 1,06 et 1,15 m/s, puis crash.
++
++**Verdict sur la prédiction** : compatible, non réfutée. Séparation observée : $\nu_{36}S_{x,v}\le0{,}26$ m/s ($\le0{,}52\,w_v$) ⇒ boîte tenue au nœud 38 (10/10) ; $\ge0{,}55$ m/s ($\ge1{,}1\,w_v$) ⇒ cassée (2/2). L'intervalle 0,26–0,55 m/s n'est pas échantillonné ; le seuil exact n'est donc pas testé, seulement encadré. Mécanisme précisé : la casse vient de $\delta v_{38}\approx\nu_{36}$ (saut endogène) avec $m_{38}\gg\rho_{38}$ ; avec $\beta^\star$ ($\rho_{38}$ = 0,81 %) et $\delta v_{38}<w_v$, $m_{38}\approx0$.
++
++### 5.5 [v3] Test direct de la proposition 6 (`cert_lam.py`, `LAM_L2.jsonl`)
++
++Graines 216, 243, 362, 279 ; même sous-problème que le code à la 1re itération des nœuds 32, 36, 38, poids de $\nu$ multiplié par FAC, pénalité de porte inchangée (le guidage lui-même n'est pas modifié).
++
++| graine | FAC = 1 | 1,3 | 1,6 | 3 | 10 |
++|---|---|---|---|---|---|
++| 216 | 1,6e-3 | 2,8e-9 | 3,0e-9 | 8,6e-10 | 2,0e-10 |
++| 243 | 2,6e-3 | 1,8e-4 | 3,9e-9 | 2,3e-10 | 4,5e-11 |
++| 362 | 1,1e-3 | 4,6e-9 | 2,5e-9 | 5,3e-10 | 8,6e-11 |
++| 279 | 1,0e-3 | 3,0e-8 | 2,6e-9 | 2,3e-10 | 1,0e-10 |
++
++$\max\lvert\nu\rvert$ au nœud 36 ; l'intervalle du max est 36 (→37) dans 20/20 cas ; aux nœuds 32 et 38, $\max\lvert\nu\rvert\le6\cdot10^{-10}$ pour tout FAC [VÉRIFIÉ]. Le $\nu_{36}$ disparaît entre FAC = 1 et 1,6, comme le prévoit la proposition 6 (seuil 1,25–1,45 selon le signe de $d_v$). La prédiction ponctuelle pré-enregistrée (amendement 1 de `PREDICTION.txt` : « reste > 1e-3 à FAC = 1,3 ») est **fausse** : à 1,3, $\nu_{36}$ est déjà sous $10^{-3}$ dans 4/4 cas (1,8e-4 pour 243, ~0 ailleurs). Elle utilisait le seuil 1,45 ($\eta=+1$) ; la borne basse 1,25 ($\eta=-1$), ajoutée à la proposition 6 avant ce run mais après l'amendement, est compatible.
++
++**Correctif minimal proposé** (à tester en MC, post-confirmatoire) : `lam` de $\nu$ multiplié par 2 (FAC = 2 > 1,45) aux replanifications où $\tau>90$ s, ou partout. Effet attendu : $\nu_{36}\to0$ quand $\mathcal E_{36}$ est faisable, donc plus de saut endogène au nœud 38. À vérifier : coût en ergols, et si la porte est alors atteinte au bord de la boîte (pénalité $w_G$ plus forte).
++
+ ## 6. Positionnement par rapport à Leung & Kolmanovsky (2023)
+ 
+ Référence : J. Leung, I. V. Kolmanovsky, « Time-distributed optimization for shrinking horizon MPC », IFAC-PapersOnLine 56-2 (2023) 9429–9435. Lu en entier, `papiers/1-s2.0-S2405896323005876-main.pdf`, 7 p.

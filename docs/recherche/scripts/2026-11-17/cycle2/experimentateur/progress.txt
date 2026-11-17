@@ -1,0 +1,31 @@
+LANCEMENT des lanceurs (en attente fin q_c) 03:44:36
+B AIM1_L2_B.jsonl debut 210 03:50:34
+B AIM1_L2_B.jsonl debut 220 03:55:30
+A FB5F_L2.jsonl debut 440 03:59:20
+B AIM1_L2_B.jsonl debut 230 04:00:16
+A FB5F_L2.jsonl debut 450 04:05:57
+B AIM1_L2_B.jsonl debut 240 04:06:20
+A FB5F_L2.jsonl debut 460 04:09:01
+B AIM1_L2_B.jsonl debut 250 04:09:18
+A FB5F_L2.jsonl debut 470 04:11:29
+B AIM1_L2_B.jsonl debut 260 04:11:47
+A FB5F_L2.jsonl debut 480 04:14:01
+B AIM1_L2_B.jsonl debut 270 04:14:05
+B AIM1_L2_B.jsonl debut 280 04:16:30
+A FB5F_L2.jsonl debut 490 04:16:34
+A FB5F_L2.jsonl FIN 04:19:03
+A AIM1_L2_A.jsonl debut 360 04:19:03
+B AIM1_L2_B.jsonl debut 290 04:19:05
+B AIM1_L2_B.jsonl debut 300 04:21:28
+A AIM1_L2_A.jsonl debut 370 04:21:34
+B AIM1_L2_B.jsonl debut 310 04:23:52
+A AIM1_L2_A.jsonl debut 380 04:23:55
+A AIM1_L2_A.jsonl debut 390 04:26:15
+B AIM1_L2_B.jsonl debut 320 04:26:18
+A AIM1_L2_A.jsonl debut 400 04:28:41
+B AIM1_L2_B.jsonl debut 330 04:28:46
+A AIM1_L2_A.jsonl debut 410 04:31:00
+B AIM1_L2_B.jsonl debut 340 04:31:06
+B AIM1_L2_B.jsonl debut 350 04:33:32
+A FIN 04:33:36
+B FIN 04:35:54

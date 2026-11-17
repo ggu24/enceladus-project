@@ -1,0 +1,47 @@
+PREREG2 cycle 2 Experimentateur (nuit du 17 nov. 2026) -- ecrit le 2026-11-17 03:44:28 CET AVANT tout tirage de (a) et (b).
+Modele : cycle1/experimentateur/PREREG.txt (memes definitions, memes conventions). Questions : Q49 (filet fb38=5), Q52 (aimmap=1).
+
+FICHIERS EXECUTES (sha256 en fin de fichier, calcules a l'ecriture de ce PREREG ; re-verifies au lancement) :
+ /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle2/experimentateur/mc_final_v2.py (copie de cycle1/ingenieur/mc_final_v2.py, patch Reviewer : aimmap, try/except -> ligne 'exc'),
+ mc_term_TR.py, seq.py, bstar.json, nominal_NRHO_L2.pkl (copies du meme dossier, importes depuis /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle2/experimentateur car sys.path = dossier du script),
+ run2.sh (lanceur), stats2.py (analyse). Repo : /home/claude/enceladus-project HEAD 6d60c7a94ed96502a344188ad83893b99964575b (autonomy/, sempy/ importes ; non modifie).
+ Choix du script : mc_final_v2.py pour (a) ET (b) (et non mc_final.py) car il enregistre les exceptions ; avec aimmap=0 il est
+ IDENTIQUE a mc_final.py sur les graines 190 et 213 (464 champs, cycle1/ingenieur/cmp_v2_a0.txt). Le diff v1->v2 ne touche que aimmap et le try/except.
+
+CONFIGURATION FINALE (identique a FINAL_L2.jsonl) : scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005
+ kp=0 smap=40 smapz=60 orb="NRHO L2" beta=0.02995 bprof=bstar.json ebias=1 (qm=1e-6, ebs=40, ebsz=60 par defaut) fb38=5.
+ (a) ajoute fbth=-1 (declenchement FORCE au noeud 38 = N-2 : la condition 'not (nu <= fbth)' est toujours vraie ; cf. CMDS7.txt du Reviewer cycle 4).
+ (b) ajoute aimmap=1 (fbth=1e-3 par defaut, comme FINAL_L2).
+
+(a) FILET FORCE -- graines 440..499 (60, neuves : 0..439 deja utilisees en L2). Sortie FB5F_L2.jsonl.
+ Critere principal (par tirage) : contact reussi (td.landed ET |v_z|<=1,5 m/s ET v_h<=0,5 m/s ET ergols<=274 kg) ET h_min>10 m ET rh_map<100 m.
+ Exception = echec ET crash. Crash = pas de contact OU h_min<=0 OU |v_z|>1,5 OU v_h>0,5 OU exception.
+ NB (lu dans le code AVANT tirage, mc_final_v2.py:247-256) : hmin_cont_m = altitude vraie min sur la trajectoire convexe JUSQU'AU declenchement
+ (noeud 38) ; la descente du filet (terminal_pv, desc=True) n'entre pas dans h_min ; sa surete est jugee par le contact (|v_z|, v_h) ;
+ h_desc et t_hover (td) sont rapportes. Critere inchange par cette remarque.
+ Decision : filet VALIDE (Q49) ssi 0 crash sur >= 50 tirages termines ; sinon NON VALIDE. Rapporte : k/n principal, CP inf 90 %, H&B si 0 echec,
+ site vrai, nombre de tirages ou le filet s'est effectivement declenche (un tirage sans declenchement est rapporte, compte quand meme au critere),
+ ergols supplementaires vs FINAL_L2.jsonl (graines 190..419, NON apparie : mediane, moyenne, p99, max, Mann-Whitney bilateral, descriptif).
+(b) AIMMAP=1 -- graines 210..419 (210), appariees a cycle1/experimentateur/FINAL_L2.jsonl (meme graine = memes dispersions/biais/bruit ;
+ 190..209 deja vues en exploratoire, exclues). Sorties AIM1_L2_B.jsonl (210..359) et AIM1_L2_A.jsonl (360..419).
+ Critere principal identique (exceptions = echecs). Comparaison : discordances appariees + McNemar exact.
+ SECONDAIRE PRINCIPAL (pre-declare) : r_h carte (rh_map_m) : mediane, p99, max par bras ; test de Wilcoxon apparie (bilateral) et test du signe
+ (bilateral), sur les paires sans exception. Prevision : aim1 < aim0 (mediane des differences < 0, Wilcoxon p<0,05) ; ECHEC de la prevision si p>=0,05
+ ou si la difference mediane >= 0. Autres (descriptifs, memes tests, sans correction de multiplicite, NON confirmatoires) : r_h site vrai, h_min,
+ ergols, innov_max, nu36 (+ nombre nu36>1e-3), site vrai en binaire (McNemar).
+CONTROLE DE CONTIGUITE (stats2.py, fonction contig) : graines attendues 440..499 et 210..419 ; rapport des doublons, hors plage, manquantes.
+ Tirages dans l'ordre des graines par blocs de 10 ; aucune selection.
+REGLE D'ARRET : aucun arret sur resultat. Arret seulement sur erreur systematique (exception au 1er tirage d'un flux). A l'heure du rapport (04:35),
+ les stats sont PARTIELLES sur les blocs termines (n rapporte) ; les flux continuent ; les stats finales = stats2.py sur les fichiers complets.
+ORDONNANCEMENT : 2 flux, nice -n 10, setsid nohup. Flux B = (b) 210..359, demarre a la fin de la file q_c du coeur P3 du cycle 1 ;
+ flux A = (a) 440..499 puis (b) 360..419, demarre a la fin de la file q_c du coeur L2. progress.txt dans ce dossier.
+Ce fichier ne change plus ; amendements dates en bas seulement.
+
+SHA256 :
+86ecb676d9c027004e61776ff2c17e4d58ef9eb7bb672f78726959a44117f1f2  mc_final_v2.py
+6e4ce010d5f469a587e5abbbadb2e07738e33e539cc025d7ca03fecf6cee8501  mc_term_TR.py
+445cac7ff54025995ddbb1a2b791de6db8dd53b38018180519d6c54e93fd4698  seq.py
+2aaabc61389acfd489a9b5f2133988f7bc4a5a5f24f8b5f92088a1bcd7d209e6  bstar.json
+6f4b29ff3c4505d6759f44f92c0d089be4c87db775dc526c9c6fa843423b3009  nominal_NRHO_L2.pkl
+90431ede3078ff2b2f4b390e06d2d1fb7be2505e32b34e30b5d3a5a24eb0cf35  run2.sh
+518b1dd7ed92098cad8e219f142a6321282feda0abb43ee7e887f4d099640eec  stats2.py

@@ -1,0 +1,6 @@
+reproduction FINAL_L2 (fuel,hmin,ok) : 20/20 identiques, diff=[]
+nu_max ecart relatif max 7.5e-05
+L certifie 78 ; dont C faisable 78 ; L sans C : []
+C sans E : []
+nu36 composante dominante (m/s) vs |delta v_38| meme composante : [(np.float64(0.159), np.float64(0.12)), (np.float64(0.14), np.float64(0.119)), (np.float64(0.176), np.float64(0.19)), (np.float64(0.258), np.float64(0.221)), (np.float64(0.144), np.float64(0.16)), (np.float64(0.101), np.float64(0.144)), (np.float64(0.21), np.float64(0.206)), (np.float64(0.121), np.float64(0.144)), (np.float64(0.114), np.float64(0.119)), (np.float64(0.17), np.float64(0.186))] corr 0.83
+|delta v_38|_inf graines sans nu36 : med 0.036 max 0.082

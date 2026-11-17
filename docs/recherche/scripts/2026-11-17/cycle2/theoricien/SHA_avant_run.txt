@@ -1,0 +1,2 @@
+4e42911edd52ca717a67c8d046f5636ec916aae0c7429e517ec4bb0a22aa166f  /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle2/theoricien/cert_run.py
+faa3f1e9225335bf5b3e43c95dbb843cce91935c5bc2f74a2ac7d70ae1e91ac5  /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle2/theoricien/PREDICTION.txt

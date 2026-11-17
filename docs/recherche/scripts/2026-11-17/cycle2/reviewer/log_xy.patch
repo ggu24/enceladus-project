@@ -1,0 +1,22 @@
+diff --git a/a/mc_final_v2.py b/b/mc_final_v2.py
+index ed2d778..1a8f273 100644
+--- a/a/mc_final_v2.py
++++ b/b/mc_final_v2.py
+@@ -36,6 +36,7 @@ C = model.C; Ci = np.linalg.inv(C)
+ # coord. carte d'un point = coord. vraies + BMAP ; le site cible est l'origine de la carte (vrai : -BMAP).
+ SMAP = float(kw.get('smap', 0.0)); SMAPZ = float(kw.get('smapz', 0.0))   # m, sigma par axe horizontal / vertical
+ UHs = model.r_site / np.linalg.norm(model.r_site); PHs = np.eye(3) - np.outer(UHs, UHs)
++E1s = PHs @ np.eye(3)[int(np.argmin(np.abs(UHs)))]; E1s /= np.linalg.norm(E1s); E2s = np.cross(UHs, E1s)   # [Reviewer c2] base horizontale fixe du site (pole Sud : UHs ~ -z, donc E1 = axe du repere le moins aligne, projete) pour les figures
+ BMAP = [np.zeros(3)]
+ # [cycle4 16 nov., Theoricien] EBIAS=1 : 3 etats de biais de carte (TRN) dans l'EKF (etats 9-11, repere du site, m), marche aleatoire
+ # de densite QM (m^2/s), P0 = EBS^2 (horizontal, PHs) + EBSZ^2 (vertical) ; TRN : y = r + b_carte ; altimetre non biaise. EBIAS=0 : code d'origine.
+@@ -259,7 +260,8 @@ def run(i, nom):
+     xs_f = C @ xt[:3] * L; bm = BMAP[0]
+     out['gate_ez_m'] = round(float(UHs @ (C @ eb[:3]) * L), 2); out['gate_evz'] = round(float(UHs @ (C @ eb[3:6]) * L), 3); out['gate_h_true_m'] = round(M.hgt(xt) * L, 2) if False else None
+     out.update(orb=M.ORB, bmap_h_m=round(float(np.linalg.norm(PHs @ bm)), 2), bmap_z_m=round(float(UHs @ bm), 2),
+-               rh_map_m=round(float(np.linalg.norm(PHs @ (xs_f + bm))), 2))   # distance horizontale au site DE LA CARTE (dans le repere carte)
++               rh_map_m=round(float(np.linalg.norm(PHs @ (xs_f + bm))), 2),
++               xf_h_m=[round(float(E1s @ xs_f), 2), round(float(E2s @ xs_f), 2)], bmap_xy_m=[round(float(E1s @ bm), 2), round(float(E2s @ bm), 2)])   # [Reviewer c2] composantes horizontales (pose / site vrai, biais de carte)   # distance horizontale au site DE LA CARTE (dans le repere carte)
+     if NAV == 'ekf': out.update(nees9=[round(v, 2) for v in NEES9], nees6=[round(v, 2) for v in NEES6])
+     if NAV == 'ekf' and EBIAS: out.update(ebias=1, nees12=[round(v, 2) for v in NEES12], btrace=TB_, bz_hat_m=round(float(UHs @ BMH[0]), 2), bh_hat_m=round(float(np.linalg.norm(PHs @ BMH[0])), 2),
+                                          bh_err_m=round(float(np.linalg.norm(PHs @ (BMAP[0] - BMH[0]))), 2))
