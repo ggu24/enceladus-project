@@ -1,0 +1,4 @@
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+Orbit initialized via its initial state
+{"orb": "NRHO L2", "method": "seq.target", "dv_deorb": 6.584, "fuel_deorb": 5.439, "fuel_brake": 211.335, "total": 216.774, "err_m": 5.099016900383106e-07, "t0": 19097.7, "feas": true, "cache": "/tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle1/ingenieur/nominal_NRHO_L2_seqtarget.pkl", "cpu": 24.6}

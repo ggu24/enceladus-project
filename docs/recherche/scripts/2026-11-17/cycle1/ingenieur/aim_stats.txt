@@ -1,0 +1,34 @@
+n apparies 20 190 - 209
+rh_map_m     aim0 med 17.26 max 40.87 | aim1 med 15.21 max 25.08 | diff moy -6.43 med -5.32 | aim1 meilleur 16/20 | Wilcoxon p=0.00486
+rh           aim0 med 46.32 max 119.17 | aim1 med 39.65 max 148.22 | diff moy -3.82 med -1.69 | aim1 meilleur 13/20 | Wilcoxon p=0.165
+hmin_cont_m  aim0 med 51.24 max 58.98 | aim1 med 50.61 max 58.98 | diff moy +0.17 med +0.00 | aim1 meilleur 7/20 | Wilcoxon p=0.813
+fuel         aim0 med 222.76 max 225.65 | aim1 med 222.73 max 225.62 | diff moy +0.03 med -0.00 | aim1 meilleur 10/20 | Wilcoxon p=0.763
+bh_hat_m     aim0 med 11.52 max 35.27 | aim1 med 11.53 max 35.26 | diff moy +0.00 med +0.00 | aim1 meilleur 8/20 | Wilcoxon p=0.937
+bh_err_m     aim0 med 46.70 max 114.73 | aim1 med 46.70 max 114.80 | diff moy +0.00 med +0.00 | aim1 meilleur 7/20 | Wilcoxon p=0.9
+innov_max    aim0 med 0.41 max 1.60 | aim1 med 0.42 max 1.60 | diff moy +0.00 med +0.00 | aim1 meilleur 1/20 | Wilcoxon p=0.0311
+principal aim0 20/20 ; aim1 20/20
+site vrai <100 m : aim0 19 ; aim1 19
+fb38 declenche aim1 : 0 ; exc : 0
+corr(d rh_map, bh_hat aim0) = -0.41
+190 rh_map 24.7 -> 22.3 ; rh 119.2 -> 148.2 ; |b_h| 140.0 ; bh_hat 26.7->26.6 ; hmin 42.5 -> 42.5
+191 rh_map 17.4 -> 17.3 ; rh 39.7 -> 36.4 ; |b_h| 40.0 ; bh_hat 4.0->4.0 ; hmin 51.0 -> 51.0
+192 rh_map 14.5 -> 16.1 ; rh 21.4 -> 20.4 ; |b_h| 35.9 ; bh_hat 6.5->6.6 ; hmin 53.4 -> 53.1
+193 rh_map 20.5 -> 7.8 ; rh 9.4 -> 16.7 ; |b_h| 24.1 ; bh_hat 13.0->13.0 ; hmin 45.7 -> 45.7
+194 rh_map 31.6 -> 22.7 ; rh 41.7 -> 40.8 ; |b_h| 24.1 ; bh_hat 20.5->20.5 ; hmin 50.0 -> 49.9
+195 rh_map 11.7 -> 6.7 ; rh 42.5 -> 36.7 ; |b_h| 33.3 ; bh_hat 6.3->6.3 ; hmin 53.6 -> 53.6
+196 rh_map 24.9 -> 21.2 ; rh 45.5 -> 49.9 ; |b_h| 70.4 ; bh_hat 5.8->5.8 ; hmin 56.8 -> 56.8
+197 rh_map 17.1 -> 11.6 ; rh 68.1 -> 66.0 ; |b_h| 54.5 ; bh_hat 12.8->12.8 ; hmin 47.0 -> 47.0
+198 rh_map 11.3 -> 2.1 ; rh 53.3 -> 63.6 ; |b_h| 62.9 ; bh_hat 4.0->4.0 ; hmin 46.1 -> 46.1
+199 rh_map 16.1 -> 23.5 ; rh 55.1 -> 34.8 ; |b_h| 40.1 ; bh_hat 35.3->35.3 ; hmin 53.2 -> 53.2
+200 rh_map 29.0 -> 6.2 ; rh 64.7 -> 35.2 ; |b_h| 36.1 ; bh_hat 25.6->25.6 ; hmin 51.5 -> 51.5
+201 rh_map 36.8 -> 14.7 ; rh 50.4 -> 41.0 ; |b_h| 34.3 ; bh_hat 24.8->24.8 ; hmin 45.2 -> 45.2
+202 rh_map 17.0 -> 15.7 ; rh 39.8 -> 38.5 ; |b_h| 25.7 ; bh_hat 6.8->6.8 ; hmin 54.1 -> 54.1
+203 rh_map 3.1 -> 7.5 ; rh 51.6 -> 57.5 ; |b_h| 51.5 ; bh_hat 9.4->9.4 ; hmin 54.1 -> 54.2
+204 rh_map 12.6 -> 6.4 ; rh 43.5 -> 45.5 ; |b_h| 52.0 ; bh_hat 8.7->8.6 ; hmin 38.7 -> 46.9
+205 rh_map 40.9 -> 25.1 ; rh 77.6 -> 61.3 ; |b_h| 38.1 ; bh_hat 30.7->30.6 ; hmin 54.7 -> 50.2
+206 rh_map 29.4 -> 7.8 ; rh 42.5 -> 21.0 ; |b_h| 13.3 ; bh_hat 33.5->33.5 ; hmin 49.4 -> 49.4
+207 rh_map 13.1 -> 18.5 ; rh 52.8 -> 53.3 ; |b_h| 45.2 ; bh_hat 10.3->10.3 ; hmin 51.6 -> 51.6
+208 rh_map 12.3 -> 3.6 ; rh 36.1 -> 25.7 ; |b_h| 24.7 ; bh_hat 8.3->8.3 ; hmin 49.3 -> 49.3
+209 rh_map 26.0 -> 25.1 ; rh 47.1 -> 33.1 ; |b_h| 46.2 ; bh_hat 14.0->14.0 ; hmin 59.0 -> 59.0
+appariement d0/bmap identiques: True
+rh_map aim1 vs bh_err: [(22.28, 114.8), (17.3, 43.91), (16.05, 38.11), (7.76, 16.69), (22.66, 20.13), (6.69, 38.9), (21.23, 65.75), (11.55, 58.13)]

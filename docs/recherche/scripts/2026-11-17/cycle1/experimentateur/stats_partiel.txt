@@ -1,0 +1,26 @@
+== FINAL_L2.jsonl (orb NRHO L2) graines 190..297 n=108 ebias=1 fb38 cle=True
+  PRINCIPAL (contact & h_min>10 & rh_map<100) : 108/108 = 100.00 % | CP inf 90 % 97.89 % | Hanson&Beard R >= 97.89 % (C=90 %)
+  site vrai (rh<100) : 102/108 = 94.44 % | CP inf 90 % 90.45 % | hors site [190, 213, 245, 248, 251, 258]
+  crashs : 0/108 | CP sup 90 % 2.11 % []
+  h_min < 10 m : 0/108 | CP sup 90 % 2.11 % | h_min min 23.84 m, q1 % 33.44 m, med 49.0 m
+  nu_36>1e-3 : 6 [216, 238, 242, 243, 249, 279] | nu_38>1e-3 : 0 []
+  filet fb38 declenche : 0 [] -> issues principal []
+  ergols med 221.81 / p99 226.67 / max 227.19 kg | marge (274 - max) 46.81 kg
+  rh_map med/p99/max 19.5/48.3/49.3 m | rh vrai 49.3/118.9/119.2 m
+  nees12 (dim 12) moyen : debut 11.58, milieu 11.93, porte (dernier) 11.49 ; max moyen par noeud 12.60
+  nees9 (dim 9) moyen : debut 8.46, milieu 9.13, porte (dernier) 9.03 ; max moyen par noeud 9.92
+  nees6 (dim 6) moyen : debut 5.71, milieu 6.21, porte (dernier) 6.08 ; max moyen par noeud 6.86
+  cpu/tirage med 13.9 s
+== FINAL_P3.jsonl (orb Halo P3 L1) graines 190..296 n=107 ebias=1 fb38 cle=True
+  PRINCIPAL (contact & h_min>10 & rh_map<100) : 107/107 = 100.00 % | CP inf 90 % 97.87 % | Hanson&Beard R >= 97.87 % (C=90 %)
+  site vrai (rh<100) : 101/107 = 94.39 % | CP inf 90 % 90.36 % | hors site [190, 213, 224, 239, 258, 263]
+  crashs : 0/107 | CP sup 90 % 2.13 % []
+  h_min < 10 m : 0/107 | CP sup 90 % 2.13 % | h_min min 29.84 m, q1 % 31.46 m, med 49.1 m
+  nu_36>1e-3 : 5 [207, 225, 244, 246, 253] | nu_38>1e-3 : 0 []
+  filet fb38 declenche : 0 [] -> issues principal []
+  ergols med 222.33 / p99 228.42 / max 234.75 kg | marge (274 - max) 39.25 kg
+  rh_map med/p99/max 23.2/57.7/58.1 m | rh vrai 49.5/119.6/127.1 m
+  nees12 (dim 12) moyen : debut 11.59, milieu 11.30, porte (dernier) 11.85 ; max moyen par noeud 12.59
+  nees9 (dim 9) moyen : debut 8.44, milieu 8.51, porte (dernier) 9.19 ; max moyen par noeud 9.72
+  nees6 (dim 6) moyen : debut 5.69, milieu 5.69, porte (dernier) 5.85 ; max moyen par noeud 6.63
+  cpu/tirage med 13.6 s

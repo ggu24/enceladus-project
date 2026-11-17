@@ -1,0 +1,47 @@
+REPRO mc_final.py (Ingenieur, 17 nov. 2026, cycle 1) -- 2026-11-17 02:24:04 CET
+Script : /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle1/ingenieur/mc_final.py (+ mc_term_TR.py, seq.py locaux). Comparaison : cmp.py (tous les champs, recursif, sauf cpu et t_replan_med_s).
+Commandes : repro_run.sh (+ lignes de log_S*.txt) ; options = celles de cycle3/reviewer/CMDS*.txt, cycle4/theoricien/run.sh, cycle4/reviewer/CMDS6.txt.
+
+NOMINAUX (mk_nom.py ; nom_*.txt)
+  NRHO L2, homotopie (defaut)  : 6,584 m/s ; 5,439 + 211,335 = 216,774 kg ; erreur periapse 7,0e-6 m
+  NRHO L2, seq.target (homot=0): 6,584 m/s ; 216,774 kg ; erreur 5,1e-7 m ; |x_i(homot) - x_i(seq)| = 1,9e-8 km, |dT| = 2,0e-6 s
+     -> c'est le nominal des MC L2 du 16 (cycle3/theoricien/mk_nom.txt : "L2 total 216.774 dv 6.584"),
+        PAS 215,37 kg (chiffre de ROADMAP.md l.15, autre reglage du 13-14 nov. [SUPPOSE]).
+  Halo P3 L1, homotopie        : 6,417 m/s ; 5,301 + 211,991 = 217,292 kg ; erreur 4,5e-6 m (= mk_nom.txt du 16)
+TEST DE CONVERGENCE (TargetingError, tgtol = 1 m)
+  Halo P3 L1, homot=0 (seq.target) : leve "erreur au periapse 1.64e+03 m" (nom_P3_seq_fail.txt, rc=3) = echec silencieux du cycle 2
+  NRHO L2, homotopie tgit=1 (force) : leve "erreur au periapse 9.9e+03 m" (nom_L2_tgit1_fail.txt, rc=3)
+
+REJEU (3 graines par configuration, homot=1 = defaut nouveau ; puis 1 graine par configuration L2 avec homot=0)
+== cycle3/reviewer/BS3_L2.jsonl vs R_BS.jsonl
+graine 120 : ok True/True fuel 217.879/217.879 rh_map 28.99/28.99 hmin 32.3/32.3 : 12/224 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].nu'] ; ecart relatif max 1.6e-03 ; non numeriques : aucun)
+graine 121 : ok True/True fuel 220.404/220.404 rh_map 17.98/17.98 hmin 44.04/44.04 : 13/224 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].h_m', '.trace[].nu'] ; ecart relatif max 8.5e-02 ; non numeriques : aucun)
+graine 122 : ok True/True fuel 221.374/221.374 rh_map 13.51/13.51 hmin 44.32/44.32 : 12/224 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].nu'] ; ecart relatif max 9.5e-04 ; non numeriques : aucun)
+== cycle4/theoricien/EB.jsonl vs R_EB.jsonl
+graine 109 : ok True/True fuel 216.079/216.079 rh_map 30.2/30.2 hmin 19.33/19.33 : 12/462 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].nu'] ; ecart relatif max 7.9e-02 ; non numeriques : aucun)
+graine 40 : ok True/True fuel 218.846/218.846 rh_map 25.65/25.65 hmin 31.76/31.76 : 12/462 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].nu'] ; ecart relatif max 4.8e-03 ; non numeriques : aucun)
+graine 42 : ok False/False fuel 219.628/219.628 rh_map 37.45/37.45 hmin 35.2/35.2 : 12/463 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].nu'] ; ecart relatif max 2.3e-02 ; non numeriques : aucun)
+== cycle4/reviewer/FB5F_V1.jsonl vs R_FB5F.jsonl
+graine 120 : ok True/True fuel 228.564/228.564 rh_map 42.55/42.55 hmin 262.65/262.65 : 12/230 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].nu'] ; ecart relatif max 7.4e-06 ; non numeriques : aucun)
+graine 121 : ok True/True fuel 227.056/227.056 rh_map 17.72/17.72 hmin 269.74/269.74 : 12/230 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].nu'] ; ecart relatif max 2.4e-05 ; non numeriques : aucun)
+graine 122 : ok True/True fuel 223.113/223.113 rh_map 11.73/11.73 hmin 238.07/238.07 : 12/230 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].nu'] ; ecart relatif max 1.5e-04 ; non numeriques : aucun)
+== cycle3/theoricien/BS_P3.jsonl vs R_BSP3.jsonl
+graine 40 : ok True/True fuel 222.321/222.321 rh_map 20.13/20.13 hmin 56.33/56.33 : IDENTIQUE (224 champs)
+== cycle3/reviewer/BS3_L2.jsonl vs R_BS_homot0.jsonl (homot=0)
+graine 121 : ok True/True fuel 220.404/220.404 rh_map 17.98/17.98 hmin 44.04/44.04 : IDENTIQUE (224 champs)
+== cycle4/theoricien/EB.jsonl vs R_EB_homot0.jsonl (homot=0)
+graine 109 : ok True/True fuel 216.079/216.079 rh_map 30.2/30.2 hmin 19.33/19.33 : IDENTIQUE (462 champs)
+== cycle4/reviewer/FB5F_V1.jsonl vs R_FB5F_homot0.jsonl (homot=0)
+graine 120 : ok True/True fuel 228.564/228.564 rh_map 42.55/42.55 hmin 262.65/262.65 : IDENTIQUE (230 champs)
+
+LECTURE
+- Avec le defaut homot=1 : tous les champs ARRONDIS des sorties (ok, why, fuel, rh_map_m, hmin_cont_m, td.vz/vh/rh, nees, trace sauf 1 valeur)
+  sont identiques a la decimale. Different : (a) champs non arrondis residuels du solveur (nu_max, trace[].nu ~1e-9..1e-11, td.hmin_before en km ~1e-4) ;
+  (b) UNE valeur de trace arrondie : graine 121 (BS3), noeud 24, h_m 3235,9 -> 3235,8 m (bascule d'arrondi, ecart relatif ~3e-5).
+  Cause : nominal L2 par homotopie a 1,9e-8 km de celui de seq.target (condition de periapse r.v relative au centre d'Encelade
+  dans target_homot, relative a l'origine du repere dans seq.target).
+- Avec homot=0 (ancienne methode L2) : BIT A BIT IDENTIQUE (tous les champs, y compris nu) sur BS3 121, EB 109, FB5F 120.
+- Halo P3 (homot=1 deja le 16) : BS_P3 graine 40 BIT A BIT IDENTIQUE.
+- Fusion ebias + fb38 : smoke test S_FINAL_L2_forced.jsonl (graine 120, fbth=-1 force) : pose, ok, rh_map 19,77 m, NEES12 ~11-15 ;
+  S_FINAL_P3.jsonl (graine 40) : ok, rh_map 21,2 m. (Combinaison jamais tournee avant ce soir ; graines deja vues, pas un resultat.)
+VERDICT : repro OK. Pour rejouer exactement une ancienne commande L2 : ajouter homot=0.

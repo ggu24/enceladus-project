@@ -1,0 +1,77 @@
+PREREG_REVIEW -- Reviewer, cycle 1, nuit du 17 nov. 2026. Ecrit le 2026-11-17 vers 02:21 CET (heure de Paris ; fichier sur disque a 01:2x UTC).
+Objet : experimentateur/PREREG.txt (horodate 02:17:26 CET, amendement 1 a 02:17:51) et experimentateur/stats.py (01:17 UTC).
+Je ne modifie pas le PREREG. Classement : [BLOQUANT avant le 1er tirage] / [A AMENDER avant le 1er tirage] / [A RAPPORTER].
+
+=== A. Ce qui est bien ===
+- Un seul critere principal binaire (contact & h_min > 10 m & rh_map < 100 m), statistique (CP unilaterale 90 %, Hanson & Beard)
+  et regle d'arret ecrites avant ; exception = echec ; graines communes L2/P3 declarees, cumul L2+P3 interdit ; pas de test
+  entre orbites. Amendement 1 verifie par moi : BS3_L2.jsonl et V13_L2.jsonl ne contiennent que 120..189 (70 ids uniques chacun)
+  [VERIFIE : python sur les jsonl]. Graines 190..419 neuves aussi en P3 (P3 n'a vu que 0..79).
+
+=== B. BLOQUANT avant le 1er tirage ===
+B1. La configuration n'est pas figee au niveau du CODE. Le PREREG est ecrit avant que mc_final.py soit pret
+    ("s'il est pret a 02:45, sinon repli") : il fige des options, pas une implementation. Amendement a dater AVANT le 1er
+    tirage avec : sha256 de mc_final.py, mc_term_TR.py, seq.py, bstar.json (md5 3e615800... = celui du 16, VERIFIE),
+    et des deux pickles nominal_*.pkl ; la ligne de commande COMPLETE (y compris ebias=1 fb38=5 beta=0.02995 bprof=...
+    homot=1 seed=1, et qm/ebs/ebsz/fbth/kmax/kmaxl/Delta/it0 explicites : les defauts du script sont ebias=0 et fb38=0,
+    mc_final.py l. 42 et l. 75) ; le dv de desorbitation et l'ergol nominal de chaque pickle
+    (L2 6,584 m/s / 216,774 kg ; P3 6,417 m/s / 217,292 kg, ingenieur/nom_*.txt).
+B2. "Exception = echec" n'est pas implemente. mc_final.py l. 271-272 (l. 272) : r = run(i, nom) sans try/except -> une exception tue
+    le flux, la graine n'est pas ecrite, et stats.py compte n = nombre de lignes du jsonl (summary(), n = len(ids)) :
+    un echec par exception DISPARAIT du denominateur, et toutes les graines suivantes du flux ne tournent pas.
+    Correctif minimal : try/except dans la boucle principale qui ecrit {"i":i,"exc":repr(e),"ok":false,...} ; et stats.py
+    prend la liste de graines PREVUE (190..190+n-1) en argument et compte toute graine absente ou en exception comme echec.
+B3. Reproduction avant confirmatoire : le PREREG ne fait pas de la reproduction du 16 une condition prealable. Ecrire :
+    "avant le 1er tirage neuf, mc_final.py (homot=0, ebias=0, fb38=0) reproduit BS3_L2 graines 120, 158, 161 et V13_L2 158
+    a 1e-3 pres sur fuel, hmin_cont_m, rh_map_m ; et (ebias=1) EB.jsonl graine 109 ; sinon pas de confirmatoire."
+    NB : le confirmatoire tourne en homot=1, les MC L2 du 16 en seq.target ; meme dv a 1e-3 m/s mais pickles differents
+    (err 7e-6 m contre 5e-7 m) -> dire que la config confirmatoire n'est PAS bit a bit celle reproduite (ecart attendu negligeable).
+
+=== C. A AMENDER avant le 1er tirage (ne change pas le critere principal) ===
+C1. h_min quand le filet se declenche : avec fb38=5 la boucle s'arrete au noeud 38 (mc_final.py l. 206) ; hmin_cont_m ne
+    couvre alors que le freinage jusqu'au noeud 38, pas le reciblage/palier (terminal_pv, jusqu'a 700 s). Le critere
+    "h_min > 10 m" a donc un sens different pour les tirages ou le filet s'active. Ecrire que pour ces tirages on rapporte
+    aussi td.hmin_before et fb38.h_m, et que gate_err_* et NEES "a la porte" n'y sont pas definis (pris au noeud 38).
+C2. NEES "porte" dans stats.py : les listes sont tronquees a la longueur MINIMALE (L = min(len)) ; un seul tirage a filet
+    (38 valeurs au lieu de 39) decale la colonne "porte" de tout l'echantillon au noeud 38. Prendre a[-1] par tirage.
+C3. Le seuil de falsification NEES (> 3 x dim) est tres lache : pour N = 230 tirages et dim 12, l'intervalle a 95 % du NEES
+    moyen (ANEES, Bar-Shalom) est [11,38 ; 12,64] ; pour N = 150 : [11,23 ; 12,80] [VERIFIE : chi2.ppf(.025/.975, 12N)/N].
+    Garder 3 x dim comme critere d'echec (il est ecrit), mais pre-declarer en secondaire l'ANEES par noeud contre cet intervalle,
+    sinon "filtre coherent" sera revendique avec un NEES de 30.
+C4. Precision : 100 m est 2,3 fois le pire rh_map vu le 16 (max 43,7 m sur 80 tirages, journal 16 l. 183) : le critere
+    principal ne mesure pas la precision. Pre-declarer en secondaire le p99 et le max de rh_map avec un seuil de lecture
+    (ex. 50 m = porte molle 30 m + 2 sigma carte residuel), pour qu'un decalage du point vise ne passe pas inapercu (voir C5).
+C5. ebias=1 change le point vise. Le guidage vise l'origine du repere de l'ESTIME (repere vrai/ephemerides), pas le site de
+    la carte -b_hat : avec ebias=0 l'estime suit r + b_carte et l'on vise de fait le site de la carte ; avec ebias=1 le filtre
+    separe b_hat et le lander glisse vers le site vrai. Mesure sur les 21 graines appariees du 16 (EB.jsonl ebias=1 contre
+    cycle2/reviewer/BS_L2.jsonl, memes tirages vrais verifies) : rh_map pire sur 13/21, moyenne +8,0 m, max 34,6 -> 67,7 m ;
+    rh vrai -8,4 m en moyenne ; correlation(d rh_map, |b_hat_h|) = 0,90 ; |b_hat_h| median 15,8 m, max 69,5 m
+    [VERIFIE : python, cycle4/theoricien/EB.jsonl]. Sous le seuil de 100 m cela passe, mais c'est le critere PRINCIPAL qui
+    se degrade du fait de la configuration "finale". Deux choix honnetes, a ecrire AVANT : (a) garder la config et
+    pre-declarer rh_map p99/max + bh_hat_m en secondaire, en le nommant "point vise = origine de l'estime" ; (b) corriger
+    (viser -b_hat : xhj[:3] += Ci @ BMH[0] / L au replan et dans eb du terminal) -- mais c'est du code non teste a 02:30 :
+    je recommande (a) cette nuit, (b) en contre-essai etiquete exploratoire.
+C6. Le "crash" de stats.py inclut |v_z| > 1,5 et v_h > 0,5 (contact dur) : renommer "contact hors spec ou crash" ou separer
+    crash = pas de contact OU h_min <= 0, sinon "0 crash" et "crash" n'auront pas le sens du 16 (journal 16 l. 271).
+
+=== D. Cherry-picking ===
+D1. 7 secondaires + 5 conditions de falsification : acceptable SI le resume/abstract ne cite que le principal (par orbite) et
+    le nombre de crashs. L'ecrire. Les secondaires (a)-(g) sont descriptifs, sans seuil ni test, donc peu de risque de
+    "chasse au p" ; le vrai risque est C4/C5 (choisir apres coup site vrai ou carte selon ce qui sort). Le PREREG le regle
+    deja en nommant la carte principal : ne pas basculer sur le site vrai si ebias le favorise.
+D2. P3 : la prevision (>= 98 %) et le seuil d'echec (CP inf 90 % < 97 %) dependent de n : a n = 150, 1 echec passe (0,974),
+    2 echecs falsifient (0,965) ; a n = 230, 3 echecs passent (0,971), 4 falsifient (0,966) [VERIFIE : scipy beta.ppf].
+    L'ecrire pour que l'arret a 04:15 ne decide pas du verdict.
+D3. Graines communes L2/P3 : bien declare. Consequence a ecrire : les deux series partagent le biais de carte (rm = 9e6+1000*seed+i,
+    sans terme d'orbite, mc_final.py l. 143-144), les erreurs initiales du filtre et les dispersions (l. 137-142) : un echec
+    cause par un grand biais de carte aura de fortes chances de se repeter sur l'autre orbite ; c'est un avantage pour une
+    comparaison appariee entre orbites, mais une seule "experience de carte" de 230 tirages, pas deux.
+
+=== E. Ce qui manque (a rapporter, pas bloquant) ===
+E1. Accord filtre/verite : SMAP=EBS=40 m et SMAPZ=EBSZ=60 m, SER0/SEV0 = covariance de tirage de e0 : le filtre connait
+    exactement la loi des erreurs qu'on lui tire. Le confirmatoire mesure la fiabilite a modele juste ; a dire, et un essai
+    mal accorde (smap=80, ebs=40) est a faire plus tard.
+E2. Masse connue exactement (xh[6] = masse vraie, mc_final.py l. 229) et erreur d'estime GELEE pendant la phase terminale et
+    le filet (terminal/terminal_pv : estime = vrai + eb constant, jusqu'a 700 s). Hypotheses a citer dans le papier.
+E3. R du filtre calcule avec la hauteur VRAIE (MEAS : s_ = 1 + palt*h_true, st_ = max(strn, ptrn*h_true)) : petite fuite
+    verite -> estime (sans effet attendu ; corriger en h_est plus tard).

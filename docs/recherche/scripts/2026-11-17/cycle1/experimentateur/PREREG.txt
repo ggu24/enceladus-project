@@ -1,0 +1,49 @@
+PREREG cycle 1 Experimentateur (nuit du 17 nov. 2026) -- ecrit le 2026-11-17 02:17:26 CET AVANT tout tirage confirmatoire.
+Modele : docs/recherche/scripts/2026-11-16/cycle3/reviewer/PREREG.txt ; criteres de QUESTIONS.md Q44 (repere carte principal),
+Q45 (h_min > 10 m), Q48 (binaire + Clopper-Pearson, plus de seuil choisi apres coup), Q49 (filet fb38=5), Q50 (ebias=1).
+
+CONFIGURATION FIGEE (configuration finale) :
+ V1 + beta* (beta=0.02995, bprof=bstar.json du 16) + EKF 12 etats a biais de carte (ebias=1, qm=1e-6, ebs=40, ebsz=60 par defaut)
+ + filet fb38=5 (seuil fbth=1e-3 par defaut ; reciblage en descente + palier 40 m si nu_38 > 1e-3).
+ Options du 16 : scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60.
+ Script : celui de l'Ingenieur (fichier READY) s'il est pret a 02:45 ; sinon repli (cf. amendement eventuel).
+ORBITES : flux 1 = NRHO L2 ; flux 2 = Halo P3 L1 (nominal corrige par homotopie, 6,417 m/s, 217,29 kg).
+GRAINES : 190..419 (230 par orbite), jamais utilisees pour la configuration finale.
+ NB : MEMES graines pour les deux orbites -> les tirages d'erreurs (dispersions, biais de carte, bruit) sont correles
+ entre orbites : les deux series ne sont PAS independantes ; pas de cumul L2+P3 en un seul n. NB 2 : les graines 190..219
+ ont servi en L2 le 16 (cycle 3 Reviewer, BS3/V13, sans ebias ni filet) : confirmatoire strict = config differente ; signale.
+
+CRITERE PRINCIPAL (par tirage, binaire) : succes = contact existant (td.landed ET |v_z| <= 1,5 m/s ET v_h <= 0,5 m/s
+ ET ergols <= 274 kg) ET h_min (hmin_cont_m, altitude vraie min avant la phase finale) > 10 m ET precision rh_map_m < 100 m
+ (distance au site dans le repere de la carte). Un tirage qui leve une exception compte comme ECHEC (et est rapporte).
+SECONDAIRES : (a) succes au site vrai (td.rh < 100 m, meme contact, h_min > 10 m) ; (b) crashs = h_min <= 0 OU pas de
+ contact OU |v_z| > 1,5 OU v_h > 0,5 ; (c) nombre de tirages a nu_36 > 1e-3 et nu_38 > 1e-3 (trace) ; (d) declenchements
+ du filet fb38 et leur issue ; (e) ergols : mediane, p99, max, marge vs 274 kg ; (f) NEES (nees12 si ebias, sinon nees6/9)
+ moyenne par noeud et a la porte, comparee a la dimension ; (g) h_min : min et quantile 1 %.
+STATISTIQUE : k succes sur n ; borne inferieure Clopper-Pearson unilaterale a 90 % sur p_succes (par orbite, separement) ;
+ borne de Hanson & Beard (fiabilite demontree, zero echec : R >= (1-C)^(1/n), C = 0,90 ; 230 -> 0,9900) ;
+ borne sup CP 90 % sur P(h_min < 10 m) et sur P(crash). Aucun test d'hypothese entre orbites.
+REGLE D'ARRET : tout faire tourner (230 graines par orbite), aucun arret sur resultat. Arret seulement sur erreur
+ systematique de script (exception sur le 1er tirage) ou heure limite 04:15 ; dans ce cas n atteint est rapporte tel quel,
+ tirages dans l'ordre des graines (pas de selection).
+PREVISION et ECHEC DE LA PREVISION : prevision = 230/230 en L2 au critere principal (=> R >= 99 % a 90 %) et >= 98 % en P3.
+ La prevision ECHOUE si : >= 1 echec au critere principal en L2 sur les tirages termines ; ou borne CP inf 90 % < 97 % en P3 ;
+ ou >= 1 crash sur l'une des orbites ; ou NEES moyen a la porte > 3 x la dimension (incoherence du filtre) ;
+ ou p99 des ergols > 274 kg. Un echec est rapporte avec la graine, le mode et la trace, sans changement de critere.
+Ce fichier ne change plus ; amendements dates en bas seulement.
+
+AMENDEMENT 1 2026-11-17 02:17:51 CET (avant tout tirage) : correction de la NB 2. Verifie : BS3_L2.jsonl et V13_L2.jsonl
+ (cycle3/reviewer) ne contiennent que les graines 120..189 (CMDS3.txt prevoyait 180..219 mais a ete arrete avant 190).
+ Les graines 190..419 sont donc entierement neuves. Rien d'autre ne change.
+
+AMENDEMENT 2 2026-11-17 02:26:23 CET (lancement, aucun resultat vu) : READY de l'Ingenieur present a 02:26 ; script retenu
+ = cycle1/ingenieur/mc_final.py (REPRO OK selon REPRO.txt ; homot=1 par defaut, TargetingError si erreur periapse > 1 m),
+ commande de cycle1/ingenieur/READY, lancee via experimentateur/run.sh par blocs de 10 graines (190..419, n=230 pour LES DEUX
+ orbites, conformement a ce PREREG ; l'Ingenieur suggerait n=150 pour P3 : on garde 230, les 150 premiers P3 donnent le
+ seuil d'ANGLE.md). Sorties : FINAL_L2.jsonl, FINAL_P3.jsonl ; journaux log_*.txt ; progress.txt. Lancement 02:26:14.
+
+AMENDEMENT 3 2026-11-17 02:54:46 CET (EXPLORATOIRE, pas confirmatoire ; aucun resultat q_c vu) : balayage Q50
+ qm in {1e-7, 1e-6, 1e-5} m^2/s x ebs in {20, 40, 80} m (ebsz=60 inchange), configuration finale sinon, NRHO L2, graines 420..439
+ (20 par couple, memes graines pour tous les couples -> comparaison appariee). Lance automatiquement par qc.sh des qu'un flux
+ confirmatoire se termine (5 couples sur le coeur L2, 4 sur le coeur P3), pour ne pas ralentir le confirmatoire.
+ Sorties QC_qm<qm>_ebs<ebs>.jsonl ; lecture : critere principal, h_min, NEES12 porte, ergols ; aucune conclusion confirmatoire.

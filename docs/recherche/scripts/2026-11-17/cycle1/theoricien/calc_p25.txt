@@ -1,0 +1,35 @@
+omega_G = 9.532e-04 1/s ; 2n = 1.058e-04 1/s ; abar/gE = 1.569
+
+(a) noeud T[s] chi_T gamma_T 14gamma_T  (gamma_T = exp(2chi)-1, chi = om2 T^2 + 2nT)
+   4   1620 2.5558 164.9290 2309.006  (>=1 : corollaire inapplicable)
+  12   1260 1.5757 22.3696 313.175  (>=1 : corollaire inapplicable)
+  28    540 0.3221 0.9044 12.661  (>=1 : corollaire inapplicable)
+  32    360 0.1558 0.3657 5.120  (>=1 : corollaire inapplicable)
+  36    180 0.0485 0.1018 1.426  (>=1 : corollaire inapplicable)
+  38     90 0.0169 0.0343 0.481
+
+(b) noeud T  ||L^-1 Phi - L0^-1 Phi0|| / ||L0^-1 Phi0|| (exact, coeff. constants)  vs  borne 14g/(1-14g)
+   4   1620  exact 0.3459   borne inf
+  12   1260  exact 0.2091   borne inf
+  28    540  exact 0.0384   borne inf
+  32    360  exact 0.0171   borne inf
+  36    180  exact 0.0048   borne inf
+  38     90  exact 0.0022   borne 0.9260
+
+(c) cas jouet 1-D : medianes et q95 des exigences, allocation a budget fixe
+  lemme v2 (centre, w_v): med %=[0.014 0.    0.    0.   ] q95 %=[0.482 0.516 0.558 0.   ]
+     r* %=[0.841 0.958 1.144 0.   ] parts=[0.286 0.326 0.389 0.   ] F=[0.997 0.995 0.984 0.998] max d2logF=3.31e-04
+  lemme du 15 (w_v=0): med %=[0.177 0.217 0.342 0.368] q95 %=[0.495 0.626 1.039 1.08 ]
+     r* %=[0.534 0.623 0.896 0.946] parts=[0.178 0.208 0.299 0.315] F=[0.966 0.949 0.915 0.914] max d2logF=1.19e-02
+  Leung&Kolmanovsky (marge de valeur), parts du budget sur noeuds 28/32/36/38 :
+    Q=diag(1.11e-03,4.00e+00) lam=10 gamma=0.43 lam*alpha=10.9 : med req=[    inf     inf 11.0906  6.3891] parts med=[nan nan  0.  0.] parts r*=[nan nan nan nan] F=[nan nan nan nan]
+    Q=diag(1.11e-03,4.00e+00) lam=1000 gamma=0.43 lam*alpha=1.09e+03 : med req=[     inf      inf 958.7517 590.6921] parts med=[nan nan  0.  0.] parts r*=[nan nan nan nan] F=[nan nan nan nan]
+    Q=diag(1.11e-06,4.00e-03) lam=10 gamma=0.000383 lam*alpha=0.0234 : med req=[   inf 0.0261 0.0201 0.0115] parts med=[nan  0.  0.  0.] parts r*=[nan nan nan nan] F=[nan nan nan nan]
+    Q=diag(1.11e-03,4.00e-03) lam=10 gamma=0.000883 lam*alpha=0.283 : med req=[inf inf inf inf] parts med=[nan nan nan nan] parts r*=[nan nan nan nan] F=[nan nan nan nan]
+
+(c') L&K : probabilite maximale de certification par noeud, toute la marge admissible liberee au noeud
+     (Th. 15 impose beta_k <= (N-k) gamma, donc Delta beta_j <= (N-j) gamma ; tolerance ||w||_W <= sqrt(V) - sqrt(V - Delta beta))
+   Q=diag(1.1e-03,4.0e+00) R=3.2e+01 lam=10: n28: Pmax=0.020 med||w||_W=5.93 tol=0.707 ; n32: Pmax=0.021 med||w||_W=3.79 tol=0.486 ; n36: Pmax=0.018 med||w||_W=2.33 tol=0.251 ; n38: Pmax=0.022 med||w||_W=1.12 tol=0.128
+   Q=diag(1.1e-03,4.0e+00) R=3.2e+01 lam=1000: n28: Pmax=0.000 med||w||_W=52.4 tol=0.0781 ; n32: Pmax=0.000 med||w||_W=34 tol=0.0521 ; n36: Pmax=0.000 med||w||_W=21.6 tol=0.0261 ; n38: Pmax=0.000 med||w||_W=10.7 tol=0.013
+   Q=diag(1.1e-06,4.0e-03) R=3.2e+01 lam=10: n28: Pmax=0.007 med||w||_W=0.221 tol=0.0144 ; n32: Pmax=0.007 med||w||_W=0.143 tol=0.00971 ; n36: Pmax=0.004 med||w||_W=0.0885 tol=0.00493 ; n38: Pmax=0.004 med||w||_W=0.0428 tol=0.00248
+   Q=diag(1.1e-06,4.0e-03) R=3.2e-02 lam=10: n28: Pmax=0.020 med||w||_W=0.188 tol=0.0223 ; n32: Pmax=0.021 med||w||_W=0.12 tol=0.0154 ; n36: Pmax=0.018 med||w||_W=0.0737 tol=0.00794 ; n38: Pmax=0.022 med||w||_W=0.0353 tol=0.00404

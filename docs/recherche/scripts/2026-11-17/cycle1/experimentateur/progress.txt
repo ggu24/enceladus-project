@@ -1,0 +1,52 @@
+FINAL_L2.jsonl debut 190 02:26:14
+FINAL_P3.jsonl debut 190 02:26:14
+FINAL_P3.jsonl debut 200 02:29:57
+FINAL_L2.jsonl debut 200 02:30:02
+FINAL_L2.jsonl debut 210 02:34:15
+FINAL_P3.jsonl debut 210 02:34:25
+FINAL_L2.jsonl debut 220 02:37:04
+FINAL_P3.jsonl debut 220 02:37:10
+FINAL_L2.jsonl debut 230 02:39:21
+FINAL_P3.jsonl debut 230 02:39:39
+FINAL_L2.jsonl debut 240 02:41:46
+FINAL_P3.jsonl debut 240 02:42:00
+FINAL_L2.jsonl debut 250 02:44:10
+FINAL_P3.jsonl debut 250 02:44:20
+FINAL_L2.jsonl debut 260 02:46:29
+FINAL_P3.jsonl debut 260 02:46:37
+FINAL_L2.jsonl debut 270 02:48:43
+FINAL_P3.jsonl debut 270 02:48:59
+FINAL_L2.jsonl debut 280 02:51:00
+FINAL_P3.jsonl debut 280 02:51:16
+FINAL_L2.jsonl debut 290 02:53:26
+FINAL_P3.jsonl debut 290 02:53:37
+FINAL_L2.jsonl debut 300 02:55:52
+FINAL_P3.jsonl debut 300 02:56:01
+FINAL_L2.jsonl debut 310 02:58:14
+FINAL_P3.jsonl debut 310 02:58:32
+FINAL_L2.jsonl debut 320 03:00:41
+FINAL_P3.jsonl debut 320 03:00:56
+FINAL_L2.jsonl debut 330 03:03:08
+FINAL_P3.jsonl debut 330 03:03:20
+FINAL_L2.jsonl debut 340 03:05:49
+FINAL_P3.jsonl debut 340 03:06:07
+FINAL_L2.jsonl debut 350 03:08:26
+FINAL_P3.jsonl debut 350 03:08:47
+FINAL_L2.jsonl debut 360 03:11:02
+FINAL_P3.jsonl debut 360 03:11:13
+FINAL_L2.jsonl debut 370 03:13:30
+FINAL_P3.jsonl debut 370 03:13:31
+FINAL_L2.jsonl debut 380 03:15:53
+FINAL_P3.jsonl debut 380 03:15:57
+FINAL_P3.jsonl debut 390 03:18:11
+FINAL_L2.jsonl debut 390 03:18:11
+FINAL_P3.jsonl debut 400 03:20:24
+FINAL_L2.jsonl debut 400 03:20:32
+FINAL_P3.jsonl debut 410 03:22:37
+FINAL_L2.jsonl debut 410 03:22:49
+FINAL_P3.jsonl FIN 03:24:56
+QC qm=1e-6 ebs=80 debut 03:25:07
+FINAL_L2.jsonl FIN 03:25:22
+QC qm=1e-6 ebs=40 debut 03:25:27
+QC qm=1e-5 ebs=20 debut 03:32:29
+QC qm=1e-7 ebs=20 debut 03:32:35

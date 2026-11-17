@@ -1,0 +1,9 @@
+# Configuration finale (17 nov. 2026) : V1 + beta* + EKF a biais de carte (ebias=1) + filet fb38=5 (fbth=1e-3), scen=B.
+# Depuis la racine du repo. Le nominal (homotopie, TargetingError si erreur au periapse > 1 m) est calcule au 1er lancement
+# puis mis en cache dans ce dossier (nominal_<orb>.pkl, non versionne). out= est relatif a ce dossier.
+I=docs/recherche/scripts/2026-11-17/cycle1/ingenieur
+C="scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60"
+F="beta=0.02995 bprof=$I/bstar.json ebias=1 fb38=5"
+nice -n 10 python $I/mc_final.py $C orb="NRHO L2" $F i0=190 n=230 out=FINAL_L2.jsonl
+nice -n 10 python $I/mc_final.py $C orb="Halo P3 L1" $F i0=190 n=150 out=FINAL_P3.jsonl
+# Rejouer une ancienne commande L2 (16 nov., seq.target) bit a bit : ajouter homot=0 (cf. REPRO.txt).

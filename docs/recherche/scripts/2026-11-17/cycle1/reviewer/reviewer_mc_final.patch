@@ -1,0 +1,38 @@
+--- a/mc_final.py	2026-11-17 01:23:14.342807149 +0000
++++ b/mc_final.py	2026-11-17 01:23:14.366299063 +0000
+@@ -42,6 +42,7 @@
+ EBIAS = int(kw.get('ebias', 0)); NX = 12 if EBIAS else 9
+ QM = float(kw.get('qm', 1e-6)); EBS = float(kw.get('ebs', 40.0)); EBSZ = float(kw.get('ebsz', 60.0))
+ BMH = [np.zeros(3)]   # biais de carte estime (b_hat)
++AIMMAP = int(kw.get('aimmap', 0))   # [Reviewer 17 nov.] 1 : point vise = site de la carte (correction horizontale par b_hat) ; 0 : comportement d'origine
+ 
+ 
+ def site(x):   # etat modele -> position/vitesse repere du site (m, m/s)
+@@ -183,6 +184,7 @@
+             TF[0] = (1.0 - BETA if j <= BREL else 1.0) if BREL > 0 else 1.0 - BETA * (1.0 if M.BCONST else (1 - j / N))
+             if BPROF is not None: TF[0] = 1.0 - BPROF[j]
+             xhj = est(xt, j) if NAV == 'gm' else xh.copy()
++            if NAV == 'ekf' and EBIAS and AIMMAP: xhj[:3] += Ci @ (PHs @ BMH[0]) / L   # [Reviewer, exploratoire] viser le site de la CARTE (-b_hat horizontal), pas l'origine de l'estime
+             xref = X[0].copy(); Xs = X.copy(); Xs[0] = xhj
+             innov = float(np.abs((xhj - xref) / Sx).max()); D0 = float(kwm.get('Delta', 0.5)); KAP = float(kwm.get('kappa', 0))
+             Dj = max(D0, KAP * innov) if KAP > 0 else D0; INNOV.append(innov); tic_r = time.time(); kk = 0; nuv = np.nan
+@@ -235,7 +237,9 @@
+     if NAV == 'gm':
+         sr, sv = sig(N - 1); eb = np.r_[sr * rng.standard_normal(3), sv * rng.standard_normal(3)]; nav_gate = None
+     else:
+-        eb = (xh - xt)[:6]; nav_gate = dict(r_m=round(float(np.linalg.norm(eb[:3]) * L), 2), v=round(float(np.linalg.norm(eb[3:]) * L), 4),
++        eb = (xh - xt)[:6]
++        if EBIAS and AIMMAP: eb[:3] += Ci @ (PHs @ BMH[0]) / L
++        nav_gate = dict(r_m=round(float(np.linalg.norm(eb[:3]) * L), 2), v=round(float(np.linalg.norm(eb[3:]) * L), 4),
+                                             sig_r_m=round(float(np.sqrt(np.trace(P[:3, :3]))), 2), sig_v=round(float(np.sqrt(np.trace(P[3:6, 3:6]))), 4))
+     if TRIG[0] is not None:
+         vts = C @ xt[3:6] * L; fbinfo = dict(j=TRIG[0], h_m=round(M.hgt(xt) * L, 1), vz=round(float(UHs @ vts), 3), vh=round(float(np.linalg.norm(PHs @ vts)), 3),
+@@ -269,4 +273,7 @@
+     f = open(os.path.dirname(os.path.abspath(__file__)) + '/' + kw.get('out', 'E.jsonl'), 'a')
+     i0 = int(kw.get('i0', 0)); ids = [int(s) for s in kw['ids'].split(',')] if 'ids' in kw else range(i0, i0 + int(kw.get('n', 1)))
+     for i in ids:
+-        r = run(i, nom); print(json.dumps(r)[:400], flush=True); f.write(json.dumps(r) + '\n'); f.flush()
++        try: r = run(i, nom)
++        except Exception as e_:   # [Reviewer 17 nov.] PREREG : une exception compte comme echec et doit etre ecrite
++            import traceback; r = dict(i=i, ok=False, exc=repr(e_), tb=traceback.format_exc()[-2000:], orb=M.ORB)
++        print(json.dumps(r)[:400], flush=True); f.write(json.dumps(r) + '\n'); f.flush()

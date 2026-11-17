@@ -1,0 +1,6 @@
+99ab530aeed742e124a7fe46e89f308d481182ed43f2be6733b3880846af5483  ../ingenieur/mc_final.py
+6e4ce010d5f469a587e5abbbadb2e07738e33e539cc025d7ca03fecf6cee8501  ../ingenieur/mc_term_TR.py
+445cac7ff54025995ddbb1a2b791de6db8dd53b38018180519d6c54e93fd4698  ../ingenieur/seq.py
+2aaabc61389acfd489a9b5f2133988f7bc4a5a5f24f8b5f92088a1bcd7d209e6  ../ingenieur/bstar.json
+6f4b29ff3c4505d6759f44f92c0d089be4c87db775dc526c9c6fa843423b3009  ../ingenieur/nominal_NRHO_L2.pkl
+ae3c7f6827fe6c6efe85ec2e429bf2f985e0db934a7bc0a585b5e561d61e51db  ../ingenieur/nominal_Halo_P3_L1.pkl

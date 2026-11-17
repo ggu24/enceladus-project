@@ -1,0 +1,2 @@
+graine 190 : ok False/False fuel 221.054/221.054 rh_map 24.69/24.69 hmin 42.51/42.51 : IDENTIQUE (464 champs)
+graine 213 : ok False/False fuel 220.068/220.068 rh_map 11.06/11.06 hmin 51.3/51.3 : IDENTIQUE (464 champs)

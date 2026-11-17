@@ -1,0 +1,5 @@
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+Orbit initialized via its initial state
+TargetingError: ciblage non converge (homotopie, NRHO L2) : erreur au periapse 9.9e+03 m > tgtol=1 m ou |r.v|=1.29e+01 cpu 8.0
+rc=3

@@ -1,0 +1,2 @@
+graine 158 : ok False/False fuel 251.282/251.282 rh_map 66.59/66.59 hmin -9.1/-9.1 : 12/226 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].nu'] ; ecart relatif max 3.0e-05 ; non numeriques : aucun)
+graine 161 : ok False/False fuel 243.409/243.409 rh_map 43.37/43.37 hmin -28.73/-28.73 : 12/226 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].nu'] ; ecart relatif max 3.9e-06 ; non numeriques : aucun)

@@ -1,0 +1,20 @@
+== cycle3/reviewer/BS3_L2.jsonl vs R_BS.jsonl
+graine 120 : ok True/True fuel 217.879/217.879 rh_map 28.99/28.99 hmin 32.3/32.3 : 12/224 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].nu'] ; ecart relatif max 1.6e-03 ; non numeriques : aucun)
+graine 121 : ok True/True fuel 220.404/220.404 rh_map 17.98/17.98 hmin 44.04/44.04 : 13/224 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].h_m', '.trace[].nu'] ; ecart relatif max 8.5e-02 ; non numeriques : aucun)
+graine 122 : ok True/True fuel 221.374/221.374 rh_map 13.51/13.51 hmin 44.32/44.32 : 12/224 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].nu'] ; ecart relatif max 9.5e-04 ; non numeriques : aucun)
+== cycle4/theoricien/EB.jsonl vs R_EB.jsonl
+graine 109 : ok True/True fuel 216.079/216.079 rh_map 30.2/30.2 hmin 19.33/19.33 : 12/462 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].nu'] ; ecart relatif max 7.9e-02 ; non numeriques : aucun)
+graine 40 : ok True/True fuel 218.846/218.846 rh_map 25.65/25.65 hmin 31.76/31.76 : 12/462 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].nu'] ; ecart relatif max 4.8e-03 ; non numeriques : aucun)
+graine 42 : ok False/False fuel 219.628/219.628 rh_map 37.45/37.45 hmin 35.2/35.2 : 12/463 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].nu'] ; ecart relatif max 2.3e-02 ; non numeriques : aucun)
+== cycle4/reviewer/FB5F_V1.jsonl vs R_FB5F.jsonl
+graine 120 : ok True/True fuel 228.564/228.564 rh_map 42.55/42.55 hmin 262.65/262.65 : 12/230 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].nu'] ; ecart relatif max 7.4e-06 ; non numeriques : aucun)
+graine 121 : ok True/True fuel 227.056/227.056 rh_map 17.72/17.72 hmin 269.74/269.74 : 12/230 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].nu'] ; ecart relatif max 2.4e-05 ; non numeriques : aucun)
+graine 122 : ok True/True fuel 223.113/223.113 rh_map 11.73/11.73 hmin 238.07/238.07 : 12/230 champs differents (cles : ['.nu_max', '.td.hmin_before', '.trace[].nu'] ; ecart relatif max 1.5e-04 ; non numeriques : aucun)
+== cycle3/theoricien/BS_P3.jsonl vs R_BSP3.jsonl
+graine 40 : ok True/True fuel 222.321/222.321 rh_map 20.13/20.13 hmin 56.33/56.33 : IDENTIQUE (224 champs)
+== cycle3/reviewer/BS3_L2.jsonl vs R_BS_homot0.jsonl (homot=0)
+graine 121 : ok True/True fuel 220.404/220.404 rh_map 17.98/17.98 hmin 44.04/44.04 : IDENTIQUE (224 champs)
+== cycle4/theoricien/EB.jsonl vs R_EB_homot0.jsonl (homot=0)
+graine 109 : ok True/True fuel 216.079/216.079 rh_map 30.2/30.2 hmin 19.33/19.33 : IDENTIQUE (462 champs)
+== cycle4/reviewer/FB5F_V1.jsonl vs R_FB5F_homot0.jsonl (homot=0)
+graine 120 : ok True/True fuel 228.564/228.564 rh_map 42.55/42.55 hmin 262.65/262.65 : IDENTIQUE (230 champs)
