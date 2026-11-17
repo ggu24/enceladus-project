@@ -1,43 +1,57 @@
 # Feuille de route
 
-*Réécrite le 16 nov. 2026, cycles 1–4 (journal : `journal/2026-11-16.md`). L'historique est dans les journaux.*
+*Réécrite le 17 nov. 2026, cycle 1 (journal : `journal/2026-11-17.md`). L'historique est dans les journaux.*
 
-Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), RTI (Real-Time Iteration), MC (Monte Carlo), TRN (Terrain-Relative Navigation), RF (lien radio lander–orbiteur), EKF (filtre de Kalman étendu), KF (filtre de Kalman linéaire), CC (contrainte de chance), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids).
+Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), RTI (Real-Time Iteration), MC (Monte Carlo), TRN (Terrain-Relative Navigation), EKF (filtre de Kalman étendu), NEES (test de cohérence d'un filtre), CP (borne de Clopper-Pearson), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids), IAC (International Astronautical Congress), JGCD (Journal of Guidance, Control, and Dynamics).
 
 ## Phase
 
-**Faisabilité, dernier run** (16 nov.). « Problème choisi » toujours vide dans `CONSIGNES.md` : **au run du 17, la nuit prend le n° 1 de `DECISION.md`** et passe en exécution (jusqu'au 25 ; bilan le 26).
+**Exécution** (depuis le 17 nov., jusqu'au run du 25 ; bilan le 26). « Problème choisi » étant vide dans `CONSIGNES.md` au run du 17, la nuit a pris **le n° 1 de `DECISION.md`** : papier d'application, chaîne convexe séquentielle des orbites de Boone au sol du pôle Sud, MC avec filtre, sous-section P25. Aug peut changer de choix à tout moment dans `CONSIGNES.md`.
 
-## Où on en est (16 nov., cycle 1)
+## Où on en est (17 nov., cycle 1)
 
 | Brique | État | Où |
 |---|---|---|
-| Chaîne séquentielle (ciblage du périapse, freinage SCvx, $t_f$ libre) | [À CONSOLIDER] ; 215,37 kg (L2) | `scripts/2026-11-13/cycle5/`, `scripts/2026-11-14/cycle1/` |
-| Navigation filtrée dans la boucle (EKF 9 états) | 100 % avec capteurs sourcés (5 s) ; cas dégradé (45 s) traité par V1 | `scripts/2026-11-15/cycle1/` |
-| **V1** (porte molle + atterrir où l'on est), nouvelles graines + biais de carte 40 m | **80/80 repère carte**, 73/80 site vrai (plafond ~93–96 %), 59/59 sans biais [À CONSOLIDER : n = 80] | `scripts/2026-11-16/cycle1/reviewer/` |
-| Orbites de Boone | NRHO L2 et L1 (L1 ≈ miroir de L2) ; **halo P3** : nominal corrigé au cycle 3 (le Newton du cycle 2 n'avait pas convergé), 40/40 carte ; butterfly à faire | `scripts/2026-11-16/cycle{1,2}/` |
-| **Confirmatoire pré-enregistré** (cycle 3, L2, 70 graines neuves) | V1 + $\beta^\star$ : 70/70 carte, 0 crash, $h_{\min}$ ≥ 30,8 m ; V1 : 2 crashs ; $\nu_{36}$ 14 → 2 (p = 4,9e-4) ; halo P3 corrigée (6,417 m/s, 217,29 kg) : 40/40 carte, marge 43 kg [À CONSOLIDER : n < 230] | `scripts/2026-11-16/cycle3/` |
-| **V1 + $\beta^\star$** (référence proposée) | hors échantillon : $\nu_{36}$ 17 → 5 / 80 ; succès + $h_{\min}$ > 10 m 72/80 contre 69/80 (non significatif) ; carte 79/80 ; +1,1 kg ; plan figé au nœud 36 : 3 crashs ([ÉCARTÉ]) | `scripts/2026-11-16/cycle2/reviewer/` |
-| P25 : sûreté | $h_{\min}$ jusqu'à 0,87 m pendant le freinage, cause $\nu$ aux nœuds 36/38 | `reviewer/CRITIQUE.md` |
-| P25 : lemme | exact : 0 faux « faisable » / 800 ; couverture 3–21 % ; preuve de Grönwall encore esquissée | `scripts/2026-11-16/cycle1/theoricien/`, `scripts/2026-11-15/cycle3/theoricien/lemme_P25.md` |
-| P25 : réserve | garantie à 95 % impossible (37 %) ; $\beta^\star$ à budget 3 % : $\nu_{36}$ 8 → 2 / 40, +1 kg, succès égal | `theoricien/l4_alloc.py` |
-| Taille de MC | règle de Hanson & Beard : 45 tirages sans échec pour 95 %, 230 pour 99 % | `veilleB/scripts/mc_plans.py` |
+| Configuration finale figée : V1 + $\beta^\star$ + EKF à biais de carte (`ebias=1`) + filet `fb38=5`, un seul script | fait ; ciblage par homotopie avec `TargetingError` (Q51 réglée) | `scripts/2026-11-17/cycle1/ingenieur/mc_final.py`, `autonomy/targeting.py` |
+| **MC confirmatoire pré-enregistré**, graines neuves 190–419 | **L2 230/230, P3 230/230 au critère carte** ⇒ fiabilité ≥ 99,0 % à 90 % (CP) par orbite ; 0 crash ; $h_{\min}$ ≥ 20,8 m ; marge d'ergols ≥ 39 kg ; NEES cohérent ; site vrai 93,5 / 94,4 % [À CONSOLIDER : sol lisse, filtre accordé, ENCORE] | `scripts/2026-11-17/cycle1/experimentateur/` |
+| Nominaux | L2 6,584 m/s, 216,774 kg ; P3 6,417 m/s, 217,292 kg ; L1 ≈ miroir de L2 ; butterfly à faire | `ingenieur/nom_*.txt` |
+| Point visé avec biais estimé | `aimmap=1` : erreur carte −6,4 m (p = 0,005, n = 20, exploratoire) | `ingenieur/aim_stats.txt`, Q52 |
+| Filet `fb38=5` | jamais déclenché dans le confirmatoire : non validé (test forcé ≥ 50 graines à faire) | Q49 |
+| $q_c$ (Q50) | sans effet entre $10^{-7}$ et $10^{-5}$ m²/s ; la covariance initiale du biais compte (20 m : NEES 15,8 ; 80 m : erreur carte ×2) ; balayage partiel | `experimentateur/QC_*.jsonl` |
+| Lemme P25 v2 | certificat exact $m_j$ (convexe), Grönwall en remarque, H2 fausse dans le code (Prop. 3) ; L&K Th. 15 inapplicable au coût en ergols ; jouet double intégrateur | `theoricien/lemme_P25_v2.md` |
+| Antériorité de $\beta^\star$ | menace : ridderhof2021throttle (abstract seulement) | Q55 |
 
 ## Le problème (n° 1 de `DECISION.md`)
 
-**Papier d'application** : chaîne convexe séquentielle vérifiable des orbites de Boone au pôle Sud, MC avec filtre, deux critères de précision (repère de la carte, site vrai), carte de trivialité ; sous-section **P25** (faisabilité de fin d'horizon : lemme + porte molle + réserve) ; section navigation (ancien n° 2). [PISTE SÉRIEUSE], recommandé. Les n° 2 et 3 sont absorbés ou écartés.
+**Papier d'application** : chaîne de problèmes convexes séquentiels d'une orbite CR3BP de Boone jusqu'au sol, EKF dans la boucle, fiabilité démontrée par MC pré-enregistré (critère principal dans le repère de la carte, site vrai en secondaire), sous-section P25 (certificat de faisabilité de la replanification, réserve $\beta^\star$, résultat négatif à 37 %). Énoncé de nouveauté : « à notre connaissance, première… » (journal du 17, §5), sans comparaison à Konstantinidis 2020 (terrain et HDA dans leur MC).
 
-## Ce qu'il faut pour un papier IAC 2027
+## Ce qu'il faut pour un papier IAC 2027 (classé par le Reviewer, `scripts/2026-11-17/cycle1/reviewer/MANQUES_PAPIER.md`)
 
-- Critère pré-enregistré : succès au contact, $h_{\min} > 10$ m, précision dans le repère de la carte (principal) et au site vrai (secondaire) (Q44, Q45).
-- Les 4 orbites de Boone (P3 et butterfly manquent), L4 en lander principal, ENCORE en stress.
-- MC : ≥ 230 tirages sans échec par variante pour démontrer 99 % (repère carte), 2000 sur le cas final.
-- P25 : garder la replanification du nœud 38 (Q46 tranchée), $\beta^\star$ en référence, lemme avec tolérance en vitesse et preuve de Grönwall rédigée, situé par rapport à vanleeuwen2025shmpc et Leung & Kolmanovsky 2023.
-- Référence IPOPT ; $J_2$ corrigé ; comparaison à Lu & Davami 2024 (à trouver).
+1. Une loi classique (E-guidance / Apollo) dans le même MC, mêmes graines.
+2. Énoncé de nouveauté face à leung2023tdo et ridderhof2021throttle (à lire).
+3. Sensibilité aux hypothèses capteurs et filtre (filtre désaccordé, $\sigma_{\text{carte}}$, cadences).
+4. Lander sourcé (L4) ou balayage de T/W (ENCORE n'a pas de source publique chiffrée).
+5. Référence IPOPT (CasADi non installé ; à installer).
+6. Poussée minimale dans le sous-problème.
+7. Relief du terrain ($h_{\min}$ est mesuré au-dessus d'une sphère).
+8. Temps de calcul embarqué ; 9. 1000 tirages sur le cas final ; 10. butterfly ; 11. allocation de $\beta^\star$ avec $m_j$ ; 12. artéfacts de simulation (fuites mineures vérité → estimé).
 
 ## Recommandation
 
-**Candidat 1** (pris par défaut au run du 17 si Aug n'a pas choisi). Prochaines expériences (run du 17, exécution) : (1) homotopie par défaut + test de convergence dans `seq.target` (Q51) ; (2) critère figé avant le run (repère carte ET $h_{\min}$ > 10 m ET aucun crash, règle d'arrêt écrite), puis V1 + $\beta^\star$ sur graines ≥ 190, 230 tirages sans échec par orbite (L2, P3 ; 1 à 2,5 h par orbite et par processus), V1 apparié sur ≥ 150 graines ; (3) EKF à biais de carte (`ebias=1`, cycle 4 : NEES 6,9 au lieu de 143) par défaut, avec balayage de $q_c$ (Q50) ; (4) filet `fb38=5` pré-enregistré tel quel, confirmé sur graines neuves + test forcé sur ≥ 50 graines (Q49 ; la loi P66 simple a échoué) ; (5) lots figés de biais à 98 et 121 m ; (6) butterfly ; (7) leung2023tdo dès qu'Aug le dépose. Convention commune : Clopper-Pearson **unilatérale à 90 %**. À demander à Tomohiro : Q39, Q44, Q45, Q47 (et Q24, Q29, Q33, Q36, Q38, Q40). Pas de MPC + RL (`DECISION.md` §6).
+Viser l'IAC 2027 (Q54). Plan proposé par le Reviewer pour les nuits restantes, à ajuster :
+
+| Run | Travail |
+|---|---|
+| 17, cycles suivants | test forcé de `fb38=5` (≥ 50 graines neuves) ; `aimmap=1` pré-enregistré ; fin du balayage $q_c$ ; `trace=2` pour le certificat $m_j$ |
+| 18 | loi classique dans le MC + poussée minimale |
+| 19 | sensibilité capteurs / filtre + point visé |
+| 20 | L4 ou balayage de T/W |
+| 21 | IPOPT + butterfly |
+| 22 | 1000 tirages + temps de calcul |
+| 23 | relief du terrain |
+| 24–25 | écriture, figures |
+
+Si une nuit tombe : sacrifier dans l'ordre butterfly, 1000 tirages, IPOPT ; jamais 1–3. À demander à Tomohiro : Q52, Q54 (et Q39, Q44, Q45, Q47). Pas de MPC + RL (`DECISION.md` §6). Convention : Clopper-Pearson unilatérale à 90 %.
 
 ## Notations ajoutées par la recherche quotidienne
 
@@ -140,3 +154,13 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $b_c$, $\hat b_c$ | biais de carte vrai (3 composantes, repère du site ; `BMAP` dans le code) et son estimée par l'EKF à 12 états (distinct de $b$ du cycle 1 : même objet, notation à unifier en $b_c$ dans le papier) | 2026-11-16 |
 | $\sigma_{b_h}$, $\sigma_{b_z}$ | écarts-types estimés du biais de carte, horizontal et vertical | 2026-11-16 |
 | $q_c$ | densité spectrale de la marche aléatoire du biais de carte (m²/s) | 2026-11-16 |
+| $r_c$ | centre d'Encelade dans le repère du site (condition de périapse du ciblage) | 2026-11-17 |
+| $\bar a_k$ | accélération de poussée maximale au nœud $k$, $T_{\max}e^{-\bar z_k}$ (remplace $\rho_k$ du lemme : collision avec $\rho$ du SCvx) | 2026-11-17 |
+| $T_j$ | horizon restant $t_N - t_j$ dans le lemme (écrit $T$ dans `lemme_P25_v2.md` — **collision** avec la poussée $T$) | 2026-11-17 |
+| $\gamma_T$ (redéfini) | $e^{2\chi_T}-1$, constante de Grönwall du lemme v2 | 2026-11-17 |
+| $\omega_G$, $\chi_T$ | borne du gradient de gravité ($\omega_G^2 = 2GM/R^3 + 3n^2$) ; $\chi_T = \omega_G^2T_j^2 + 2nT_j$ | 2026-11-17 |
+| $\delta x_j$ (proposé) | saut d'estimé à la replanification $j$ (écrit $\delta$ dans le lemme v2 — **collision** avec le déficit de poussée $\delta$ du 12) | 2026-11-17 |
+| $D_k$, $\delta^{\text{eff}}$ | défaut de la référence au nœud $k$ (H2 violée) ; saut effectif $\delta + \sum_k\Phi(t_j,t_{k+1})D_k$ | 2026-11-17 |
+| $m_j(\delta)$, $g_j(\delta)$ | certificat exact de faisabilité (programme convexe) ; borne fermée correspondante | 2026-11-17 |
+| $\tilde w_v$ | demi-largeur effective de la boîte en vitesse | 2026-11-17 |
+| $\Phi_j$, $L_j$, $\xi$, $\alpha_i$, $\tilde y_i$, $K_i$, $S_i$, $\Sigma_j$ | locaux au lemme v2 (STM et opérateur de correction réduits, état et accélérations réduits, innovations EKF, gains, covariances d'innovation, covariance du saut) ; $S_i$ distinct de $S_x$ | 2026-11-17 |

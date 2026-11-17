@@ -52,6 +52,10 @@ Lecture : le n° 1 est **[À CONSOLIDER], proche de publiable** (Reviewer). La r
 - Antériorité de la règle de trust region : **aucune** dans le texte complet de 7 papiers (kamath2025dqg, kamath2025, leeman2025, mao2016, oguri2023, bonalli2019, frey2024asrti ; Veille A). Elle reste présentée comme un **réglage d'implémentation** fondé (Théoricien et Reviewer d'accord), pas comme une contribution.
 - Plan des sections « navigation et phase terminale » du papier, avec les trous qu'un relecteur JGCD verrait : `scripts/2026-11-14/cycle4/veilleB/plan_section_nav.md`.
 
+## 0quater. 17 nov. : le n° 1 est pris par défaut et passe en exécution
+
+« Problème choisi » était vide au run du 17 : la nuit a pris le **n° 1** (calendrier de `CONSIGNES.md`). Premier résultat d'exécution : MC confirmatoire pré-enregistré de la configuration finale (V1 + $\beta^\star$ + EKF à biais de carte + filet), graines neuves : **NRHO L2 230/230 et halo P3 230/230** au critère de la carte, soit une fiabilité ≥ 99,0 % à 90 % de confiance par orbite, 0 crash (journal [`journal/2026-11-17.md`](journal/2026-11-17.md)). Antériorité à lever pour $\beta^\star$ : ridderhof2021throttle (Q55). Suite : [`ROADMAP.md`](ROADMAP.md).
+
 ## 0ter. Nuit du 15 nov. (faisabilité) : un vrai filtre dans la boucle
 
 *Journal : [`journal/2026-11-15.md`](journal/2026-11-15.md) ; scripts : `scripts/2026-11-15/cycle1/`.* Sigles : EKF (filtre de Kalman étendu), KF (filtre de Kalman linéaire), NEES (test de cohérence d'un filtre), NDL (Navigation Doppler Lidar).

@@ -279,5 +279,27 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - **Constat** : `seq.target` (`scripts/2026-11-13/cycle4/theoricien/seq.py`) s'arrête à 59 itérations sans signaler la non-convergence (erreur au périapse 1,6 km renvoyée sans alerte) ; c'est ce qui a faussé les ergols de P3 au cycle 2. Code de recherche, pas du projet.
 - **Mon avis** : au run du 17, faire de l'homotopie (`target_homot` dans `scripts/2026-11-16/cycle3/theoricien/mc_term_TR.py`) la valeur par défaut et ajouter un test de convergence qui lève une erreur.
 
+- **Réglée le 17 nov. (cycle 1)** : homotopie par défaut et `TargetingError` au-delà de 1 m d'erreur au périapse (`autonomy/targeting.py`, `tests/test_targeting.py`, `scripts/2026-11-17/cycle1/ingenieur/`). Le nominal L2 des MC est 216,774 kg (et non 215,37 kg).
+
+### Q52. Où le site d'atterrissage est-il défini : sur la carte ou en éphémérides ? (17 nov., cycle 1)
+
+- **Constat** : avec le biais de carte estimé dans l'EKF (`ebias=1`), le guidage vise le site en repère éphémérides ; l'erreur au site de la carte vaut alors ~$\lVert\hat b_{c,h}\rVert$ (corrélation 0,90, Reviewer). Viser $\hat r_h + \hat b_{c,h} = 0$ (`aimmap=1`) réduit l'erreur carte de 6,4 m en moyenne (p = 0,005, 20 graines, exploratoire), sans changer le site vrai, les ergols ni $h_{\min}$ (Ingénieur, `scripts/2026-11-17/cycle1/ingenieur/aim_stats.txt`).
+- **Mon avis** : si les dangers sont cartographiés sur la carte de référence (Q44), le site est défini sur la carte et `aimmap=1` est le bon réglage ; à pré-enregistrer et confirmer sur graines neuves. À valider avec Tomohiro.
+
+### Q53. Re-propager la référence avant chaque replanification ? (17 nov., cycle 1)
+
+- **Constat** : la RTI prend comme référence l'état de la solution convexe, qui contient la commande virtuelle : l'hypothèse H2 du lemme est fausse dès que $\nu \ne 0$, et le défaut devient un saut endogène (Prop. 3 du lemme v2, Théoricien). Re-propager depuis $\hat x_j$ coûte ~10 lignes et +10–15 % de calcul ; mais `sub` saute le plancher si la référence passe sous la surface (Ingénieur).
+- **Mon avis** : oui, comme option `reprop=1`, après avoir corrigé le saut silencieux du plancher ; test apparié sur les graines à $\nu_{36} > 10^{-3}$ du confirmatoire.
+
+### Q54. Quelle ambition pour le papier : IAC 2027 seul, ou IAC puis JGCD ? (17 nov., cycle 1)
+
+- **Constat** : le Reviewer juge le n° 1 suffisant pour l'IAC 2027 comme étude de faisabilité si le confirmatoire tient (il tient : 230/230 × 2), insuffisant pour un JGCD sans loi classique dans le même MC, sensibilité capteurs, lander sourcé (L4 ou balayage de T/W), IPOPT et poussée minimale (`scripts/2026-11-17/cycle1/reviewer/MANQUES_PAPIER.md`).
+- **Mon avis** : viser l'IAC 2027, et garder les nuits 18–23 pour les manques 1–6 du Reviewer, qui rendraient plausible une Engineering Note JGCD. À trancher avec Tomohiro.
+
+### Q55. Ridderhof & Tsiotras 2021 couvre-t-il $\beta^\star$ ? (17 nov., cycle 1)
+
+- **Constat** : titre et abstract seulement (« stochastically derived throttle margins », JGCD 44(3), 2021) ; aucune version ouverte légale (Veille, Théoricien).
+- **Mon avis** : ne plus écrire que la réserve stochastique est nouvelle avant de l'avoir lu ; ce qui nous resterait probablement : marge libérée entre replanifications, certificat $m_j$, sauts d'innovation EKF, validation CR3BP. PDF demandé à Aug (`PAPIERS_A_TROUVER.md`).
+
 ## Tranchées
 
