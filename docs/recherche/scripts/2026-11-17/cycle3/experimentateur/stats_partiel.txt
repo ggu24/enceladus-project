@@ -1,0 +1,35 @@
+stats partielles 05:40:26
+== (c) configuration finale SANS forcage (mc_final_v2.py, fbth=1e-3 par defaut) C_L2.jsonl
+  CONTIGUITE : attendues 440..499 (60), presentes 60, doublons [], hors plage [], manquantes 0, trous internes a un bloc []
+  [C sans forcage] n=60 | PRINCIPAL 60/60 | CP inf 90 % 96.24 % | H&B R>=96.24 %
+  [C sans forcage] site vrai 59/60 (98.3 %) | crashs 0 (CP sup 90 % 3.76 %) [] | exceptions 0 []
+  [C sans forcage] h_min min 33.74 / q1 % 34.54 / med 49.6 m | ergols med 221.44 moy 221.67 p99 227.79 max 230.40 kg
+  [C sans forcage] rh_map med/p99/max 21.6/53.8/59.5 m | rh vrai 43.7/106.7/117.6 m
+  [C sans forcage] nu36>1e-3 : 1 [442] | nu38>1e-3 : 0 | filet declenche : 0/60 []
+  APPARIE a FB5F_L2 (cycle 2, filet force fbth=-1) : 60 paires, 60 sans exception
+  ERGOLS (kg)            FB5F med/p99/max 224.6/233.6/237.2 | C 221.4/227.8/230.4 | diff (C-FB5F) moy -3.274 med -2.476 p99 -0.7869 max -0.771 | C<FB5F 60/60 | Wilcoxon p=1.63e-11 | signe p=1.73e-18
+  h_min (m)              FB5F med/p99/max 244.4/294.1/300.8 | C 49.56/57.57/58.19 | diff (C-FB5F) moy -192.3 med -192.7 p99 -122.6 max -120.7 | C<FB5F 60/60 | Wilcoxon p=1.63e-11 | signe p=1.73e-18
+  r_h carte (m)          FB5F med/p99/max 25.25/60.21/69.37 | C 21.57/53.83/59.51 | diff (C-FB5F) moy -3.076 med -4.9 p99 +20.33 max +21.78 | C<FB5F 40/60 | Wilcoxon p=0.0198 | signe p=0.0135
+  r_h vrai (m)           FB5F med/p99/max 46.05/105.7/113.3 | C 43.72/106.7/117.6 | diff (C-FB5F) moy -2.617 med -2.97 p99 +18.43 max +20.35 | C<FB5F 39/60 | Wilcoxon p=0.0636 | signe p=0.0273
+  COUT APPARIE DU FILET (FB5F - C) : moy +3.274 kg, med +2.476, IC 90 % moy (t) [+2.814, +3.734] kg, min +0.771 max +10.388
+  CUMUL CONFIRMATOIRE configuration finale L2 : FINAL_L2 (190..419) + C (440..499)
+  [cumul] n=290 | PRINCIPAL 290/290 | CP inf 90 % 99.21 % | H&B R>=99.21 %
+  [cumul] site vrai 274/290 (94.5 %) | crashs 0 (CP sup 90 % 0.79 %) [] | exceptions 0 []
+  [cumul] h_min min 23.84 / q1 % 33.31 / med 49.0 m | ergols med 221.72 moy 222.00 p99 228.09 max 230.64 kg
+  [cumul] rh_map med/p99/max 21.4/55.5/74.0 m | rh vrai 48.0/123.6/137.7 m
+  [cumul] nu36>1e-3 : 11 [216, 238, 242, 243, 249, 279, 326, 355, 362, 399, 442] | nu38>1e-3 : 0 | filet declenche : 0/290 []
+
+== (b) configuration finale CORRIGEE (mc_final_v4.py nuwk=1 einfo=1) ['v4/V4_L2.jsonl']
+  CONTIGUITE : attendues 500..729 (230), presentes 156, doublons [], hors plage [], manquantes 74 (premiere 654, derniere 729), trous internes a un bloc []
+  [V4] n=156 | PRINCIPAL 156/156 | CP inf 90 % 98.53 % | H&B R>=98.53 %
+  [V4] site vrai 144/156 (92.3 %) | crashs 0 (CP sup 90 % 1.47 %) [] | exceptions 0 []
+  [V4] h_min min 33.52 / q1 % 34.38 / med 50.5 m | ergols med 221.84 moy 222.08 p99 226.65 max 228.39 kg
+  [V4] rh_map med/p99/max 23.2/68.1/72.5 m | rh vrai 45.0/126.7/143.1 m
+  [V4] nu36>1e-3 : 0 [] | nu38>1e-3 : 0 | filet declenche : 0/156 []
+  SECONDAIRE nu36>1e-3 : 0/156 (prevision <= 2 sur 230 ; reference confirmatoire cycle 1 : 10/230) -> prevision TENUE (PROVISOIRE)
+  descriptif : tirages avec un nu_j>1e-3 a un noeud quelconque : 5 [514, 521, 527, 573, 643]
+  E36 statut != faisable (tous statuts) : 0 [] | E38 != faisable : []
+  SECONDAIRE E_36 infaisable : 0/156 renseignes (0 sans champ) []
+  ERGOLS vs FINAL_L2 (NON apparie) : med 221.84 vs 221.81 (+0.03 kg) ; moy +0.00 ; p99 226.65 vs 227.85 ; Mann-Whitney p=0.69
+  h_min vs FINAL_L2 (NON apparie) : min 33.52 vs 23.84 ; q1 % 34.38 vs 33.22 ; med 50.5 vs 48.9 ; Mann-Whitney p=0.083
+  VERDICT PRINCIPAL (PROVISOIRE n=156) : 156/156, CP inf 90 % 98.53 %

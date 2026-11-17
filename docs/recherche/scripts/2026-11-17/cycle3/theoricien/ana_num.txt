@@ -1,0 +1,53 @@
+graine 161 ok False fuel 243.409 appels sub 22
+  scvx   j= -1 kk=-1 N=40 | uni optimal it=30 nu=9.4e-01@k0 fuel=240.725 gr=0.0m gv=0.454 | wk optimal it=34 nu=9.4e-01@k0 fuel=240.712 gr=0.0m gv=0.459
+  run    j=  4 kk= 0 N=36 | uni optimal it=25 nu=3.8e-01@k0 fuel=209.709 gr=0.0m gv=0.000 | wk optimal it=24 nu=3.8e-01@k0 fuel=209.739 gr=0.0m gv=0.000
+  run    j=  4 kk= 1 N=36 | uni optimal it=27 nu=5.7e-12@k35 fuel=212.052 gr=0.0m gv=0.000 | wk optimal it=27 nu=1.1e-10@k35 fuel=212.054 gr=0.0m gv=0.000
+  run    j=  8 kk= 0 N=32 | uni optimal it=23 nu=2.6e-11@k31 fuel=192.851 gr=0.0m gv=0.000 | wk optimal it=23 nu=9.8e-11@k31 fuel=192.852 gr=0.0m gv=0.000
+  run    j= 12 kk= 0 N=28 | uni optimal it=23 nu=2.1e-11@k27 fuel=169.332 gr=0.0m gv=0.000 | wk optimal it=21 nu=1.8e-10@k27 fuel=169.335 gr=0.0m gv=0.000
+  run    j= 16 kk= 0 N=24 | uni optimal it=21 nu=5.7e-11@k23 fuel=145.478 gr=0.0m gv=0.000 | wk optimal it=21 nu=2.6e-10@k23 fuel=145.480 gr=0.0m gv=0.000
+  run    j= 20 kk= 0 N=20 | uni optimal it=18 nu=1.0e-10@k19 fuel=121.658 gr=0.0m gv=0.000 | wk optimal it=19 nu=1.9e-10@k18 fuel=121.658 gr=0.0m gv=0.000
+  run    j= 24 kk= 0 N=16 | uni optimal it=16 nu=1.9e-10@k15 fuel=97.220 gr=0.0m gv=0.000 | wk optimal it=15 nu=1.8e-09@k15 fuel=97.229 gr=0.0m gv=0.000
+  run    j= 28 kk= 0 N=12 | uni optimal it=16 nu=5.5e-10@k11 fuel=73.093 gr=0.0m gv=0.000 | wk optimal it=16 nu=1.8e-09@k11 fuel=73.096 gr=0.0m gv=0.000
+  run    j= 32 kk= 0 N= 8 | uni optimal it=15 nu=2.6e-10@k7 fuel=49.039 gr=0.0m gv=0.000 | wk optimal it=15 nu=4.9e-10@k7 fuel=49.040 gr=0.0m gv=0.000
+  run    j= 36 kk= 0 N= 4 | uni optimal it=11 nu=5.5e-03@k0 fuel=24.729 gr=0.0m gv=0.500 | wk optimal it=12 nu=1.3e-03@k0 fuel=24.729 gr=30.0m gv=0.111
+  run    j= 36 kk= 1 N= 4 | uni optimal it=11 nu=5.5e-03@k0 fuel=24.729 gr=0.0m gv=0.500 | wk optimal it=12 nu=1.3e-03@k0 fuel=24.729 gr=30.0m gv=0.111
+  run    j= 36 kk= 2 N= 4 | uni optimal it=11 nu=5.5e-03@k0 fuel=24.729 gr=0.0m gv=0.500 | wk optimal it=12 nu=1.3e-03@k0 fuel=24.729 gr=30.0m gv=0.111
+  run    j= 38 kk= 0 N= 2 | uni optimal it=15 nu=1.1e-02@k0 fuel=12.297 gr=30.0m gv=0.500 | wk optimal it=15 nu=1.1e-02@k0 fuel=12.297 gr=30.0m gv=0.500
+  run    j= 38 kk= 1 N= 2 | uni optimal it=15 nu=1.1e-02@k0 fuel=12.297 gr=30.0m gv=0.500 | wk optimal it=15 nu=1.1e-02@k0 fuel=12.297 gr=30.0m gv=0.500
+  run    j= 38 kk= 2 N= 2 | uni optimal it=15 nu=1.1e-02@k0 fuel=12.297 gr=30.0m gv=0.500 | wk optimal it=15 nu=1.1e-02@k0 fuel=12.297 gr=30.0m gv=0.500
+  iterations Clarabel med uni 21 / wk 21 ; max 34 / 34 ; temps med 0.283 / 0.332 s
+graine 158 ok False fuel 251.282 appels sub 26
+  scvx   j= -1 kk=-1 N=40 | uni optimal it=31 nu=1.4e+00@k0 fuel=240.725 gr=0.0m gv=0.454 | wk optimal it=29 nu=1.4e+00@k0 fuel=240.670 gr=0.0m gv=0.464
+  scvx   j= -1 kk=-1 N=40 | uni optimal it=34 nu=1.1e+00@k0 fuel=213.126 gr=0.0m gv=0.000 | wk optimal it=33 nu=1.1e+00@k0 fuel=213.232 gr=0.0m gv=0.000
+  run    j=  4 kk= 0 N=36 | uni optimal it=29 nu=1.6e-11@k0 fuel=214.014 gr=0.0m gv=0.000 | wk optimal it=27 nu=9.6e-11@k35 fuel=214.016 gr=0.0m gv=0.000
+  run    j=  8 kk= 0 N=32 | uni optimal it=23 nu=2.5e-11@k31 fuel=193.004 gr=0.0m gv=0.000 | wk optimal it=23 nu=8.8e-11@k30 fuel=193.005 gr=0.0m gv=0.000
+  run    j= 12 kk= 0 N=28 | uni optimal it=21 nu=5.3e-11@k27 fuel=168.985 gr=0.0m gv=0.000 | wk optimal it=20 nu=2.0e-10@k27 fuel=168.986 gr=0.0m gv=0.000
+  run    j= 16 kk= 0 N=24 | uni optimal it=18 nu=1.2e-10@k3 fuel=144.577 gr=0.0m gv=0.000 | wk optimal it=18 nu=4.5e-10@k23 fuel=144.580 gr=0.0m gv=0.000
+  run    j= 20 kk= 0 N=20 | uni optimal it=18 nu=3.7e-10@k19 fuel=120.066 gr=0.0m gv=0.000 | wk optimal it=18 nu=7.4e-10@k19 fuel=120.068 gr=0.0m gv=0.000
+  run    j= 24 kk= 0 N=16 | uni optimal it=17 nu=2.7e-10@k15 fuel=97.668 gr=0.0m gv=0.000 | wk optimal it=16 nu=1.5e-09@k15 fuel=97.673 gr=0.0m gv=0.000
+  run    j= 28 kk= 0 N=12 | uni optimal it=14 nu=7.0e-10@k11 fuel=73.193 gr=0.0m gv=0.000 | wk optimal it=14 nu=1.5e-09@k10 fuel=73.196 gr=0.0m gv=0.000
+  run    j= 32 kk= 0 N= 8 | uni optimal it=15 nu=8.9e-11@k0 fuel=48.670 gr=0.0m gv=0.000 | wk optimal it=14 nu=6.9e-10@k7 fuel=48.671 gr=0.0m gv=0.000
+  run    j= 36 kk= 0 N= 4 | uni optimal it=14 nu=5.8e-03@k0 fuel=24.729 gr=0.0m gv=0.500 | wk optimal it=12 nu=1.8e-03@k0 fuel=24.729 gr=30.0m gv=0.134
+  run    j= 36 kk= 1 N= 4 | uni optimal it=12 nu=5.8e-03@k0 fuel=24.729 gr=0.0m gv=0.500 | wk optimal it=12 nu=1.8e-03@k0 fuel=24.729 gr=30.0m gv=0.134
+  run    j= 36 kk= 2 N= 4 | uni optimal it=12 nu=5.8e-03@k0 fuel=24.729 gr=0.0m gv=0.500 | wk optimal it=12 nu=1.8e-03@k0 fuel=24.729 gr=30.0m gv=0.134
+  run    j= 38 kk= 0 N= 2 | uni optimal it=18 nu=1.1e-02@k0 fuel=12.343 gr=30.0m gv=0.500 | wk optimal it=18 nu=1.1e-02@k0 fuel=12.343 gr=30.0m gv=0.500
+  run    j= 38 kk= 1 N= 2 | uni optimal it=18 nu=1.1e-02@k0 fuel=12.343 gr=30.0m gv=0.500 | wk optimal it=18 nu=1.1e-02@k0 fuel=12.343 gr=30.0m gv=0.500
+  run    j= 38 kk= 2 N= 2 | uni optimal it=18 nu=1.1e-02@k0 fuel=12.343 gr=30.0m gv=0.500 | wk optimal it=18 nu=1.1e-02@k0 fuel=12.343 gr=30.0m gv=0.500
+  iterations Clarabel med uni 24 / wk 24 ; max 34 / 33 ; temps med 0.281 / 0.270 s
+graine 145 ok True fuel 219.117 appels sub 25
+  scvx   j= -1 kk=-1 N=40 | uni optimal it=31 nu=1.7e+00@k0 fuel=240.725 gr=0.0m gv=0.454 | wk optimal it=33 nu=1.7e+00@k0 fuel=240.703 gr=0.0m gv=0.458
+  scvx   j= -1 kk=-1 N=40 | uni optimal it=34 nu=1.1e-01@k0 fuel=214.499 gr=0.0m gv=0.000 | wk optimal it=35 nu=1.1e-01@k0 fuel=214.510 gr=0.0m gv=0.000
+  run    j=  4 kk= 0 N=36 | uni optimal it=28 nu=4.7e-01@k0 fuel=207.897 gr=0.0m gv=0.000 | wk optimal it=26 nu=4.6e-01@k0 fuel=207.912 gr=0.0m gv=0.000
+  run    j=  4 kk= 1 N=36 | uni optimal it=27 nu=2.0e-11@k35 fuel=210.146 gr=0.0m gv=0.000 | wk optimal it=29 nu=2.1e-11@k35 fuel=210.146 gr=0.0m gv=0.000
+  run    j=  8 kk= 0 N=32 | uni optimal it=23 nu=2.5e-11@k31 fuel=192.790 gr=0.0m gv=0.000 | wk optimal it=23 nu=1.6e-10@k30 fuel=192.793 gr=0.0m gv=0.000
+  run    j= 12 kk= 0 N=28 | uni optimal it=23 nu=3.1e-11@k27 fuel=168.620 gr=0.0m gv=0.000 | wk optimal it=22 nu=1.4e-10@k27 fuel=168.622 gr=0.0m gv=0.000
+  run    j= 16 kk= 0 N=24 | uni optimal it=24 nu=7.0e-11@k23 fuel=144.063 gr=0.0m gv=0.000 | wk optimal it=22 nu=3.3e-10@k23 fuel=144.067 gr=0.0m gv=0.000
+  run    j= 20 kk= 0 N=20 | uni optimal it=18 nu=1.1e-10@k17 fuel=121.858 gr=0.0m gv=0.000 | wk optimal it=19 nu=2.3e-10@k18 fuel=121.859 gr=0.0m gv=0.000
+  run    j= 24 kk= 0 N=16 | uni optimal it=16 nu=6.6e-10@k15 fuel=97.335 gr=0.0m gv=0.000 | wk optimal it=15 nu=2.7e-09@k15 fuel=97.343 gr=0.0m gv=0.000
+  run    j= 28 kk= 0 N=12 | uni optimal it=14 nu=1.7e-10@k11 fuel=72.831 gr=0.0m gv=0.000 | wk optimal it=14 nu=2.0e-09@k11 fuel=72.837 gr=0.0m gv=0.000
+  run    j= 32 kk= 0 N= 8 | uni optimal it=14 nu=1.8e-10@k7 fuel=48.824 gr=0.0m gv=0.000 | wk optimal it=14 nu=9.8e-10@k7 fuel=48.825 gr=0.0m gv=0.000
+  run    j= 36 kk= 0 N= 4 | uni optimal it=11 nu=2.2e-03@k0 fuel=24.729 gr=0.0m gv=0.315 | wk optimal it=12 nu=2.8e-10@k0 fuel=24.729 gr=18.0m gv=0.070
+  run    j= 36 kk= 1 N= 4 | uni optimal it=11 nu=2.2e-03@k0 fuel=24.729 gr=0.0m gv=0.315 | wk optimal it=12 nu=3.1e-10@k0 fuel=24.729 gr=18.1m gv=0.070
+  run    j= 36 kk= 2 N= 4 | uni optimal it=11 nu=2.2e-03@k0 fuel=24.729 gr=0.0m gv=0.315 | wk optimal it=12 nu=3.1e-10@k0 fuel=24.729 gr=18.1m gv=0.070
+  run    j= 38 kk= 0 N= 2 | uni optimal it=12 nu=1.7e-09@k0 fuel=12.383 gr=30.0m gv=0.011 | wk optimal it=12 nu=1.7e-09@k0 fuel=12.383 gr=30.0m gv=0.011
+  iterations Clarabel med uni 22 / wk 22 ; max 34 / 35 ; temps med 0.320 / 0.330 s

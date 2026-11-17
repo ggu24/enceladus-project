@@ -1,0 +1,21 @@
+== V13_L2.jsonl
+135 ok=True fuel 219.78/219.78 hmin 42.39/42.39 repro=True | nu36 trace 1.46e-03 cert 1.46e-03 nu_v_site [0.0, 0.0, 0.1464] | E36=optimal C36=optimal m36=0.0006 rho36=0.0031 | E38=optimal nu38=4.7e-11 -> artefact
+142 ok=True fuel 221.99/221.99 hmin 48.93/48.93 repro=True | nu36 trace 1.71e-03 cert 1.71e-03 nu_v_site [0.0, 0.0, 0.1706] | E36=optimal C36=optimal m36=-0.0 rho36=0.0031 | E38=optimal nu38=1.4e-10 -> artefact
+143 ok=True fuel 223.09/223.09 hmin 43.65/43.65 repro=True | nu36 trace 1.91e-03 cert 1.91e-03 nu_v_site [0.0, 0.0, 0.1905] | E36=optimal C36=optimal m36=-0.0 rho36=0.0030 | E38=optimal nu38=2.8e-10 -> artefact
+145 ok=True fuel 219.13/219.12 hmin 20.78/20.63 repro=False | nu36 trace 2.21e-03 cert 2.20e-03 nu_v_site [0.0, 0.0, 0.2197] | E36=optimal C36=optimal m36=-0.0 rho36=0.0031 | E38=optimal nu38=2.5e-11 -> artefact
+147 ok=True fuel 218.10/218.10 hmin 36.34/36.34 repro=True | nu36 trace 2.03e-03 cert 2.03e-03 nu_v_site [0.0, 0.0, 0.2029] | E36=optimal C36=infeasible m36=0.0038 rho36=0.0039 | E38=optimal nu38=1.0e-10 -> artefact
+149 ok=True fuel 217.70/217.70 hmin 17.14/17.14 repro=True | nu36 trace 3.47e-03 cert 3.47e-03 nu_v_site [0.0, 0.0, 0.3466] | E36=optimal C36=infeasible m36=0.0073 rho36=0.0034 | E38=optimal nu38=3.3e-10 -> artefact
+154 ok=True fuel 223.24/223.24 hmin 30.00/30.00 repro=True | nu36 trace 3.06e-03 cert 3.06e-03 nu_v_site [0.0, 0.0, 0.3061] | E36=optimal C36=optimal m36=0.0005 rho36=0.0032 | E38=optimal nu38=1.2e-09 -> artefact
+158 ok=False fuel 251.28/251.28 hmin -9.10/-9.10 repro=True | nu36 trace 5.82e-03 cert 5.82e-03 nu_v_site [0.0, 0.0, 0.5823] | E36=infeasible C36=infeasible m36=0.0251 rho36=0.0030 | E38=infeasible nu38=1.1e-02 -> vraie
+161 ok=False fuel 243.41/243.41 hmin -28.73/-28.73 repro=True | nu36 trace 5.51e-03 cert 5.51e-03 nu_v_site [0.0, 0.0, 0.5507] | E36=infeasible C36=infeasible m36=0.0047 rho36=0.0030 | E38=infeasible nu38=1.1e-02 -> vraie
+162 ok=True fuel 218.26/218.26 hmin 28.73/28.73 repro=True | nu36 trace 1.97e-03 cert 1.97e-03 nu_v_site [0.0, 0.0, 0.197] | E36=optimal C36=optimal m36=0.0 rho36=0.0030 | E38=optimal nu38=1.3e-10 -> artefact
+170 ok=True fuel 224.52/224.52 hmin 59.37/59.37 repro=True | nu36 trace 1.67e-03 cert 1.67e-03 nu_v_site [0.0, 0.0, 0.167] | E36=optimal C36=infeasible m36=0.0035 rho36=0.0038 | E38=optimal nu38=4.7e-10 -> artefact
+179 ok=True fuel 225.37/225.37 hmin 55.41/55.41 repro=True | nu36 trace 1.86e-03 cert 1.86e-03 nu_v_site [0.0, 0.1857, 0.0] | E36=optimal C36=infeasible m36=0.0016 rho36=0.0030 | E38=optimal nu38=8.8e-11 -> artefact
+180 ok=True fuel 219.24/219.24 hmin 29.31/29.31 repro=True | nu36 trace 2.12e-03 cert 2.12e-03 nu_v_site [0.0, 0.0, 0.2124] | E36=optimal C36=optimal m36=0.0007 rho36=0.0031 | E38=optimal nu38=4.7e-10 -> artefact
+181 ok=False fuel 222.68/222.68 hmin 60.97/60.97 repro=True | nu36 trace 1.29e-03 cert 1.29e-03 nu_v_site [0.0, 0.0, 0.1293] | E36=optimal C36=infeasible m36=0.005 rho36=0.0030 | E38=optimal nu38=4.5e-10 -> artefact
+== BS3_L2.jsonl
+149 ok=True fuel 219.70/219.70 hmin 39.12/39.12 repro=True | nu36 trace 2.21e-03 cert 2.21e-03 nu_v_site [0.0, 0.0, 0.2215] | E36=optimal C36=infeasible m36=0.0069 rho36=0.0079 | E38=optimal nu38=1.5e-10 -> artefact
+161 ok=True fuel 221.09/221.09 hmin 32.39/32.39 repro=True | nu36 trace 2.03e-03 cert 2.03e-03 nu_v_site [0.0, 0.2032, 0.0] | E36=optimal C36=optimal m36=0.0009 rho36=0.0079 | E38=optimal nu38=9.9e-10 -> artefact
+vraie infaisabilite (E36 infaisable) : V1 2/70 [158, 161] ; V1+beta* 0/70 [] ; discordants V1 seul 2, beta* seul 0 ; McNemar exact unilateral p=0.2500, bilateral p=0.5000
+artefact (nu36>1e-3, E36 faisable) : V1 12/70 [135, 142, 143, 145, 147, 149, 154, 162, 170, 179, 180, 181] ; V1+beta* 2/70 [149, 161] ; discordants V1 seul 11, beta* seul 1 ; McNemar exact unilateral p=0.0032, bilateral p=0.0063
+nu36>1e-3 brut : V1 14/70 [135, 142, 143, 145, 147, 149, 154, 158, 161, 162, 170, 179, 180, 181] ; V1+beta* 2/70 [149, 161] ; discordants V1 seul 12, beta* seul 0 ; McNemar exact unilateral p=0.0002, bilateral p=0.0005

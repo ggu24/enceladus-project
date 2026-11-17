@@ -1,0 +1,77 @@
+PREREG3_REVIEW -- Reviewer, cycle 3, nuit du 17 nov. 2026. Ecrit a partir de 04:58 CET (TZ=Europe/Paris date), PREREG3.txt lu a 04:57
+(mtime 04:56:17 CET, sha256 0ec7933d... conforme a SHA_PREREG3.txt). Rien n'est modifie dans le dossier de l'Experimentateur.
+
+=== URGENT (avant READY_V4, donc avant le 1er tirage de (b)) ===
+U1. Le coefficient c = nuc = 1.5 de nu_weights NE SUFFIT PAS pour le SCvx initial (j = 0) avec les vraies matrices ZOH.
+    [VERIFIE : reviewer/chk/wcheck.py, nominal NRHO L2, A.zoh_holdT, colonne l1 de diag(1/Sx) C_blk Phi(t_N,t_{k+1}) diag(Sx), x w_G]
+      j = 0  : requis 27,24 au k = 0 (tau = 1755 s) ; donne 26,48 ; ratio 1,03 (> 1 : penalite l1 non exacte)
+      j = 4  : requis 22,80 ; donne 23,78 ; ratio 0,96 (marge 4 %)
+      j = 16 / 28 / 36 / 38 : ratio 0,79 / 0,69 / 0,67 / 0,55 (marge confortable ; au noeud 36 : 1,46 requis, 2,18 donne)
+    Cause : la Prop. 6 est au 1er ordre (double integrateur) ; le gradient de gravite radial (instable, 2GM/r^3) donne
+    Phi_rv ~ sinh(omega tau)/omega, jusqu'a 1,54 fois tau a tau = 1755 s (j = 0), 1,04 au noeud 28, 1,006 au noeud 36.
+    La rotation C du repere du site est une matrice de signes (diag(-1, 1, -1), VERIFIE) : pas de facteur sqrt(3) en plus.
+    Consequence : pour nu36 (critere secondaire (i)) aucun effet ; mais le plan initial (scvx j = 0) peut garder des nu precoces.
+    RECOMMANDATION : nuc = 2 (ratio max 0,77), ou poids exacts calcules dans sub a partir de Ad (10 lignes, deja tous les Ad disponibles).
+    Si l'Ingenieur ne change rien, le dire dans le papier : "c = 1,5 couvre les replanifications j >= 4, pas le plan initial".
+U2. Le merite Jnl garde un terme terminal lam*|X_N - XG|/Sx (poids 1) alors que le sous-probleme utilise w_G*lam avec boite dure (soft=1) :
+    rho = (J_old - Jn)/(J_old - pv) compare deux couts differents. Pre-existant (pas introduit par nuwk), seulement dans le SCvx initial ;
+    a declarer, pas a corriger cette nuit (corriger changerait le plan initial des deux configurations).
+
+=== Point cle : (b) change la configuration ; quel resultat est le resultat principal ? ===
+R1. Le resultat principal du papier RESTE le confirmatoire du cycle 1 (mc_final_v2.py aimmap=0, nuw=1), pour trois raisons :
+    (i) il couvre L2 ET P3 (460 tirages) ; (b) ne couvre que L2 : basculer ferait perdre la moitie de la validation ;
+    (ii) il a ete pre-enregistre et gele avant que la Prop. 6 n'existe : c'est la seule configuration dont le choix ne depend
+         d'aucun resultat MC de la nuit ;
+    (iii) (c) le complete a 290 tirages L2 avec le meme script (meme sha256) : c'est le cumul propre.
+R2. (b) est presente comme "confirmatoire pre-enregistre d'un correctif motive par un mecanisme" (Prop. 6, demontree avant (b),
+    testee en boucle fermee sur graines vues au cycle 2). Phrase type : "Replacing the uniform virtual-control weight by the
+    interval-dependent weight of Prop. 6 preserves the reliability bound (n/230 on fresh seeds) and removes the artificial
+    activations at node 36 (k vs 10/230)". Pas de "configuration finale" dans le titre de (b).
+R3. Anti p-hacking : AJOUTER EN AMENDEMENT, AVANT le 1er tirage de (b), la regle de presentation, independante de l'issue :
+    "Quelle que soit l'issue de (b), le resultat principal du papier est le cycle 1 (+ (c)) ; (b) est rapporte en entier
+     (succes ou echec), comme secondaire. La configuration corrigee ne devient principale qu'apres un confirmatoire P3 neuf
+     (graines P3 420..649, jamais vues) pre-enregistre une nuit suivante." Sans cette phrase ecrite avant, choisir apres coup la
+    configuration qui "passe" est une selection sur le resultat (deux candidats : la borne 99 % du gagnant serait optimiste).
+R4. Ne PAS cumuler (b) avec le cycle 1 (configurations differentes). Ne pas faire de comparaison "fiabilite (b) > cycle 1" :
+    a 230/230 contre 230/230 il n'y a rien a comparer.
+
+=== Criteres et tests ===
+C1. Critere principal, definitions, contiguite, regle "tout jusqu'au bout" : conformes aux PREREG des cycles 1-2. OK.
+C2. Secondaire (i) nu36 : la prevision <= 2/230 est bien posee. Test pre-declare manquant : Fisher exact unilateral
+    10/230 (cycle 1) contre k/230 (b), NON apparie. Pour information [VERIFIE : scipy] : k = 2 donne p = 0,018. A ecrire.
+C3. Secondaire (ii) E_36 : rendre l'indicateur utile en croisant : ARTEFACT = nu36 > 1e-3 ET E36 = 'faisable' (prevision : 0, puisque
+    avec nuc = 1,5 le poids donne au noeud 36 est 1,5 fois le requis, cf. U1) ; VRAIE INFAISABILITE = E36 != 'faisable'.
+    Pre-declarer la prevision "0 artefact" ; c'est la vraie prediction de la Prop. 6, plus nette que "<= 2".
+    Limite a declarer : E_j est resolu avec la trust region Delta_j de la 1re iteration RTI : "infaisable" peut venir de la trust
+    region, pas de la physique (indicateur conservateur ; Theoricien, cert_run.py mode 'E', meme definition).
+C4. (iv) ergols non apparies : OK comme descriptif. Le cout apparie du correctif (+0,12 kg, cycle 2, 20 graines) reste la
+    seule mesure appariee ; ne pas tirer de conclusion d'un Mann-Whitney non significatif.
+C5. 150 tirages sans echec ne donnent que >= 98,48 % a 90 % (1 - 0,1^(1/150)) ; le 99 % exige les 230. Au rapport de 05:45, (b) sera
+    PARTIEL (230 x ~14-20 s sur un flux > 55 min) : ecrire "k/n partiel", ne pas donner de borne 99 %.
+C6. (c) cumul 290 : legitime (meme script, sha identique, graines pre-declarees avant de voir le resultat non force). Reserve faible :
+    les graines 440..499 ont ete vues en mode force au cycle 2 (biais de carte, conditions initiales connues), pas en mode non force.
+    A mentionner en une ligne.
+C7. (a) p63 : definition "porte atteinte" par defaut = max du convexe (139,4 m ; 0,517 m/s) : acceptable, mais c'est une borne
+    taillee sur le convexe ; preferer celle de l'Ingenieur si P63_CONFIG.txt en donne une fixee AVANT. McNemar avec 0 echec
+    convexe : ne teste que les echecs P63, OK.
+C8. Horodatage : PREREG3 04:56:17, 1er tirage (c) 04:56:17 (progress.txt) : meme seconde. Le sha de PREREG3 est ecrit a 04:56 ;
+    acceptable, mais pour (b) et (a) les amendements sha doivent preceder le 1er tirage d'au moins une ligne horodatee.
+
+=== Verification du code (b) faite a 04:58 ===
+V1. mc_final_v4.py defaut (nuwk=0, einfo=0) = mc_final_v3.py : ID_190 vs REF_190 ne different que par cpu et t_replan_med_s
+    [VERIFIE : comparaison des cles json]. (Graine 190 seule : une 2e graine a nu36 eleve, p. ex. 279, serait preferable.)
+V2. einfo : M.sub(..., nonu=True) ajoute nu == 0, NSKIP restaure, LAST ecrase mais re-ecrit par l'appel RTI suivant : pas de fuite
+    sur la trajectoire [VERIFIE : lecture mc_final_v4.py l. 331-333, mc_term_TR.py sub]. Pas de fuite verite -> estime (xhj = estime).
+V3. nu_weights : tau en s (t des noeuds, pas 45 s), Sx[3]/Sx[0] = 0,1 s^-1, seuil > 1 des tau > 56,7 s, 27,2 a 1800 s [VERIFIE].
+    Le poids s'applique aussi aux composantes position et masse de nu : plus conservateur que la Prop. 6, sans inconvenient.
+
+=== Addendum 05:02 CET ===
+A1. (b) a ete lance a 05:00:46 (amendement A1) avec nuc = 1,5, AVANT que U1 ne parvienne (message au coordinateur ~05:00). Consequence :
+    (b) reste valide pour ses criteres pre-declares (critere principal, nu36, E36) : au noeud 36 le poids donne vaut 1,5 fois le requis.
+    A declarer dans le papier : "the interval weight covers all replanning nodes j >= 4 but not the initial plan (ratio 1.03 at j = 0)".
+    NE PAS changer nuc en cours de run.
+A2. La regle R3 ("le cycle 1 reste principal quelle que soit l'issue de (b)") n'a pas ete ecrite avant le 1er tirage. Elle peut encore
+    etre ajoutee en amendement date TANT QUE personne n'a regarde V4_L2.jsonl ; l'horodatage posterieur au lancement doit etre dit tel quel.
+    Ma recommandation tient independamment : (b) ne couvre pas P3, il ne peut pas remplacer le cycle 1.
+A3. Amendement A1 : definition E36 INFAISABLE = statut contenant 'Infeasible', autres statuts rapportes a part : bonne regle, fixee avant
+    tirage. Fumee READY_V4 verifiee : graines 190, 216, 238 -> E36 = E38 = faisable, nu36 <= 3,4e-10 [VERIFIE : NUWK_smoke.jsonl].

@@ -14,3 +14,8 @@ Copiés depuis le scratchpad de la session (les chemins absolus `/tmp/...` cité
 - `cycle2/ingenieur/` : `mc_final_v3.py` (`trace=2`, `guid=eg`, `reprop`, `floorfix`), copie modifiée de `mc_term_TR.py`, loi classique (`EG_*.jsonl`, `cmp_eg.txt`), test du poids de $\nu$ en boucle fermée (`nuw/`), patchs.
 - `cycle2/theoricien/` : certificat avec les vraies matrices (`cert_run.py`, `ana_*.txt`, `CERT_*.jsonl`), test du poids de $\nu$ (`cert_lam.py`, `LAM_L2.jsonl`), `lemme_P25_v3.md`.
 - `cycle2/reviewer/` : revue du pré-enregistrement, revue de la loi classique (`EG_REVIEW.md`), plan des figures (`PLAN_FIGURES.md`), patch de journalisation des poses 2-D (`log_xy.patch`).
+- `cycle3/experimentateur/` : PREREG3 (amendements A1–A3), graines 440–499 sans forçage (`C_L2.jsonl`, `stats_c_FINAL.txt`), configuration corrigée (`v4/V4_L2.jsonl`, `stats3.py`).
+- `cycle3/ingenieur/` : `mc_final_v4.py` (`nuwk`, `nuc`, `einfo`), loi de type Apollo (`mc_p63.py`, essais `P63*.jsonl`, `check_klumpp_eq7.txt`), patchs.
+- `cycle3/theoricien/` : certificat sur les cas du 16 (`ana_d.txt`, `CERT_*16.jsonl`), sensibilités du poids de $\nu$ (`sens_prop6.txt`, `sens_grav.txt`), effet numérique (`ana_num.txt`), borne à poussée fixe (`P63_THEORIE.md`, `p63_bound.py`).
+- `cycle3/reviewer/` : revue du PREREG3, revue du code, **ébauche d'abstract IAC** (`ABSTRACT_IAC_v0.md`), `MANQUES_PAPIER.md` à jour, `chk/wcheck.py`.
+- `cycle3/veille/` : `NOTES_P63.md` (équations de Klumpp, lecture partielle), rapport.

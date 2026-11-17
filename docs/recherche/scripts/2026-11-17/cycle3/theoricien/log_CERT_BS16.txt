@@ -1,0 +1,24 @@
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+{"i": 149, "ok": true, "fuel": 219.703, "hmin": 39.12, "nu_max": 0.0022146746292047753, "cpu": 19.6}
+   j= 4 E=optimal C=optimal m=0.5896 rho=0.0000 nu1=7.15199278563001e-13 nufin=7.15199278563001e-13 nu_v=[0.0, 0.0, 0.0]
+   j= 8 E=optimal C=infeasible m=0.0026 rho=0.0000 nu1=2.6782395529842434e-11 nufin=2.6782395529842434e-11 nu_v=[0.0, 0.0, 0.0]
+   j=12 E=optimal C=infeasible m=0.0027 rho=0.0000 nu1=1.4043845688405281e-11 nufin=1.4043845688405281e-11 nu_v=[0.0, 0.0, 0.0]
+   j=16 E=optimal C=infeasible m=0.0002 rho=0.0000 nu1=1.4182973120837897e-10 nufin=1.4182973120837897e-10 nu_v=[0.0, 0.0, 0.0]
+   j=20 E=optimal C=infeasible m=0.0031 rho=0.0000 nu1=5.374523711613834e-10 nufin=5.374523711613834e-10 nu_v=[0.0, 0.0, 0.0]
+   j=24 E=optimal C=infeasible m=0.0022 rho=0.0000 nu1=2.2138519368897042e-09 nufin=2.2138519368897042e-09 nu_v=[0.0, 0.0, 0.0]
+   j=28 E=optimal C=optimal m=0.0004 rho=0.0069 nu1=3.5195467784162586e-10 nufin=3.5195467784162586e-10 nu_v=[0.0, 0.0, 0.0]
+   j=32 E=optimal C=optimal m=0.0035 rho=0.0072 nu1=2.008641434274907e-11 nufin=2.008641434274907e-11 nu_v=[0.0, 0.0, 0.0]
+   j=36 E=optimal C=infeasible m=0.0069 rho=0.0079 nu1=0.0022145262731168105 nufin=0.0022146746292047753 nu_v=[0.0, 0.0, 0.2215]
+   j=38 E=optimal C=optimal m=-0.0000 rho=0.0081 nu1=1.5256840189679272e-10 nufin=1.5256840189679272e-10 nu_v=[0.0, 0.0, 0.0]
+{"i": 161, "ok": true, "fuel": 221.092, "hmin": 32.39, "nu_max": 0.0020320020679651185, "cpu": 23.7}
+   j= 4 E=infeasible C=infeasible m=3.4181 rho=0.0000 nu1=0.38082823047827075 nufin=5.311220285216693e-13 nu_v=[4.3752, 0.0, 0.0]
+   j= 8 E=optimal C=infeasible m=0.0012 rho=0.0000 nu1=1.127266034249596e-11 nufin=1.127266034249596e-11 nu_v=[0.0, 0.0, 0.0]
+   j=12 E=optimal C=infeasible m=0.0027 rho=0.0000 nu1=8.54945641597973e-12 nufin=8.54945641597973e-12 nu_v=[0.0, 0.0, 0.0]
+   j=16 E=optimal C=infeasible m=0.0034 rho=0.0000 nu1=1.481311429610762e-11 nufin=1.481311429610762e-11 nu_v=[0.0, 0.0, 0.0]
+   j=20 E=optimal C=infeasible m=0.0050 rho=0.0000 nu1=8.363289632877792e-10 nufin=8.363289632877792e-10 nu_v=[0.0, 0.0, 0.0]
+   j=24 E=optimal C=infeasible m=0.0011 rho=0.0000 nu1=1.7001401584958365e-10 nufin=1.7001401584958365e-10 nu_v=[0.0, 0.0, 0.0]
+   j=28 E=optimal C=optimal m=0.0032 rho=0.0069 nu1=4.3092012254448637e-10 nufin=4.3092012254448637e-10 nu_v=[0.0, 0.0, 0.0]
+   j=32 E=optimal C=optimal m=0.0037 rho=0.0077 nu1=7.353951285621485e-11 nufin=7.353951285621485e-11 nu_v=[0.0, 0.0, 0.0]
+   j=36 E=optimal C=optimal m=0.0009 rho=0.0079 nu1=0.0020320236419769217 nufin=0.0020320020679651185 nu_v=[0.0, 0.2032, 0.0]
+   j=38 E=optimal C=infeasible m=0.0271 rho=0.0081 nu1=9.92200170571595e-10 nufin=9.92200170571595e-10 nu_v=[0.0, 0.0, 0.0]

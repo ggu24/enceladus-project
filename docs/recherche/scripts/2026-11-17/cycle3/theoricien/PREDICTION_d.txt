@@ -1,0 +1,15 @@
+PREDICTION pre-enregistree (Theoricien, cycle 3, ecrite le 2026-11-17 04:54:39 heure de Paris, AVANT tout run de rejeu)
+Objet : tache (d), certificat (E_j, C_j) sur les cas nu36 > 1e-3 du 16 nov. (docs/recherche/scripts/2026-11-16/cycle3/reviewer/{V13,BS3}_L2.jsonl).
+Cas (reperes par script, nu de la trace au noeud 36 > 1e-3) :
+  V1 (14) : 135,142,143,145,147,149,154,158,161,162,170,179,180,181 ; V1+beta* (2) : 149,161.
+  158 et 161 (V1) deja rejoues au cycle 2 (cycle2/theoricien/CERT_V1_158_161.jsonl) : E_36 et E_38 infaisables -> vraies infaisabilites.
+Run : cert_run.py + mc_final.py (copies cycle2) avec homot=0 (nominal seq.target en cache), sans ebias ni fb38, options C du 16 ; V1 sans bprof (beta=0.03 constant par defaut) ; V1+beta* : beta=0.02995 bprof=bstar.json.
+Regle de classement : artefact <=> E_36 faisable (P_36 linearise a nu=0 faisable) ; vraie infaisabilite <=> E_36 infaisable.
+Reproduction : fuel et h_min identiques a 1e-2 pres a ceux des jsonl du 16 (sinon le cas est signale non reproduit).
+Predictions :
+D1. Les 12 cas V1 restants (nu36 entre 1,29e-3 et 3,47e-3, soit |nu_v| <= 0,35 m/s < w_v = 0,5 m/s) : E_36 faisable sur 12/12 -> artefacts de la penalite l1 (Prop. 6).
+D2. Les 2 cas V1+beta* (149, 161 ; nu36 = 2,2e-3 et 2,0e-3) : E_36 faisable -> artefacts.
+D3. Composante dominante de nu au noeud 36 : vitesse (repere du site), pour 14/14.
+D4. Donc vraies infaisabilites : V1 2/70 (158, 161), V1+beta* 0/70 ; McNemar exact apparie (discordants 2 vs 0) : p bilateral = 0,5 -> l'effet de beta* sur les vraies infaisabilites n'est PAS significatif sur 70 paires ;
+    la baisse 14 -> 2 du nu36 brut est dominee par des artefacts (12 des 14). Effet de beta* sur les artefacts (12 -> 2) : a calculer (McNemar sur les paires).
+D5. Aucun E_38 infaisable hors 158/161.

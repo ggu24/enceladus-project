@@ -1,0 +1,75 @@
+PREREG3 cycle 3 Experimentateur (nuit du 17 nov. 2026) -- ecrit le 2026-11-17 04:56:17 CET AVANT tout tirage de (a), (b), (c).
+Modele : cycle1/experimentateur/PREREG.txt et cycle2/experimentateur/PREREG2.txt (memes definitions, memes conventions, Clopper-Pearson unilaterale 90 %).
+Repo : /home/claude/enceladus-project HEAD 8f073c29ec36488e1456f70635eb2873458d0bcc (autonomy/, sempy/ importes ; NON modifie).
+
+DEFINITIONS (stats3.py, identiques a stats2.py) :
+ contact = td.landed ET |v_z|<=1,5 m/s ET v_h<=0,5 m/s ET ergols<=274 kg.
+ CRITERE PRINCIPAL (par tirage) = contact ET h_min (hmin_cont_m) > 10 m ET r_h carte (rh_map_m) < 100 m.  Site vrai : idem avec td.rh < 100 m.
+ Crash = pas de contact physique OU h_min<=0 OU |v_z|>1,5 OU v_h>0,5 OU exception.  EXCEPTION (ligne 'exc') = ECHEC au critere principal ET crash.
+ nu36 = commande virtuelle au noeud 36 (trace), nu36>1e-3 compte ; nu absent (None) dans la trace -> compte comme 1 (prudent).
+ Configuration finale commune (run3.sh) : scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60
+ orb="NRHO L2" beta=0.02995 bprof=<dossier du script>/bstar.json ebias=1 fb38=5 (qm=1e-6, ebs=40, ebsz=60, fbth=1e-3 par defaut).
+CONTROLE DE CONTIGUITE (stats3.py contig) : graines attendues, doublons, hors plage, manquantes, trous internes a un bloc de 10. Tirages dans l'ordre
+ des graines par blocs de 10 ; aucune selection, aucun arret sur resultat. Arret seulement sur erreur systematique (exception au 1er tirage d'un flux,
+ dans ce cas : correction documentee en amendement, les tirages deja faits restent comptes).
+REGLE : on fait TOUT tourner jusqu'au bout ; au rapport (05:45) stats PARTIELLES (n rapporte) ; finales = stats3.py sur fichiers complets.
+
+(c) CONFIGURATION FINALE SANS FORCAGE -- mc_final_v2.py (copie de cycle1/ingenieur/mc_final_v2.py, meme sha256 qu'aux cycles 1 et 2),
+ graines 440..499 (60), fbth par defaut (1e-3), APPARIEES a cycle2/experimentateur/FB5F_L2.jsonl (meme graine, filet force fbth=-1). Sortie C_L2.jsonl.
+ Critere principal : k/60, CP ; et CUMUL confirmatoire avec FINAL_L2 (190..419) : k/290 (si 290/290 : >= 99,21 % a 90 %).
+ Cout apparie du filet = ergols(FB5F) - ergols(C) : moyenne, mediane, IC 90 % (t), min/max, Wilcoxon apparie bilateral, test du signe.
+ Prevision (non confirmatoire) : cout > 0 (cycle 2 : +2,8 kg non apparie). NB : h_min de FB5F est mesure jusqu'au declenchement (noeud 38),
+ donc h_min apparie = descriptif seulement (non comparable). Rapporte aussi le nombre de declenchements NATURELS du filet (fbth=1e-3).
+(b) CONFIGURATION FINALE CORRIGEE -- mc_final_v4.py de l'Ingenieur (cycle3/ingenieur/), options nuwk=1 einfo=1 (commande exacte : READY_V4),
+ graines NEUVES 500..729 (230), apparie a rien. Sortie V4_L2.jsonl. Les fichiers sont COPIES dans experimentateur/v4/ a la publication de READY_V4,
+ leurs sha256 ajoutes en amendement AVANT le 1er tirage de (b).
+ Critere principal identique au cycle 1 : 230/230 sans echec => fiabilite >= 99 % a 90 % (H&B 99,00 %).
+ Secondaires pre-declares : (i) nombre de nu36>1e-3 ; PREVISION <= 2/230 (contre 10/230 au confirmatoire du cycle 1) ; echec de la prevision si >= 3 ;
+ (ii) nombre de E_36 infaisables (champ einfo ; cle exacte fixee en amendement avant tirage) ; (iii) h_min : min et q1 % ;
+ (iv) ergols : comparaison NON appariee a FINAL_L2 (mediane, moyenne, p99, Mann-Whitney bilateral). Sans correction de multiplicite.
+ Repli : si READY_V4 absent a 05:25, (b) est lance avec mc_final_v3.py + nuw=2 nutau=90 de cycle2/ingenieur/nuw/ (copie dans experimentateur/nuw/),
+ memes graines, memes criteres, amendement date.
+(a) LOI CLASSIQUE guid=p63 -- script et config gelee de l'Ingenieur (READY_P63, P63_CONFIG.txt), seulement si prete avant 05:40 ; sinon : note.
+ Graines 190..229 (40), APPARIEES a cycle1/experimentateur/FINAL_L2.jsonl. Sortie P63_L2.jsonl. Copie dans experimentateur/p63/, sha256 en amendement.
+ Rapporte : critere principal (k/n, McNemar exact apparie vs convexe), ergols apparies (kg et % du convexe ; Wilcoxon ; nombre de paires dans
+ [+5, +25] %, critere ANGLE), PORTE ATTEINTE : champ de l'Ingenieur s'il en definit un dans P63_CONFIG.txt, sinon (defini ici) erreur porte
+ r <= max convexe FINAL_L2 (139,4 m) ET v <= max convexe (0,517 m/s) ; erreurs porte r et v appariees (Wilcoxon) ; h_min, r_h carte, r_h vrai, crashs.
+ Critere ANGLE (a) : sans crash, ergols +5 a +25 %, >= 30 paires.
+
+ORDONNANCEMENT : 2 flux, setsid nohup nice -n 10. Flux A = (c) tout de suite puis (a) si pret. Flux B = (b) des READY_V4 (repli a 05:25).
+ progress.txt et log_<flux>.txt dans ce dossier. Ce fichier ne change plus ; amendements dates EN BAS seulement.
+
+SHA256 (fichiers executes pour (c) et analyse, calcules a l'ecriture) :
+86ecb676d9c027004e61776ff2c17e4d58ef9eb7bb672f78726959a44117f1f2  mc_final_v2.py
+6e4ce010d5f469a587e5abbbadb2e07738e33e539cc025d7ca03fecf6cee8501  mc_term_TR.py
+445cac7ff54025995ddbb1a2b791de6db8dd53b38018180519d6c54e93fd4698  seq.py
+2aaabc61389acfd489a9b5f2133988f7bc4a5a5f24f8b5f92088a1bcd7d209e6  bstar.json
+6f4b29ff3c4505d6759f44f92c0d089be4c87db775dc526c9c6fa843423b3009  nominal_NRHO_L2.pkl
+ee41043c0bf7cad650f0d4a9647556a5891790fb1b2bf2aa9badb3c1bb01de9c  run3.sh
+588ee3501f1d05d0a94a1027ce0da89426f2fcb768ea08ac251a7a37e43dc1c1  stats3.py
+ references : 7138c67ea7acb64cc3460a898049ae40764cf24d544f413e76ec5b610a1d3f4c /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle1/experimentateur/FINAL_L2.jsonl ; 882ab9403be402bb3a13666f6db8c56b54b5acda60689e189b620a390fbaf5e1 /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle2/experimentateur/FB5F_L2.jsonl ; 
+
+AMENDEMENTS :
+[A1 05:00:46] AVANT le 1er tirage de (b). READY_V4 publie a 04:59 (Paris), avant l'heure prevue (05:15) : (b) lance des maintenant.
+ Fichiers copies de cycle3/ingenieur/ dans experimentateur/v4/ (sha256 verifies = SHA_V4.txt de l'Ingenieur) :
+   fab43c383c28f3a671fbcf5baffd3bc38b6ba054226355905b4a23a5174b2fc3  mc_final_v4.py
+   cc9e896cea96bf0518c58acbf6dd51d2968b4cb0e357cfb46920b4f9a774423f  mc_term_TR.py
+   445cac7ff54025995ddbb1a2b791de6db8dd53b38018180519d6c54e93fd4698  seq.py
+   2aaabc61389acfd489a9b5f2133988f7bc4a5a5f24f8b5f92088a1bcd7d209e6  bstar.json
+   6f4b29ff3c4505d6759f44f92c0d089be4c87db775dc526c9c6fa843423b3009  nominal_NRHO_L2.pkl
+   a76e9cc6e63277bbcdc1d84c38a0dd110830de0df3b387bf4459e6fdda81572d  READY_V4
+ Commande = celle de READY_V4 (options nuwk=1 nuc=1.5 einfo=1 + configuration commune), lancee par run3.sh par blocs de 10 (memes graines 500..729) ;
+ sortie experimentateur/v4/V4_L2.jsonl (out= relatif au dossier du script).
+ Cle E_36 (lue dans READY_V4 et mc_final_v4.py:83,331,425 AVANT tirage) : 'E36' = 'faisable' ou statut CLARABEL. Definition : E_36 INFAISABLE ssi le statut
+ contient 'Infeasible' (insensible a la casse) ; tout autre statut != 'faisable' est rapporte a part (descriptif). stats3.py modifie en consequence
+ (fonction e_infeas + ligne descriptive E36/E38), aucune autre modification ; nouveau sha256 : 8210048aa889289974040e9e13af52374618267cce354713600d4c23dd213282.
+ Remarque de l'Ingenieur (READY_V4) prise en compte AVANT tirage : avec nuwk=1, nu_max global et nu aux noeuds 16-24 ne sont pas des indicateurs
+ du correctif ; le secondaire reste nu36 (pre-declare) ; le nombre de tirages avec un nu_j>1e-3 quelconque est rapporte en DESCRIPTIF seulement.
+ CPU : au lancement, l'Ingenieur fait tourner 3 processus mc_final_v4.py (charge ~5,7 sur 2 coeurs) : les flux A et B seront ralentis ; sans effet sur les resultats.
+[A2 05:20:00] ORDONNANCEMENT seulement (aucun resultat de (b) n'intervient ; graines, commande, criteres inchanges) : pour ne pas laisser
+ un coeur vide apres la fin de (c) (READY_P63 absent a cette heure), (b) passe a une file partagee (runq.sh, reservation atomique d'un bloc de 10 par mkdir) :
+ le flux B termine son bloc 530..539 en cours (lanceur run3.sh B arrete entre deux blocs), puis B et A (apres la fin de (c)) prennent les blocs 540..720 dans l'ordre.
+ Flux A lance (a) en priorite des que p63/GO.sh existe (ecrit apres lecture de READY_P63/P63_CONFIG.txt et amendement), si READY_P63 parait avant 05:40.
+ Toujours <= 2 flux. Meme commande que A1 (runq.sh reproduit la ligne de run3.sh). sha256 runq.sh : e31f31c367e443b40a398a83c4fbddbbc19ae1e6224ec2daf13bb107be7cae54.
+[A3 05:39:49] (a) loi P63 : READY_P63 et P63_CONFIG.txt ABSENTS a 05:40 (cycle3/ingenieur/ : seulement des essais P63*_nom_ign*.jsonl,
+ P63u_*.jsonl de reglage). Conformement au plan, (a) n'est PAS lance ce cycle ; p63/GO.sh n'est pas cree ; les deux flux finissent (b).

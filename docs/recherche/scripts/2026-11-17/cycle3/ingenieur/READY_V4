@@ -1,0 +1,21 @@
+# Ingenieur, 17 nov. 2026, cycle 3 : configuration finale CORRIGEE (V1 + beta* + ebias=1 + fb38=5 + nuwk=1 + einfo=1), ecrit a 04:58 (Paris).
+# Script : /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle3/ingenieur/mc_final_v4.py (importe mc_term_TR.py et seq.py du MEME dossier ; nominaux en cache dans ce dossier, copies du cycle 2).
+# SHA-256 : /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle3/ingenieur/SHA_V4.txt
+# Verifs : defaut (nuwk=0, sans einfo) identique a FINAL_L2.jsonl graine 190 (cmp_ident.py : 0 champ different, trace identique ; ident.txt).
+#          fumee nuwk=1 einfo=1 graines 216, 238 : nu36 1,6e-3 -> 3,4e-11 et 1,4e-3 -> 3,3e-10 ; E36 = E38 = faisable ; ergols +0,02 / -0,07 kg ; h_min inchange (NUWK_smoke.jsonl).
+# Temoin 190 (nu36 deja ~2e-10 en V1) : nu36 inchange, mais nu aux noeuds 16-24 PLUS GRAND avec nuwk=1 (max 7,2e-3 contre 1,5e-3) : les poids
+#   decroissants vers la fin deplacent la commande virtuelle vers des intervalles tardifs moins ponderes [SUPPOSE : explication] ; critere carte
+#   inchange (24,6 m contre 24,7 m), ergols +0,09 kg ; ok=False (site vrai 119 m) comme dans FINAL_L2. => le nu_max global n'est PAS un indicateur
+#   pertinent avec nuwk=1 : regarder nu_j[36] et E36. einfo=2 donne E_j a toutes les replanifications sur 190 (NUWK_E2_190.jsonl, trajectoire identique a einfo=1 : ergols 221,144 kg) :
+#   E4-E12 faisable, E16 E20 E24 INFAISABLE, E28-E38 faisable => les nu des noeuds 16-24 sont de VRAIES infaisabilites du P_j linearise, pas l'artefact de la Prop. 6.
+# Sortie : out= relatif au dossier du script (ajout). Nouvelles cles : E36, E38 ('faisable' ou statut CLARABEL), nuwk, nuc, nu_j (nu par replanification).
+# CPU : einfo=1 ajoute 2 resolutions convexes par tirage (~1 s).
+
+cd /home/claude/enceladus-project
+I=/tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle3/ingenieur
+C="scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60"
+F="beta=0.02995 bprof=$I/bstar.json ebias=1 fb38=5 nuwk=1 nuc=1.5 einfo=1"
+
+# NRHO L2, graines neuves 500-729 (b)
+nice -n 10 python $I/mc_final_v4.py $C orb="NRHO L2" $F i0=500 n=230 out=../experimentateur/V4_L2.jsonl
+# (c) graines 440-499 sans forcage : meme commande, i0=440 n=60

@@ -1,0 +1,34 @@
+LANCEMENT flux A (c) 04:56:17
+A C_L2.jsonl debut 440 04:56:17
+A C_L2.jsonl debut 450 05:00:37
+LANCEMENT flux B (b) 05:00:46
+B V4_L2.jsonl debut 500 05:00:46
+A C_L2.jsonl debut 460 05:06:01
+B V4_L2.jsonl debut 510 05:06:36
+A C_L2.jsonl debut 470 05:11:11
+B V4_L2.jsonl debut 520 05:11:50
+A C_L2.jsonl debut 480 05:16:00
+B V4_L2.jsonl debut 530 05:16:51
+A C_L2.jsonl debut 490 05:20:32
+B V4_L2.jsonl debut 540 05:21:30
+A C_L2.jsonl FIN 05:24:02
+A V4_L2.jsonl debut 550 05:24:06
+B V4_L2.jsonl debut 560 05:24:46
+A V4_L2.jsonl debut 570 05:27:48
+B V4_L2.jsonl debut 580 05:28:33
+A V4_L2.jsonl debut 590 05:30:45
+B V4_L2.jsonl debut 600 05:31:25
+A V4_L2.jsonl debut 610 05:33:24
+B V4_L2.jsonl debut 620 05:34:27
+A V4_L2.jsonl debut 630 05:36:30
+B V4_L2.jsonl debut 640 05:37:12
+A V4_L2.jsonl debut 650 05:39:11
+B V4_L2.jsonl debut 660 05:39:46
+A V4_L2.jsonl debut 670 05:41:38
+B V4_L2.jsonl debut 680 05:42:12
+A V4_L2.jsonl debut 690 05:44:04
+B V4_L2.jsonl debut 700 05:44:37
+A V4_L2.jsonl debut 710 05:47:17
+B V4_L2.jsonl debut 720 05:47:45
+A FIN file 05:49:41
+B FIN file 05:50:13

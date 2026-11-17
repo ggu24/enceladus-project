@@ -1,0 +1,45 @@
+CODE_REVIEW -- Reviewer, cycle 3 (17 nov. 2026), ~05:05 CET. Lecture de ingenieur/mc_final_v4.py, mc_term_TR.py (diff vs .orig), mc_p63.py (163 l.).
+Voir aussi PREREG3_REVIEW.txt (U1, U2, V1-V3). Tout ce qui suit : [VERIFIE : lecture du code, numeros de ligne de la copie a 05:00] sauf mention.
+
+== mc_final_v4.py / mc_term_TR.py (nuwk, einfo) ==
+1. Defaut nuwk=0, einfo=0 : diff limite aux blocs gardes par NUWK/EINFO ; identite vs v3 sur graine 190 (cles cpu, t_replan_med_s seules
+   differentes) et, selon READY_V4, vs FINAL_L2 graine 190 (cmp_ident.py). OK.
+2. nu_weights : correct (tau en s, seuil 56,7 s, 27,2 a 1800 s). INSUFFISANT a j = 0 avec les vraies matrices (ratio 1,03), suffisant pour
+   j >= 4 (<= 0,96) et au noeud 36 (0,67) : reviewer/chk/wcheck.py. READY_V4 (04:58) garde nuc = 1,5 : effet attendu nul sur nu36, possible
+   sur des nu precoces du plan initial. A declarer dans le papier ou nuc = 2 au prochain confirmatoire.
+3. Jnl (merite du SCvx initial) : terme nu desormais pondere comme le sous-probleme (coherent) ; terme terminal toujours lam*|X_N-XG|/Sx
+   (poids 1, sans boite) contre w_G*lam + boite dure dans sub (soft=1) : incoherence pre-existante, rho biaise. Non bloquant.
+4. einfo : sub(nonu=True) = meme P_j + contrainte nu == 0, appele AVANT la boucle RTI avec (xhj, Xs, W, Dj) : NSKIP restaure, LAST
+   reecrit ensuite ; ne touche ni TF ni les flux aleatoires : pas d'effet sur la trajectoire. E_j depend de la trust region Dj (indicateur
+   conservateur : "infaisable" peut venir de Dj). Rien de la verite n'entre (xhj = estime ; en aimmap=1, estime decale du biais estime).
+5. Smoke (READY_V4) : graines 216 et 238, nu36 1,6e-3 -> 3,4e-11 et 1,4e-3 -> 3,3e-10, E36 = E38 = faisable, ergols +0,02 / -0,07 kg :
+   coherent avec la Prop. 6 (artefacts) [SUPPOSE : non relance par moi].
+
+== mc_p63.py (guid=p63) : loyaute, bugs, fuites ==
+L1. Appariement : etat vrai disperse, biais de carte, e0 et biais accelerometre tires dans le MEME ordre et les MEMES flux que
+    mc_final_v4 (rng l. 80-81 vs v4 l. 273-297) : conditions initiales et carte identiques par graine. Le flux rn (bruits de mesure et de
+    processus) diverge ensuite (pas de 2 s contre pas du convexe) : appariement exact sur l'initial et la carte, pas sur les bruits.
+    Acceptable, a ecrire.
+L2. Fuites verite -> estime : aucune dans la loi. La direction et le t_go utilisent xh et la gravite au point estime ; la cible utilise le
+    nominal (nom['xi']). u = acmd/|acmd| * amax * exp(xh6 - xt6) : c'est la physique (poussee fixe / masse vraie), pas une fuite.
+    xh[6] = masse vraie a chaque pas : MEME hypothese que le convexe (masse connue exactement) : loyal, mais artefact commun a declarer.
+    eb = xh - xt (erreur gelee) passe a M.terminal : meme artefact que le convexe (MANQUES n. 12) : loyal.
+L3. Reserve : module (1 - BETA) T_max avec BETA = 0,02995 CONSTANT, alors que le convexe utilise le profil bprof (beta* libere jusqu'a 0
+    en fin de freinage). La loi P63 n'a donc jamais acces aux 3 % finaux que le convexe recupere. Loyal au sens de Han et al. §V.B (meme
+    marge de poussee) seulement si on l'ecrit ainsi ; variante loyale symetrique : (1 - beta*(t)) T_max. A trancher et declarer AVANT le MC.
+L4. Choix de la racine de t_go au premier appel : la PLUS GRANDE racine (balayage descendant depuis 3000 s). C'est exactement le
+    piege de l'E-guidance du cycle 2 (t_go long -> pertes par gravite). Rapporter t_burn_s contre la duree de poussee du convexe sur le
+    nominal ; si P63 pousse beaucoup plus longtemps, le choix de racine (pas la famille de lois) explique l'ecart. Le tir 1-D sur p63ign
+    compense en partie (retard d'allumage = arc balistique), c'est la bonne idee.
+L5. Mesures : tnext = t0 + 45 k mais pas de 2 s (et 20 s en balistique) : mesures prises jusqu'a 1 s (20 s en balistique) apres les
+    instants du convexe. Effet faible [SUPPOSE] ; a dire ou aligner dtq sur tnext (1 ligne : dtq = min(dtq, tnext - tt)).
+L6. Bascule P63 -> approche a t_go < 20 s et gel a t_go < 8 s : approche tres courte ; la cible de la porte (30 m, 0,5 m/s) est atteinte
+    par une loi quadratique a module fixe, donc sans pouvoir annuler l'exces de poussee : attendre des erreurs de porte en vitesse.
+    C'est une propriete de la loi, pas un bug ; PREREG3 definit "porte atteinte" = max du convexe (139,4 m ; 0,517 m/s).
+L7. 'ok' (champ) juge le site VRAI (td.rh), comme le convexe ; le critere principal (carte) est recalcule par stats3.py a partir de
+    rh_map_m, hmin_cont_m, td : coherent. Exception -> ligne 'exc', comptee comme echec : OK.
+L8. REGLAGE : p63h, p63sw, p63frz, p63ign doivent etre fixes sur le nominal sans bruit et/ou des graines d'EXPLORATION hors 190..229
+    (graines d'appariement de PREREG3). Les logs p63_0/300/600 (balayage de p63ign, en cours) vont dans ce sens. Exiger P63_CONFIG.txt
+    horodate + sha avant le 1er tirage apparie, avec les graines de reglage listees.
+L9. Critere ANGLE (+5 a +25 %) : il juge la loyaute de la reference, pas le convexe. Si P63 tombe hors de la plage, ne pas reregler
+    apres avoir vu les 30 paires ; rapporter tel quel avec le diagnostic (t_burn, racine, reserve).

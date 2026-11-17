@@ -1,0 +1,14 @@
+== (b) configuration finale CORRIGEE (mc_final_v4.py nuwk=1 einfo=1) ['v4/V4_L2.jsonl']
+  CONTIGUITE : attendues 500..729 (230), presentes 230, doublons [], hors plage [], manquantes 0, trous internes a un bloc []
+  [V4] n=230 | PRINCIPAL 230/230 | CP inf 90 % 99.00 % | H&B R>=99.00 %
+  [V4] site vrai 218/230 (94.8 %) | crashs 0 (CP sup 90 % 1.00 %) [] | exceptions 0 []
+  [V4] h_min min 31.07 / q1 % 33.99 / med 50.5 m | ergols med 221.86 moy 222.12 p99 227.33 max 229.72 kg
+  [V4] rh_map med/p99/max 22.6/61.2/72.5 m | rh vrai 44.7/118.5/143.1 m
+  [V4] nu36>1e-3 : 0 [] | nu38>1e-3 : 0 | filet declenche : 0/230 []
+  SECONDAIRE nu36>1e-3 : 0/230 (prevision <= 2 sur 230 ; reference confirmatoire cycle 1 : 10/230) -> prevision TENUE
+  descriptif : tirages avec un nu_j>1e-3 a un noeud quelconque : 10 [514, 521, 527, 573, 643, 677, 681, 706, 707, 723]
+  E36 statut != faisable (tous statuts) : 0 [] | E38 != faisable : []
+  SECONDAIRE E_36 infaisable : 0/230 renseignes (0 sans champ) []
+  ERGOLS vs FINAL_L2 (NON apparie) : med 221.86 vs 221.81 (+0.06 kg) ; moy +0.04 ; p99 227.33 vs 227.85 ; Mann-Whitney p=0.46
+  h_min vs FINAL_L2 (NON apparie) : min 31.07 vs 23.84 ; q1 % 33.99 vs 33.22 ; med 50.5 vs 48.9 ; Mann-Whitney p=0.05
+  VERDICT PRINCIPAL (FINAL) : 230/230, CP inf 90 % 99.00 % -> fiabilite >= 99 % a 90 % ATTEINTE

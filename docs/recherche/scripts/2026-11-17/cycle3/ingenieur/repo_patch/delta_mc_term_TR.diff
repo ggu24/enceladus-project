@@ -1,0 +1,51 @@
+diff --git a/docs/recherche/scripts/2026-11-17/cycle2/ingenieur/nuw/mc_term_TR.py
+index 495898e..28e6e84 100644
+--- a/docs/recherche/scripts/2026-11-17/cycle2/ingenieur/nuw/mc_term_TR.py
++++ b/docs/recherche/scripts/2026-11-17/cycle3/ingenieur/mc_term_TR.py
+@@ -96,12 +96,21 @@ XG = np.r_[np.linalg.solve(model.C, HG * UH), np.linalg.solve(model.C, -VG * UH)
+ GATE = float(kw.get("gate", 0)); BCONST = int(kw.get("bconst", 0)); GK = int(kw.get("gk", 6))
+ SOFT = int(kw.get('soft', 0)); BR = float(kw.get('br', 0.030)); BV = float(kw.get('bv', 0.5e-3)); WG = float(kw.get('wg', 0.1))   # km, km/s
+ NUW = float(kw.get('nuw', 1.0)); NUTAU = float(kw.get('nutau', 90.0))   # defaut nuw=1 : code d'origine
++NUWK = int(kw.get('nuwk', 0)); NUC = float(kw.get('nuc', 1.5))   # [Ingenieur 17 nov. cycle 3, Prop. 6] poids de nu par intervalle ; defaut 0 : code d'origine
++
++
++def nu_weights(t):
++    """[Prop. 6, lemme_P25_v3.md 4.6] lambda_k / lambda = max(1, c w_G (tau_k S_xv / S_xr + 1)), tau_k = t_N - t_{k+1} (s).
++    Avec Sx = (1,1,1,.1,.1,.1,1), w_G = 0.1, c = 1.5 : poids > 1 des que tau_k > 56,7 s ; 27,2 a tau = 1800 s."""
++    tau = t[-1] - np.asarray(t[1:], float)
++    return np.maximum(1.0, NUC * WG * (tau * Sx[3] / Sx[0] + 1.0))
+ NSKIP = [0]; FLOORFIX = int(kw.get('floorfix', 0))   # [Ingenieur 17 nov. cycle 2, Q53] compteur des sauts du plancher ; floorfix=1 : correction
+ LAST = {}   # [Ingenieur 17 nov. cycle 2, trace=2] internes du dernier appel a sub (lecture seule, ne change aucun calcul)
+ TF = [1.0 - BETA]   # reserve de poussee vue par le planificateur, decroissante lineairement avec le temps (0 au dernier noeud)
+ 
+ 
+-def sub(t, x0, X, W, Delta, lam=1e3):
++def sub(t, x0, X, W, Delta, lam=1e3, nonu=False):
++    """nonu=True [cycle 3, einfo] : meme P_j avec nu = 0 impose (indicateur E_j : faisabilite sans commande virtuelle), ne sert qu'au diagnostic."""
+     N = len(t) - 1
+     Ad, Bd, cd = A.zoh_holdT(t, X, W)
+     xs = cp.Variable((N + 1, 7)); us = cp.Variable((N, 3)); ss = cp.Variable(N); nu = cp.Variable((N, 7))
+@@ -129,10 +138,13 @@ def sub(t, x0, X, W, Delta, lam=1e3):
+         Jg = WG * lam * (cp.sum(cp.abs(dr)) / Sx[0] + cp.sum(cp.abs(dv)) / Sx[3])
+     else:
+         cons += [xx[N, :6] == XG]; Jg = 0
+-    if NUW != 1.0:   # [Ingenieur 17 nov. cycle 2, Prop. 6 Theoricien] poids de nu x NUW sur les intervalles k tels que tau_k = t_N - t_{k+1} > NUTAU s
++    if NUWK:
++        Jnu = lam * cp.sum(cp.multiply(nu_weights(t), cp.sum(cp.abs(nu), axis=1)))
++    elif NUW != 1.0:   # [Ingenieur 17 nov. cycle 2, Prop. 6 Theoricien] poids de nu x NUW sur les intervalles k tels que tau_k = t_N - t_{k+1} > NUTAU s
+         wk = np.where(t[-1] - np.asarray(t[1:]) > NUTAU, NUW, 1.0)
+         Jnu = lam * cp.sum(cp.multiply(wk, cp.sum(cp.abs(nu), axis=1)))
+     else: Jnu = lam * cp.sum(cp.abs(nu))
++    if nonu: cons += [nu == 0]
+     p = cp.Problem(cp.Minimize(-(xx[N, 6] - x0[6]) * 100 + Jnu + Jg), cons)
+     try:
+         p.solve(solver='CLARABEL')
+@@ -150,6 +162,8 @@ def scvx(t, x0, X, W, iters=30, lam=1e3):
+ 
+     def Jnl(X, W):
+         D = np.array([X[k + 1] - A.one_step_TG(X[k], W[k], t[k], t[k + 1]) for k in range(N)])
++        if NUWK:   # [cycle 3] merite coherent avec le sous-probleme (poids par intervalle)
++            return -(X[-1, 6] - X[0, 6]) * 100 + lam * np.sum(nu_weights(t) * np.sum(np.abs(D / Sx), axis=1)) + lam * np.sum(np.abs((X[-1, :6] - XG) / Sx[:6]))
+         return -(X[-1, 6] - X[0, 6]) * 100 + lam * np.sum(np.abs(D / Sx)) + lam * np.sum(np.abs((X[-1, :6] - XG) / Sx[:6]))
+     J_old = Jnl(X, W); Delta = 1.0; nuv = np.nan; it = 0
+     for it in range(iters):

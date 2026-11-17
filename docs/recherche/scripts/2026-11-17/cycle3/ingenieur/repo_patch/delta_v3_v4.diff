@@ -1,0 +1,50 @@
+diff --git a/docs/recherche/scripts/2026-11-17/cycle2/ingenieur/nuw/mc_final_v3.py b/docs/recherche/scripts/2026-11-17/cycle3/ingenieur/mc_final_v4.py
+index a99093d..3abb2e8 100644
+--- a/docs/recherche/scripts/2026-11-17/cycle2/ingenieur/nuw/mc_final_v3.py
++++ b/docs/recherche/scripts/2026-11-17/cycle3/ingenieur/mc_final_v4.py
+@@ -1,4 +1,8 @@
+-"""[Ingenieur, nuit du 17 nov. 2026, cycle 1] SCRIPT MC UNIQUE (mc_final.py) = fusion de
++"""[Ingenieur, nuit du 17 nov. 2026, cycle 3] mc_final_v4.py = mc_final_v3.py (cycle 2, avec option nuw) +
++  - nuwk=1 (nuc=1.5) : poids de nu par intervalle conforme a la Prop. 6 (lemme_P25_v3.md 4.6), lambda_k = lambda max(1, c w_G (tau_k S_xv/S_xr + 1)),
++    dans le sous-probleme ET dans le merite Jnl du SCvx initial (mc_term_TR.py, nu_weights) ; defaut nuwk=0 : code identique ;
++  - einfo=1 : statut de P_36 et P_38 resolus avec nu = 0 (cles E36, E38 de la sortie) ; aucun effet sur la trajectoire.
++[Ingenieur, nuit du 17 nov. 2026, cycle 1] SCRIPT MC UNIQUE (mc_final.py) = fusion de
+   - 2026-11-16/cycle4/reviewer/mc_ekf.py   (filet fb38=1..5, fbth ; defaut fb38=0)
+   - 2026-11-16/cycle4/theoricien/mc_ekf.py (EKF 12 etats a biais de carte ebias=1, qm, ebs, ebsz ; defaut ebias=0)
+   appliquee comme le diff (cycle3/reviewer/mc_ekf.py -> cycle4/theoricien/mc_ekf.py) sur la version Reviewer cycle 4.
+@@ -76,6 +80,7 @@ BPROF = {int(k_): float(v_) for k_, v_ in json.load(open(kw['bprof'])).items()}
+ NO38 = int(kw.get('no38', 0))   # 1 : pas de replanification au noeud N-2 (plan du noeud 36 execute jusqu'a la porte)
+ # [cycle4 16 nov., Reviewer, Q49] FB38 : regle de repli pre-enregistree (PREREG.txt) : si nu_j > 1e-3 au noeud 38 (fb38=1) ou 36/38 (fb38=2) -> loi P66 (M.terminal) jusqu'au contact
+ FB38 = int(kw.get('fb38', 0)); FBTH = float(kw.get('fbth', 1e-3))
++EINFO = int(kw.get('einfo', 0))   # [Ingenieur 17 nov. cycle 3] 1 : indicateur E_j (P_j resolu avec nu = 0, statut) aux noeuds N-4 et N-2 ; 2 : a toutes les replanifications ; ne change aucun calcul
+ 
+ 
+ def MEAS(xt, xh, P, bh, rn):
+@@ -273,7 +278,7 @@ def run(i, nom):
+     rn = np.random.default_rng(7000000 + 1000 * seed + i)   # flux separe pour la navigation
+     rm = np.random.default_rng(9000000 + 1000 * seed + i)   # flux separe pour la carte (ne perturbe pas les autres flux : appariement exact smap=0 / smap>0)
+     zz = rm.standard_normal(4); BMAP[0] = SMAP * (PHs @ zz[:3]) + SMAPZ * zz[3] * UHs
+-    TRC = []; PK = []; M.NSKIP[0] = 0
++    TRC = []; PK = []; M.NSKIP[0] = 0; EJ = {}
+     if NAV == 'gm':
+         sig = lambda j: (SC['ser0'] + (SC['serf'] - SC['ser0']) * j / (N - 1), SC['sev0'] + (SC['sevf'] - SC['sev0']) * j / (N - 1))
+         RHO = 0.9; E = dict(e=None)
+@@ -323,6 +328,9 @@ def run(i, nom):
+             Xo, Wo = X.copy(), W.copy()   # plan precedent (decale), pour le repli R2
+             KM = int(kwm.get('kmaxl', kwm.get('kmax', 3))) if j >= N - 4 else int(kwm.get('kmax', 3))   # R3 : SCvx (kmaxl iterations) aux 2 dernieres replanifications (36, 38)
+             ITS = []
++            if (EINFO == 1 and j in (N - 4, N - 2)) or EINFO >= 2:   # einfo=2 : E_j a toutes les replanifications   # E_j : P_j sans nu, memes donnees que la 1re iteration RTI (Theoricien cycle 2, cert_run.py mode 'E')
++                ns_ = M.NSKIP[0]; stE = M.sub(t[j:], xhj, Xs, W, Dj, nonu=True)[0]; M.NSKIP[0] = ns_
++                EJ['E%d' % j] = 'faisable' if stE in ('optimal', 'optimal_inaccurate') else stE
+             if TRACE >= 2:   # saut de l'estime par rapport a la reference propagee, et ecart terminal de la reference a la porte (repere du site, m, m/s)
+                 d_ = xhj - xref; eNr = Xs[-1, :6] - M.XG
+                 J2 = dict(dr_m=(C @ d_[:3] * L).round(3).tolist(), dv=(C @ d_[3:6] * L).round(5).tolist(), dz_log=float(d_[6]),
+@@ -414,6 +422,8 @@ def run(i, nom):
+     if FB38: out['fb38'] = fbinfo if TRIG[0] is not None else None
+     if TRACE: out['trace'] = TRC
+     if 'nuw' in kw: out.update(nuw=M.NUW, nutau=M.NUTAU, nu_j={int(d_['j']): d_['nu'] for d_ in TRC} if TRACE else None)
++    if EINFO: out.update(EJ)
++    if M.NUWK: out.update(nuwk=1, nuc=M.NUC, nu_j={int(d_['j']): d_['nu'] for d_ in TRC} if TRACE else None)
+     if 'reprop' in kw or 'floorfix' in kw: out.update(reprop=REPROP, floorfix=M.FLOORFIX, n_floor_skip=M.NSKIP[0])   # absent par defaut (sorties identiques)
+     if TRACE >= 2 and TRDIR:
+         import pickle; os.makedirs(TRDIR, exist_ok=True); fn_ = os.path.join(TRDIR, '%s_%d.pkl' % (M.ORB.replace(' ', '_'), i))

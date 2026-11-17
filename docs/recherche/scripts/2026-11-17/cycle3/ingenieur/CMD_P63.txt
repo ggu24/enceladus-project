@@ -1,0 +1,8 @@
+# Ingenieur cycle 3 : loi P63 (NON validee : ne pose pas encore le nominal). Meilleure piste au 17 nov. 05:35 :
+cd /home/claude/enceladus-project; I=/tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle3/ingenieur
+C="scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60"
+F="beta=0.02995 bprof=$I/bstar.json ebias=1 guid=p63 p63tgo=jerk p63jz=3e-5 p63h=1000 p63d=1000 p63vz=5 p63vh=10 p63az=0.03 p63sw=150"
+# nominal sans bruit, tir 1-D sur p63ign (fenetre 235-250 s) :
+nice -n 19 python $I/mc_p63.py $C orb="NRHO L2" $F p63nav=perfect p63disp=0 p63ign=237 ids=0 out=P63u_237.jsonl   # fenetre 235-238 s
+# exploration (apres pose du nominal) : graines 900-909, meme EKF et memes tirages que mc_final_v4 :
+nice -n 19 python $I/mc_p63.py $C orb="NRHO L2" $F p63ign=<gele> i0=900 n=10 out=P63_explo.jsonl

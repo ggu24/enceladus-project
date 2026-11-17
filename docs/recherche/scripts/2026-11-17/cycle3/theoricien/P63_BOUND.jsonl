@@ -1,0 +1,5 @@
+{"s": 0.0, "beta": 0.03, "tbmin": 1768.75, "tb_lo": 1737.5, "fuel_fixed_kg": 236.42, "fuel_minfuel_at_tbmin": 224.32, "miss_r": 5.5783076182943185e-06, "miss_v": 1.0644255044711636e-08}
+{"s": 200.0, "beta": 0.03, "tbmin": 1600.0, "tb_lo": 1581.25, "fuel_fixed_kg": 213.86, "fuel_minfuel_at_tbmin": 212.41, "miss_r": 4.978043078800749e-07, "miss_v": 8.016812336879609e-10}
+{"s": 400.0, "tbmin": null}
+{"s": 300.0, "tbmin": null}
+{"s": 100.0, "beta": 0.03, "tbmin": 1700.0, "tb_lo": 1600.0, "fuel_fixed_kg": 227.23, "fuel_minfuel_at_tbmin": 212.42, "miss_r": 1.0659230484669987e-05, "miss_v": 1.814309418790516e-08}
