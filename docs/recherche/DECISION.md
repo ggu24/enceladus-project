@@ -54,7 +54,7 @@ Lecture : le n° 1 est **[À CONSOLIDER], proche de publiable** (Reviewer). La r
 
 ## 0quater. 17 nov. : le n° 1 est pris par défaut et passe en exécution
 
-« Problème choisi » était vide au run du 17 : la nuit a pris le **n° 1** (calendrier de `CONSIGNES.md`). Premier résultat d'exécution : MC confirmatoire pré-enregistré de la configuration finale (V1 + $\beta^\star$ + EKF à biais de carte + filet), graines neuves : **NRHO L2 230/230 et halo P3 230/230** au critère de la carte, soit une fiabilité ≥ 99,0 % à 90 % de confiance par orbite, 0 crash (journal [`journal/2026-11-17.md`](journal/2026-11-17.md)). Antériorité à lever pour $\beta^\star$ : ridderhof2021throttle (Q55). Suite : [`ROADMAP.md`](ROADMAP.md).
+« Problème choisi » était vide au run du 17 : la nuit a pris le **n° 1** (calendrier de `CONSIGNES.md`). Premier résultat d'exécution : MC confirmatoire pré-enregistré de la configuration finale (V1 + $\beta^\star$ + EKF à biais de carte + filet), graines neuves : **NRHO L2 230/230 et halo P3 230/230** au critère de la carte, soit une fiabilité ≥ 99,0 % à 90 % de confiance par orbite, 0 crash (journal [`journal/2026-11-17.md`](journal/2026-11-17.md)). Antériorité à lever pour $\beta^\star$ : ridderhof2021throttle (Q55). Cycle 2 : filet forcé 60/60 ; les $\nu_{36}$ résiduels sont un artefact du coût (Prop. 6), donc « $\nu_{36}$ 14 → 2 » ne prouve plus que $\beta^\star$ est nécessaire ; la loi classique reste à rendre loyale. Suite : [`ROADMAP.md`](ROADMAP.md).
 
 ## 0ter. Nuit du 15 nov. (faisabilité) : un vrai filtre dans la boucle
 

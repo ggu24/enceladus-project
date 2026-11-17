@@ -299,7 +299,22 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 ### Q55. Ridderhof & Tsiotras 2021 couvre-t-il $\beta^\star$ ? (17 nov., cycle 1)
 
 - **Constat** : titre et abstract seulement (« stochastically derived throttle margins », JGCD 44(3), 2021) ; aucune version ouverte légale (Veille, Théoricien).
-- **Mon avis** : ne plus écrire que la réserve stochastique est nouvelle avant de l'avoir lu ; ce qui nous resterait probablement : marge libérée entre replanifications, certificat $m_j$, sauts d'innovation EKF, validation CR3BP. PDF demandé à Aug (`PAPIERS_A_TROUVER.md`).
+- **Mon avis** : ne plus écrire que la réserve stochastique est nouvelle avant de l'avoir lu ; ce qui nous resterait probablement : marge libérée entre replanifications, certificat $m_j$, sauts d'innovation EKF, validation CR3BP. PDF demandé à Aug (`PAPIERS_A_TROUVER.md`). Cycle 2 : la thèse de Ridderhof (Georgia Tech, 2021) est ouverte mais le proxy refuse le dépôt ; d'après résumé et poster [SUPPOSÉ], sa marge protège la saturation d'une rétroaction affine, pas la faisabilité d'une replanification.
+
+### Q56. Comment définir l'infaisabilité dans le papier, et corriger le poids de $\nu$ ? (17 nov., cycle 2)
+
+- **Constat** : les $\nu_{36} > 10^{-3}$ du confirmatoire sont faisables sans $\nu$ ($\mathcal E_{36}$ 10/10) : la pénalité $\ell_1$ n'est pas exacte face à la porte molle quand $\tau_k \gtrsim$ 90–110 s (Prop. 6, Théoricien) ; poids ×2 ⇒ $\nu_{36}$ ≤ 2,5e-9 en boucle fermée sur 10/10 (Ingénieur), mais le ×2 ne suffit pas pour $\tau \gtrsim$ 190 s.
+- **Mon avis** : définir l'infaisabilité par $\mathcal E_j$ (un SOCP de plus), pas par un seuil sur $\nu$ ; adopter un poids par intervalle $\lambda_k$ conforme à la Prop. 6 par un amendement pré-enregistré sur ≥ 230 graines neuves ; garder le confirmatoire actuel comme résultat principal.
+
+### Q57. Quelle loi classique comme référence ? (17 nov., cycle 2)
+
+- **Constat** : une E-guidance à une phase s'écrase ou pose avec +88 kg et manque la porte ; les agents la jugent non loyale (règle de $t_{go}$, marge de poussée différente) ; Han, Jo & Ho 2024 donnent +4 à +11 % pour les lois classiques terminales et une règle de loyauté (§V.B).
+- **Mon avis** : loi à poussée fixe $(1-\beta)\bar a$, direction seule commandée, type Apollo P63 (avec cible intermédiaire haute et allumage choisi à bord), même réserve que le convexe, réglage pré-déclaré sur graines d'exploration ; en complément, comparaison terminale à la Han depuis un état commun. Lire Klumpp 1974 (Apollo) avant d'écrire.
+
+### Q58. Garder le filet `fb38=5` dans la configuration du papier ? (17 nov., cycle 2)
+
+- **Constat** : jamais déclenché sur 230 + 210 tirages ; forcé : 60/60, 0 crash, ~+2,8 kg (non apparié) ; hors de portée du lemme ; un déclenchement à 200 m n'a plus de marge d'arrêt dès $\lvert v_z\rvert \ge$ 4,6 m/s (Théoricien).
+- **Mon avis** : le garder (il ne coûte rien quand il ne se déclenche pas) et le présenter avec ses bornes ; test supplémentaire avec un saut vertical de 0,5–1 m/s injecté au nœud 38.
 
 ## Tranchées
 

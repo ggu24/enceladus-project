@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Réécrite le 17 nov. 2026, cycle 1 (journal : `journal/2026-11-17.md`). L'historique est dans les journaux.*
+*Réécrite le 17 nov. 2026, cycles 1–2 (journal : `journal/2026-11-17.md`). L'historique est dans les journaux.*
 
 Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), RTI (Real-Time Iteration), MC (Monte Carlo), TRN (Terrain-Relative Navigation), EKF (filtre de Kalman étendu), NEES (test de cohérence d'un filtre), CP (borne de Clopper-Pearson), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids), IAC (International Astronautical Congress), JGCD (Journal of Guidance, Control, and Dynamics).
 
@@ -8,16 +8,20 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 
 **Exécution** (depuis le 17 nov., jusqu'au run du 25 ; bilan le 26). « Problème choisi » étant vide dans `CONSIGNES.md` au run du 17, la nuit a pris **le n° 1 de `DECISION.md`** : papier d'application, chaîne convexe séquentielle des orbites de Boone au sol du pôle Sud, MC avec filtre, sous-section P25. Aug peut changer de choix à tout moment dans `CONSIGNES.md`.
 
-## Où on en est (17 nov., cycle 1)
+## Où on en est (17 nov., cycle 2)
 
 | Brique | État | Où |
 |---|---|---|
 | Configuration finale figée : V1 + $\beta^\star$ + EKF à biais de carte (`ebias=1`) + filet `fb38=5`, un seul script | fait ; ciblage par homotopie avec `TargetingError` (Q51 réglée) | `scripts/2026-11-17/cycle1/ingenieur/mc_final.py`, `autonomy/targeting.py` |
 | **MC confirmatoire pré-enregistré**, graines neuves 190–419 | **L2 230/230, P3 230/230 au critère carte** ⇒ fiabilité ≥ 99,0 % à 90 % (CP) par orbite ; 0 crash ; $h_{\min}$ ≥ 20,8 m ; marge d'ergols ≥ 39 kg ; NEES cohérent ; site vrai 93,5 / 94,4 % [À CONSOLIDER : sol lisse, filtre accordé, ENCORE] | `scripts/2026-11-17/cycle1/experimentateur/` |
 | Nominaux | L2 6,584 m/s, 216,774 kg ; P3 6,417 m/s, 217,292 kg ; L1 ≈ miroir de L2 ; butterfly à faire | `ingenieur/nom_*.txt` |
-| Point visé avec biais estimé | `aimmap=1` : erreur carte −6,4 m (p = 0,005, n = 20, exploratoire) | `ingenieur/aim_stats.txt`, Q52 |
-| Filet `fb38=5` | jamais déclenché dans le confirmatoire : non validé (test forcé ≥ 50 graines à faire) | Q49 |
-| $q_c$ (Q50) | sans effet entre $10^{-7}$ et $10^{-5}$ m²/s ; la covariance initiale du biais compte (20 m : NEES 15,8 ; 80 m : erreur carte ×2) ; balayage partiel | `experimentateur/QC_*.jsonl` |
+| Point visé avec biais estimé | `aimmap=1` pré-enregistré, 210 paires : carte −3,5 m (max 74 → 54 m), site vrai +1,9 m : arbitrage ; non adopté | `cycle2/experimentateur/`, Q52 |
+| Filet `fb38=5` | jamais déclenché dans le confirmatoire ; **forcé, pré-enregistré : 60/60, 0 crash** (crash ≤ 3,8 % à 90 %), ~+2,8 kg ; sûr depuis les états typiques ; à tester avec un saut vertical injecté | `scripts/2026-11-17/cycle2/experimentateur/`, Q49 |
+| **$\nu_{36}$ = artefact du coût** | Prop. 6 : pénalité $\ell_1$ non exacte face à la porte molle pour $\tau \gtrsim$ 90–110 s ; $\mathcal E_{36}$ faisable 10/10 ; poids ×2 ⇒ $\nu_{36}$ ≤ 2,5e-9 en boucle fermée (10/10, mécanisme) ; « $\nu_{36}$ 14 → 2 » retiré comme preuve pour $\beta^\star$ | `cycle2/theoricien/`, `cycle2/ingenieur/nuw/`, Q56 |
+| Certificat (vraies matrices) | 0 faux « faisable » hors nœud 36 / 180 ; couverture 95–100 % aux nœuds 28–38 | `cycle2/theoricien/cert_run.py` |
+| Loi classique | E-guidance une phase : s'écrase ou +88 kg (> budget), porte manquée : **non loyale** ; loi phasée à poussée fixe à faire | `cycle2/ingenieur/`, Q57 |
+| Figure 1 | poses, site vrai vs biais, $h_{\min}$, ergols | `docs/figures/recherche/2026-11-17_confirmatoire.png` |
+| $q_c$ (Q50) | sans effet entre $10^{-7}$ et $10^{-5}$ m²/s (9 couples) ; la covariance initiale du biais compte (20 m : NEES 15,8 ; 80 m : erreur carte ×2) | `experimentateur/QC_*.jsonl` |
 | Lemme P25 v2 | certificat exact $m_j$ (convexe), Grönwall en remarque, H2 fausse dans le code (Prop. 3) ; L&K Th. 15 inapplicable au coût en ergols ; jouet double intégrateur | `theoricien/lemme_P25_v2.md` |
 | Antériorité de $\beta^\star$ | menace : ridderhof2021throttle (abstract seulement) | Q55 |
 
@@ -42,9 +46,9 @@ Viser l'IAC 2027 (Q54). Plan proposé par le Reviewer pour les nuits restantes, 
 
 | Run | Travail |
 |---|---|
-| 17, cycles suivants | test forcé de `fb38=5` (≥ 50 graines neuves) ; `aimmap=1` pré-enregistré ; fin du balayage $q_c$ ; `trace=2` pour le certificat $m_j$ |
-| 18 | loi classique dans le MC + poussée minimale |
-| 19 | sensibilité capteurs / filtre + point visé |
+| 17 (fait) | confirmatoire L2/P3, filet forcé, `aimmap`, certificat, Prop. 6, figure 1 |
+| 18 | **loi classique loyale** (poussée fixe, type Apollo P63, ou comparaison terminale à la Han) ; correctif de poids de $\nu$ par intervalle pré-enregistré sur graines neuves ; certificat sur les 14 cas V1 du 16 ; graines 440–499 sans forçage (coût apparié du filet) |
+| 19 | sensibilité capteurs / filtre + poussée minimale |
 | 20 | L4 ou balayage de T/W |
 | 21 | IPOPT + butterfly |
 | 22 | 1000 tirages + temps de calcul |
@@ -164,3 +168,7 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $m_j(\delta)$, $g_j(\delta)$ | certificat exact de faisabilité (programme convexe) ; borne fermée correspondante | 2026-11-17 |
 | $\tilde w_v$ | demi-largeur effective de la boîte en vitesse | 2026-11-17 |
 | $\Phi_j$, $L_j$, $\xi$, $\alpha_i$, $\tilde y_i$, $K_i$, $S_i$, $\Sigma_j$ | locaux au lemme v2 (STM et opérateur de correction réduits, état et accélérations réduits, innovations EKF, gains, covariances d'innovation, covariance du saut) ; $S_i$ distinct de $S_x$ | 2026-11-17 |
+| $\mathcal E_j$, $\mathcal C_j$ | sous-problème $\mathcal P_j$ du code résolu avec $\nu \equiv 0$ (indicateur de faisabilité) ; certificat de faisabilité | 2026-11-17 |
+| $\tau_k$ | $t_N - t_{k+1}$, temps restant après l'intervalle $k$ (Prop. 6 ; **collision** avec les $\tau$ des journaux des 11–14) | 2026-11-17 |
+| $\lambda$ (aimmap, proposé) | poids du biais estimé dans le point visé $\hat r + \lambda\hat b_c = 0$ — **collision** avec $\lambda$ du virtual control : à renommer $\lambda_b$ | 2026-11-17 |
+| $d$ | marge d'arrêt vertical du filet, $v_z^2/(2(a_{\max}-g))$ | 2026-11-17 |
