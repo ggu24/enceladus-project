@@ -316,5 +316,15 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - **Constat** : jamais déclenché sur 230 + 210 tirages ; forcé : 60/60, 0 crash, ~+2,8 kg (non apparié) ; hors de portée du lemme ; un déclenchement à 200 m n'a plus de marge d'arrêt dès $\lvert v_z\rvert \ge$ 4,6 m/s (Théoricien).
 - **Mon avis** : le garder (il ne coûte rien quand il ne se déclenche pas) et le présenter avec ses bornes ; test supplémentaire avec un saut vertical de 0,5–1 m/s injecté au nœud 38.
 
+### Q59. Quelle configuration pour le papier : figée (cycle 1) ou corrigée (poids de $\nu$) ? (17 nov., cycle 3)
+
+- **Constat** : la configuration figée a 290/290 en L2 et 230/230 en P3 ; la corrigée supprime les artefacts de l'indicateur $\nu_{36}$ et remonte $h_{\min}$ minimal (31 m contre 23,8 m) en L2, mais déplace $\nu$ vers les nœuds 16–24 sur quelques tirages et n'a pas de confirmatoire P3 ; la règle « le cycle 1 reste principal » a été décidée pendant le run (journal, cycle 3).
+- **Mon avis** : garder la figée comme résultat principal du papier IAC ; présenter la corrigée comme confirmatoire secondaire ; ne basculer qu'après un confirmatoire P3 neuf avec $c$ = 2 (ou $F_g$), règle écrite avant le premier tirage.
+
+### Q60. La loi classique doit-elle être à poussée fixe ? (17 nov., cycle 3)
+
+- **Constat** : Apollo module la manette sous 57 % (Klumpp 1971, lecture partielle) ; à poussée strictement fixe, notre P63 ne pose pas le nominal (fenêtre d'allumage ~3 s) ; la borne théorique à poussée fixe est à +0–1,2 % de l'optimum au bon allumage, au bord d'une falaise de faisabilité (Théoricien).
+- **Mon avis** : non : loi de Klumpp fidèle (saturation puis manette, seuil ≥ 75 % car 57 % donnerait T/W < 1 sur Encelade), même réserve que le convexe ; la variante à poussée fixe seulement comme borne.
+
 ## Tranchées
 
