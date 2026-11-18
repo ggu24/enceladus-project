@@ -1,0 +1,4 @@
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+status optimal nu 2.1834733648787703e-11 max violation borne basse (fraction T_max) = -7.721346852415686e-07 sigma/amax min = 0.5990088516004924
+OK

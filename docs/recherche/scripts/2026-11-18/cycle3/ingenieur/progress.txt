@@ -1,0 +1,7 @@
+tmin=0.2 debut 960 04:43:15
+tmin=0.2 debut 970 04:48:40
+tmin=0.2 debut 980 04:52:23
+tmin=0.4 debut 960 04:55:47
+tmin=0.4 debut 970 04:58:41
+tmin=0.4 debut 980 05:01:20
+FIN 05:03:51

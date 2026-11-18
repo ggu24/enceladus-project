@@ -1,0 +1,14 @@
+[contig] graines 960..989 n=30, manquantes=[], doublons=[], hors plage=[]
+[TMIN0.4_L2_960_989.jsonl] n=30  critere principal 30/30 (CP inf 90% = 0.9261 ; H&B = 0.9261)  site vrai 29/30  crash 0  exceptions 0
+   ergols mediane 222.083 moyenne 222.796 p99 227.772 max 228.343 kg (marge vs 274 : 45.7 kg) ; h_min min 32.65 q1% 33.36 m ; rh_map max 50.5 m
+   nu36>1e-3 : 2 ; nu38>1e-3 : 0 ; filet declenche 0 [] ; echecs : []
+   relaxation : max_j (sigma-||T||)/T_max sur commandes EXECUTEES = 6.93e-06 (n_exec_gap>1e-3 total 0) ; max sur tous les sous-problemes resolus = 0.935 ; ||T||/T_max execute min 0.4000
+   nu_max : mediane 4.1e-10 max 1.7e-03 ; n>1e-6 : 8
+[contig REF] graines 960..989 n=30, manquantes=[], doublons=[], hors plage=[]
+[REF NAV_iv.jsonl] n=30  critere principal 30/30 (CP inf 90% = 0.9261 ; H&B = 0.9261)  site vrai 30/30  crash 0  exceptions 0
+   ergols mediane 221.808 moyenne 221.946 p99 228.060 max 228.107 kg (marge vs 274 : 45.9 kg) ; h_min min 23.38 q1% 28.07 m ; rh_map max 48.4 m
+   nu36>1e-3 : 1 ; nu38>1e-3 : 0 ; filet declenche 0 [] ; echecs : []
+[apparie] paires terminees : 30 
+   succes A 30/30, K 30/30 ; discordantes A-seul 0, K-seul 0 ; McNemar exact bilateral p = 1
+   site vrai A 29/30, K 30/30
+   ergols K-A (m=30 paires a contact) : moyenne -0.849 kg, IC90 t [-1.426, -0.273], IC90 bootstrap [-1.421, -0.332], mediane -0.871, min -8.225, max 2.589

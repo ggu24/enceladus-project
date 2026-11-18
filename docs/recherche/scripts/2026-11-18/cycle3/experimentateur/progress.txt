@@ -1,0 +1,6 @@
+CHK960 debut 04:37:12
+NAV_iv debut 04:37:43 smap=40 smapz=60
+NAV_i debut 04:47:50 smap=80 smapz=120
+NAV_iii debut 04:57:06 smap=40 smapz=60 ebs=80 ebsz=120
+NAV_ii debut 05:04:11 smap=40 smapz=60 trnx=2
+NAV FIN 05:11:01

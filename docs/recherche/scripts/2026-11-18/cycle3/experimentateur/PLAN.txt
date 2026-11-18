@@ -1,0 +1,38 @@
+PLAN PRE-ENREGISTRE -- Experimentateur, nuit du 18 nov. 2026, cycle 3, ANGLE (a) sensibilite navigation
+Ecrit le 2026-11-18 04:37:12 CET AVANT tout tirage (aucune graine 960..989 tiree a cette heure).
+Statut : EXPLORATOIRE (graines d'exploration 960..989, pas de graine confirmatoire). Aucune conclusion confirmatoire.
+
+Configuration : finale A (cycle1/experimentateur/final, mc_final.py sha256 a7ec109b...) copiee dans cycle3/experimentateur/final/,
+commande = run_mc.sh (options C et F) : scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0
+ beta=0.02995 bprof=bstar.json ebias=1 fb38=5, orb="NRHO L2". Defauts non passes : strn=20 m (sigma TRN = max(strn, ptrn*h) par axe),
+ halt=20 km, palt=0.01, qm=1e-6, ebs=40, ebsz=60.
+Script des tirages : mc_final_trnx.py = mc_final.py + option trnx (facteur sur l'ecart-type du bruit TRN VRAI ; R de l'EKF inchange),
+ defaut trnx=1.0 = code d'origine (diff : trnx.diff, 2 lignes). Controle : graine 960 cas (iv) tiree aussi avec mc_final.py d'origine
+ (CHK960_orig.jsonl) ; comparaison champ par champ (hors cpu, t_replan_med_s) avec NAV_iv.jsonl graine 960 ; doit etre identique.
+Flux aleatoires (mc_final.py l. 137, 142, 143) : etat initial, navigation, carte separes par graine => appariement exact entre cas
+ (meme etat d'allumage, memes tirages normaux ; en (i) le biais de carte vrai est exactement x2 celui de (iv) ; en (ii) les bruits TRN x2).
+
+Cas, dans cet ordre (run_nav.sh, un seul processus, nice -n 10) :
+ (iv) reference      : smap=40 smapz=60 (EKF ebs=40 ebsz=60)
+ (i)  filtre optimiste: smap=80 smapz=120 (verite x2), EKF 40/60
+ (iii) filtre pessimiste : smap=40 smapz=60, ebs=80 ebsz=120 (EKF x2)
+ (ii) bruits TRN vrais x2 : smap=40 smapz=60, trnx=2, EKF inchange (R = sigma nominal)
+Graines : 960..989 (30) pour chaque cas. Si l'heure manque (limite 05:32), le dernier cas est tronque et le n effectif est declare ;
+ aucun cas n'est relance ni prolonge apres lecture des resultats.
+
+Metriques par cas (stats_k.py, definitions du 17 inchangees, + stats_nav.py) :
+ - critere principal k/30 (contact reussi ET h_min > 10 m ET rh_map < 100 m), borne inf. Clopper-Pearson unilaterale 90 % ;
+ - crash (pas pose, h_min<=0, |vz|>1,5 ou vh>0,5 ; exceptions comptees crash) ; h_min min (m) ;
+ - erreur de pose dans le repere de la carte rh_map : mediane, max ; site vrai (contact ET td.rh<100 ET h_min>10) k/30 ;
+ - NEES a la porte : moyenne sur les graines de nees12[-1] (dernier noeud, 12 etats ; attendu 12 si filtre coherent),
+   et nees6[-1] (6 etats, attendu 6) ; erreur du biais horizontal estime bh_err_m (mediane) ;
+ - ergols : mediane, max (kg) ; filet fb38 declenche : nombre et graines ;
+ - ecarts apparies vs (iv) : succes discordants (McNemar exact) ; ergols (cas - iv) moyenne et IC t 90 % sur les paires posees ;
+ - cause de chaque echec (champ why, fb38, trace nu, nav_gate).
+Prevision (ecrite avant) :
+ (iv) 29-30/30 principal ; site vrai ~28/30 (P(|b_h|>100 m) = exp(-100^2/(2*40^2)) = 4 %) ; NEES12 porte ~ 12.
+ (i)  principal 27-30/30 (le guidage vise le site de la CARTE ; le biais horizontal est peu observable, l'altimetre corrige le vertical) ;
+      site vrai nettement degrade ~15/30 (P(|b_h|>100) = exp(-100^2/(2*80^2)) = 46 %) ; NEES12 porte >> 12 (biais sous-modelise) ; ergols ~ inchanges.
+ (iii) principal 29-30/30 ; NEES12 porte < 12 (filtre prudent) ; ergols ~ inchanges ; site vrai ~ (iv).
+ (ii) principal 26-30/30 ; NEES6 porte > 6 (R sous-estime) ; erreur de porte plus grande ; possible hausse du filet et des ergols (< +2 kg).
+Ce plan est copie dans cycle3/reviewer/PLAN_EXP_copie.txt.

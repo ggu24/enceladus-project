@@ -1,0 +1,20 @@
+--- mc_final.py	2026-11-18 03:36:25.200637540 +0000
++++ mc_final_trnx.py	2026-11-18 03:36:34.405552263 +0000
+@@ -30,6 +30,8 @@
+ SER0 = float(kw.get('ser0n', 491.1)); SEV0 = float(kw.get('sev0n', 0.2291))      # m, m/s par axe (tau_bias.jsonl, tau=0, a=1e-8, biais 10 m, cut 0)
+ SB = float(kw.get('sb', 3e-4)); QA = float(kw.get('qa', 2.5e-7)); QB = float(kw.get('qb', 1e-12))   # m/s^2 ; m^2/s^3 ; m^2/s^5 [SUPPOSE]
+ HALT = float(kw.get('halt', 20.0)); PALT = float(kw.get('palt', 0.01)); HTRN = float(kw.get('htrn', 5.0)); STRN = float(kw.get('strn', 20.0)); PTRN = float(kw.get('ptrn', 0.0))   # sigma TRN = max(strn, ptrn*h) par axe
++# [Experimentateur, 18 nov. 2026 cycle 3] TRNX : facteur sur l'ecart-type du bruit TRN VRAI (realisation) ; R de l'EKF inchange (st_**2). Defaut 1.0 = code d'origine.
++TRNX = float(kw.get('trnx', 1.0))
+ MU = float(kw.get('mu', 7.211e9))   # m^3/s^2, GM d'Encelade
+ C = model.C; Ci = np.linalg.inv(C)
+ # [cycle1 16 nov., Reviewer] BIAIS DE CARTE : erreur constante (par graine) du repere de la carte, vue par la mesure TRN seule.
+@@ -86,7 +88,7 @@
+         for a in range(3):
+             hh = np.zeros(NX); hh[a] = 1
+             if EBIAS: hh[9 + a] = 1
+-            Hs.append(hh); ys.append(rt[a] + BMAP[0][a] + st_ * rn.standard_normal() - rh_[a] - BMH[0][a]); Rs.append(st_ ** 2)
++            Hs.append(hh); ys.append(rt[a] + BMAP[0][a] + TRNX * st_ * rn.standard_normal() - rh_[a] - BMH[0][a]); Rs.append(st_ ** 2)
+     if Hs:
+         H = np.array(Hs); y = np.array(ys); R = np.diag(Rs)
+         K = P @ H.T @ np.linalg.inv(H @ P @ H.T + R); dx = K @ y; I_ = np.eye(NX) - K @ H; P = I_ @ P @ I_.T + K @ R @ K.T

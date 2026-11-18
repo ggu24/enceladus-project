@@ -1,0 +1,103 @@
+REVIEW_PLAN_C3 -- Reviewer, nuit du 18 nov. 2026, cycle 3 (ecrit 04:42-04:47 CET, avant tout resultat de NAV_i/iii/ii et avant tout MC T_min)
+Relus : cycle3/experimentateur/PLAN.txt (sha256 6de8c398... = SHA_PLAN.txt ; copie PLAN_EXP_copie.txt, meme sha [VERIFIE : sha256sum]),
+run_nav.sh, stats_nav.py, trnx.diff ; cycle3/ingenieur/{mc_term_TR.py, mc_final.py, seq.py} contre orig/ (diff), nom_tmin.py, test_tmin.py, nom_tmin.jsonl.
+Horodatage du plan : ecrit 04:37:12, premier tirage CHK960 04:37:12, NAV_iv 04:37:43 (progress.txt) => pre-enregistrement valide, de justesse.
+
+=====================================================================
+A. SENSIBILITE NAVIGATION (Experimentateur)
+=====================================================================
+A1 [OK, VERIFIE : diff relu] trnx : facteur sur l'ecart-type du bruit TRN VRAI applique au MEME tirage normal (rn), R inchange (Rs = st_^2) ;
+   defaut 1.0 = code d'origine. Controle de non-regression CHK960 prevu (champ par champ). Appariement exact entre cas : flux rm separe
+   (mc_final.py l. 143-144) => en (i) BMAP est exactement 2x celui de (iv) [VERIFIE : lecture, zz commun]. Bon plan, propre.
+A2 [OK] sha du script de base a7ec109b... [VERIFIE : sha256sum final/mc_final.py]. Ordre des cas fixe, regle de troncature declaree.
+
+A3 [OBJECTION MAJEURE, avocat du diable] Le cas (i) "filtre optimiste" ne peut presque pas echouer au critere PRINCIPAL, par construction.
+   - Le critere principal mesure rh_map (repere de la CARTE) (stats_k.py l. 34). Le biais de carte horizontal n'est observe par aucune
+     mesure (altimetre = radial seul, mc_final.py l. 81-83 ; TRN = r + b) : le filtre ne le separe de la position que par l'a priori.
+     Le guidage pose donc la ou la carte dit, quelle que soit l'amplitude du biais : rh_map est (au premier ordre) invariant en smap.
+   - La prevision de l'Experimentateur le dit d'ailleurs ("le guidage vise le site de la CARTE"). Consequence : un 30/30 en (i) NE
+     prouve PAS que "la chaine tient quand le filtre est optimiste" ; il prouve que le critere est aveugle a ce defaut. Le chiffre
+     informatif de (i) est le SITE VRAI (td.rh < 100) et la voie VERTICALE (h_min, vz au contact, NEES vertical).
+   - A ecrire dans le papier : "map-frame accuracy is insensitive to map-tie mistuning by construction; true-site accuracy degrades as
+     the Rayleigh tail of the bias" -- c'est une limite de la NAVIGATION, pas une robustesse du GUIDAGE.
+A4 [OBJECTION] Le seul capteur qui fixe la verticale vraie est l'altimetre, suppose NON biaise et toujours disponible sous 20 km
+   (mc_final.py l. 41, 81). Aucun des 3 cas ne l'attaque. Un relecteur demandera, par ordre d'utilite (mon classement) :
+     1. biais d'altimetre (constant, ex. 1-2 % de h ou 5-10 m) non modele dans l'EKF -- c'est la voie h_min / vz au contact ;
+        option a creer (palt_bias) ; defaut 0 ;
+     2. perte d'altimetre sous une hauteur (ex. h < 1 km, panache/poussiere de glace au pole Sud) ou trou de mesures de 2-3 noeuds ;
+     3. perte de TRN (htrn reduit, ou TRN coupe sur une fenetre) -- le filtre tient-il sur l'inertiel + altimetre ? ;
+     4. erreur de poussee vraie (-1 a -3 % de T_max non connu du filtre) : avec T/W = 1,47 et beta* = 3 %, un deficit de 3 % mange
+        toute la reserve ; lien direct avec (b) (poussee) et le plus "Encelade" des cas ; le modele actuel a masse connue
+        (xh[6] = xt[6], l. 230) et une poussee parfaite hors biais accelerometre ;
+     5. biais accelerometre vrai x2 (sb) avec EKF inchange (option existante : sb change verite ET P0 ensemble => a dedoubler) ;
+     6. erreur d'estime a l'allumage x2 (ser0n/sev0n : meme remarque, verite et P0 lies l. 152-155) ;
+     7. cadence des mesures : SUB > 1 existe (cadence plus fine) ; une cadence plus LENTE (1 noeud sur 2) n'existe pas.
+   Ce soir le plan est fige : ces cas vont dans "ce qui reste" (MANQUES v1.3). Aucun ne demande > 30 tirages x ~15 s.
+A5 [REMARQUE statistique] 30/30 par cas => borne CP inferieure 90 % = 0,1^(1/30) = 92,6 % : un cas ne detecte qu'un taux d'echec
+   >~ 7 %. Les comparaisons utiles sont APPARIEES et continues (ergols, h_min, erreur de porte, rh vrai cas - iv), deja prevues
+   (stats_nav.py paired) : bien. A ecrire "no failure in 30 paired runs; paired shifts ..." et jamais "robust at 99 %" pour ces cas.
+A6 [REMARQUE NEES] NEES12 a la porte, moyenne sur 30 graines : si coherent, chi2(12) => moyenne 12, intervalle 90 % approx.
+   12 +- 1,645 sqrt(24/30) = [10,5 ; 13,5] (NEES6 : [5,0 ; 7,0]). Annoncer cet intervalle avec le resultat, sinon "NEES ~ 12" ne dit rien.
+   Attention : en (iii) la grande P0 du biais rend le NEES petit meme si l'estime est mauvais ; lire aussi bh_err_m et nav_gate.r_m.
+A7 [REMARQUE] (ii) ne double que le TRN, pas l'altimetre ; a nommer "TRN noise x2 (filter unaware)". Le plancher strn = 20 m et
+   ptrn*h => x2 vaut a toute hauteur. OK.
+A8 [VERDICT plan (a)] LOYAL et propre (pre-enregistre, apparie, defaut identique controle). Mais la selection des cas teste surtout
+   la carte horizontale, la ou le critere est aveugle. Utilite attendue pour le papier : 3/5 (resultat "robuste" probable par construction).
+
+=====================================================================
+B. POUSSEE MINIMALE (Ingenieur)
+=====================================================================
+B1 [OK, VERIFIE : diff orig/ -> patche] Borne basse sigma >= rho1 e^{-z0}(1 - dz + dz^2/2) ajoutee AU NOMINAL (seq.brake, l. 70-72) ET
+   AUX REPLANIFICATIONS (M.sub, l. 90-92) ; defaut tmin=0 => code inchange (bloc conditionnel). Meme borne haute TF*T_max (reserve
+   beta* inchangee, bstar.json identique a la config A) => meme reserve des deux cotes. Loyal sur ce point.
+   Le cache nominal est renomme par tmin (nominal_NRHO_L2_tmin<f>.pkl) : pas de melange de nominaux [VERIFIE : l. 77].
+B2 [OK] Forme quadratique (Acikmese & Ploen 2007) : 1 - dz + dz^2/2 surestime e^{-dz} pour dz > 0 (conservatif) et la sous-estime
+   pour dz < 0 (legere relaxation, O(dz^3/6)) ; la variante tminlin=1 (tangente) est une RELAXATION partout (e^{-dz} >= 1 - dz) :
+   ||T|| peut descendre sous rho1 physique. Le controle post hoc thr_exec_min (calcule avec la masse VRAIE, mc_final.py l. 209-210)
+   est le bon test : exiger thr_exec_min >= tmin - 1e-3 sur tous les tirages.
+B3 [OBJECTION] La phase terminale (M.terminal, mc_term_TR.py l. 162-177 : |w| <= T_max, pas de borne basse) et le filet
+   (terminal_pv) ne respectent PAS T_min, et EXE n'enregistre que les noeuds de freinage. A borner ou, au minimum, a chiffrer
+   (min de ||T||/T_max en phase terminale). Sur Encelade g = GM/R^2 = 7,211e9/252,1e3^2 = 0,1135 m/s^2 ; poids/T_max en fin de
+   freinage = 2783 x 0,1135 / 500 = 0,63 [VERIFIE : calcul] => pour tmin <= 0,4 la phase verticale a 1 m/s est sans doute au-dessus,
+   mais le filet (descente a "azc", amortissement horizontal) peut commander moins : a verifier, pas a supposer.
+B4 [OBJECTION MAJEURE, avocat du diable] tmin = 0,2 / 0,4 ne coute RIEN sur le nominal, et c'est attendu :
+   nom_tmin.jsonl : 216,774 (0) ; 216,776 (0,1) ; 216,777 (0,2) ; 216,784 kg (0,4) ; somme des fractions de poussee par noeud
+   34,081 / 34,082 / 34,083 [VERIFIE : recalcul sur thr]. La borne n'est active que sur l'arc balistique des noeuds 3-8 (thr 0,002-0,13
+   a tmin = 0), que l'optimiseur "remplit" en retirant la meme impulsion aux noeuds pleins voisins (2 et 9). L'arc balistique existe
+   parce que t_b = 1800 s est FIXE et laisse du jeu : T_min ne coute rien parce que le temps est libre a l'interieur de t_b.
+   => "T_min/T_max = 0,4 costs 10 g" est vrai mais peu informatif ; un relecteur demandera ou la borne MORD.
+   Je l'ai chiffre (nominal seul, < 1 min, copie dans reviewer/tmin_chk/, aucun fichier de l'Ingenieur touche) :
+     tmin 0,6 : 217,532 kg (+0,76 kg), 14 noeuds a la borne, gap de relaxation max 5,7e-6, nu 1e-10, faisable ;
+     tmin 0,7 : 220,767 kg (+3,99 kg), 17 noeuds a la borne, gap 8,0e-7, faisable [VERIFIE : out_06_07.txt].
+   RECOMMANDATION : le MC (>= 20 graines) au cas "meilleur" doit etre au cas le plus CONTRAIGNANT encore pose (0,6 ou 0,7), pas 0,2 :
+   c'est la que la relaxation et la replanification sont mises a l'epreuve (arc a la borne + saturation haute, beta* sur 3 %).
+   Au-dela de 0,63 la poussee minimale depasse le poids en fin de descente : le lander ne peut plus descendre a vitesse constante,
+   phase terminale a revoir -- dire "tmin <= 0,6 tested" et la raison physique.
+B5 [OBJECTION] "Relaxation exacte" a demontrer la ou elle risque de casser : (1) sur les sous-problemes ou nu > 0 (commande
+   virtuelle active, porte molle) -- le gap peut etre non nul quand la penalite l1 domine ; GAPS ne garde que le max par sous-probleme,
+   bien, mais il faut le croiser avec nu ; (2) sur les noeuds a la borne basse (le cas ou LCvx a une hypothese de controlabilite /
+   pas de singularite) ; (3) verifier aussi sigma <= TF T_max e^{-z} vrai (borne haute linearisee, conservative). Seuil 1e-3 en
+   fraction de T_max raisonnable ; publier le max sur TOUS les sous-problemes de TOUS les tirages.
+B6 [REMARQUE de loyaute pour la comparaison K] La loi de Klumpp a une borne basse 10 % T_max (D3, cycle 1) et le convexe n'en avait pas :
+   le nominal tmin = 0,1 (216,776 kg) montre que cette asymetrie vaut 2 g sur le nominal => elle ne biaise pas le +23,6 kg. A ecrire.
+B7 [REMARQUE] beta* (bstar.json) a ete regle a tmin = 0 ; le garder identique est le choix loyal (meme reserve), mais le dire.
+B8 [VERDICT plan (b)] Patch LOYAL (nominal ET replanifications, meme reserve, defaut identique, test qui echoue sur l'original).
+   Cas trop faciles : MC a 0,6 (ou 0,7) plutot qu'a 0,2 ; phase terminale a chiffrer. Utilite pour le papier : 3/5 telle quelle,
+   4/5 avec le cas qui mord et la courbe cout(tmin) 0 / 0,2 / 0,4 / 0,6 / 0,7.
+
+=====================================================================
+C. JUGEMENT DES RESULTATS (05:11-05:20 CET ; recalcul independant reviewer/chk_c3.py, sans stats_k.py)
+=====================================================================
+Controle defaut identique graine 960 : 41 champs, 0 difference hors cpu [VERIFIE].
+(iv) ref       30/30 prim, 30/30 site vrai, h_min 23,4 m, NEES12 11,5 (coherent)              VERIFIE  utilite 3  objection : site vrai 98,8 m max (limite)
+(i) optimiste  30/30 prim, 20/30 site, r_h carte inchange, r_h vrai +38,9 m apparie, NEES12 15,8   VERIFIE  utilite 4  objection : critere carte insensible
+                (|b_h - b_h^| / |b_h| median 0,91-0,93 : biais horizontal quasi non estime) => A3 confirme
+(iii) pessim.  29/30 prim : graine 974 r_h carte 114,5 m, r_h vrai 70,9 m, h_min 48,8 m           VERIFIE  utilite 4  objection : echec du critere, pas de la pose ;
+                b^_h 128 m pour b_h 54,6 m ; dfuel +0,01 kg                                                      non prevu par moi (A3 corrige en partie)
+(ii) TRN x2    30/30 prim, 26/30 site, h_min 16,1 m (986 ; 23,4 m en iv), NEES12 28                 VERIFIE  utilite 4  objection : marge 6 m au seuil ; n = 30
+tmin 0,2 MC    30/30, dfuel +0,07 [-0,16 ; +0,30] kg, thr_exec_min 0,2000                          VERIFIE  utilite 2  objection : la borne ne mord pas
+tmin 0,4 MC    30/30 (site 29/30), dfuel +0,85 [+0,27 ; +1,43] kg                                    VERIFIE  utilite 3  objection : exploratoire ; nominal sous-estimait (0,01 kg)
+relaxation     executee exacte (max g 6,9e-6) ; PLANIFIEE non exacte (max g 0,75-0,95, tous tirages)  VERIFIE  utilite 4  "lossless along all solutions" est FAUX
+                localisation reviewer/gapchk.py : plan j=0, noeuds 0-8, sigma = 0,97 T_max, ||u|| ~ 0,07, nu = 2e-3, IDENTIQUE a tmin = 1e-9
+                => preexistant, pas cree par T_min ; mecanisme [SUPPOSE] : avec nu > 0, bruler de la masse desserre la borne haute linearisee.
+Aucun resultat juge FAUX. Tout est exploratoire (960-989).

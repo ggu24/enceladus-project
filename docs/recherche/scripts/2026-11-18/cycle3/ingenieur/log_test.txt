@@ -1,0 +1,8 @@
+== orig
+           ^^^^^^^^^^^^^^^^^
+AssertionError: borne basse sigma >= rho1 e^{-z0}(1-dz+dz^2/2) violee
+exit=1
+== .
+status optimal nu 2.1834733648787703e-11 max violation borne basse (fraction T_max) = -7.721346852415686e-07 sigma/amax min = 0.5990088516004924
+OK
+exit=0

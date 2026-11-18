@@ -1,0 +1,26 @@
+[controle 960 mc_final.py vs mc_final_trnx.py trnx=1] champs compares 39, differents : AUCUN
+[iv reference 40/60] n=30 graines 960..989 ; principal 30/30 (CP inf 90% 0.926) ; site vrai 30/30 ; crash 0 ; exceptions 0
+   h_min min 23.38 m ; rh_map med 23.7 max 48.4 m ; rh vrai med 48.2 max 98.8 m ; NEES12 porte moy 11.5 (med 11.6) ; NEES6 porte moy 5.6 (med 5.2)
+   err. nav porte med 48.5 max 106.1 m ; err. biais horiz. estime med 42.9 m ; ergols med 221.808 max 228.107 kg ; filet 0 []
+[i optimiste verite 80/120] n=30 graines 960..989 ; principal 30/30 (CP inf 90% 0.926) ; site vrai 20/30 ; crash 0 ; exceptions 0
+   h_min min 23.59 m ; rh_map med 23.0 max 53.8 m ; rh vrai med 80.1 max 195.3 m ; NEES12 porte moy 15.8 (med 15.7) ; NEES6 porte moy 9.8 (med 7.8)
+   err. nav porte med 84.7 max 202.8 m ; err. biais horiz. estime med 82.0 m ; ergols med 221.885 max 228.161 kg ; filet 0 []
+[iii pessimiste EKF 80/120] n=30 graines 960..989 ; principal 29/30 (CP inf 90% 0.876) ; site vrai 28/30 ; crash 0 ; exceptions 0
+   h_min min 25.24 m ; rh_map med 31.3 max 114.5 m ; rh vrai med 51.4 max 114.1 m ; NEES12 porte moy 10.8 (med 10.5) ; NEES6 porte moy 4.9 (med 4.3)
+   err. nav porte med 54.2 max 119.3 m ; err. biais horiz. estime med 47.9 m ; ergols med 221.762 max 227.769 kg ; filet 0 []
+   ECHEC 974 : why=[] exc=None td={'landed': True, 'vz': -1.005, 'vh': 0.025, 'rh': 70.87, 'h_desc': None} hmin=48.82 rh_map=114.5 bmap_h=54.6 bmap_z=21.5 nav_gate={'r_m': 70.78, 'v': 0.0255, 'sig_r_m': 96.22, 'sig_v': 0.0605} fb38=None nu(j>=32)=[(32, 0.0), (36, 0.0), (38, 0.0)]
+[ii TRN vrais x2] n=30 graines 960..989 ; principal 30/30 (CP inf 90% 0.926) ; site vrai 26/30 ; crash 0 ; exceptions 0
+   h_min min 16.12 m ; rh_map med 40.2 max 78.5 m ; rh vrai med 59.5 max 113.6 m ; NEES12 porte moy 28.0 (med 27.3) ; NEES6 porte moy 12.4 (med 10.1)
+   err. nav porte med 53.2 max 121.5 m ; err. biais horiz. estime med 40.9 m ; ergols med 221.990 max 228.503 kg ; filet 0 []
+[apparie i - iv] paires 30 ; principal iv 30 / i 30 ; discordantes iv-seul 0, i-seul 0, McNemar exact p=1 ; site vrai iv 30 / i 20
+   ergols kg (cas - iv, m=30) : moyenne 0.263 IC90 t [-0.059, 0.585] ; mediane 0.063 ; min -1.480 max 4.630
+   rh_map m (cas - iv, m=30) : moyenne 1.936 IC90 t [-0.170, 4.041] ; mediane 0.510 ; min -9.470 max 17.260
+   h_min m (cas - iv, m=30) : moyenne 0.205 IC90 t [-0.170, 0.580] ; mediane 0.000 ; min -2.680 max 4.920
+[apparie iii - iv] paires 30 ; principal iv 30 / iii 29 ; discordantes iv-seul 1, iii-seul 0, McNemar exact p=1 ; site vrai iv 30 / iii 28
+   ergols kg (cas - iv, m=30) : moyenne 0.014 IC90 t [-0.056, 0.085] ; mediane 0.019 ; min -0.499 max 0.481
+   rh_map m (cas - iv, m=30) : moyenne 17.795 IC90 t [11.315, 24.274] ; mediane 12.180 ; min -10.260 max 71.460
+   h_min m (cas - iv, m=30) : moyenne 0.510 IC90 t [-0.090, 1.109] ; mediane 0.010 ; min -3.050 max 5.940
+[apparie ii - iv] paires 30 ; principal iv 30 / ii 30 ; discordantes iv-seul 0, ii-seul 0, McNemar exact p=1 ; site vrai iv 30 / ii 26
+   ergols kg (cas - iv, m=30) : moyenne -0.103 IC90 t [-0.590, 0.384] ; mediane 0.219 ; min -6.647 max 2.097
+   rh_map m (cas - iv, m=30) : moyenne 17.835 IC90 t [14.528, 21.142] ; mediane 18.735 ; min 0.060 max 44.260
+   h_min m (cas - iv, m=30) : moyenne -1.133 IC90 t [-2.679, 0.413] ; mediane -0.970 ; min -12.910 max 14.130
