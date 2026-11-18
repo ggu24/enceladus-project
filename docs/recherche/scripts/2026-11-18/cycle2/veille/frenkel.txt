@@ -1,0 +1,2400 @@
+                                                                Optimal Powered Descent Guidance with
+                                                              Pyramid-Shaped Approach-Angle Constraints
+
+                                                                                       Revital Frenkel ∗ and Vitaly Shaferman †
+                                                                            Technion - Israel Institute of Technology, Haifa 3200003, Israel
+
+
+
+                                                           In this paper, a novel optimal soft-landing guidance law with inequality approach-angle
+
+                                                        path constraints is analytically derived. The proposed guidance law prevents ground collision
+arXiv:2606.17280v1 [eess.SY] 15 Jun 2026
+
+
+
+
+                                                        and enables approach-angle control by constraining the optimal trajectory to remain within a
+
+                                                        convex inverted pyramid originating at the landing point. A 3D point-mass linear kinematic
+
+                                                        model in a constant gravitational field is employed, together with a quadratic control-effort
+
+                                                        cost and terminal constraints on position and velocity. Analytical open-loop and closed-loop
+
+                                                        solutions, together with the optimal final time, are derived using Pontryagin’s Minimum Prin-
+
+                                                        ciple and the optimality conditions at the transitions between unconstrained and constrained
+
+                                                        arcs. It is additionally shown that the optimal final time decreases when the path constraints
+
+                                                        become active. The resulting guidance law is continuous, piecewise linear in time, and nonlin-
+
+                                                        ear in the states in closed-loop. When a constraint becomes active, the controller cancels the
+
+                                                        gravitational component normal to the constraint, causing the trajectory to evolve along the
+
+                                                        constraint surface. The proposed guidance law is evaluated in simulations under various ini-
+
+                                                        tial conditions, demonstrating accurate landing performance and consistent satisfaction of the
+
+                                                        path constraints.
+
+
+
+                                                                                                       Nomenclature
+
+                                           A, B, C             = State, control, and gravity matrices
+
+                                           D𝑛𝑥                 = Direction cosine matrix from the (𝑥, 𝑦, 𝑧) frame to the (𝑛, 𝑡, 𝑟) frame
+
+                                           E, P, Q, W          = Switching-condition matrices
+
+                                           𝑓 , 𝑓¯, 𝑓¯          = Unconstrained, plane-constrained, and line-constrained optimal-time polynomials, respectively
+
+                                           g                   = Gravitational acceleration vector, m/s2
+
+                                           H , G, F            = Unconstrained, plane-constrained, and line-constrained Hamiltonians, respectively
+
+                                           J                   = Cost function
+
+                                               ∗ Graduate student, The Stephen B. Klein Faculty of Aerospace Engineering. E-mail: revitalfr@campus.technion.ac.il
+                                               † Associate Professor, The Stephen B. Klein Faculty of Aerospace Engineering. E-mail: vitalysh@technion.ac.il. (corresponding author)
+
+                                                 Presented as Paper 2026-2167 at the AIAA SciTech Forum, Orlando, FL, 12 - 16 January 2026.
+𝐿 𝑖 , 𝑀𝑖 , 𝑁𝑖               = Unconstrained, plane-constrained, and line-constrained co-state constants, respectively
+
+𝑚                           = Mass, 𝑘𝑔
+
+P𝑛𝑥                         = State transformation matrix from the (𝑥, 𝑦, 𝑧) frame to the (𝑛, 𝑡, 𝑟) frame
+
+r                           = Position vector, 𝑚
+
+𝑆1 , 𝑆2                     = Plane and line constraints, respectively
+
+T                           = Thrust vector, 𝑁
+
+𝑡, 𝑡 𝑓                      = Time and final time, respectively, 𝑠
+
+𝑡1 , 𝑡2                     = Plane- and line-constraint activation times, respectively, s
+
+𝑡 𝑔𝑜1 , 𝑡 𝑔𝑜2 , 𝑡 𝑔𝑜 𝑓      = Plane-constraint, line-constraint, and final time-to-go values, respectively, s
+
+𝑡 ∗𝑓 , 𝑡¯∗𝑓 , 𝑡¯∗𝑓          = Unconstrained, plane-constrained, and line-constrained optimal final times, respectively
+
+u                           = Thrust acceleration vector, 𝑚/𝑠2
+
+V                           = Velocity vector, 𝑚/𝑠
+
+x                           = State vector
+
+y, z                        =   Plane- and line-constraint tangency-condition vectors, respectively
+
+𝝀, 𝝁, 𝜼                     = Co-states for the unconstrained, plane-constrained, and line-constrained arcs, respectively
+
+Δ𝑡 𝑖 𝑗                      = Time interval from 𝑡 𝑖 to 𝑡 𝑗 , s
+
+𝚽                           = State-transition matrix
+
+𝜓, 𝜃, 𝜙                     = 3-2-1 Euler rotation angles from the (𝑥, 𝑦, 𝑧) frame to the (𝑛, 𝑡, 𝑟) frame, deg
+[0], [I]                    = Zero and identity matrices, respectively
+
+1                           = Unit step function
+
+
+Superscript
+
+□0                   = Quantity expressed in the (𝑛, 𝑡, 𝑟) frame
+
+□¯ 0                 = Quantities associated with the plane-constrained reduced dynamics (𝑡, 𝑟)
+
+□¯ 0                 = Quantities associated with the line-constrained reduced dynamics (𝑟)
+
+□∗                   = Optimal quantity
+
+□ − , □+             = Left- and right-hand limits at a switching point, respectively
+
+
+Subscript
+
+□ 𝑥 , □ 𝑦 , □𝑧          = Components in the 𝑥, 𝑦, and 𝑧 directions, respectively
+
+□𝑛 , □𝑡 , □𝑟            = Components in the 𝑛, 𝑡, and 𝑟 directions, respectively
+
+□0 , □ 𝑓                = Initial and final values, respectively
+
+
+
+                                                                      2
+□1 , □2      = Values at the plane- and line-constraint activation times, respectively, s
+
+
+
+                                                     I. Introduction
+    Soft-landing guidance, also known as powered-descent guidance, is a fundamental problem in aerospace engineer-
+
+ing due to its importance in planetary landing missions, reusable launch vehicles, and Vertical Take-Off and Landing
+
+(VTOL) systems. The objective is to guide a vehicle to a prescribed landing site with zero terminal velocity while satis-
+
+fying mission and safety constraints. In practical scenarios, additional geometric constraints are often required to avoid
+
+ground collision and prevent excessively shallow approach angles, making the design of optimal landing guidance laws
+
+significantly more challenging.
+
+    The Apollo Powered Descent Guidance (APDG) developed in Ref. [1] has served as the baseline powered-descent
+
+guidance approach for numerous planetary landing studies and missions. APDG assumes a quadratic time-varying
+
+thrust-acceleration profile, whose coefficients are determined from the terminal position, velocity, and thrust-acceleration
+
+constraints. Another well-known guidance law is E-guidance [2], which assumes a linear thrust-acceleration profile.
+
+Ref. [3] later introduced the Augmented Apollo Powered Descent Guidance (AAPDG), which generalized both APDG
+
+and E-guidance within a unified framework and enabled a family of tunable guidance laws through a single gain pa-
+
+rameter.
+
+    The guidance laws discussed thus far were not originally derived from optimal-control principles. However, Ref. [4]
+
+later showed that E-guidance minimizes the control effort in a constant gravitational field. Optimal-control-based
+
+guidance laws are attractive because they can minimize control effort, propellant consumption, flight time, or terminal-
+
+state errors while satisfying mission constraints.
+
+    Optimal-control problems are commonly solved using either direct or indirect methods. Both approaches can be
+
+used to obtain numerical solutions, and a survey of such numerical methods is provided in Ref. [5]. Direct methods
+
+are generally computationally efficient and relatively insensitive to initialization, enabling convergence even with poor
+
+initial guesses. However, the resulting solutions provide limited analytical insight into the structure of the optimal
+
+trajectory, while their accuracy and robustness depend on the discretization and optimization techniques employed.
+
+Indirect methods, in contrast, derive the necessary optimality conditions and transform the problem into a Two-Point
+
+Boundary-Value Problem (TPBVP). However, numerical solution of the resulting TPBVP is generally more sensitive
+
+to boundary conditions and initial guesses. Nevertheless, indirect numerical approaches can yield highly accurate
+
+solutions and provide deeper insight into the structure of the optimal trajectory.
+
+    Indirect methods can also yield analytical guidance laws that are computationally efficient for onboard implementa-
+
+tion and provide physical insight into the solution structure and associated trade-offs. Using an indirect linear-quadratic
+
+(LQ) formulation, Ref. [4] derived an analytical optimal power-descent guidance law with free final time and constrained
+
+
+
+                                                            3
+terminal conditions. Similarly, Ref. [6] employed an LQ formulation with soft terminal constraints imposed through a
+
+terminal weighting matrix and a fixed final time.
+
+   None of the guidance laws presented thus far explicitly addressed ground collision or low approach angles. This limi-
+
+tation was partially addressed in Ref. [7], where the problem was divided into two phases by introducing an intermediate
+
+point above the landing site using the APDG two-point boundary-value solution [1]. However, the resulting guidance
+
+law was not optimal. Similar intermediate-point approaches were later proposed in Refs. [8, 9], where piecewise-
+
+optimal LQ solutions were constructed before and after the intermediate point to prevent ground collision. In Ref. [10],
+
+an optimal-control-based powered-descent guidance law was developed in which the trajectory passes through an op-
+
+timally selected intermediate point without splitting the optimization problem into two components. While these and
+
+other intermediate-point approaches enabled ground-collision avoidance and partial control of the terminal approach di-
+
+rection, they did not enforce these requirements through path constraints incorporated directly into the optimal-control
+
+formulation.
+
+   Ref. [11, 12] investigated fuel-optimal powered-descent guidance problems with path constraints. Ref. [11] solved a
+
+free-final-time fuel-optimal landing problem with thrust-direction constraints using a convex optimization framework,
+
+introducing altitude as the independent variable to facilitate the constraint formulation. In Ref. [12], a theoretical
+
+analysis of a glide-slope-constrained fuel-optimal landing problem was conducted using a state-inequality formulation.
+
+It was shown that the optimal thrust magnitude exhibits a bang-bang structure, that the glide-slope constraint can
+
+become active only at isolated points, and that the thrust profile may contain more than three subarcs. Additional
+
+insights were provided in Ref. [13], where the constrained fuel-optimal landing problem was solved using an indirect
+
+approach. In the presence of thrust-pointing constraints, the solution was shown to exhibit a max–min–max switching
+
+structure in the thrust magnitude together with an active–inactive–active constraint-activation sequence. Collectively,
+
+these studies demonstrated that path constraints can fundamentally alter the structure of the solution, producing thrust
+
+profiles with more than two switching points, unlike the unconstrained case [14, 15].
+
+   However, these and previous studies have shown that fuel-optimal powered-descent guidance laws typically exhibit
+
+bang-bang control structures, which may complicate implementation in practical systems. Furthermore, the resulting
+
+solutions are generally open-loop, remain saturated near the terminal phase of the descent, and have substantial numer-
+
+ical components, which is often undesirable for practical applications. To mitigate these limitations, Ref. [16] showed
+
+that near-optimal propellant performance can be achieved without bang-bang thrusting by constraining the thrust mag-
+
+nitude to simple continuous, constant, or linear functions of time, thereby simplifying implementation and improving
+
+robustness. Similar implementation considerations also motivated the modification of the pure propellant-optimal for-
+
+mulation in Ref. [17].
+
+   These implementation challenges, together with the difficulty of explicitly enforcing geometric path constraints,
+
+motivate the development of alternative optimal-control-based soft-landing guidance formulations. In particular, many
+
+
+                                                           4
+existing formulations do not explicitly enforce path constraints required to prevent ground collision or excessively shal-
+
+low approach angles. Several studies have addressed such constraints, but most existing approaches rely heavily on
+
+numerical optimization and frequently yield bang-bang control structures, which may complicate real-time implemen-
+
+tation and reduce robustness. Our motivation was therefore to advance analytically based quadratic optimal-control
+
+formulations that yield continuous controllers while explicitly incorporating path constraints into the guidance formu-
+
+lation.
+
+    In this paper, we analytically derive a novel optimal-control-based soft-landing guidance law with a quadratic
+
+control-effort cost, subject to terminal-state constraints, free final time, linear dynamics, and inequality path constraints,
+
+using Pontryagin’s Minimum Principle. The path constraints are modeled using a convex inverted pyramid originat-
+
+ing at the landing point, as depicted in Fig. 1. The derived optimal controller is continuous, piecewise linear in time,
+
+and nonlinear in the states in closed loop. When a constraint becomes active, the controller cancels the gravitational
+
+component normal to the constraint, causing the trajectory to evolve along the constraint surface. It is also shown that
+
+activation of the path constraints reduces the optimal final time. The proposed guidance law is evaluated in simulation
+
+under various initial conditions, demonstrating accurate landing trajectories and consistent satisfaction of the pyramid
+
+path constraints. An earlier version of the proposed guidance law was presented in Ref. [18] and is extended here.
+
+
+
+
+                                           Fig. 1   Pyramid path constraint.
+
+
+    The remainder of the paper is organized as follows. The model derivation and optimization problem formulation are
+
+presented in Sec. II and Sec. III, respectively. The guidance-law derivation and performance analysis are presented in
+
+Sec. IV and Sec. V, respectively. Finally, concluding remarks are given in Sec. VI. Additional derivations are provided
+
+in the Appendices.
+
+
+                                                II. Models Derivation
+    Neglecting the atmospheric drag and under the assumption that the gravitational acceleration is constant, the kine-
+
+matics, in a non-rotating inertial Cartesian system (𝑥, 𝑦, 𝑧) attached to the required terminal position on the flat surface
+
+
+                                                              5
+of the planet, is
+
+
+                                                            r¤ (𝑡) = V(𝑡)                                             (1a)
+
+                                                            ¤
+                                                            V(𝑡) = u(𝑡) + g                                           (1b)
+
+                                                            u(𝑡) = T(𝑡)/𝑚(𝑡)                                          (1c)
+
+                         𝑇                                                       𝑇
+where r = 𝑟 𝑥 , 𝑟 𝑦 , 𝑟 𝑧 is the position vector of the lander, V = 𝑉𝑥 , 𝑉𝑦 , 𝑉𝑧 is the velocity vector of the lander, g =
+                𝑇                                                    𝑇
+  𝑔 𝑥 , 𝑔 𝑦 , 𝑔 𝑧 is the gravitational acceleration, u = 𝑢 𝑥 , 𝑢 𝑦 , 𝑢 𝑧 is the thrust acceleration control command and T =
+                𝑇
+ 𝑇𝑥 , 𝑇𝑦 , 𝑇𝑧 denotes the thrust. We define 𝑚(𝑡) to be the mass at time 𝑡.
+
+    The origin of the coordinate system is defined in the landing point with the z-axis pointing downwards. The x-axis
+
+is in the down-range direction and the y-axis is in the cross-range direction (see Fig. 2).
+
+
+
+
+                                                 Fig. 2        Coordinate system.
+
+
+    The state vector of the problem is
+                                                                                     𝑇
+                                                             x = r𝑇              V𝑇                                     (2)
+
+
+Thus,
+                                                                  𝑇                           𝑇
+                                          x¤ =       r¤ 𝑇    ¤𝑇
+                                                             V          =        V𝑇    u𝑇 + g𝑇                          (3)
+
+
+Using the Equations of Motion (EOM) in Eq. (1), we can represent the lander kinematics by
+
+
+                                                            x¤ = Ax + Bu + Cg                                           (4)
+
+
+where
+                                                                                                 
+                                          [0]         [I] 3                [0]              [0] 
+                                          3                                  3                3
+                                    A =                     ,
+                                                                       B =      ,
+                                                                                          C =      
+                                                                                                                       (5)
+                                          [0]         [0] 3                [I]              [I] 
+                                          3                                  3                3
+                                                                                                 
+and [0] 𝑛 and [I] 𝑛 denote a matrix of zeros and the identity matrix with dimensions of 𝑛 × 𝑛, respectively.
+
+
+                                                                         6
+    The transition matrix associated with Eq. (4) from time 𝑡 to 𝑡∗ is (see Appendix A)
+
+                                                                                         
+                                                                    [I]   𝑡 𝑔𝑜∗ · [I] 3 
+                                                                    3
+                                         𝚽(𝑡 ∗ , 𝑡) = 𝚽(𝑡 𝑔𝑜∗ ) =                       
+                                                                                                                         (6)
+                                                                    [0]       [I] 3 
+                                                                    3
+                                                                                         
+
+where 𝑡 𝑔𝑜∗ = 𝑡∗ − 𝑡 is the time-to-go till 𝑡 ∗ . Because the dynamics in Eq. (4) is autonomous, the transition matrix is
+
+only a function of a single argument 𝑡 𝑔𝑜∗ .
+
+
+                                   III. Optimization Problem Formulation
+    The cost function we would like to minimize is given by
+
+                                                             ∫ 𝑡𝑓
+                                                       1
+                                                    J=              kuk 2 𝑑𝑡                                              (7)
+                                                       2      0
+
+
+with the following terminal constraints
+
+                                                       x 𝑓 = x(𝑡 𝑓 ) = 0                                                  (8)
+
+
+    We consider additional path constraints in the form of an inverted pyramid. The pyramid is composed of a convex
+
+base, in which the initial position lies, and triangular faces, as depicted in Fig. 3. Without loss of generality, the
+
+derivation will concentrate on a single triangular face, but the algorithm will be applied to the full pyramid. Each
+
+triangular face lies in a plane, and the triangle’s edges lie on lines. To simplify the derivation, we introduce a new
+
+inertial Cartesian coordinate system (𝑛, 𝑡, 𝑟), where 𝑛 is normal to the plane constraint, 𝑡 is in the plane normal to the
+
+line constraint, and 𝑟 completes a right-handed frame. Both 𝑛 and 𝑡 are oriented inward, pointing into or along the
+
+pyramid’s interior convex hull. This coordinate system is obtained from the original (𝑥, 𝑦, 𝑧) frame by a standard 3-2-1
+
+Euler sequence with Euler angles, 𝜓, 𝜃, and 𝜙, respectively. The first two angles 𝜓 and 𝜃 rotate the 𝑥 axis into alignment
+
+with 𝑛, and the final rotation 𝜙 is applied about 𝑛 to align the original 𝑦 axis with 𝑡, perpendicular to the line constraint
+
+pointing into the constrained triangle (see Fig. 3).
+
+    Note that when solving for a plane constraint, the rotation angle 𝜙 can be chosen arbitrarily, but when solving a full
+
+pyramid constraint problem, 𝜙 is determined from the geometry of every two intersecting planes (see Appendix B for
+
+the derivation of 𝜙 in the case of a square pyramid).
+
+
+
+
+                                                               7
+                    Fig. 3   Triangular face constraint demonstration and coordinate rotation.
+
+
+   The rotation matrix from the original (𝑥, 𝑦, 𝑧) frame to the (𝑛, 𝑡, 𝑟) frame is
+
+                                                                                                                                 
+                                   cos 𝜃 cos 𝜓                                    cos 𝜃 sin 𝜓                         − sin 𝜃 
+                         
+                                                                                                                                 
+                                                                                                                                 
+                  D𝑛𝑥 = sin 𝜙 sin 𝜃 cos 𝜓 − cos 𝜙 sin 𝜓            cos 𝜙 cos 𝜓 + sin 𝜙 sin 𝜃 sin 𝜓                 sin 𝜙 cos 𝜃     (9)
+                                                                                                                                 
+                                                                                                                                 
+                         sin 𝜙 sin 𝜓 + cos 𝜙 sin 𝜃 cos 𝜓            cos 𝜙 sin 𝜃 sin 𝜓 − sin 𝜙 cos 𝜓                 cos 𝜙 cos 𝜃 
+                         
+                                                                                                                                 
+
+                                                   −1 = D𝑇 . The state vector represented in (𝑛, 𝑡, 𝑟) frame is
+and the inverse transformation is given by D 𝑥𝑛 = D𝑛𝑥    𝑛𝑥
+
+                                                𝑇                                    𝑇                                  𝑇
+                     x0 = P𝑛𝑥 x = r0 𝑇    V0 𝑇        ,    r0 = 𝑟 𝑛           𝑟𝑡   𝑟𝑟        ,   V0 = 𝑉𝑛        𝑉𝑡      𝑉𝑟            (10)
+
+
+where the coordinate transformations for the full state vector are
+
+                                                                                                              
+                                      D      [0] 3                              D                     [0] 3 
+                                       𝑛𝑥                                          𝑥𝑛
+                              𝑷 𝑛𝑥 =               ,
+                                                     
+                                                                      −1
+                                                             𝑷 𝑥𝑛 = 𝑷 𝑛𝑥 = 𝑷𝑇𝑛𝑥 =                              
+                                                                                                                                     (11)
+                                       [0]   D𝑛𝑥                                 [0]                  D 𝑥𝑛 
+                                       3                                           3
+                                                                                                              
+
+and the control and the gravitation vectors in the (𝑛, 𝑡, 𝑟) frame are
+
+                                                               𝑇                                               𝑇
+                             u0 = D𝑛𝑥 u = 𝑢 𝑛         𝑢𝑡   𝑢𝑟        ,       g0 = D𝑛𝑥 g = 𝑔𝑛         𝑔𝑡      𝑔𝑟                       (12)
+
+
+   When defining the constraints, two phases must be considered. First, to ensure the trajectory remains above the
+
+defined plane, the constraint formulation requires the component normal to the plane to remain non-negative at all
+
+times. Second, to remain inside the triangle, the same geometric principle is applied using the direction normal to the
+
+
+
+                                                                         8
+line (in the plane). These constraints can be written in both (𝑛, 𝑡, 𝑟) and (𝑥, 𝑦, 𝑧) frames, respectively
+
+                                                                        
+                                                                  𝑟 ≥ 0
+                                                                   𝑛    
+                                                     𝑆(x0 , 𝑡) =       
+                                                                                                                       (13)
+                                                                  𝑟 ≥ 0 
+                                                                   𝑡    
+                                                                        
+
+and
+
+                                                                                                                
+                                          𝑟 𝑥 cos 𝜃 cos 𝜓 + 𝑟 𝑦 cos 𝜃 sin 𝜓 − 𝑟 𝑧 sin 𝜃 ≥ 0                     
+                                                                                                                
+                 
+       𝑆(x, 𝑡) =                                                                                                      (14)
+                                                                                                                 
+                 𝑟 (sin 𝜙 sin 𝜃 cos 𝜓 − cos 𝜙 sin 𝜓) + 𝑟 (cos 𝜙 cos 𝜓 + sin 𝜙 sin 𝜃 sin 𝜓) + 𝑟 (sin 𝜙 cos 𝜃) ≥ 0
+                  𝑥                                      𝑦                                    𝑧                 
+                                                                                                                
+
+      Since the constraints formulation in the (𝑛, 𝑡, 𝑟) frame (Eq. (13)) is more straightforward and offers a more intuitive
+
+geometric interpretation, we choose to solve the problem in the constraint-aligned frame (𝑛, 𝑡, 𝑟) rather than in the
+
+original (𝑥, 𝑦, 𝑧) frame.
+
+      Using the EOM in Eq. (4) and Eqs. (10) and (12), we can represent the kinematics in (𝑛, 𝑡, 𝑟) frame by
+
+
+                        x¤ 0 = P𝑛𝑥 x¤ = P𝑛𝑥 AP𝑛𝑥
+                                              −1 0         −1 0
+                                                 x + P𝑛𝑥 BD𝑛𝑥           −1 0
+                                                              u + P𝑛𝑥 CD𝑛𝑥 g = Ax0 + Bu0 + Cg0                          (15)
+
+
+Therefore, the transition matrix in the (𝑛, 𝑡, 𝑟) frame is identical to the one in the (𝑥, 𝑦, 𝑧)
+
+
+                                                     𝚽0 (𝑡 𝑔𝑜∗ ) = 𝚽(𝑡 𝑔𝑜∗ )                                            (16)
+
+
+      The cost function and terminal constraints, in (𝑛, 𝑡, 𝑟) coordinates are
+
+                                                         ∫ 𝑡𝑓
+                                                     1
+                                              J0 =              ku0 k 2 𝑑𝑡,   x0𝑓 = 0                                   (17)
+                                                     2    0
+
+
+
+
+                                           IV. Guidance Law Derivation
+      The main idea of the derivation is that when the unconstrained trajectory intersects the path constraint, the optimal
+
+solution transitions from an unconstrained arc to a constrained arc that remains on the active constraint. This assumption
+
+will be proved optimal in Sec. IV.F by showing that, once the trajectory reaches the constraint, application of the
+
+unconstrained optimal controller causes it to evolve along the constraint rather than depart from it. As described in
+
+Sec. III, the guidance law derivation will concentrate on a single triangular face of the pyramid constraint, which defines
+
+a plane. If the trajectory violates one of the pyramid planes, it transitions onto the corresponding triangular face, thus
+
+entering a constrained arc. Should the trajectory further violate the boundary of a triangle, it then transitions onto an
+
+edge, i.e., from a constrained trajectory on a plane to one on a line. Let us assume an unconstrained arc for 𝑡 < 𝑡 1 ,
+
+
+                                                                  9
+followed by a constrained arc for 𝑡 1 ≤ 𝑡 < 𝑡 2 where the trajectory is restricted to lie on a plane, and finally a constrained
+
+arc for 𝑡 2 ≤ 𝑡 ≤ 𝑡 𝑓 where the trajectory is further restricted to lie on a line. In any other scenario, only part of these
+
+transitions will occur, and only a partial part of the derivation will have to be solved. To improve readability, these
+
+partial, simpler derivations are presented in Appendices C and D.
+
+    Let us define:
+
+
+    𝑡 𝑔𝑜1 = 𝑡 1 − 𝑡,   𝑡 𝑔𝑜2 = 𝑡2 − 𝑡,   𝑡 𝑔𝑜 𝑓 = 𝑡 𝑓 − 𝑡,      Δ𝑡12 = 𝑡 2 − 𝑡 1 = 𝑡 𝑔𝑜2 − 𝑡 𝑔𝑜1 ,               Δ𝑡 2 𝑓 = 𝑡 𝑓 − 𝑡 2 = 𝑡 𝑔𝑜 𝑓 − 𝑡 𝑔𝑜2        (18)
+
+
+
+A. Unconstrained Arc Solution
+
+    The Hamiltonian of the problem is
+
+                                                                                            1 2              
+                H = 𝜆1𝑉𝑛 + 𝜆2𝑉𝑡 + 𝜆3𝑉𝑟 + 𝜆4 (𝑢 𝑛 + 𝑔𝑛 ) + 𝜆 5 (𝑢 𝑡 + 𝑔𝑡 ) + 𝜆6 (𝑢𝑟 + 𝑔𝑟 ) +   𝑢 𝑛 + 𝑢 2𝑡 + 𝑢𝑟2 ,
+                                                                                          2
+                                                                                                                                                            (19)
+                                     𝑇
+                                    𝝀 = 𝜆1 𝜆2 𝜆3 𝜆4 𝜆5 𝜆6
+
+
+The adjoint equations are
+                                                                                                            
+                                          ¤𝝀𝑇 (𝑡) = − 𝜕H = − 0                  0   0 𝜆1       𝜆2       𝜆3                                                  (20)
+                                                      𝜕x0
+
+Integrating Eq. (20), where 𝐿 𝑖 , 𝑖 ∈ {1, . . . , 6} are the co-states at 𝑡1 , yields
+
+                                                                                                                              
+                                                                                                                         
+             𝝀𝑇 (𝑡 𝑔𝑜1 ) = 𝐿 1    𝐿2     𝐿3        𝐿 1 · 𝑡 𝑔𝑜1 + 𝐿 4       𝐿 2 · 𝑡 𝑔𝑜1 + 𝐿 5           𝐿 3 · 𝑡 𝑔𝑜1 + 𝐿 6           ,   𝑡 ∈ [0, 𝑡 1 ]        (21)
+
+
+    The optimal controller satisfies
+                                                          𝜕H
+                                                               = 0𝑇 = 𝝀𝑇 B + u0 𝑇                                                                           (22)
+                                                          𝜕u0
+                                                       𝑇                                                                                            𝑇
+                                                                                                                                                 
+          ⇒      u0 ∗ = −B𝑇 𝝀 = − 𝜆4          𝜆5     𝜆6    =  −   𝐿 1 · 𝑡 𝑔𝑜1 + 𝐿 4                𝐿 2 · 𝑡 𝑔𝑜1 + 𝐿 5           𝐿 3 · 𝑡 𝑔𝑜1 + 𝐿 6            (23)
+
+
+    Note that if the optimal trajectory does not violate a plane constraint at any point during the scenario, the boundary
+
+condition at 𝑡 𝑓 can be used to find 𝐿 1−6 (see Appendix C for the solution). In this case 𝑡 𝑔𝑜1 = 𝑡 𝑔𝑜 𝑓 .
+
+
+B. Plane-Constrained Arc
+
+1. Reduced-Order Dynamics on a Plane-Constrained Arc
+
+    The plane state inequality constraint in the (𝑛, 𝑡, 𝑟) coordinates is
+
+
+                                                              𝑆1 (x0 , 𝑡) = 𝑟 𝑛 ≥ 0                                                                         (24)
+
+
+
+
+                                                                           10
+Let the tangency conditions, y(x0 , 𝑡), be defined as
+
+                                                                       
+                                                      𝑆 (x0 , 𝑡) 
+                                                      1                
+                                                                       
+                                                                       
+                                                      𝑆 (1) (x0 , 𝑡) 
+                                                                                                                𝑑 (𝑛) 𝑆1
+                                        y(x0 , 𝑡) =                                               𝑆1(𝑛) =
+                                                          1
+                                                                                           ,                                                                      (25)
+                                                             ..                                                  𝑑𝑡 (𝑛)
+                                                              .        
+                                                                       
+                                                                       
+                                                     𝑆 ( 𝑝−1) (x0 , 𝑡) 
+                                                      1                
+                                                                       
+
+and let 𝐶1 (x0 , u0 , 𝑡) be defined as the first derivative of the constraint in which the control vector explicitly appears,
+
+where 𝑝 is the constraint order
+
+                                                         𝐶1 (x0 , u0 , 𝑡) = 𝑆1( 𝑝) (x0 , u0 , 𝑡)                                                                   (26)
+
+
+On a constrained arc, the constraint and its derivatives up to the 𝑝 derivative must be null. On the plane constraint, we
+
+get a second-order constraint, and
+
+                                        
+                                       𝑟 
+                                        𝑛
+                           y(x , 𝑡) =   = 0,
+                              0
+                                                               𝐶1 (x0 , u0 , 𝑡) = 𝑉¤𝑛 = 𝑢 𝑛 + 𝑔𝑛 = 0,                         𝑡 ∈ [𝑡1 , 𝑡 𝑓 ]                      (27)
+                                       𝑉 
+                                        𝑛
+                                        
+
+Since the dynamics are 6-dimensional, and the constraint is of second order, the dynamics in Eq. (15) are reduced to
+
+the following 4-dimensional plane-constrained reduced states
+
+                                                            𝑇                                𝑇                               𝑇
+                                   0                                         0                                0
+                                  x̄ = r̄   0𝑇
+                                                   V̄
+                                                        0𝑇
+                                                                  ,         r̄ = 𝑟 𝑡      𝑟𝑟         ,      V̄ = 𝑉𝑡          𝑉𝑟                                    (28)
+
+
+with the following EOM
+                                                                           𝑇                                                    𝑇
+                                 ¤̄x0 = 𝑟¤       𝑟¤𝑟     𝑉¤𝑡          𝑉¤𝑟         = 𝑉𝑡     𝑉𝑟            𝑢 𝑡 + 𝑔𝑡       𝑢 𝑟 + 𝑔𝑟                                   (29)
+                                          𝑡
+
+
+Using the EOM in Eq. (29), we can represent the lander kinematics on the plane constraint by
+
+
+                                                                     0
+                                                                  x¤̄ = Āx̄0 + B̄ū0 + C̄ḡ0                                                                      (30)
+
+
+where
+
+                                                                                                                                                        
+        [0]   [I] 2            [0]              [0]                              𝑔                 𝑢                              [I]   𝑡 𝑔𝑜∗ · [I] 2 
+        2                        2                2                                 𝑡                 𝑡                             2
+ Ā =               ,   B̄ =      ,     C̄ =      ,                     ḡ0 =   ,       ū0 =   ,           ¯ 0 (𝑡 𝑔𝑜∗ ) = 
+                                                                                                                             𝚽                                      (31)
+                                                                                                                                                               
+        [0]   [0] 2            [I]              [I]                              𝑔                 𝑢                              [0]       [I] 2 
+        2                        2                2                                 𝑟                 𝑟                             2
+                                                                                                                                                        
+
+From this point onward, the notation □¯ refers to the reduced dynamics on the plane constraint.
+
+
+
+                                                                                    11
+2. Plane Constrained Arc Solution
+
+    From Eq. (27), we can get the optimal controller normal to the plane constraint
+
+                                                                                             
+                                       𝑢 𝑛 + 𝑔𝑛 = 0    ⇒         𝑢 ∗𝑛 = −𝑔𝑛 ,    𝑡 ∈ 𝑡1 , 𝑡 𝑓                                         (32)
+
+
+To find the optimal controller tangential to the plane constraint, let us define the constrained Hamiltonian based on
+
+Eq. (29), the cost function in Eq. (17), and Eq. (32), and a new reduced set of co-states 𝝁
+
+                                                                                                                                 
+                                                                      1 2             
+           G = 𝜇1𝑉𝑡 + 𝜇2𝑉𝑟 + 𝜇3 (𝑢 𝑡 + 𝑔𝑡 ) + 𝜇4 (𝑢𝑟 + 𝑔𝑟 ) +           𝑔𝑛 + 𝑢 2𝑡 + 𝑢𝑟2 ,         𝝁𝑇 = 𝜇1      𝜇2       𝜇3   𝜇4       (33)
+                                                                      2
+
+The plane-constrained adjoint equations are
+
+                                                                                         
+                                             𝑇       𝜕G
+                                           𝝁¤ (𝑡) = − 0 = − 0 0                 𝜇1   𝜇2                                               (34)
+                                                     𝜕 x̄
+
+Integrating Eq. (34), where 𝑀𝑖 , 𝑖 ∈ {1, 2, 3, 4} are the plane-constrained co-states at 𝑡2 , yields
+
+                                                                                                 
+                       𝑇
+                      𝝁 (𝑡 𝑔𝑜2 ) = 𝑀1     𝑀2     (𝑀1 · 𝑡 𝑔𝑜2 + 𝑀3 )       (𝑀2 · 𝑡 𝑔𝑜2 + 𝑀4 ) ,        𝑡 ∈ [𝑡1 , 𝑡 2 ]                 (35)
+
+
+    The optimal controller tangential to the plane constraint satisfies
+
+                                                          𝑇                                                          𝑇
+                  𝜕G
+                        = 0𝑇    ⇒      ū0∗ = − 𝜇3    𝜇4        = − (𝑀1 · 𝑡 𝑔𝑜2 + 𝑀3 )        (𝑀2 · 𝑡 𝑔𝑜2 + 𝑀4 )                      (36)
+                  𝜕 ū0
+
+    Note that if the optimal trajectory does not violate the line constraint at any point during the scenario, the boundary
+
+condition can be used to find 𝑀1−4 (see Appendix D for the solution). In this case 𝑡 𝑔𝑜2 = 𝑡 𝑔𝑜 𝑓 .
+
+
+C. Line-Constrained Arc
+
+1. Reduced-Order Dynamics on a Line-Constrained Arc
+
+    In addition to the active plane constraint, the line state inequality constraint in the (𝑛, 𝑡, 𝑟) coordinates is
+
+
+                                                      𝑆2 ( x̄0 , 𝑡) = 𝑟 𝑡 ≥ 0                                                         (37)
+
+
+
+
+                                                                 12
+Let the tangency conditions z( x̄0 , 𝑡) and 𝐶2 ( x̄0 , ū0 , 𝑡) be defined as
+
+                                                                            
+                                                         𝑆 ( x̄0 , 𝑡) 
+                                                         2                  
+                                                                            
+                                                                            
+                                                         𝑆 (1) ( x̄0 , 𝑡) 
+                                                                                                    𝑑 (𝑛) 𝑆2
+                                         z( x̄0 , 𝑡) =                                   𝑆2(𝑛) =
+                                                             2
+                                                                                   ,                                              (38)
+                                                                ..                                   𝑑𝑡 (𝑛)
+                                                                 .          
+                                                                            
+                                                                            
+                                                        𝑆 ( 𝑝−1) ( x̄0 , 𝑡) 
+                                                         2                  
+                                                                            
+
+                                                       𝐶2 ( x̄0 , ū0 , 𝑡) = 𝑆2( 𝑝) (x0 , u0 , 𝑡)                                  (39)
+
+
+On a constrained arc, the constraint and its derivatives up to the 𝑝 derivative must be null. On the line constraint, we
+
+get an additional second-order constraint
+
+                                            
+                                           𝑟 
+                                            𝑡
+                             z( x̄ , 𝑡) =   = 0,
+                                  0
+                                                          𝐶2 ( x̄0 , ū0 , 𝑡) = 𝑉¤𝑡 = 𝑢 𝑡 + 𝑔𝑡 = 0,              𝑡 ∈ [𝑡2 , 𝑡 𝑓 ]   (40)
+                                           𝑉 
+                                            𝑡
+                                            
+
+Since the plane-constrained dynamics are 4-dimensional, and the line constraint is of second order, the dynamics in
+
+Eq. (30) are reduced again to the following 2-dimensional line-constrained reduced states and EOM
+
+                                                                                      𝑇
+                                                                x̄¯ 0 = 𝑟 𝑟       𝑉𝑟                                               (41)
+
+                                                                       𝑇                         𝑇
+                                                     0
+                                                 x̄¤̄ = 𝑟¤𝑟       𝑉¤𝑟        = 𝑉𝑟       𝑢 𝑟 + 𝑔𝑟                                   (42)
+
+
+Using the EOM in Eq. (42), we can represent the lander kinematics on the line constraint by
+
+                                                               0
+                                                           x̄¤̄ = Ā
+                                                                   ¯ x̄¯ 0 + B̄¯ 𝑢 + C̄
+                                                                                  𝑟
+                                                                                      ¯𝑔
+                                                                                         𝑟                                         (43)
+
+
+where
+                                                                                                         
+                                    0 1                  0                 0                      1 𝑡 
+                                    
+                                 ¯ =                                                                 𝑔𝑜∗ 
+                                Ā      ,           B̄ =   ,
+                                                      ¯                  C̄ =   ,
+                                                                          ¯                  ¯ 0 (𝑡 ) = 
+                                                                                             𝚽                                    (44)
+                                                                                                 𝑔𝑜∗         
+                                    0 0                  1                 1                      0  1 
+                                                                                                  
+                                                                                                         
+From this point onward, the notation □¯ refers to the reduced dynamics on the line constraint.
+
+
+
+
+                                                                             13
+2. Line-Constrained Arc Solution
+
+    From Eq. (40) we can get the optimal controller normal to the line constraint
+
+                                                                                                        
+                                             𝑢 𝑡 + 𝑔𝑡 = 0            ⇒       𝑢 ∗𝑡 = −𝑔𝑡 ,   𝑡 ∈ 𝑡2 , 𝑡 𝑓                                     (45)
+
+
+To find the optimal controller tangential to the constraint, let us define the constrained Hamiltonian based on Eqs. (42),
+
+(17), (32), and (45)
+                                                                                                                     
+                                                                           1 2            
+                                F = 𝜂1𝑉𝑟 + 𝜂2 (𝑢𝑟 + 𝑔𝑟 ) +                   𝑔𝑛 + 𝑔𝑡2 + 𝑢𝑟2 ,        𝜼𝑇 = 𝜂1     𝜂2                          (46)
+                                                                           2
+
+The reduced set of co-states 𝜼 is given by
+
+                                                                                                             
+                  𝑇       𝜕F                                           𝑇
+                𝜼¤ (𝑡) = − 0 = 0              −𝜂1              ⇒     𝜼 (𝑡 𝑔𝑜 𝑓 ) = 𝑁1         (𝑁1 · 𝑡 𝑔𝑜 𝑓 + 𝑁2 ) ,       𝑡 ∈ [𝑡 2 , 𝑡 𝑓 ]   (47)
+                          𝜕 x̄¯
+
+where 𝑁𝑖 , 𝑖 ∈ {1, 2} are the line-constrained co-states at 𝑡 𝑓 .
+
+    The optimal controller tangential to the line constraint yields
+
+                   𝜕F                                                                                                             
+                       =0          ⇒       𝜂2 + 𝑢 𝑟 = 0            ⇒       𝑢𝑟∗ = −𝜂2 = −(𝑁1 · 𝑡 𝑔𝑜 𝑓 + 𝑁2 ),          𝑡 ∈ 𝑡2 , 𝑡 𝑓           (48)
+                   𝜕𝑢𝑟
+
+Using the transition matrix, the dynamics, the optimal controller, and the terminal constraints, we can find 𝜼(𝑡 𝑔𝑜 𝑓 )
+
+explicitly
+                                                      ∫ 𝑡𝑓                                    ∫ 𝑡𝑓
+                          0    ¯ 0 (𝑡 ) x̄¯ 0 (𝑡) +             ¯ 0 (𝑡 − 𝜏) B̄¯ 𝑢 ∗ (𝜏)𝑑𝜏 +          ¯ 0 (𝑡 − 𝜏) C̄
+                                                                                                                  ¯ 𝑔 𝑑𝜏 = 0
+                       x̄¯ 𝑓 = 𝚽     𝑔𝑜 𝑓                       𝚽     𝑓           𝑟                  𝚽     𝑓         𝑟                       (49)
+                                                          𝑡                                     𝑡
+
+                                                                               𝑡 𝑔𝑜
+                                                                                    2                  
+                                             𝑁             𝑡 𝑔𝑜 𝑓 𝑟 𝑟 (𝑡) +
+                                                                                       𝑓
+                                                                                         𝑉𝑟 (𝑡)        
+                                              1 12                                                  
+                                      ⇒       =       2                           2                                                      (50)
+                                               𝑡4  𝑡                    𝑡 𝑔𝑜 𝑓
+                                                                             3                𝑡 𝑔𝑜 𝑓 
+                                                                                                4
+                                             𝑁  𝑔𝑜 𝑓  𝑔𝑜 𝑓
+                                              2      −     𝑟 (𝑡) −              𝑉𝑟 (𝑡) +         𝑔𝑟 
+                                                      2 𝑟                  6                 12 
+Substituting Eq. (50) into Eq. (48) yields the following optimal controller
+
+                                                              6𝑟 𝑟 (𝑡) 4𝑉𝑟 (𝑡)                          
+                                             𝑢𝑟∗ = −                  −        − 𝑔𝑟 ,       𝑡 ∈ 𝑡2 , 𝑡 𝑓                                     (51)
+                                                               𝑡 𝑔𝑜
+                                                                 2
+                                                                    𝑓
+                                                                        𝑡 𝑔𝑜 𝑓
+
+Note that this controller has the same structure as the unconstrained optimal controller in Appendix C and in Ref. [4].
+
+
+
+
+                                                                             14
+D. Switching Points Conditions
+
+      At the switch points between the constrained and unconstrained arcs (i.e., 𝑡 = 𝑡1 and 𝑡 = 𝑡 2 ), the following conditions
+
+must be satisfied [19] (where 𝑡𝑖− and 𝑡 𝑖+ denote the limits from the left and from the right, respectively, as 𝑡 → 𝑡 𝑖 )
+
+
+                                                    𝝁𝑇 (𝑡 1+ ) = 𝝀𝑇 (𝑡1− )E                                                                                           (52a)
+                                                                                                                       
+                                                     G(𝑡 1+ ) = H (𝑡 1− ) + 𝝀𝑇 (𝑡1− ) Wy𝑡 + Ex̄0𝑡                                                                     (52b)
+
+                                                    𝜼𝑇 (𝑡 2+ ) = 𝝁𝑇 (𝑡2− )Q                                                                                           (52c)
+                                                                                                                  0
+                                                     F (𝑡 2+ ) = G(𝑡 2− ) + 𝝁𝑇 (𝑡2− ) Pz𝑡 + Qx̄¯ 𝑡                                                                    (52d)
+
+
+where W, E, P, and Q are given by
+
+                                                             −1                                             −1
+                                                           y 0                                            z 0 
+                                                            x                                              x̄ 
+                                                                                                     
+                                                                                                           
+                                                  W : E =  ··  ,                             P   : Q =  ··                                                     (53)
+                                                                                                           
+                                                                                                           
+                                                           x̄0                                            x̄¯ 0 
+                                                            x0                                             x̄0 
+                                                                                                           
+
+and
+                   𝜕y                 𝜕 x̄0               𝜕z                       𝜕 x̄¯ 0              𝜕y                 𝜕 x̄0            𝜕z              𝜕 x̄¯ 0
+           yx0 =       ,   x̄x0 0 =         ,    zx̄0 =         ,       x̄¯ x̄0 0 = 0 ,          y𝑡 =      ,     x̄0𝑡 =          ,   z𝑡 =      ,   x̄¯ 0𝑡 =            (54)
+                   𝜕x0                𝜕x0                 𝜕 x̄0                    𝜕 x̄                 𝜕𝑡                 𝜕𝑡               𝜕𝑡              𝜕𝑡
+
+Which yield
+
+                                                      y𝑡 = 0,             x̄0𝑡 = 0,          z𝑡 = 0,      x̄¯ 0𝑡 = 0                                                   (55)
+
+
+and
+
+                                                                                         𝑇
+                                                     0                                 0
+                                                            1      0      0      0
+                                                                                         
+                                   𝑇                                                                                        𝑇                                𝑇
+      1 0                        0                0                                 0               1 0                 0          0 1                  0
+                  0 0      0                               0      1      0      0                                       0                              0
+ W =                               ,
+                                               E =                                      ,
+                                                                                                    P =                        ,
+                                                                                                                                      Q =                         (56)
+                                                                                                                                                                    
+      0 0                        0                0                                 0               0 0                 0          0 0                  1
+                  0 1      0                               0      0      0      1                                       1                              0
+                                                                                                                                                             
+                                                                                         
+                                                     0                                 1
+                                                            0      0      0      0
+                                                                                         
+
+Using the switching-point conditions in Eq. (52) and the tangency conditions in Eq. (27) and Eq. (40), the costate
+
+integration constants 𝐿 𝑖 and 𝑀 𝑗 , together with the switching times 𝑡1 and 𝑡2 , can be obtained. The solution proceeds
+
+sequentially, starting from the second switching point.
+
+
+
+
+                                                                                      15
+1. Second Switching Point 𝑡 = 𝑡2
+
+    Substituting Eqs. (35), (47), and (56) into Eq. (52c) yields
+
+                                              
+                                              
+                                              
+                                              
+                                               𝜂1 (𝑡 2 ) = 𝜇2 (𝑡 2 ) = 𝑀2 = 𝑁1
+                                              
+                                                                                                                                     (57)
+                                              
+                                              
+                                              
+                                               𝜂2 (𝑡 2 ) = 𝜇4 (𝑡 2 ) = 𝑀4 = 𝑁1 Δ𝑡2 𝑓 + 𝑁2
+                                              
+
+Substituting Eqs. (33), (46), and (55) into Eq. (52d) (where □+ , □− marks □(𝑡2+ ), □(𝑡 2− ) respectively) , yields
+
+                                                    1 2                  
+                    𝜂1+𝑉𝑟 + 𝜂2+ (𝑢𝑟+ + 𝑔𝑟 ) +         𝑔𝑛 + 𝑔𝑡2 + (𝑢𝑟+ ) 2
+                                                    2                                                                                (58)
+                                                                                               1 2                        
+                            = 𝜇1− 𝑉𝑡 + 𝜇2− 𝑉𝑟 + 𝜇3− (𝑢 𝑡− + 𝑔𝑡 ) + 𝜇4− (𝑢𝑟− + 𝑔𝑟 ) +             𝑔𝑛 + (𝑢 𝑡− ) 2 + (𝑢𝑟− ) 2
+                                                                                               2
+
+and substituting Eq. (40), Eq. (45), and Eq. (57) yields for 𝑡 = 𝑡2
+
+                                                        1 − 2          1 − 2              
+                          −𝜇3− 𝑔𝑡 + 𝑢 𝑡− + 𝜇4− 𝑢𝑟+ − 𝑢𝑟− =   (𝑢 𝑡 ) − 𝑔𝑡2 +   (𝑢𝑟 ) − (𝑢𝑟+ ) 2                                       (59)
+                                                           2                2
+
+Substituting the optimal controllers in Eq. (36) and Eq. (48) and Eq. (57) we can find 𝑀3
+
+                                                                    1 2       
+                                          𝑀3 (𝑀3 − 𝑔𝑡 ) =             𝑀3 − 𝑔𝑡2         ⇒      𝑀3 = 𝑔𝑡                                (60)
+                                                                    2
+
+Substituting the optimal controller in Eq. (36) into the dynamics in Eq. (30) and integrating, we can find the plane-
+
+constrained reduced states at 𝑡 = 𝑡2
+
+                                                               ∫ 𝑡2                                  ∫ 𝑡2
+                                      ¯ 0 (𝑡 𝑔𝑜2 ) x̄0 (𝑡) +
+                   x̄20 = x̄0 (𝑡2 ) = 𝚽                               ¯ 0 (𝑡 2 − 𝜏) B̄ū0∗ (𝜏)𝑑𝜏 +
+                                                                      𝚽                                     ¯ 0 (𝑡 2 − 𝜏) C̄ḡ0 𝑑𝜏
+                                                                                                            𝚽                        (61)
+                                                                𝑡                                     𝑡
+
+
+                                                                                              
+                                                                            𝑀1 𝑡 3 + 𝑀3 𝑡 2 
+                                                                            3 𝑔𝑜2     2 𝑔𝑜2 
+                                                                                              
+                                                                                            𝑡2          
+                                       [I]      𝑡 𝑔𝑜2 · [I] 2   r (𝑡)   3 𝑡 𝑔𝑜2 + 2 𝑡 𝑔𝑜2   2 2 [I] 2 
+                                                                  0      𝑀2 3      𝑀4 2        𝑔𝑜
+                                       2
+                       ⇒       x̄2 = 
+                                 0                             
+                                                               
+                                                                         −
+                                                                          
+                                                                                               +
+                                                                                                
+                                                                                                                ḡ0
+                                                                                                                                    (62)
+                                       [0]                        0    
+                                                     [I] 2  V (𝑡)   2 𝑡 𝑔𝑜2 + 𝑀3 𝑡 𝑔𝑜2  𝑡 𝑔𝑜2 [I] 2 
+                                                                             𝑀1 2                
+                                       2
+                                                                                                        
+                                                                                              
+                                                                            𝑀2 𝑡 2 + 𝑀 𝑡 
+                                                                            2 𝑔𝑜2      4 𝑔𝑜2 
+                                                                                              
+where x̄20 is the plane-constrained reduced state vector at 𝑡 = 𝑡2 .
+
+    To determine 𝑀1 , Eqs. (40) and (60) can be substituted into the third component of Eq. (62) yielding
+
+                                                   𝑀1 2                                                          2𝑉𝑡 (𝑡)
+                           𝑉𝑡 (𝑡 2 ) = 𝑉𝑡 (𝑡) −      𝑡 − 𝑔𝑡 𝑡 𝑔𝑜2 + 𝑔𝑡 𝑡 𝑔𝑜2 = 0              ⇒           𝑀1 =                       (63)
+                                                   2 𝑔𝑜2                                                          𝑡 𝑔𝑜
+                                                                                                                    2
+                                                                                                                       2
+
+
+
+
+                                                                           16
+    To determine 𝑡 𝑔𝑜2 , Eqs. (40), (60), and (63) can be substituted into the first component of Eq. (62) yielding
+
+                                                       2𝑉𝑡 (𝑡) 3      𝑔𝑡 2     𝑔𝑡 2                                          3𝑟 𝑡 (𝑡)
+                 𝑟 𝑡 (𝑡2 ) = 𝑟 𝑡 (𝑡) + 𝑉𝑡 (𝑡)𝑡 𝑔𝑜2 −           𝑡 𝑔𝑜2 − 𝑡 𝑔𝑜   + 𝑡 𝑔𝑜 =0               ⇒          𝑡 𝑔𝑜2 = −                             (64)
+                                                           2
+                                                        3𝑡 𝑔𝑜2        2     2
+                                                                               2 2                                           𝑉𝑡 (𝑡)
+
+
+
+2. First Switching Point 𝑡 = 𝑡 1
+
+    Substituting Eqs. (21), (35), and (56) into Eq. (52a) and then substituting Eqs. (57), (60), and (63) yields
+
+                          
+                          
+                          
+                           𝜇1 (𝑡 1 ) = 𝜆 2 (𝑡 1 ) = 𝐿 2 = 𝑀1 = 2𝑉𝑡 2𝑡 (𝑡 )
+                          
+                          
+                          
+                                                                  𝑔𝑜2
+                          
+                          
+                          
+                          
+                           𝜇2 (𝑡 1 ) = 𝜆 3 (𝑡 1 ) = 𝐿 3 = 𝑀2 = 𝑁1
+                          
+                                                                                                                                                       (65)
+                          
+                                                                            2𝑉𝑡 (𝑡 )
+                          
+                           𝜇3 (𝑡 1 ) = 𝜆 5 (𝑡 1 ) = 𝐿 5 = 𝑀1 · Δ𝑡 12 + 𝑀3 = 𝑡𝑔𝑜
+                          
+                                                                              2      Δ𝑡 12 + 𝑔𝑡
+                          
+                          
+                                                                                  2
+                          
+                          
+                          
+                           𝜇4 (𝑡 1 ) = 𝜆 6 (𝑡 1 ) = 𝐿 6 = 𝑀2 · Δ𝑡 12 + 𝑀4 = 𝑁1 · Δ𝑡12 + 𝑁1 Δ𝑡 2 𝑓 + 𝑁2
+                          
+
+Substituting Eqs. (19), (33), and (55) into Eq. (52b) (where □+ , □− marks □(𝑡1+ ), □(𝑡 1− ), respectively), yields
+
+                                                                 1 2                       
+    𝜇1+𝑉𝑡 + 𝜇2+𝑉𝑟 + 𝜇3+ (𝑢 +𝑡 + 𝑔𝑡 ) + 𝜇4+ (𝑢𝑟+ + 𝑔𝑟 ) +           𝑔𝑛 + (𝑢 +𝑡 ) 2 + (𝑢𝑟+ ) 2 =
+                                                                 2                                                                                     (66)
+                                                                                               1                                                  
+          = 𝜆1− 𝑉𝑛 + 𝜆2− 𝑉𝑡 + 𝜆3− 𝑉𝑟 + 𝜆4− (𝑢 𝑛− + 𝑔𝑛 ) + 𝜆5− (𝑢 𝑡− + 𝑔𝑡 ) + 𝜆6− (𝑢𝑟− + 𝑔𝑟 ) +                  (𝑢 𝑛− ) 2 + (𝑢 𝑡− ) 2 + (𝑢𝑟− ) 2
+                                                                                                        2
+
+and substituting Eq. (27), Eq. (32), and Eq. (65) yields for 𝑡 = 𝑡1
+
+                                                  1 − 2          1 − 2                1 − 2              
+   −𝜆4− 𝑔𝑛 + 𝑢 𝑛− + 𝜆5− 𝑢 +𝑡 − 𝑢 𝑡− + 𝜆6− 𝑢𝑟+ − 𝑢𝑟− =   (𝑢 𝑛 ) − 𝑔𝑛2 +   (𝑢 𝑡 ) − (𝑢 +𝑡 ) 2 +   (𝑢𝑟 ) − (𝑢𝑟+ ) 2                                       (67)
+                                                      2                2                      2
+
+Substituting the optimal controllers in Eqs. (23) and (36), and Eq. (65) we can find 𝐿 4
+
+                                                                  1 2        
+                                           𝐿 4 (𝐿 4 − 𝑔𝑛 ) =        𝐿 4 − 𝑔𝑛2       ⇒     𝐿 4 = 𝑔𝑛                                                     (68)
+                                                                  2
+
+    Substituting the optimal controller in Eq. (23) into the dynamics in Eq. (15) and integrating, we can find the position
+
+and velocity at 𝑡 = 𝑡1
+
+                                                           ∫ 𝑡1                                  ∫ 𝑡1
+                   x10 = x0 (𝑡 1 ) = 𝚽0 (𝑡 𝑔𝑜1 )x0 (𝑡) +            𝚽0 (𝑡 1 − 𝜏)Bu0∗ (𝜏)d𝜏 +            𝚽0 (𝑡 1 − 𝜏)Cg0 d𝜏                             (69)
+                                                             𝑡                                    𝑡
+
+
+
+
+                                                                        17
+                                                                          𝐿                  
+                                                                           1 𝑡3 + 𝐿4 𝑡2 
+                                                                              𝑔𝑜1       𝑔𝑜1 
+                                                                           3      2          
+                                                                          𝐿                  
+                                                                           2 𝑡3 + 𝐿5 𝑡2 
+                                                                              𝑔𝑜1       𝑔𝑜1 
+                                                                           3      2          
+                                                                      𝐿       𝐿            𝑡 𝑔𝑜
+                                                                                                    2          
+                                     [I]                              
+                                              𝑡 𝑔𝑜1 · [I] 3   𝒓 0 (𝑡)   𝑡 𝑔𝑜
+                                                                             3 3 +   6
+                                                                                       𝑡 2      1 [I] 
+                                     3                                                  𝑔𝑜                3  0
+                              x1 = 
+                               0                                      − 3                 + 2            g
+                                                                                 1          1
+                       ⇒                                                           2                                         (70)
+                                                                       𝐿                                 
+                                     [0]                              
+                                                  [I] 3  𝑽 0 (𝑡)   𝑡 𝑔𝑜
+                                                                             1 2 +𝐿 𝑡           𝑡      [I]   
+                                     3                                              4  𝑔𝑜        𝑔𝑜       3 
+                                                                       2    1         1
+                                                                                                     1
+                                                                                                               
+                                                                          𝐿                  
+                                                                           2 𝑡2 + 𝐿 𝑡 
+                                                                                    5 𝑔𝑜1 
+                                                                           2 𝑔𝑜1             
+                                                                          𝐿                  
+                                                                           3 𝑡2 + 𝐿 𝑡 
+                                                                              𝑔𝑜1   6 𝑔𝑜1 
+                                                                           2                 
+where x10 is the state vector at 𝑡 = 𝑡1 .
+
+    To determine 𝐿 1 , Eqs. (27) and (68) can be substituted into the fourth component of Eq. (70) yielding
+
+                                                 𝐿1 2                                                2𝑉𝑛 (𝑡)
+                           𝑉𝑛 (𝑡1 ) = 𝑉𝑛 (𝑡) −     𝑡 − 𝑔𝑛 𝑡 𝑔𝑜1 + 𝑔𝑛 𝑡 𝑔𝑜1 = 0         ⇒      𝐿1 =                           (71)
+                                                 2 𝑔𝑜1                                                𝑡 𝑔𝑜
+                                                                                                        2
+                                                                                                           1
+
+
+
+    To determine 𝑡 𝑔𝑜1 , Eqs. (27), (68), and (71) can be substituted into the first component of Eq. (70) yielding
+
+                                                      2𝑉𝑛 (𝑡) 3       𝑔𝑛 2     𝑔𝑛 2                               3𝑟 𝑛 (𝑡)
+                𝑟 𝑛 (𝑡1 ) = 𝑟 𝑛 (𝑡) + 𝑉𝑛 (𝑡)𝑡 𝑔𝑜1 −            𝑡 𝑔𝑜1 − 𝑡 𝑔𝑜   + 𝑡 𝑔𝑜   =0       ⇒     𝑡 𝑔𝑜1 = −              (72)
+                                                          2
+                                                       3𝑡 𝑔𝑜 1
+                                                                      2     1
+                                                                               2     1
+                                                                                                                  𝑉𝑛 (𝑡)
+
+
+
+E. The Combined Guidance Law
+
+    Combining the controllers associated with the three phases yields
+
+                                                                                      𝑇
+                              
+                              
+                              
+                               − 𝐿 1 · 𝑡 𝑔𝑜1 + 𝐿 4 𝐿 2 · 𝑡 𝑔𝑜1 + 𝐿 5 𝐿 3 · 𝑡 𝑔𝑜1 + 𝐿 6           , 𝑡 ≤ 𝑡1
+                              
+                              
+                              
+                               
+                              
+                                                                            𝑇
+                        u0 ∗ = − 𝑔𝑛 𝑀1 · 𝑡 𝑔𝑜 + 𝑀3 𝑀2 · 𝑡 𝑔𝑜 + 𝑀4                                 , 𝑡1 < 𝑡 ≤ 𝑡2              (73)
+                              
+                                                 2                  2
+                              
+                                                           𝑇
+                              
+                              
+                              
+                               − 𝑔𝑛 𝑔𝑡 𝑁1 𝑡 𝑔𝑜 + 𝑁2                                              , 𝑡 > 𝑡2
+                              
+                                                   𝑓
+
+
+
+
+Substituting Eqs. (57), (60) (65), (68), and (18) yields
+
+                                                                             𝑇
+                             
+                             
+                             
+                              −                                                                  , 𝑡 ≤ 𝑡1
+                              𝐿 1 · 𝑡 𝑔𝑜1 + 𝑔𝑛 𝑀1 · 𝑡 𝑔𝑜2 + 𝑔𝑡 𝑁1 𝑡 𝑔𝑜 𝑓 + 𝑁2
+                             
+                             
+                          0∗
+                              
+                             
+                                                                𝑇
+                         u = − 𝑔𝑛 𝑀1 · 𝑡 𝑔𝑜 + 𝑔𝑡 𝑁1 𝑡 𝑔𝑜 + 𝑁2                                     , 𝑡1 < 𝑡 ≤ 𝑡2              (74)
+                             
+                                              2            𝑓
+                             
+                                                     𝑇
+                             
+                             
+                             
+                             
+                              − 𝑔𝑛 𝑔𝑡 𝑁1 𝑡 𝑔𝑜 𝑓 + 𝑁2                                             , 𝑡 > 𝑡2
+                             
+
+Note that the controller is continuous at the switching points (𝑡 𝑔𝑜1 = 0 and 𝑡 𝑔𝑜2 = 0). Furthermore, Eq. (74) shows that
+
+the optimal controller is piecewise linear in time. The 𝑛-component, associated with the plane-constrained arc, under-
+
+goes a slope change at 𝑡 1 , while the 𝑡-component, associated with the line-constrained arc, undergoes a slope change
+
+
+                                                                   18
+at 𝑡 2 . The 𝑟-component, however, remains linear throughout and exhibits no slope changes. In addition, whenever a
+
+constraint becomes active, the controller exactly cancels the gravitational component normal to the active constraint.
+
+    Substituting Eqs. (50), (63), (64), (71), and (72) we can write the optimal controller as a function of the current
+
+state, using the unit step function
+
+                                                                  
+                                      𝑔 − 2𝑉𝑛 (𝑡) · 1 (𝑡 − 𝑡) 
+                                                 2
+                                        𝑛
+                                             3𝑟 𝑛 (𝑡)
+                                                             1                  
+                                                                               
+                                                                                 
+                                            2𝑉𝑡 (𝑡)
+                                                 2                              
+                                                                                 
+                                                                                  0,   𝜏<0
+                                                                  
+                                 0∗
+                                u = −  𝑔𝑡 −          · 1 (𝑡2 − 𝑡)  ,   1 (𝜏) =                                          (75)
+                                            3𝑟 𝑡 (𝑡)                           
+                                                                                 
+                                                                               
+                                                                                  1,   𝜏≥0
+                                             6𝑟 𝑟 (𝑡) 4𝑉𝑟 (𝑡)                  
+                                       𝑔𝑟 +          +            
+                                              𝑡 𝑔𝑜
+                                                 2         𝑡 𝑔𝑜 𝑓 
+                                                   𝑓
+
+
+
+    This is a closed-loop controller that uses r0 (𝑡) and V0 (𝑡) to compute the optimal control input u0∗ (𝑡). Furthermore,
+
+the controller is nonlinear in the 𝑛- and 𝑡-directions, which are normal to the constraints, and linear in the direction
+
+of the line constraint. On the constrained arcs, no closed-loop action is applied in the direction normal to the active
+
+constraint. This follows from the assumption that the tangency conditions are satisfied exactly at the switching points,
+
+thereby eliminating the need for feedback in that direction.
+
+    In practice, however, the tangency conditions may be violated slightly due to numerical errors, modeling uncertain-
+
+ties, or external disturbances. Such deviations can propagate along the constrained arc and lead to terminal position
+
+and velocity errors. To mitigate these effects and improve satisfaction of the terminal constraints, an alternative opti-
+
+mal closed-loop controller can be introduced in the direction normal to the active constraint. This controller actively
+
+corrects deviations from the constraint and minimizes the resulting terminal errors. The corresponding formulation is
+
+discussed in Remark 1 in the next section (Sec. IV.F).
+
+
+F. Optimality of Remaining on the Constraint
+
+    To prove that the optimal trajectory does not leave a constrained arc once it reaches it, we will show that the optimal
+
+unconstrained solution keeps the trajectory on the constraint when initiated on the constraint.
+
+    The following optimal unconstrained solution is derived in Appendix C in Eq. (104)
+
+                                                         6r0 (𝑡) 4V0 (𝑡)
+                                               u0∗ = −           −        − g0                                            (76)
+                                                          𝑡 𝑔𝑜
+                                                            2
+                                                               𝑓
+                                                                   𝑡 𝑔𝑜 𝑓
+
+
+
+When the trajectory reaches the constraint, regardless of whether it remains on it or not, it must be tangent to the
+
+constraint. Therefore, y(x0 , 𝑡) = 0 in Eq. (27) must hold on the plane constraint and additionally z( x̄0 , 𝑡) = 0 in Eq. (40)
+
+must hold on the line constraint. In other words, both the position and velocity components normal to the constraint
+
+
+
+
+                                                              19
+must vanish. Without loss of generality, we consider 𝑟 𝑛 = 𝑉𝑛 = 0. Substituting 𝑟 𝑛 and 𝑉𝑛 into Eq. (76) yields
+
+
+                                                         𝑢 ∗𝑛 = −𝑔𝑛                                                    (77)
+
+
+which is identical to the optimal controller in Eq. (75) and therefore ensures that the optimal trajectory remains on the
+
+constraint. This proves that the trajectory cannot depart from the constraint, since the unconstrained and constrained
+
+optimal controllers are identical when the constraint is active.
+
+Remark 1 Since the unconstrained closed-loop optimal controller in the direction normal to the constraint was shown
+
+to keep the optimal trajectory on the constraint, it may be used along the constrained arcs to provide a closed-loop
+
+controller that optimally compensates for possible deviations. It is actually the optimal minimum effort correction to
+
+the constraint at the terminal time.
+
+
+G. Optimal and Admissible Final Times
+
+1. Optimal Final Time
+
+    In addition to the optimal controller, the optimal final time can also be derived. To determine the optimal final time,
+
+the following condition on the Hamiltonian F ( 𝑡¯ 𝑓∗ ) at the final time, arising from the transversality condition, must be
+
+satisfied
+
+                                                         F ( 𝑡¯ 𝑓∗ ) = 0                                               (78)
+
+
+Where 𝑡¯ 𝑓∗ denotes the final optimal time if both the plane and the line constraints become active. Since the dynamical
+
+system is autonomous and the time does not appear explicitly in the cost, the Hamiltonians H in Eq. (19), G in Eq. (33),
+
+and F in Eq. (46) are constant along the optimal trajectory [20]. Combining the condition in Eq. (78) and the switching
+
+point conditions in Eq. (52b) and Eq. (52d) (which state that the Hamiltonians are continuous, due to the autonomy of
+
+the system and because the constraints do not explicitly include the time), we get the condition
+
+
+                                          H (𝑡) = H𝑛 (𝑡) + H𝑡 (𝑡) + H𝑟 (𝑡) = 0                                         (79)
+
+
+that can be used to find the optimal final time, where
+
+                                                                            1 ∗ 2
+                                         H𝑛 (𝑡) = 𝜆1𝑉𝑛 + 𝜆4 (𝑢 ∗𝑛 + 𝑔𝑛 ) +    𝑢                                       (80a)
+                                                                            2 𝑛
+                                                                           1 ∗2
+                                         H𝑡 (𝑡) = 𝜆2𝑉𝑡 + 𝜆5 (𝑢 ∗𝑡 + 𝑔𝑡 ) +   𝑢                                        (80b)
+                                                                           2 𝑡
+                                                                           1 ∗ 2
+                                         H𝑟 (𝑡) = 𝜆3𝑉𝑟 + 𝜆6 (𝑢𝑟∗ + 𝑔𝑟 ) +    𝑢                                        (80c)
+                                                                           2 𝑟
+
+
+
+
+                                                              20
+Note that equation Eq. (79) holds on the optimal trajectory, and we do not carry the star mark (i.e., ∗) in all the variables
+
+(besides the controller) to simplify the notations. Substituting Eqs. (65), (68), (71), and (75) into Eq. (80) we can
+
+derive Eqs. (80a)-(80b) explicitly, and rewrite Eq. (80c) similarly to [4] (which derived the optimal final time in the
+
+unconstrained case)
+
+                                                     1 2
+                                            H𝑛 (𝑡) =   𝑔                                                                       (81a)
+                                                     2 𝑛
+                                                     1
+                                            H𝑡 (𝑡) = 𝑔𝑡2                                                                       (81b)
+                                                     2
+                                                       18𝑟 2 12𝑟 𝑟 𝑉𝑟 2𝑉𝑟2 1 2
+                                            H𝑟 (𝑡) = − 4 𝑟 − 3       − 2 + 𝑔𝑟                                                  (81c)
+                                                       𝑡 𝑔𝑜 𝑓 𝑡 𝑔𝑜 𝑓   𝑡 𝑔𝑜 𝑓 2
+
+Substituting Eq. (81) with the initial conditions at 𝑡0 into Eq. (79) and rearranging yields the following 4-th order
+
+polynomial for 𝑡¯ 𝑓∗
+                                      4                 2
+                              kg0 k 2 𝑡¯ 𝑓∗ − 4𝑉𝑟2 (𝑡 0 ) 𝑡¯ 𝑓∗ − 24𝑟 𝑟 (𝑡0 )𝑉𝑟 (𝑡0 ) 𝑡¯ 𝑓∗ − 36𝑟 𝑟2 (𝑡0 ) = 0                  (82)
+
+
+which can be used to determine the optimal final time. Note that the solution depends only on the initial conditions in
+
+the 𝑟 axis and the norm of the whole gravitational vector. This result has a similar structure to the unconstrained case,
+
+which appeared in [4] and is derived in Appendix C.
+
+    Another key result is that the optimal final time decreases when the constraints become active
+
+
+                                                          0 ≤ 𝑡¯ 𝑓∗ ≤ 𝑡¯ 𝑓∗ ≤ 𝑡 𝑓∗                                              (83)
+
+
+where 𝑡¯ 𝑓∗ , 𝑡¯ 𝑓∗ , and 𝑡 𝑓∗ denote that both the plane and the line constraints become active, only the plane constraint becomes
+
+active, and the unconstrained cases, respectively (see Appendix E for the full derivation).
+
+
+2. Admissible Final Times
+
+    We now determine the admissible final times required to ensure ground-collision avoidance along the line-constrained
+
+arc. To this end, we analyze the initial position and velocity components along the 𝑟-axis. Unlike the analyses in Refs.
+
+[9, 21], the rotated coordinate system considered here introduces additional combinations of initial conditions that do
+
+not arise in the formulations studied previously. As a result, the feasibility analysis becomes more involved.
+
+    Substituting the conditions at 𝑡 = 0 into Eq. (50) yields
+
+                        12𝑟 𝑟0 6𝑉𝑟0                   6𝑟 𝑟0 2𝑉𝑟0
+                 𝑁1 =         + 2 ,         𝑁2 = −          −    + 𝑔𝑟 ,              𝑟 𝑟 (𝑡 = 0) ≜ 𝑟 𝑟0 ,   𝑉𝑟 (𝑡 = 0) ≜ 𝑉𝑟0    (84)
+                         𝑡 3𝑓   𝑡𝑓                     𝑡 2𝑓   𝑡𝑓
+
+Note that this substitution is valid at the initial time because the 𝑟-axis controller and kinematics are identical in all
+
+three phases of the solution. Substituting Eq. (84) into Eq. (48) and substituting the result into the EOM in Eq. (42)
+
+
+                                                                    21
+yields                                                                            !                                  !
+                                                     12𝑟 𝑟0 6𝑉𝑟0                              
+                                                                                              6𝑟 𝑟0 2𝑉𝑟0
+                               𝑉¤𝑟 (𝑡) = 𝑢𝑟 + 𝑔𝑟 = −       + 2                        𝑡𝑓 −𝑡 +       +                        (85)
+                                                      𝑡 3𝑓   𝑡𝑓                                𝑡 2𝑓   𝑡𝑓
+
+integrating with the final conditions in Eq. (17) yields
+                                                             !                                         !
+                                        12𝑟 𝑟0 6𝑉𝑟0              (𝑡 𝑓 − 𝑡) 2      6𝑟 𝑟0 2𝑉𝑟0
+                             𝑉𝑟 (𝑡) =              + 2 ·                     −               +           · (𝑡 − 𝑡 𝑓 )       (86a)
+                                         𝑡 3𝑓         𝑡𝑓              2            𝑡 2𝑓          𝑡𝑓
+                                                               !                                         !
+                                          12𝑟 𝑟0 6𝑉𝑟0               (𝑡 𝑓 − 𝑡) 3      6𝑟 𝑟0 2𝑉𝑟0               (𝑡 𝑓 − 𝑡) 2
+                             𝑟 𝑟 (𝑡) = −            +            ·              +              +            ·               (86b)
+                                              𝑡 3𝑓       𝑡 2𝑓            6              𝑡 2𝑓        𝑡𝑓             2
+
+The flight-time limits can be determined by analyzing the roots of Eq. (86). We consider each combination of the
+
+initial position and velocity signs separately. Note that the 𝑟-axis may point either toward or away from the triangular
+
+constraint face. In fact, for each face, one edge is associated with an inward-pointing 𝑟-axis, whereas the other is
+
+associated with an outward-pointing 𝑟-axis. For brevity we will only analyze the inward-pointing 𝑟-axis and present
+
+the final result for the outward-pointing case.
+
+    For an inward-pointing 𝑟-axis, admissible trajectories must approach the terminal conditions from the positive-𝑟
+
+side. Therefore, 𝑟 𝑟 (𝑡 𝑓 ) = 0 must be a local minimum of 𝑟 𝑟 (𝑡), which requires the following condition:
+
+                                                                                            !
+                                                                                6𝑟 𝑟0 2𝑉𝑟0
+                                             𝑉¤𝑟 𝑡 = 𝑡 𝑓 ≥ 0          ⇒                +      ≥0                             (87)
+                                                                                  𝑡 2𝑓   𝑡𝑓
+
+This yields the following conditions on the final time as a function of the signs of 𝑟 𝑟0 and 𝑉𝑟0 :
+
+    1) 𝑟 𝑟0 > 0 , 𝑉𝑟0 > 0,
+                                                                         3𝑟 𝑟0
+                                                                     −         < 0 < 𝑡𝑓                                      (88)
+                                                                         𝑉𝑟0
+
+         Owing to the signs of 𝑟 𝑟0 and 𝑉𝑟0 , the resulting inequality is satisfied for all positive values. This case is usually
+
+         omitted from the literature because it imposes no restriction on the flight time and corresponds to a trajectory
+
+         whose initial velocity is directed away from the landing site.
+
+    2) 𝑟 𝑟0 > 0 , 𝑉𝑟0 < 0,
+                                                                                      3𝑟 𝑟0
+                                                                     0 < 𝑡𝑓 ≤ −                                              (89)
+                                                                                      𝑉𝑟0
+
+         This corresponds to the standard condition commonly considered in the literature, where the constraint is im-
+
+         posed along the 𝑧-axis.
+
+    3) 𝑟 𝑟0 < 0 , 𝑉𝑟0 > 0,
+                                                                             3𝑟 𝑟0
+                                                                         −         ≤ 𝑡𝑓                                      (90)
+                                                                             𝑉𝑟0
+
+         This is a novel case in which the lander starts on the negative side of the 𝑟-axis, passes above the landing site,
+
+
+
+                                                                          22
+       and approaches the terminal conditions from the positive-𝑟 side at touchdown.
+
+   4) 𝑟 𝑟0 < 0 , 𝑉𝑟0 < 0,
+
+       This case admits no feasible solution with an approach from the positive-𝑟 side. However, activation of the
+
+       considered plane constraint is impossible, as the trajectory would encounter the opposite constraint plane first.
+
+       Therefore, this case can be excluded from the analysis.
+
+   For an outward-pointing 𝑟-axis, admissible trajectories must approach the terminal conditions from the negative-𝑟
+
+side. Therefore, 𝑟 𝑟 (𝑡 𝑓 ) = 0 must be a local maximum of 𝑟 𝑟 (𝑡), which requires the following condition:
+
+                                                                            !
+                                                                6𝑟 𝑟0 2𝑉𝑟0
+                                      𝑉¤𝑟 𝑡 = 𝑡 𝑓 ≤ 0    ⇒             +      ≤0                                    (91)
+                                                                  𝑡 2𝑓   𝑡𝑓
+
+These conditions exactly complement the previous results (i.e., the opposite results in each case) and are therefore not
+
+repeated.
+
+   If the optimal final time computed from Eq. (82) lies outside the admissible range for a given case, it is replaced by
+
+the nearest admissible value to prevent ground collision.
+
+
+                                             V. Performance Analysis
+
+A. Sample Run
+
+   The simulation scenario is based on the lunar landing case presented in [4], with modified initial conditions cho-
+
+sen to demonstrate the path constraints incorporated in the proposed guidance law. The initial conditions are r0 =
+[152400, 30480, −15240] 𝑇 (m), V0 = [−914.4, 0, 200] 𝑇 (m/s), and g = [0, 0, 𝑔 𝑧 ] 𝑇 , where 𝑔 𝑧 = 1.625 (m/s2 ).
+
+The final time is free and is computed from Eq. (82) as 𝑡 𝑓 = 394.5 (s). The path-constraint angles are selected as
+
+𝜓 = 180◦ , 𝜃 = 85◦ , and 𝜙 = −30◦ . The control input is assumed to be unbounded.
+
+   The simulation employed the EOMs in Eq. (1) together with the controller given by Eq. (75). The EOMs were
+
+integrated using MATLAB’s ode45 solver, which implements an explicit Runge-Kutta method with an adaptive time
+
+step. The controller was updated at a rate of 10 Hz. The guidance law was implemented in a closed-loop manner, except
+
+during the final second preceding each transition to a constrained arc, where it was switched to open-loop operation
+
+to ensure a smooth transition. The results were compared with those obtained using the unconstrained solution in
+
+Eq. (104).
+
+   All plots are presented alongside the corresponding unconstrained solution obtained from the same initial conditions.
+
+The three-dimensional trajectory is shown in Fig. 4, where the unconstrained, plane-constrained, and line-constrained
+
+arcs are depicted using different colors to facilitate visualization of the transitions between phases. As expected, the
+
+unconstrained trajectory intersects the ground, whereas the constrained trajectory remains collision-free.
+
+   The complete simulation results, including the position, velocity, and control histories in both the (𝑥, 𝑦, 𝑧) and
+
+
+                                                            23
+(𝑛, 𝑡, 𝑟) coordinate frames, are presented in Fig. 5 and Fig. 6, respectively. The results demonstrate that the proposed
+
+guidance law guides the lander to the target with negligible terminal position and velocity errors while satisfying both
+
+the plane and line constraints.
+
+   Furthermore, the control profile is piecewise linear, consistent with the analytical derivation. In the (𝑛, 𝑡, 𝑟) frame,
+
+the controller cancels the gravitational components normal to the active constraints, as predicted by the analytical solu-
+
+tion. It is also observed that the constrained solution requires a noticeably higher control effort than the unconstrained
+
+solution. This increase results from the intentionally aggressive initial velocity selected for the scenario, which was
+
+chosen to clearly illustrate the benefits of the proposed constrained guidance law.
+
+   Table 4 summarizes the terminal position and velocity errors, as well as the final cost, for both the proposed guidance
+
+law and the unconstrained solution. The constrained solution achieves terminal position and velocity errors that are
+
+negligible and comparable to those of the unconstrained solution, while, as expected, incurring a higher overall cost.
+
+This increase is required to satisfy the path constraints and prevent ground collision. The residual terminal errors are
+
+practically zero and arise primarily from numerical integration errors.
+
+                     𝑟 𝑥 𝑓 (𝑚)      𝑟 𝑦 𝑓 (𝑚)            𝑟 𝑧 𝑓 (𝑚)    𝑣 𝑥 𝑓 (𝑚/𝑠)   𝑣 𝑦 𝑓 (𝑚/𝑠)    𝑣 𝑧 𝑓 (𝑚/𝑠)    𝐽 (𝑚 2 /𝑠3 )
+ Constrained   1.66 · 10−7   9.64 · 10−8  −1.44 · 10−8     5 · 10−6     2.89 · 10−6               −4.34 · 10−7   2.32 · 103
+ Unconstrained 7.3 · 10 −7  −1.15 · 10 −6 −8.42 · 10 −7  2.19 · 10 −5  −3.44 · 10−5               −2.52 · 10−5   2.18 · 103
+                         Table 4 Terminal miss, velocity error, and cost function.
+
+
+
+
+                                                Fig. 4    3D lander trajectory.
+
+
+
+
+                                                                 24
+150
+                                                                        0
+100
+
+                                                                  -500
+ 50
+
+  0
+   0     50   100   150   200   250      300   350   400         -1000
+                                                                      0          50    100   150   200   250     300   350   400
+
+
+ 30
+                                                                        0
+
+ 20
+                                                                   -50
+ 10
+                                                                  -100
+  0
+   0     50   100   150   200   250      300   350   400                    0    50    100   150   200   250     300   350   400
+
+
+                                                                   200
+  0
+
+ -5
+                                                                   100
+-10
+                                                                        0
+-15
+   0     50   100   150   200   250      300   350   400                    0    50    100   150   200   250     300   350   400
+
+
+
+              (a) Position components.                                                (b) Velocity components.
+
+                                                                   1
+ 3
+
+                                                                   0
+ 2
+
+                                                                   -1
+ 1
+  0      50   100   150   200   250      300   350   400                0       50    100    150   200   250     300   350   400
+
+
+ 0                                                                 8
+
+-2                                                                 6
+-4
+                                                                   4
+-6
+                                                                   2
+     0   50   100   150   200   250      300   350   400            0           50    100    150   200   250     300   350   400
+
+
+
+                                                (c) Control components.
+
+
+
+
+                            (d) Simulation parameters and constrained terminal misses.
+
+                                Fig. 5     Simulation results in the (𝑥, 𝑦, 𝑧) frame.
+
+
+
+
+                                                           25
+     0                                                                      0
+
+  -2                                                                       -50
+  -4
+                                                                          -100
+         0    50    100    150    200   250      300   350   400                 0   50    100   150   200   250     300   350   400
+
+
+                                                                            0
+ 40
+
+                                                                          -200
+ 20
+
+                                                                          -400
+     0
+      0       50    100    150    200   250      300   350   400                 0   50    100   150   200   250     300   350   400
+
+
+     0                                                                   1000
+
+ -50
+                                                                          500
+-100
+
+                                                                            0
+         0    50    100    150    200   250      300   350   400             0       50    100   150   200   250     300   350   400
+
+
+
+                   (a) Position components.                                               (b) Velocity components.
+
+ 6
+                                                                            2
+ 4
+                                                                            1
+ 2                                                                          0
+
+ 0                                                                         -1
+  0          50    100    150    200    250      300   350   400                0    50   100    150   200   250     300   350   400
+
+
+ 0                                                                          8
+
+-1                                                                          6
+
+-2                                                                          4
+
+-3                                                                          2
+     0       50    100    150    200    250      300   350   400             0       50   100    150   200   250     300   350   400
+
+
+
+                                                        (c) Control components.
+
+
+
+
+                                   (d) Simulation parameters and constrained terminal misses.
+
+                                        Fig. 6     Simulation results in the (𝑛, 𝑡, 𝑟) frame.
+
+
+
+
+                                                                   26
+                 Fig. 7   Complete pyramid constraint simulation for different initial conditions.
+
+
+B. Complete Pyramid Simulation
+
+   By combining four planar constraints, the complete square-pyramid constraint can be enforced. Simulations were
+
+performed for a range of initial positions, with nine different initial velocities considered for each position. For each
+
+case, a nominal initial velocity was defined, and perturbations of ±300 (m/s) in the 𝑥- and 𝑦-velocity components were
+
+examined.
+
+   The pyramid constraint was defined with a square base. The rotation angles of the four bounding planes were
+
+selected as 𝜓 ∈ {0◦ , 90◦ , 180◦ , 270◦ }, with 𝜃 = 85◦ for all planes. The angle 𝜙 was computed for each constraint
+
+line as described in Appendix B. All remaining simulation parameters were identical to those used in the sample run,
+
+and the final time was kept fixed across all scenarios. For each set of initial conditions, the appropriate guidance
+
+law was selected based on the anticipated constraint activation. Evaluation of 𝑡 1 and 𝑡 2 from Eq. (72) and Eq. (64),
+
+respectively, enables determination of whether any constraint becomes active and, if so, identification of the first plane
+
+or line constraint encountered by the trajectory.
+
+   The resulting trajectories are shown in Figs. 7-8. As expected, none of the trajectories violate the pyramid constraint.
+
+The terminal position and velocity errors in the 𝑥- and 𝑦-directions are presented in Fig. 9. The position errors remain
+
+below 8 × 10−6 (m), while the velocity errors are generally below 1 × 10−5 (m/s) and never exceed 2 × 10−4 (m/s).
+
+   These results demonstrate that the proposed guidance law maintains high terminal accuracy while satisfying the
+
+square-pyramid path constraint over a broad range of initial conditions.
+
+
+
+                                                           27
+                              (a) 3D view.                                                (b) 𝑥 − 𝑦 plane.
+
+
+
+
+                            (c) 𝑦 − 𝑧 plane.                                              (d) 𝑥 − 𝑧 plane.
+
+Fig. 8             Different views of the complete pyramid constraint simulation for different initial conditions.
+
+
+       10-6                                                                   10-4
+8                                                                      2
+
+6
+
+4                                                                      1
+
+2
+
+0                                                                      0
+
+-2
+
+-4                                                                     -1
+
+-6
+
+-8                                                                     -2
+  -8          -6      -4      -2    0     2     4   6                    -2          -1            0           1      2
+                                                             -6
+                                                        10                                                         10-4
+
+                           (a) Position miss.                                             (b) Velocity miss.
+
+       Fig. 9 Terminal position and velocity misses of the complete pyramid constraint simulation.
+
+
+                                                                  28
+                                                    VI. Conclusions
+      In this paper, an analytical optimal-control-based soft-landing guidance law with inequality path constraints was
+
+developed. The proposed guidance law simultaneously guarantees ground-collision avoidance and approach-angle
+
+control by constraining the optimal trajectory to remain within an inverted pyramid originating at the landing point.
+
+The formulation minimizes a quadratic control-effort cost while satisfying terminal position and velocity constraints. A
+
+three-dimensional point-mass model with linear dynamics and a constant gravitational field was employed. Analytical
+
+open-loop and closed-loop solutions, together with the optimal final time, were derived using Pontryagin’s Minimum
+
+Principle and the optimality conditions at the transitions between unconstrained and constrained arcs. The resulting
+
+guidance law is continuous, piecewise linear in time, and nonlinear in the states when implemented in closed loop.
+
+When a constraint becomes active, the controller cancels the gravitational component normal to the constraint, causing
+
+the trajectory to remain on the active constraint. Furthermore, the analysis shows that each additional active constraint
+
+reduces the optimal final time. The proposed guidance law was evaluated through simulations over a range of initial
+
+conditions, demonstrating high terminal accuracy and consistent satisfaction of the path constraints.
+
+
+                                 Appendix A: Transition Matrix Derivation
+      This Appendix presents the derivation of the Transition Matrix components for the kinematics used in this paper.
+
+      From the transition matrix properties
+
+                                         𝑑
+                                            𝚽(𝑡∗ , 𝑡) = −𝚽(𝑡 ∗ , 𝑡)A,   𝚽(𝑡∗ , 𝑡 ∗ ) = I                              (92)
+                                         𝑑𝑡
+
+Differentiation the Transiton Matrix with respect to time-to-go, 𝑡 𝑔𝑜∗ = 𝑡 ∗ − 𝑡, and substituting Eq. (92), yields
+
+                                𝑑               𝑑              𝑑𝑡       𝑑
+                                     𝚽(𝑡∗ , 𝑡) = 𝚽(𝑡 ∗ , 𝑡) ·        = − 𝚽(𝑡 ∗ , 𝑡) = 𝚽(𝑡 ∗ , 𝑡)A                     (93)
+                              𝑑𝑡 𝑔𝑜∗            𝑑𝑡            𝑑𝑡 𝑔𝑜∗    𝑑𝑡
+
+Let
+                                                                                                        
+                                                  [𝝓 ]      [𝝓𝑟𝑉 ] 𝑛×𝑛                  [0]     [I] 𝑛 
+                                                  𝑟𝑟 𝑛×𝑛                                  𝑛
+                       𝚽(𝑡 ∗ , 𝑡) = 𝚽(𝑡 𝑔𝑜∗ ) =                        
+                                                                                ,   A =                 
+                                                                                                                     (94)
+                                                  [𝝓 ]      [𝝓𝑉𝑉 ] 𝑛×𝑛                  [0]     [0] 𝑛 
+                                                  𝑉𝑟 𝑛×𝑛                                  𝑛
+                                                                         2𝑛×2𝑛                          
+
+
+
+
+                                                              29
+Substituting Eq. (94) into Eq. (93), integrating with respect to 𝑡 𝑔𝑜∗ and using the boundary conditions, yields
+
+         𝑑 [𝝓𝑟𝑟 ] 𝑛×𝑛
+                      = [0] 𝑛 ,                        [𝝓𝑟𝑟 ] (𝑡 𝑔𝑜∗ = 0) = [I] 𝑛           ⇒ [𝝓𝑟𝑟 ] (𝑡 𝑔𝑜∗ ) = [I] 𝑛           (95a)
+            𝑑𝑡 𝑔𝑜∗
+        𝑑 [𝝓𝑟𝑉 ] 𝑛×𝑛
+                      = [𝝓𝑟𝑟 (𝑡 𝑔𝑜∗ )] 𝑛×𝑛 ,           [𝝓𝑟𝑉 ] (𝑡 𝑔𝑜∗ = 0) = [0] 𝑛           ⇒ [𝝓𝑟𝑉 ] (𝑡 𝑔𝑜∗ ) = 𝑡 𝑔𝑜∗ · [I] 𝑛   (95b)
+            𝑑𝑡 𝑔𝑜∗
+        𝑑 [𝝓𝑉𝑟 ] 𝑛×𝑛
+                      = [0] 𝑛 ,                        [𝝓𝑉𝑟 ] (𝑡 𝑔𝑜∗ = 0) = [0] 𝑛           ⇒ [𝝓𝑉𝑟 ] (𝑡 𝑔𝑜∗ ) = [0] 𝑛           (95c)
+            𝑑𝑡 𝑔𝑜∗
+        𝑑 [𝝓𝑉𝑉 ] 𝑛×𝑛
+                      = [𝝓𝑉𝑟 (𝑡 𝑔𝑜∗ )] 𝑛×𝑛 ,          [𝝓𝑉𝑉 ] (𝑡 𝑔𝑜∗ = 0) = [I] 𝑛            ⇒ [𝝓𝑟𝑉 ] (𝑡 𝑔𝑜∗ ) = [I] 𝑛           (95d)
+            𝑑𝑡 𝑔𝑜∗
+
+The Transition Matrix is, therefore
+
+                                                                                          
+                                                                  [I]        𝑡 𝑔𝑜∗ [I] 𝑛 
+                                                                  𝑛
+                                        𝚽(𝑡∗ , 𝑡) = 𝚽(𝑡 𝑔𝑜∗ ) =                          
+                                                                                                                                (96)
+                                                                  [0]           [I] 𝑛 
+                                                                  𝑛
+                                                                                           2𝑛×2𝑛
+
+
+
+
+               Appendix B: Derivation of the rotation angle 𝜙 for a right square pyramid
+    Our objective is to determine the rotation angle 𝜙 that aligns the vector t̂ perpendicular to the line formed by the
+
+intersection of two faces. When the optimal trajectory transitions to one of the pyramid’s faces, it can violate either the
+
+left-hand line (defined by the intersection with the left face) or the right-hand line (defined by the intersection with the
+
+right face).
+
+    Fig. 10 describes the rotation angle 𝜙, and an additional angle 𝛼, for a left side violation and a right side violation.
+
+Figs. 10a-10b describe a specific plane of the pyramid, after two rotations of the (𝑥, 𝑦, 𝑧) frame. The relation between
+
+𝜙 and 𝛼 is as follows, according to Figs. 10a-10b
+
+                                               
+                                               
+                                               
+                                               
+                                                𝛼,
+                                                           Right constraint violation
+                                          −𝜙 =                                                                                   (97)
+                                               
+                                               
+                                               
+                                                𝜋 − 𝛼,     Left constraint violation
+                                               
+
+
+    To determine 𝛼, we look at Fig. 10c that describes a section of the pyramid face. Because the pyramid is a right
+
+square let
+                                                           𝑇                                 𝑇
+                                        a= 1     −1    −ℎ        ,    b = −1        −1     −ℎ                                    (98)
+
+
+The dot product of a and b yields
+
+                                                                                                        
+                                                                                 1    −1        ℎ2
+                           a · b = ||a|| · ||b|| · cos (2𝛼) = ℎ   2
+                                                                          ⇒   𝛼 = cos                                            (99)
+                                                                                 2         ||a|| · ||b||
+
+                                                                     30
+     (a) Left line violation.                        (b) Right line violation.                     (c) Calculating 𝛼.
+
+                                                     Fig. 10    Angles description.
+
+
+Because b lies on the face (in the plane defined by a and b)
+
+                                                
+                                𝑏𝑛 = 1   0   0 D𝑛𝑥 b = − cos 𝜃 cos 𝜓 − cos 𝜃 sin 𝜓 + ℎ sin 𝜃 = 0                        (100)
+
+
+Rearranging and substituting 𝜓 = 𝜋/2, we get
+
+                                          − cos (𝜃) cos (𝜓) − cos (𝜃) sin (𝜓)   cos (𝜃)
+                                    ℎ=                                        =                                         (101)
+                                                       − sin (𝜃)                sin (𝜃)
+
+which can be used to calculate 𝜙 by substituting into Eq. (99) and Eq. (97).
+
+
+                                    Appendix C: The Unconstrained Solution
+   This Appendix presents the optimal solution for the unconstrained case, i.e., when the path constraints remain
+
+inactive throughout the trajectory. For consistency with the main text, the derivation is presented in the (𝑛, 𝑡, 𝑟) frame.
+
+However, because the coordinate transformation does not alter the dynamics, the expressions in Eq. (21) and Eq. (23),
+
+and consequently the resulting solution, are identical in the (𝑥, 𝑦, 𝑧) frame. Although these results were originally
+
+derived in the (𝑥, 𝑦, 𝑧) frame in [4], they are reproduced here in the (𝑛, 𝑡, 𝑟) frame for completeness.
+
+   Using the state-transition matrix together with the system dynamics and terminal conditions, we obtain
+
+                                                 ∫ 𝑡𝑓                            ∫ 𝑡𝑓
+                      x0𝑓 = 𝚽(𝑡 𝑔𝑜 𝑓 )x0 (𝑡) +                            0∗
+                                                         𝚽(𝑡 𝑓 − 𝜏)Bu (𝜏)𝑑𝜏 +           𝚽(𝑡 𝑓 − 𝜏)Cg0 𝑑𝜏 = 0            (102)
+                                                     𝑡                            𝑡
+
+
+
+
+                                                                     31
+Substituting 𝑡 𝑔𝑜 𝑓 = 𝑡 𝑔𝑜1 into Eq. (21) and Eq. (23), integrating, and rearranging yields
+
+                                                                                                         𝑡2                
+                                                                𝑇                   𝑡        0 (𝑡) + 𝑔𝑜 𝑓 V0 (𝑡)         
+                                                                          12            𝑔𝑜 𝑓 r                             
+                           𝐿1       𝐿2   𝐿3    𝐿4    𝐿5     𝐿6        = 4  2                              2                            (103)
+                                                                        𝑡 𝑔𝑜 𝑓  𝑡 𝑔𝑜 𝑓 0           𝑡 𝑔𝑜 𝑓
+                                                                                                      3            𝑡 𝑔𝑜 𝑓 
+                                                                                                                     4
+                                                                                                             0            0
+                                                                               −       r (𝑡) −            V (𝑡) +       g
+                                                                                2                     6             12 
+
+Substituting Eq. (103) into Eq. (23) yields the following optimal controller
+
+                                                                   6r0 (𝑡) 4V0 (𝑡)
+                                                         u0∗ = −           −        − g0                                                  (104)
+                                                                    𝑡 𝑔𝑜
+                                                                      2
+                                                                         𝑓
+                                                                             𝑡 𝑔𝑜 𝑓
+
+
+
+    Following similar steps to Sec. IV.G.1, we can obtain an equation for the optimal final time in the unconstrained
+
+case
+                                    4                    2
+                            kg0 k 2 𝑡 ∗𝑓 − 4kV0 (𝑡 0 ) k 2 𝑡 ∗𝑓 − 24r0𝑇 (𝑡 0 )V0 (𝑡0 )𝑡 ∗𝑓 − 36kr0 (𝑡0 )k 2 = 0                           (105)
+
+
+The optimal final time for the unconstrained case is the minimum real positive solution of Eq. (105) [9].
+
+
+                   Appendix D: Solution When Only the Plane Constraint Is Active
+    This Appendix presents the optimal solution for a transition from an unconstrained arc to a constrained arc on a
+
+plane without a transition to a line constraint (i.e., the trajectory remains inside the triangular face and does not transition
+
+to an edge of the triangle).
+
+
+A. Plane-Constrained Arc and Switching Point Conditions
+
+    Substituting 𝑡 𝑔𝑜 𝑓 = 𝑡 𝑔𝑜2 into Eq. (35) and Eq. (36) yields
+
+                                                                                                   𝑇                              𝑇
+                                                                                                              0∗
+                 𝝁(𝑡 𝑔𝑜 𝑓 ) = 𝑀1          𝑀2    (𝑀1 · 𝑡 𝑔𝑜 𝑓 + 𝑀3 )         (𝑀2 · 𝑡 𝑔𝑜 𝑓 + 𝑀4 )          ,   ū = − 𝜇3          𝜇4        (106)
+
+
+Using the state-transition matrix together with the system dynamics and terminal conditions, we obtain
+
+                                                    ∫ 𝑡𝑓                                     ∫ 𝑡𝑓
+                                    0                      ¯ 0 (𝑡 𝑓 − 𝜏) B̄ū0∗ (𝜏)𝑑𝜏 +             ¯ 0 (𝑡 𝑓 − 𝜏) C̄g0 𝑑𝜏 = 0
+                            ¯ (𝑡 𝑔𝑜 𝑓 ) x̄0 (𝑡) +
+                     x̄0𝑓 = 𝚽                              𝚽                                        𝚽                                     (107)
+                                                     𝑡                                         𝑡
+
+
+Substituting Eq. (106), integrating, and rearranging yields
+
+                                                                                                    𝑡2                  
+                                                          𝑇                   𝑡         0 (𝑡) + 𝑔𝑜 𝑓 V̄0 (𝑡)          
+                                                                    12            𝑔𝑜 𝑓 r̄                               
+                                    𝑀1   𝑀2    𝑀3    𝑀4         = 4  2                               2                                 (108)
+                                                                  𝑡 𝑔𝑜 𝑓  𝑡 𝑔𝑜 𝑓 0            𝑡 𝑔𝑜 𝑓
+                                                                                                 3             𝑡 𝑔𝑜 𝑓 
+                                                                                                                 4
+                                                                                                        0              0
+                                                                         −       r̄ (𝑡) −            V̄ (𝑡) +       ḡ 
+                                                                          2                      6              12 
+
+
+
+
+                                                                           32
+Similarly to Eq. (52), the following conditions must be satisfied at the switching point 𝑡1
+
+
+                                           𝝁𝑇 (𝑡 1+ ) = 𝝀𝑇 (𝑡1− )E                                                  (109a)
+                                                                                            
+                                            G(𝑡 1+ ) = H (𝑡 1− ) + 𝝀𝑇 (𝑡1− ) Wy𝑡 + Ex̄0𝑡                            (109b)
+
+
+where W and E are given in Eq. (56) and y𝑡 and x̄0𝑡 are given in Eq. (55).
+
+    Substituting Eq. (21) and Eq. (106) into the switching point condition in Eq. (109a) yields
+
+                                          
+                                          
+                                          
+                                           𝜇1 (𝑡1 ) = 𝜆2 (𝑡1 ) = 𝐿 2 = 𝑀1
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+                                           𝜇2 (𝑡1 ) = 𝜆3 (𝑡1 ) = 𝐿 3 = 𝑀2
+                                          
+                                                                                                                     (110)
+                                          
+                                          
+                                          
+                                           𝜇3 (𝑡1 ) = 𝜆5 (𝑡1 ) = 𝐿 5 = 𝑀1 Δ𝑡 1 𝑓 + 𝑀3
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+                                          
+                                           𝜇4 (𝑡1 ) = 𝜆6 (𝑡1 ) = 𝐿 6 = 𝑀2 Δ𝑡 1 𝑓 + 𝑀4
+                                          
+
+where Δ𝑡 1 𝑓 = 𝑡 𝑓 − 𝑡1 . Using the switching point condition in Eq. (109b), and following the same steps as in Sec. IV.D.2
+
+we can obtain the same results for 𝐿 1 , 𝐿 4 , and 𝑡 𝑔𝑜1
+
+                                                2𝑉𝑛 (𝑡)                                3𝑟 𝑛 (𝑡)
+                                         𝐿1 =           ,    𝐿 4 = 𝑔𝑛 ,    𝑡 𝑔𝑜1 = −                                 (111)
+                                                 𝑡 𝑔𝑜
+                                                   2
+                                                      1
+                                                                                       𝑉𝑛 (𝑡)
+
+
+
+B. The Combined Guidance Law
+
+    Combining the controllers for the two phases
+
+                                                                                       𝑇
+                                
+                                
+                                
+                                 −                                                           , 𝑡 ≤ 𝑡1
+                                 𝐿 1 · 𝑡 𝑔𝑜1 + 𝐿 4 𝐿 2 · 𝑡 𝑔𝑜1 + 𝐿 5 𝐿 3 · 𝑡 𝑔𝑜1 + 𝐿 6
+                                
+                         u0 ∗ =                                              𝑇                                     (112)
+                                
+                                
+                                
+                                 − 𝑔𝑛 𝑀1 · 𝑡 𝑔𝑜 𝑓 + 𝑀3 𝑀2 · 𝑡 𝑔𝑜 𝑓 + 𝑀4            , 𝑡1 < 𝑡 ≤ 𝑡 𝑓
+                                
+
+and substituting Eqs. 108, (110), and Eq. (111), we can write the optimal controller as a function of the current state
+
+and the plane-constrained reduced state
+
+                                            2𝑉𝑛2 (𝑡)                 
+                                                                     
+                                     𝑔 𝑛 −             · 1 (𝑡1 − 𝑡) 
+                                            3𝑟 𝑛 (𝑡)                               
+                                                                                     
+                                                                                   
+                                                                                                 𝜏<0
+                                             6𝑟  𝑡 (𝑡)    4𝑉   𝑡 (𝑡)               
+                                                                                      0,
+                                  0∗ 
+                                 u =− 𝑔 𝑡 +            +             ,     1 (𝜏) =                                 (113)
+                                              𝑡 𝑔𝑜 𝑓
+                                                 2           𝑡 𝑔𝑜 𝑓                
+                                                                                     
+                                                                                    
+                                                                                      1,         𝜏≥0
+                                             6𝑟 𝑟 (𝑡) 4𝑉𝑟 (𝑡)                     
+                                      𝑔𝑟 + 2           +             
+                                              𝑡 𝑔𝑜 𝑓        𝑡 𝑔𝑜 𝑓 
+                                                                     
+
+    Following the same steps as in Sec. IV.G.1, we can obtain the equation for the optimal final time in the case where
+
+
+
+                                                                 33
+only the plane constraint becomes active
+
+                                 4                       2
+                         kg0 k 2 𝑡¯ 𝑓∗ − 4k V̄0 (𝑡 0 ) k 𝑡¯ 𝑓∗ − 24r̄0𝑇 (𝑡0 ) V̄0 (𝑡 0 ) 𝑡¯ 𝑓∗ − 36k r̄0 (𝑡0 )k 2 = 0
+                                                        2
+                                                                                                                                 (114)
+
+
+Where 𝑡¯ 𝑓∗ is the optimal time in the case in which only the plane constraint becomes active.
+
+
+              Appendix E: Effect of Constraint Activation on the Optimal Final Time
+    We now prove that the activation of the constraints reduces the optimal final time. To this end, consider Eqs. (82),
+
+Eq. (114), and Eq. (105) corresponding to the line-constrained, plane-constrained, and unconstrained cases, respectively.
+
+Define the functions 𝑓¯, 𝑓¯, and 𝑓 such that their roots correspond to the optimal final times in the respective cases.
+
+                                                                                                                  
+                   𝑓¯ 𝑡 𝑓 = kg0 k 2 𝑡 4𝑓 − 4𝑉𝑟2 (𝑡 0 )𝑡 2𝑓 − 24𝑟 𝑟 (𝑡 0 )𝑉𝑟 (𝑡0 )𝑡 𝑓 − 36𝑟 𝑟2 (𝑡 0 ) = 0,       𝑓¯ 𝑡¯ 𝑓∗ = 0    (115a)
+                                                                                                                        
+                   𝑓¯ 𝑡 𝑓 = kg0 k 2 𝑡 4𝑓 − 4k V̄0 (𝑡0 )k 𝑡 2𝑓 − 24r̄0𝑇 (𝑡0 ) V̄0 (𝑡 0 )𝑡 𝑓 − 36k r̄0 (𝑡0 ) k 2 , 𝑓¯ 𝑡¯ 𝑓∗ = 0
+                                                        2
+                                                                                                                                (115b)
+                                                                                                                        
+                   𝑓 𝑡 𝑓 = kg0 k 2 𝑡 4𝑓 − 4kV0 (𝑡0 )k 2 𝑡 2𝑓 − 24r0𝑇 (𝑡0 )V0 (𝑡 0 )𝑡 𝑓 − 36kr0 (𝑡0 ) k 2 , 𝑓 𝑡 𝑓∗ = 0           (115c)
+
+
+These equations can be rewritten as
+
+                                                                                                    
+                                    𝑓¯ 𝑡 𝑓 = kgk 2 𝑡 4𝑓 − 4k𝑉𝑟 (𝑡 0 )𝑡 𝑓 + 3𝑟 𝑟 (𝑡0 )k 2 ,       𝑓¯ 𝑡¯ 𝑓∗ = 0                   (116a)
+                                                                                                 
+                                    𝑓¯ 𝑡 𝑓 = 𝑓¯ 𝑡 𝑓 − 4k𝑉𝑡 (𝑡0 )𝑡 𝑓 + 3𝑟 𝑡 (𝑡 0 ) k 2 ,        𝑓¯ 𝑡¯ 𝑓∗ = 0                     (116b)
+                                                                                                  
+                                    𝑓 𝑡 𝑓 = 𝑓¯ 𝑡 𝑓 − 4k𝑉𝑛 (𝑡0 )𝑡 𝑓 + 3𝑟 𝑛 (𝑡 0 ) k 2 ,          𝑓 𝑡 𝑓∗ = 0                      (116c)
+
+
+The functions 𝑓¯, 𝑓¯, and 𝑓 are continuous functions of 𝑡 𝑓 and it is clear that
+
+                                                                                               
+                                      𝑓¯ 𝑡 𝑓 → 0 ≤ 0,          𝑓¯ 𝑡 𝑓 → 0 ≤ 0,           𝑓 𝑡𝑓 → 0 ≤ 0                            (117)
+
+
+In addition, by substituting the root we can see from Eq. (116) that
+
+                                                    
+                                                 𝑓¯ 𝑡 𝑓∗ = 4k𝑉𝑛 (𝑡 0 )𝑡 𝑓 + 3𝑟 𝑛 (𝑡 0 ) k 2 ≥ 0                                 (118a)
+                                                    
+                                                 𝑓¯ 𝑡¯ 𝑓∗ = 4k𝑉𝑡 (𝑡 0 ) 𝑡¯ 𝑓∗ + 3𝑟 𝑡 (𝑡0 )k 2 ≥ 0                               (118b)
+
+
+
+
+                                                                       34
+Therefore, because the optimal final times are the minimum real roots of Eq. (116) [9], we can conclude, according to
+
+the Intermediate Value Theorem, that
+
+                                                                    
+                             𝑓¯ 𝑡 𝑓 → 0 ≤ 0,       𝑓¯ 𝑡¯ 𝑓∗ = 0     𝑓¯ 𝑡 𝑓∗ ≥ 0    ⇒   0 ≤ 𝑡¯ 𝑓∗ ≤ 𝑡 𝑓∗                  (119a)
+                                                                    
+                            𝑓¯ 𝑡 𝑓 → 0 ≤ 0,      𝑓¯ 𝑡¯ 𝑓∗ = 0,      𝑓¯ 𝑡¯ 𝑓∗ ≥ 0   ⇒   0 ≤ 𝑡¯ 𝑓∗ ≤ 𝑡¯ 𝑓∗                 (119b)
+
+
+Which proves the claim that
+
+                                                       0 ≤ 𝑡¯ 𝑓∗ ≤ 𝑡¯ 𝑓∗ ≤ 𝑡 𝑓∗                                           (120)
+
+
+
+
+                                                    Acknowledgment
+   The authors acknowledge the use of ChatGPT and Grammarly for editorial assistance during manuscript preparation,
+
+including grammar correction and language refinement.
+
+
+                                                         References
+ [1] Klumpp, A. R., “Apollo lunar descent guidance,” Automatica, Vol. 10, No. 2, 1974, pp. 133–146. https://doi.org/10.1016/0005-
+
+     1098(74)90019-3.
+
+ [2] Cherry, G. W., “A General, Explicit, Optimizing Guidance Law for Rocket-Propelled Spaceflight,” Astrodynamics Guidance
+
+     and Control Conference, American Institute of Aeronautics and Astronautics (AIAA), 1964, p. 638. https://doi.org/10.2514/
+
+     6.1964-638.
+
+ [3] Lu, P., “Augmented Apollo Powered Descent Guidance,” Journal of Guidance, Control, and Dynamics, Vol. 42, No. 3, 2019,
+
+     pp. 447–457. https://doi.org/10.2514/1.G004048.
+
+ [4] D’Souza, C., “An optimal guidance law for planetary landing,” Guidance, Navigation, and Control Conference, American
+
+     Institute of Aeronautics and Astronautics, 1997, p. 3709. https://doi.org/10.2514/6.1997-3709.
+
+ [5] Rao, A. V., “A survey of numerical methods for optimal control,” Advances in the astronautical Sciences, Vol. 135, No. 1,
+
+     2009, pp. 497–528.
+
+ [6] Gutman, S., “Rendezvous and Soft Landing in Closed-Form via LQ Optimization,” 27th Mediterranean Conference on Control
+
+     and Automation, Institute of Electrical and Electronics Engineers, 2019, pp. 536–540. https://doi.org/10.1109/MED.2019.
+
+     8798572.
+
+ [7] Wong, E. C., Singh, G., and Masciarelli, J. P., “Guidance and control design for hazard avoidance and safe landing on Mars,”
+
+     Journal of Spacecraft and Rockets, Vol. 43, No. 2, 2006, pp. 378–384. https://doi.org/10.2514/1.19220.
+
+
+
+
+                                                                  35
+ [8] Guo, Y., Hawkins, M., and Wie, B., “Optimal Feedback Guidance Algorithms for Planetary Landing and Asteroid Intercept,”
+
+     AAS/AIAA Astrodynamics Specialist Conference, American Astronautical Society, 2011. AAS 11-588.
+
+ [9] Guo, Y., Hawkins, M., and Wie, B., “Waypoint-Optimized Zero-Effort-Miss/Zero-Effort-Velocity Feedback Guidance for Mars
+
+     Landing,” Journal of Guidance, Control, and Dynamics, Vol. 36, No. 3, 2013, pp. 799–809. https://doi.org/10.2514/1.58098.
+
+[10] Nataf, O., and Shaferman, V., “Optimal Linear Quadratic Powered Descent With An Optimally Selected Intermediate Point,”
+
+     AIAA SciTech Forum, American Institute of Aeronautics and Astronautics, 2024. https://doi.org/10.2514/6.2024-0510.
+
+[11] Yang, R., and Liu, X., “Fuel-optimal powered descent guidance with free final-time and path constraints,” Acta Astronautica,
+
+     Vol. 172, 2020, pp. 70–81. https://doi.org/10.1016/j.actaastro.2020.03.025.
+
+[12] You, S., Dai, R., and Rea, J. R., “Theoretical Analysis of Fuel-Optimal Powered Descent Problem with State Constraints,”
+
+     Journal of Guidance, Control, and Dynamics, Vol. 45, No. 12, 2022, pp. 2350–2359. https://doi.org/10.2514/1.G006815.
+
+[13] Ito, T., and Sakai, S.-i., “Optimal Powered Descent Guidance Under Thrust Pointing Constraint,” Journal of Guidance, Control,
+
+     and Dynamics, Vol. 46, No. 4, 2023, pp. 695–708. https://doi.org/10.2514/1.G006727.
+
+[14] Lu, P., “Propellant-optimal powered descent guidance,” Journal of Guidance, Control, and Dynamics, Vol. 41, No. 4, 2018,
+
+     pp. 813–826. https://doi.org/10.2514/1.G003243.
+
+[15] Lu, P., and Callan, R., “Propellant-optimal powered descent guidance revisited,” Journal of Guidance, Control, and Dynamics,
+
+     Vol. 46, No. 2, 2023, pp. 215–230. https://doi.org/10.2514/1.G007214.
+
+[16] Lu, P., and Davami, C., “Rethinking propellant-optimal powered descent guidance,” Journal of Guidance, Control, and Dy-
+
+     namics, Vol. 47, No. 10, 2024, pp. 2016–2028. https://doi.org/10.2514/1.G008343.
+
+[17] Lu, P., “Implementable epsilon-Propellant-Optimal Powered Descent Guidance,” AIAA SciTech Forum, American Institute of
+
+     Aeronautics and Astronautics, 2026, p. 0967. https://doi.org/10.2514/6.2026-0967.
+
+[18] Frenkel, R., and Shaferman, V., “Optimal 3D Soft Landing Guidance With Approach Angle Path Constraints,” AIAA SciTech
+
+     Forum, 2026, p. 2167. https://doi.org/10.2514/6.2026-2167.
+
+[19] Speyer, J. L., and Bryson Jr, A. E., “Optimal programming problems with a bounded state space.” AIAA journal, Vol. 6, No. 8,
+
+     1968, pp. 1488–1491. https://doi.org/10.2514/3.4793.
+
+[20] Ben-Asher, J. Z., Optimal control theory with aerospace applications, American Institute of Aeronautics and Astronautics,
+
+     2010.
+
+[21] Wang, P., Guo, Y., Ma, G., and Wie, B., “Two-phase zero-effort-miss/zero-effort-velocity guidance for mars landing,” Journal
+
+     of Guidance, Control, and Dynamics, Vol. 44, No. 1, 2021, pp. 75–87. https://doi.org/10.2514/1.G005242.
+
+
+
+
+                                                               36
+

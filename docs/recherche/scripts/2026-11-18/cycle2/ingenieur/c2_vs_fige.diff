@@ -1,0 +1,84 @@
+diff --git a/mc_klumpp.py b/mc_klumpp_c2.py
+index 3464b0b..cedae0e 100644
+--- a/mc_klumpp.py
++++ b/mc_klumpp_c2.py
+@@ -1,4 +1,8 @@
+-"""[Ingenieur, nuit du 18 nov. 2026, cycle 1] mc_klumpp.py = copie de cycle3/ingenieur/mc_p63.py + ROUTINE DE MANETTE de Klumpp 1971 (Throttle Routine, NOTES_P63 4) :
++"""[Ingenieur, nuit du 18 nov. 2026, cycle 2] mc_klumpp_c2.py = copie de cycle1/ingenieur/mc_klumpp.py FIGE (sha256 0d806a66...) + 2 options, identiques au fige par defaut :
++  p63bprof=1 : reserve beta*(t) lue dans bstar.json (option bprof=, cles = noeuds j du convexe, instants nom['t'][j]) : beta(t) = BPROF[k] du plus grand k avec t >= nom['t'][k]
++    (meme profil par morceaux que la branche A, ou la reserve est appliquee aux replanifications j = 4, 8, ..., 36, 38) ; apres le noeud 38 : beta = BPROF[38] = 0.
++  p63igm=fixed p63ign=<s> : allumage force a t0 + s (alias explicite du mode time, deja present).
++[Ingenieur, nuit du 18 nov. 2026, cycle 1] mc_klumpp.py = copie de cycle3/ingenieur/mc_p63.py + ROUTINE DE MANETTE de Klumpp 1971 (Throttle Routine, NOTES_P63 4) :
+   poussee saturee a (1-beta) T_max tant que la poussee commandee |F_c| >= p63thr (1-beta) T_max (avant reprise), puis manette modulee
+   |T| = clip(|F_c|, p63tmin T_max, (1-beta) T_max) ; option p63klump=1 (defaut). t_go par la cubique en jerk (Eq. 12) en phases 1 et 2 (p63jz, p63jz2).
+   Sortie : t_recov_s (reprise de manette, depuis t0), marge_recov_s = instant de la porte - reprise.
+@@ -73,6 +77,7 @@ def solve_tgo_jerk(xh, tgt, Tprev, Tlo=2.0, Thi=P63TF):
+ 
+ 
+ TGT2 = [None]
++P63BPROF = int(kw.get('p63bprof', 0))
+ P63IGNTHR = float(kw.get('p63ignthr', 0.85)); P63IGNLO = float(kw.get('p63ignlo', 150.0)); P63IGNHI = float(kw.get('p63ignhi', 300.0)); ETAIGN = [None]   # p63igm=demand
+ P63TGOC = float(kw.get('p63tgoc', 0.0))   # 0 : comportement d'origine ; > 0 : saut de t_go maximal admis (s), au-dela t_go decompte
+ 
+@@ -134,12 +139,21 @@ def run_p63(i, nom):
+     TG1 = to_model(P63H * 1e-3 * UHs - P63D * 1e-3 * eh, -P63VZ * 1e-3 * UHs + P63VH * 1e-3 * eh, P63AZ * 1e-3 * UHs)
+     TG2 = (M.XG[:3], M.XG[3:6], np.zeros(3))
+     TGT2[0] = TG2; EZ[0] = Ci @ eh; EZ[1] = Ci @ UHs
+-    P63IGM = kw.get('p63igm', 'time')   # time : allumage a t0 + p63ign ; range : allumage quand la portee ESTIMEE (EKF) atteint la portee du nominal a t0 + p63ign (algorithme d'allumage simplifie, cf. Klumpp Fig. 11) [SUPPOSE]
++    P63IGM = kw.get('p63igm', 'time'); assert P63IGM in ('time', 'fixed', 'range', 'demand'), P63IGM   # [c2] fixed = time (allumage force a t0 + p63ign) ; time : allumage a t0 + p63ign ; range : allumage quand la portee ESTIMEE (EKF) atteint la portee du nominal a t0 + p63ign (algorithme d'allumage simplifie, cf. Klumpp Fig. 11) [SUPPOSE]
+     if P63IGM == 'range':
+         xb_, _ = M.step_dense(nom['xi'].copy(), np.zeros(4), t[0], t[0] + P63IGN, ns=2); XIGN = float(eh @ (C @ xb_[:3]))
+     ETAIGN[0] = None
+     tic = time.time(); t0 = t[0]; tt = t0; hmin = 1e9; tnext = t0 + 45.0; PH = 1; Tg = None; nstep = 0; TRC = []; tsw = None; nnr = 0; tig = t0 + P63IGN
+-    BETA = M.BETA; frz = None; tend = None; SGN = [1.0]; REC = [False]; trec = None; thrlog = []
++    BETA = M.BETA; BETA_ = BETA; frz = None;
++    if P63BPROF:
++        BP_ = F.BPROF; assert BP_ is not None, 'p63bprof=1 exige bprof=<bstar.json>'
++        BPK_ = sorted(BP_); BPT_ = [t[k] for k in BPK_]
++        def beta_t(tt_):
++            kk_ = [k for k, tk in zip(BPK_, BPT_) if tt_ >= tk - 1e-9]; return BP_[kk_[-1]] if kk_ else BETA
++    else:
++        def beta_t(tt_): return BETA
++    BMIN_ = [BETA]
++    tend = None; SGN = [1.0]; REC = [False]; trec = None; thrlog = []
+     while True:
+         if P63NAV != 'perfect' and tt >= tnext - 1e-9:
+             xh, P, bh = F.MEAS(xt, xh, P, bh, rn); tnext += 45.0
+@@ -152,15 +166,17 @@ def run_p63(i, nom):
+         if P63IGM == 'demand' and tig > tt - 1e-9:   # [reprise 02:45] allumage sur la DEMANDE estimee (Klumpp Fig. 11, simplifie) : allumer des que
+             # eta = |c0(t_go jerk) - g| / ((1-beta) T_max / m), calcule sur l'estime EKF vers la cible haute, atteint p63ignthr ; fenetre [t0+p63ignlo, t0+p63ignhi]
+             if tt >= t0 + P63IGNLO - 1e-9:
+-                am_ = (1 - BETA) * ld.T_max / L * np.exp(-xh[6]); T_, _ = solve_tgo(xh, TG1, P63KAP * am_, None)
++                am_ = (1 - beta_t(tt)) * ld.T_max / L * np.exp(-xh[6]); T_, _ = solve_tgo(xh, TG1, P63KAP * am_, None)
+                 c_ = quad_coef(xh[:3], xh[3:6], *TG1, T_); eta_ = float(np.linalg.norm(c_[0] - model.f(xh, np.zeros(4))[3:6]) / am_)
+                 if eta_ >= P63IGNTHR or tt >= t0 + P63IGNHI - 1e-9: tig = tt; ETAIGN[0] = round(eta_, 4)
+                 else: tig = tt + P63DT
+             else: tig = t0 + P63IGNLO
+         if tt < tig - 1e-9:   # vol balistique avant allumage
+             dtq = min(P63DT * 10, tig - tt); w = np.zeros(4)
++            if P63IGM == 'fixed':   # [c2] meme decoupage du vol balistique que p63igm=demand (pas de 2 s des t0+p63ignlo) : a p63ign = t_ign de demand, tirage identique
++                dtq = min(dtq, (t0 + P63IGNLO - tt) if tt < t0 + P63IGNLO - 1e-9 else P63DT)
+         else:
+-            amax = (1 - BETA) * ld.T_max / L * np.exp(-xh[6])
++            BETA_ = beta_t(tt); BMIN_[0] = min(BMIN_[0], BETA_); amax = (1 - BETA_) * ld.T_max / L * np.exp(-xh[6])
+             tgt = TG1 if PH == 1 else TG2
+             if frz is None:
+                 Tg, okr = solve_tgo(xh, tgt, P63KAP * amax, None if Tg is None else max(Tg - dtq_prev, 2.0))
+@@ -176,7 +192,7 @@ def run_p63(i, nom):
+                 dtq = min(dtq, frz[1] - tt)
+             na = np.linalg.norm(acmd)
+             if P63KL:   # routine de manette de Klumpp
+-                amag, rec = throttle(na, amax, REC[0], amax_full=amax / (1 - BETA))
++                amag, rec = throttle(na, amax, REC[0], amax_full=amax / (1 - BETA_))
+                 if rec and not REC[0]: trec = tt
+                 REC[0] = rec
+                 u = acmd / na * amag * np.exp(xh[6] - xt[6]); w = np.r_[u, np.linalg.norm(u)]; acmd = None
+@@ -215,7 +231,7 @@ def run_p63(i, nom):
+                n_noroot=nnr, n_steps=nstep, e_ign_r_m=round(float(np.linalg.norm((xh0 - XT0)[:3]) * L), 1), orb=M.ORB,
+                bmap_h_m=round(float(np.linalg.norm(PHs @ bm)), 2), rh_map_m=round(float(np.linalg.norm(PHs @ (xs_f + bm))), 2),
+                nav_gate=dict(r_m=round(float(np.linalg.norm(eb[:3]) * L), 2), v=round(float(np.linalg.norm(eb[3:]) * L), 4)),
+-               cfg=dict(p63igm=kw.get('p63igm', 'time'), t_ign_s=round(tig - t[0], 2), eta_ign=ETAIGN[0], p63ignthr=P63IGNTHR, p63ignlo=P63IGNLO, p63ignhi=P63IGNHI, p63tgoc=P63TGOC, p63ez2=P63EZ2, p63klump=P63KL, p63thr=P63THR, p63tmin=P63TMIN, p63jz2=P63JZ2, p63thr2=P63THR2, p63tgo2=P63TGO2, p63kap=P63KAP, p63root2=P63ROOT2, p63tgo=P63TGO, p63jz=P63JZ, p63root=P63ROOT, p63ign=P63IGN, p63h=P63H, p63d=P63D, p63vz=P63VZ, p63vh=P63VH, p63az=P63AZ, p63sw=P63SW, p63frz=P63FRZ, p63dt=P63DT, beta=BETA, nav=P63NAV, disp=P63DISP),
++               cfg=dict(p63igm=kw.get('p63igm', 'time'), t_ign_s=round(tig - t[0], 2), eta_ign=ETAIGN[0], p63ignthr=P63IGNTHR, p63ignlo=P63IGNLO, p63ignhi=P63IGNHI, p63tgoc=P63TGOC, p63ez2=P63EZ2, p63klump=P63KL, p63thr=P63THR, p63tmin=P63TMIN, p63jz2=P63JZ2, p63thr2=P63THR2, p63tgo2=P63TGO2, p63kap=P63KAP, p63root2=P63ROOT2, p63tgo=P63TGO, p63jz=P63JZ, p63root=P63ROOT, p63ign=P63IGN, p63h=P63H, p63d=P63D, p63vz=P63VZ, p63vh=P63VH, p63az=P63AZ, p63sw=P63SW, p63frz=P63FRZ, p63dt=P63DT, beta=BETA, p63bprof=P63BPROF, beta_min=BMIN_[0], nav=P63NAV, disp=P63DISP),
+                cpu=round(time.time() - tic, 1))
+     if TRACE: out['trace'] = TRC; out['thr'] = thrlog
+     return out

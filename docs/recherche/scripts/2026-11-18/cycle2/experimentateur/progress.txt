@@ -1,0 +1,5 @@
+KT 0.89 debut 04:02:07
+KT 0.86 debut 04:06:22
+KT 0.87 debut 04:10:54
+KT 0.90 debut 04:15:32
+KT FIN 04:19:34

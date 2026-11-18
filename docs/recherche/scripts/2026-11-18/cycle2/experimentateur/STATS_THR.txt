@@ -1,0 +1,7 @@
+A : n=30 principal 30 ; ergols moy 221.90 max 226.12
+eta=0.86 : n=30 principal 30/30 ; ergols (succes) moy 250.59 max 255.73 marge 18.3 kg ; K-Kfige 5.52 [4.87 ; 6.17] (n=30) ; K-A 28.69 [28.08 ; 29.31] (n=30) ; t_ign moy 220.2 s ; echecs []
+eta=0.87 : n=30 principal 30/30 ; ergols (succes) moy 247.92 max 254.23 marge 19.8 kg ; K-Kfige 2.85 [2.42 ; 3.28] (n=30) ; K-A 26.02 [25.15 ; 26.89] (n=30) ; t_ign moy 223.5 s ; echecs []
+eta=0.88 : n=30 principal 30/30 ; ergols (succes) moy 245.07 max 252.54 marge 21.5 kg ; K-Kfige - ; K-A 23.17 [22.09 ; 24.26] (n=30) ; t_ign moy 226.3 s ; echecs []
+eta=0.89 : n=30 principal 28/30 ; ergols (succes) moy 240.25 max 248.90 marge 25.1 kg ; K-Kfige -4.83 [-5.55 ; -4.12] (n=28) ; K-A 18.51 [17.04 ; 19.99] (n=28) ; t_ign moy 229.7 s ; echecs [(937, -1.982, 0.052, 49.44, 8.08), (953, -3.769, 2.159, 14.2, 8.99)]
+eta=0.90 : n=30 principal 25/30 ; ergols (succes) moy 237.24 max 243.79 marge 30.2 kg ; K-Kfige -8.92 [-9.42 ; -8.42] (n=25) ; K-A 15.37 [14.41 ; 16.33] (n=25) ; t_ign moy 232.4 s ; echecs [(946, -4.321, 2.746, 33.88, 74.51), (952, -7.605, 6.779, 17.99, 34.87), (953, nan, nan, -9.42, 38.97), (954, -5.502, 3.01, 20.73, 15.13), (957, nan, nan, -3.47, 34.9)]
+PNG 49636 octets

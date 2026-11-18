@@ -1,0 +1,42 @@
+CMD_C2 - Ingenieur, nuit du 18 nov. 2026, cycle 2 - ecrit a 03:30 (Europe/Paris)
+Pour l'Experimentateur : (b) K avec reserve beta*(t) et (c) courbe des seuils d'allumage, graines d'EXPLORATION neuves 930-959 seulement.
+
+=== sha256 (dossier D ci-dessous) ===
+3d97ae2af340b0ee1d3dcba3eac471e138d1e7e841193321292cb03a62db65f6  mc_klumpp_c2.py   (NOUVEAU : 2 options, identique au fige par defaut)
+0d806a66ace57a942265b0173ef3338d4727344f023a98a0a659b1bd65bbff26  mc_klumpp.py      (copie conforme du FIGE cycle1, non modifie)
+fab43c383c28f3a671fbcf5baffd3bc38b6ba054226355905b4a23a5174b2fc3  mc_final_v4.py
+cc9e896cea96bf0518c58acbf6dd51d2968b4cb0e357cfb46920b4f9a774423f  mc_term_TR.py
+445cac7ff54025995ddbb1a2b791de6db8dd53b38018180519d6c54e93fd4698  seq.py
+2aaabc61389acfd489a9b5f2133988f7bc4a5a5f24f8b5f92088a1bcd7d209e6  bstar.json
+471a85e3796a11702837974fb6a4ebf0934caa77c3523cd816bde640b53cef70  nominal_NRHO_L2.pkl
+184148c2d392b68136694d257b3710b7da5aa62392f406b10ee8c0cae7224b46  stats_x.py        (critere principal A10 ; ne pas utiliser le champ ok)
+Diff complet c2 vs fige : c2_vs_fige.diff (git diff --no-index, 84 lignes).
+
+=== Options ajoutees (mc_klumpp_c2.py) ===
+- p63bprof=1 : reserve beta*(t) lue dans bstar.json (option bprof= deja passee) : beta(t) = BPROF[k] pour le plus grand noeud k (cles 0,4,...,36,38) tel que t >= nom['t'][k] ;
+  0,02995 jusqu'au noeud 24 (t0+1080 s), 0,0231 / 0,016 / 0,0081 aux noeuds 28 / 32 / 36, 0 a partir du noeud 38 (t0+1710 s) et apres (K va au-dela de 1800 s).
+  Utilise pour amax (guidage, manette, test d'allumage eta). Champ de sortie cfg.beta_min (0 si le profil a joue).
+  [SUPPOSE] meme profil que A aux memes instants depuis t0 ; A l'applique a ses replanifications (mc_final_v4.py l. 318-320), K a chaque pas de 2 s.
+- p63igm=fixed p63ign=<s> : allumage force a t0+s, avec le MEME decoupage du vol balistique que p63igm=demand (pas de 2 s des t0+p63ignlo=150 s),
+  pour qu'a s = t_ign de demand le tirage soit IDENTIQUE (le flux rn des bruits de processus est consomme a chaque pas).
+
+=== Verifications (graine 900, nominal L2, EKF) ===
+- c2 sans option  : 246,097 kg, rh carte 14,28 m, t_ign 230,0 s, n_noroot 7 (V_def_900.jsonl) == fige (V_fige_900.jsonl) == cycle1 X_d088c_all.jsonl l. 1.
+- c2 p63igm=fixed p63ign=230 : 246,097 kg, 14,28 m (V_fx230b_900.jsonl) == demand. (Sans le decoupage aligne : 243,416 kg, V_fx230_900.jsonl -> raison du correctif.)
+- c2 p63bprof=1 : pose, 246,781 kg (+0,68), rh carte 13,66 m, beta_min 0 (V_bp_900.jsonl).
+
+=== COMMANDES EXACTES ===
+D=/tmp/claude-0/-home-claude-enceladus-project/90a4cb0a-a1e1-5616-98f1-1a7d43c4a263/scratchpad/cycle2/ingenieur
+KOPT="scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60 beta=0.02995 bprof=$D/bstar.json ebias=1 fb38=5 guid=p63 p63tgo=jerk p63tgo2=jerk p63jz=3e-4 p63h=1000 p63d=1000 p63vz=5 p63vh=10 p63az=0.03 p63sw=150 p63klump=1 p63thr=0.78 p63igm=demand p63tgoc=10"
+(KOPT = options figees de cycle1/ingenieur/FIGE.txt SAUF p63ignthr, passe a part ; orb a passer separement a cause de l'espace.)
+
+(b) K-beta* (seuil fige 0,88) :
+cd /home/claude/enceladus-project && nice -n 10 python $D/mc_klumpp_c2.py $KOPT orb="NRHO L2" p63ignthr=0.88 p63bprof=1 i0=930 n=30 out=KB_930_959.jsonl
+
+(c) seuils (un processus a la fois ; THR dans 0.86 0.87 0.88 0.89 0.90) :
+cd /home/claude/enceladus-project && nice -n 10 python $D/mc_klumpp_c2.py $KOPT orb="NRHO L2" p63ignthr=$THR i0=930 n=30 out=KT_${THR}_930_959.jsonl
+   Le seuil 0.88 sans p63bprof = K FIGE : deja calcule par l'Ingenieur (champ "K" de chaque ligne de ORACLE_930_959.jsonl, mc_klumpp.py fige) ; inutile de le relancer si le temps manque.
+Statistiques : python3 $D/stats_x.py <fichier>   (out= est un nom de fichier ecrit en AJOUT dans $D).
+Duree : ~9 s par graine + ~30 s de chargement -> ~5 min par bloc de 30.
+
+(a) oracle (lance par l'Ingenieur, 03:28, un coeur) : oracle.py -> ORACLE_930_959.jsonl ; ne pas relancer.

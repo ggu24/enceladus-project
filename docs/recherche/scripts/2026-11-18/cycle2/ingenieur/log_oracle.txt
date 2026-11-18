@@ -1,0 +1,32 @@
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+{"i": 930, "tK": 234.0, "PK": true, "fuelK": 247.268, "d": 11.0, "fuelO": 232.559, "n": 8, "cpu": 64.5}
+{"i": 931, "tK": 228.0, "PK": true, "fuelK": 248.403, "d": 12.0, "fuelO": 229.456, "n": 9, "cpu": 75.7}
+{"i": 932, "tK": 236.0, "PK": true, "fuelK": 245.213, "d": 9.0, "fuelO": 230.464, "n": 7, "cpu": 54.9}
+{"i": 933, "tK": 224.0, "PK": true, "fuelK": 244.696, "d": 6.0, "fuelO": 235.992, "n": 6, "cpu": 46.8}
+{"i": 934, "tK": 236.0, "PK": true, "fuelK": 246.392, "d": 11.0, "fuelO": 226.75, "n": 8, "cpu": 62.2}
+{"i": 935, "tK": 212.0, "PK": true, "fuelK": 244.599, "d": 9.0, "fuelO": 224.723, "n": 7, "cpu": 53.6}
+{"i": 936, "tK": 222.0, "PK": true, "fuelK": 246.896, "d": 9.0, "fuelO": 233.897, "n": 7, "cpu": 54.4}
+{"i": 937, "tK": 216.0, "PK": true, "fuelK": 249.051, "d": 3.0, "fuelO": 243.767, "n": 4, "cpu": 32.1}
+{"i": 938, "tK": 210.0, "PK": true, "fuelK": 243.231, "d": 7.0, "fuelO": 228.313, "n": 6, "cpu": 45.7}
+{"i": 939, "tK": 226.0, "PK": true, "fuelK": 249.312, "d": 12.0, "fuelO": 231.01, "n": 9, "cpu": 69.9}
+{"i": 940, "tK": 232.0, "PK": true, "fuelK": 243.07, "d": 7.0, "fuelO": 230.701, "n": 6, "cpu": 46.7}
+{"i": 941, "tK": 220.0, "PK": true, "fuelK": 244.922, "d": 7.0, "fuelO": 229.549, "n": 6, "cpu": 46.9}
+{"i": 942, "tK": 228.0, "PK": true, "fuelK": 245.744, "d": 9.0, "fuelO": 231.437, "n": 7, "cpu": 54.9}
+{"i": 943, "tK": 222.0, "PK": true, "fuelK": 245.53, "d": 8.0, "fuelO": 231.88, "n": 7, "cpu": 53.7}
+{"i": 944, "tK": 232.0, "PK": true, "fuelK": 249.903, "d": 12.0, "fuelO": 228.733, "n": 9, "cpu": 69.7}
+{"i": 945, "tK": 246.0, "PK": true, "fuelK": 243.442, "d": 7.0, "fuelO": 223.476, "n": 6, "cpu": 45.6}
+{"i": 946, "tK": 240.0, "PK": true, "fuelK": 236.599, "d": 5.0, "fuelO": 225.58, "n": 5, "cpu": 37.0}
+{"i": 947, "tK": 226.0, "PK": true, "fuelK": 243.973, "d": 7.0, "fuelO": 231.832, "n": 6, "cpu": 45.4}
+{"i": 948, "tK": 220.0, "PK": true, "fuelK": 242.443, "d": 6.0, "fuelO": 233.583, "n": 6, "cpu": 44.8}
+{"i": 949, "tK": 208.0, "PK": true, "fuelK": 246.495, "d": 8.0, "fuelO": 229.54, "n": 7, "cpu": 52.8}
+{"i": 950, "tK": 224.0, "PK": true, "fuelK": 248.614, "d": 9.0, "fuelO": 230.652, "n": 7, "cpu": 54.3}
+{"i": 951, "tK": 238.0, "PK": true, "fuelK": 241.446, "d": 6.0, "fuelO": 230.724, "n": 6, "cpu": 45.3}
+{"i": 952, "tK": 220.0, "PK": true, "fuelK": 238.563, "d": 3.0, "fuelO": 232.24, "n": 4, "cpu": 30.1}
+{"i": 953, "tK": 224.0, "PK": true, "fuelK": 240.696, "d": 3.0, "fuelO": 232.278, "n": 4, "cpu": 29.7}
+{"i": 954, "tK": 232.0, "PK": true, "fuelK": 242.284, "d": 5.0, "fuelO": 224.239, "n": 5, "cpu": 37.4}
+{"i": 955, "tK": 228.0, "PK": true, "fuelK": 251.418, "d": 12.0, "fuelO": 235.317, "n": 9, "cpu": 71.4}
+{"i": 956, "tK": 226.0, "PK": true, "fuelK": 244.903, "d": 8.0, "fuelO": 232.236, "n": 7, "cpu": 53.4}
+{"i": 957, "tK": 228.0, "PK": true, "fuelK": 239.797, "d": 4.0, "fuelO": 229.59, "n": 5, "cpu": 40.6}
+{"i": 958, "tK": 218.0, "PK": true, "fuelK": 244.594, "d": 10.0, "fuelO": 223.993, "n": 8, "cpu": 60.5}
+{"i": 959, "tK": 232.0, "PK": true, "fuelK": 252.537, "d": 11.0, "fuelO": 233.024, "n": 8, "cpu": 62.5}

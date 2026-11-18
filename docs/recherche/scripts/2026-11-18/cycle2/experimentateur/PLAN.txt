@@ -1,0 +1,11 @@
+PLAN cycle 2 Experimentateur -- ecrit le 2026-11-18 04:02:07 CET AVANT tout tirage de ce cycle. TOUT EST EXPLORATOIRE.
+Contrainte : debut effectif 04:01 (message recu tard), limite 04:18 -> plan reduit selon la priorite du coordinateur.
+(2) A et K fige sur 930..959 : DEJA calcules par l'Ingenieur (ingenieur/A/A_930_959.jsonl ; champ K de ORACLE_930_959.jsonl, mc_klumpp.py fige) : NON relances, reutilises.
+(1) Q64 : graines 440,455,470,485,499 avec cycle1/experimentateur/final/mc_final.py (copie dans q64/, sha256 a7ec109b...) options de la config finale
+    (bprof=q64/bstar.json) ; comparaison champ par champ avec docs/recherche/scripts/2026-11-17/cycle3/experimentateur/C_L2.jsonl (hors cpu, t_replan_med_s, chemins).
+    Verdict : equivalent si 0 champ different (ou ecarts < 1e-9 relatifs) sur les 5 graines.
+(c) seuils p63ignthr = 0.89 puis 0.86 (puis 0.87, 0.90 si le temps le permet) sur 930..959, commande exacte de ingenieur/CMD_C2.txt (mc_klumpp_c2.py sha 3d97ae2a...).
+(b) K-beta* (p63bprof=1) seulement s'il reste du temps (priorite la plus basse).
+CPU : Q64 (~2-3 min) tourne EN PARALLELE du seuil 0.89 car le coeur de l'Ingenieur est libre (0 processus python a 04:03) ; ensuite un seul processus a la fois.
+Stats : critere principal (stats_x.py / definitions stats_k.py : contact, h_min>10 m, rh_map<100 m ; ne pas lire 'ok') par seuil ; ergols apparies
+    K_seuil - K_fige et K_seuil - A (moyenne, IC 90 % t, sur les paires a contact), marge sous 274 kg (max des ergols) ; courbe seuil -> (succes, ergols moyens) en PNG.

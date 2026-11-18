@@ -1,0 +1,5 @@
+graine 440 : 463 champs compares, 0 differents [] ; ergols 222.709 / 222.709 ; rh_map 35.93 / 35.93
+graine 455 : 463 champs compares, 0 differents [] ; ergols 220.887 / 220.887 ; rh_map 25.15 / 25.15
+graine 470 : 463 champs compares, 0 differents [] ; ergols 219.084 / 219.084 ; rh_map 12.89 / 12.89
+graine 485 : 463 champs compares, 0 differents [] ; ergols 219.191 / 219.191 ; rh_map 21.31 / 21.31
+graine 499 : 463 champs compares, 0 differents [] ; ergols 220.338 / 220.338 ; rh_map 12.18 / 12.18

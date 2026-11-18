@@ -1,0 +1,11 @@
+graines 30 K pose (principal) 30 oracle defini 30
+K-oracle - K (kg) : -14.48 [-15.87 ; -13.10] (n=30, mediane -14.73, min -21.17, max -5.28)
+retard oracle d (s) : 7.87 [7.00 ; 8.73] (n=30, mediane 8.00, min 3.00, max 12.00)
+t_ign K (s) moy 226.3 ; t_ign oracle moy 234.1
+marge de reprise a l oracle (s) : sans reprise 2 ; min 0.0 moy 113.4
+K fige 930-959 : ergols 245.07 [243.93 ; 246.21] (n=30, mediane 244.91, min 236.60, max 252.54) ; oracle : 230.58 [229.31 ; 231.86] (n=30, mediane 230.71, min 223.48, max 243.77)
+n_noroot K moy 13.1, >0 : 29
+premier echec : d = [12.0, 14.0, 10.0, 8.0, 12.0, 10.0, 10.0, 4.0, 8.0, 14.0, 8.0, 8.0, 10.0, 10.0, 14.0, 8.0, 6.0, 8.0, 8.0, 10.0, 10.0, 8.0, 4.0, 4.0, 6.0, 14.0, 10.0, 6.0, 12.0, 12.0]
+A pose 30 / 30
+K - A (kg)        : 23.17 [22.09 ; 24.26] (n=30, mediane 23.69, min 16.74, max 31.09)
+K-oracle - A (kg) : 8.69 [7.42 ; 9.96] (n=30, mediane 9.31, min -1.10, max 19.35)
