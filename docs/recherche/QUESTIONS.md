@@ -336,6 +336,7 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 - **Constat** : l'attribution « calage ≈ 23 kg / forme ≈ 1,6 kg » repose sur des références convexes en boucle ouverte (SCvx, optimum local, cible au site sans porte) ; le Reviewer propose une branche K avec l'allumage optimal connu (fuite volontaire et déclarée), exploratoire, ~30 tirages ; et une variante K avec le profil $\beta^\star(t)$ pour fermer l'asymétrie de réserve (effet ≤ 2,3 kg).
 - **Mon avis** : oui, à la prochaine nuit, sur 30 graines d'exploration, en déclarant la fuite ; c'est ce qui rend l'attribution [PUBLIABLE].
+- **Fait au cycle 2 du 18** (exploratoire, 930–959) : l'oracle récupère 14,5 kg [13,1 ; 15,9], résidu +8,7 kg [7,4 ; 10,0] (borne basse) ; pas de contradiction avec la boucle ouverte (Reviewer). Reste : K avec $\beta^\star(t)$, et une confirmation sur graines neuves si l'on veut citer la décomposition.
 
 ### Q63. Garder le seuil d'allumage 0,88 ou tester 0,89 ? (18 nov., cycle 1)
 
@@ -346,6 +347,17 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 - **Constat** : les graines 440–499 (17 nov.) ont tourné avec `mc_final_v2.py` (option `aimmap`=0 par défaut, gestion des exceptions, copie locale du ciblage), les 290 autres avec `mc_final.py` ; comportement supposé équivalent, non démontré.
 - **Mon avis** : rejouer 5 graines de 440–499 avec `mc_final.py` et comparer champ par champ (≈ 2 min) ; sinon, une note de bas de page et des bornes par campagne.
+- **Réglée au cycle 2 du 18** : 5 graines identiques sur 463 champs ; « deux révisions de script, comportement identique ».
+
+### Q65. Mettre la porte haute et le cône de descente dans la référence convexe `brake` ? (18 nov., cycle 2)
+
+- **Constat** : la référence convexe en boucle ouverte vise le site à vitesse nulle, sans porte haute ni cône ; Klumpp vise la porte de 50 m puis la phase terminale. La marge d'allumage du convexe (≥ 56 s au-delà de la falaise de Klumpp) et la part « forme de loi » (≤ 1,6 kg) en dépendent.
+- **Mon avis** : oui, avant d'écrire ces deux chiffres dans le papier ; et un certificat d'infaisabilité (Phase I sur $\lVert\nu\rVert$) pour borner le bord de $\mathcal K$ par en haut.
+
+### Q66. Comment présenter la loi de Klumpp dans le papier : seuil figé seul, oracle, ou courbe ? (18 nov., cycle 2)
+
+- **Constat** : seuil figé 0,88 : 60/60 et 30/30, +23,2 à +23,6 kg ; oracle : borne de ce que vaudrait Klumpp au mieux de son calage (+8,7 kg, impossible en vol) ; courbe du seuil : la falaise entre 0,88 et 0,89, ~3–5 kg par centième.
+- **Mon avis** : seuil figé comme résultat principal (pré-enregistré) ; oracle et courbe dans le corps, étiquetés exploratoires ; le message : la loi classique paie sa falaise, le convexe n'en a pas (≥ 56 s de marge au nominal).
 
 ## Tranchées
 

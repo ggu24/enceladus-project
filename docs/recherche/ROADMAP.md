@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Réécrite le 17 nov. 2026, cycles 1–3, mise à jour le 18 nov., cycle 1 (journaux : `journal/2026-11-17.md`, `journal/2026-11-18.md`). L'historique est dans les journaux.*
+*Réécrite le 17 nov. 2026, cycles 1–3, mise à jour le 18 nov., cycles 1–2 (journaux : `journal/2026-11-17.md`, `journal/2026-11-18.md`). L'historique est dans les journaux.*
 
 Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), RTI (Real-Time Iteration), MC (Monte Carlo), TRN (Terrain-Relative Navigation), EKF (filtre de Kalman étendu), NEES (test de cohérence d'un filtre), CP (borne de Clopper-Pearson), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids), IAC (International Astronautical Congress), JGCD (Journal of Guidance, Control, and Dynamics).
 
@@ -8,13 +8,16 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 
 **Exécution** (depuis le 17 nov., jusqu'au run du 25 ; bilan le 26). « Problème choisi » étant vide dans `CONSIGNES.md` au run du 17, la nuit a pris **le n° 1 de `DECISION.md`** : papier d'application, chaîne convexe séquentielle des orbites de Boone au sol du pôle Sud, MC avec filtre, sous-section P25. Aug peut changer de choix à tout moment dans `CONSIGNES.md`.
 
-## Où on en est (18 nov., cycle 1)
+## Où on en est (18 nov., cycle 2)
 
 | Brique | État | Où |
 |---|---|---|
 | **Loi classique de Klumpp fidèle (figée)** | manette saturée puis modulée (0,78), $t_{go}$ par le jerk, allumage à bord sur la demande estimée $\eta \ge 0{,}88$, garde de continuité du $t_{go}$ (écart à Klumpp) ; nominal 242,5 kg ; exploration 900–929 : 30/30 ; seuil 0,90 : 23/30 (falaise d'allumage) | `scripts/2026-11-18/cycle1/ingenieur/FIGE.txt`, `mc_klumpp.py` |
 | **MC apparié pré-enregistré Klumpp vs convexe** (graines neuves 730–789) | **A 60/60, K 60/60**, aucune discordance ; **K +23,6 kg [22,8 ; 24,4] (+10,7 %)** ; marge sous 274 kg 22,1 kg contre 46,8 kg [PUBLIABLE] | `scripts/2026-11-18/cycle1/experimentateur/STATS_K_FINAL.txt`, figure `docs/figures/recherche/2026-11-18_klumpp_vs_convexe.png` |
-| **Cumul confirmatoire L2** | **350/350 ⇒ ≥ 99,34 % à 90 %** (graines 440–499 produites par `mc_final_v2.py` : Q64) | idem |
+| **Cumul confirmatoire L2** | **350/350 ⇒ ≥ 99,34 % à 90 %** ; Q64 levée (`mc_final_v2.py` identique sur 5 graines, 463 champs) | idem, `scripts/2026-11-18/cycle2/experimentateur/Q64.txt` |
+| Réplication et allumage oracle (exploratoire, 930–959) | K − A = +23,2 kg [22,1 ; 24,3] (réplication) ; oracle (fuite déclarée) −14,5 kg, résidu K-oracle − A = +8,7 kg [7,4 ; 10,0] (borne basse) [À CONSOLIDER] | `scripts/2026-11-18/cycle2/ingenieur/ANA_ORACLE.txt` |
+| Courbe du seuil d'allumage (exploratoire) | $\eta$ 0,86 / 0,87 / 0,88 : 30/30 ; 0,89 : 28/30 ; 0,90 : 25/30 ; ~3–5 kg par centième | `cycle2/experimentateur/STATS_THR.txt`, figure `docs/figures/recherche/2026-11-18_seuil_allumage_klumpp.png` |
+| **Falaise propre à la loi** | au nominal, le convexe à $t_f$ libre pose encore avec un allumage jusqu'à ≥ 290 s (Klumpp : 233,0 s) ; bord = mur d'ergols (272 kg) ; ~1,2 kg par seconde d'allumage, sans falaise [À CONSOLIDER : boucle ouverte, sans porte (Q65)] | `cycle2/theoricien/PROP_FALAISE.md` |
 | Référence d'optimum unique | convexe à $t_f$ libre : 215,6 kg ($\beta=0$), 217,9 kg ($\beta$ = 0,03), désorbitation comprise ; « 211,3 kg » = freinage du nominal, pas un optimum ; écart K au nominal ≈ 23 kg de calage + ≤ 1,6 kg de forme de loi [À CONSOLIDER, Q62] | `scripts/2026-11-18/cycle1/theoricien/TF_TABLE.txt` |
 | Q56 | réglée : $\nu$ aux nœuds 16–24 préexistant à poids uniforme (vraies infaisabilités), amplifié ×1,6–4,5 par la pondération | `experimentateur/Q56b.txt` |
 | Configuration finale figée : V1 + $\beta^\star$ + EKF à biais de carte (`ebias=1`) + filet `fb38=5`, un seul script | fait ; ciblage par homotopie avec `TargetingError` (Q51 réglée) | `scripts/2026-11-17/cycle1/ingenieur/mc_final.py`, `autonomy/targeting.py` |
@@ -57,7 +60,8 @@ Viser l'IAC 2027 (Q54). Plan proposé par le Reviewer pour les nuits restantes, 
 | 17 (fait) | confirmatoire L2/P3, filet forcé, `aimmap`, certificat, Prop. 6, figure 1 |
 | 17 (fait, cycle 3) | cumul L2 290/290, coût apparié du filet, configuration corrigée sur L2, certificat sur les cas du 16, Klumpp |
 | 18 (fait, cycle 1) | loi de Klumpp figée, MC apparié 60 paires (+23,6 kg), référence à $t_f$ libre, Q56 |
-| 18 (cycle 2) / 19 | contrôle « allumage oracle » et K avec $\beta^\star(t)$ (Q62) ; rejeu de 5 graines 440–499 (Q64) ; puis sensibilité capteurs / filtre + poussée minimale |
+| 18 (fait, cycle 2) | oracle, courbe du seuil, falaise propre à la loi, Q64 |
+| 19 | **sensibilité capteurs / filtre + poussée minimale** (manque n° 3 et 6) ; en tâche de fond : K avec $\beta^\star(t)$, porte haute dans la référence convexe (Q65) |
 | 20 | L4 ou balayage de T/W |
 | 21 | IPOPT + butterfly |
 | 22 | 1000 tirages + temps de calcul |
@@ -190,3 +194,4 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $J_{\text{cvx}}(t_f;\beta)$, $J^\star_{\text{cvx}}(\beta)$, $J_K$ | ergols convexes minimaux pour une arrivée à $t_f$, leur minimum sur $t_f$, ergols de la loi de Klumpp — **collision** avec $J$ (impulsion, 12 nov.) : à renommer $m_{\text{p}}$ dans le papier | 2026-11-18 |
 | $\delta t_{\text{ign}}$ | décalage d'allumage le long de l'arc balistique (`s` dans les scripts) | 2026-11-18 |
 | $d$ | écart apparié d'ergols K − A — **collision** avec la marge d'arrêt $d$ du 17 : local au journal du 18 | 2026-11-18 |
+| $\mathcal K$ | ensemble des états d'allumage d'où le freinage convexe à $t_f$ libre reste faisable (ergols ≤ budget) | 2026-11-18 |

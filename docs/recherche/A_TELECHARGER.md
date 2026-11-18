@@ -134,6 +134,7 @@ Types d'accès :
 | johnson2020fp2dg | Johnson, Sostaric & Lu 2020, FP2DG contre Apollo réglable, Mars 6-DoF (AIAA 2020-1513) | `07 GNC systeme - hardware, autonomie, missions` | `2020_Johnson_FP2DG-vs-Apollo-MRV-6DoF.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20200000240/downloads/20200000240.pdf | 2026-11-18 |
 | calkins2022robust | Calkins, Woffinden & Putnam 2022, optimisation robuste des gains de descente propulsée (AAS 22-660) | `04 Incertitude - robuste, covariance, chance constraints` | `2022_Calkins_robust-trajectory-optimization-powered-descent.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20220010431/downloads/ROBUST_TRAJECTORY_OPTIMIZATION_FOR_GUIDED_POWERED_DESCENT_AND_LANDING.pdf | 2026-11-18 |
 | steinfeldt2008gnc | Steinfeldt et al. 2008, compromis GNC pour l'atterrissage de précision sur Mars (AIAA 2008-6216) | `07 GNC systeme - hardware, autonomie, missions` | `2008_Steinfeldt_GNC-trades-Mars-pinpoint.pdf` | ouvert | https://engineering.purdue.edu/~mjgrant/aiaa-atmospheric-flight-5.pdf | 2026-11-18 |
+| frenkel2026pyramid | Frenkel & Shaferman 2026, guidage de descente optimal sous contrainte d'angle d'approche en pyramide (arXiv:2606.17280) | `01 LCvx - atterrissage propulse` | `2026_Frenkel_pyramid-approach-angle-PDG.pdf` | ouvert | https://arxiv.org/pdf/2606.17280 | 2026-11-18 |
 
 ## Téléchargés
 
