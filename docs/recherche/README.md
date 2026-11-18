@@ -59,6 +59,10 @@ Accès qui marchent (testé le 11 nov. 2026) :
 
 ScienceDirect (Elsevier) refuse le navigateur de l'app Claude, même via le proxy. Aug télécharge ces papiers lui-même.
 
+## Papiers à trouver : règle depuis le 18 nov. 2026
+
+`PAPIERS_A_TROUVER.md` ne garde dans « À trouver » que les papiers **indispensables au problème choisi**, au plus 2 nouveaux par nuit, par ordre de priorité. Un papier ouvert mais bloqué par le proxy va dans « En pause : accès ouvert » ; un papier utile seulement plus tard ou lié à un problème écarté va dans « En pause : problèmes écartés ». Aug ne cherche que la première section.
+
 ## Sources de veille (actus et vrais besoins)
 
 L'agent Terrain en couvre une partie chaque nuit, en tournant. Ce qui vient des actus et des forums est une preuve faible, à recouper.
