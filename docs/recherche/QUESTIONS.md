@@ -12,6 +12,7 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - **Mise à jour 10 nov.** : le SCvx de la nuit tourne avec $T_{\min} = 0$ (`Lander(T_min=0.0)` passé au modèle, valeur par défaut du code inchangée). La structure obtenue est max–0–max, avec un arc nul de 3 min au milieu du freinage : impossible avec $T_{\min} = 150$ N sans variable binaire ou LCvx semi-continu (Malyuta & Açıkmeşe, arXiv:1911.09013, abstract seulement). Le lossless avec $T_{\min} = 0$ est déjà démontré en temps continu (Wang, arXiv:2607.02750, thm 6.2) : ce n'est pas une contribution. **Avis** : garder $T_{\min} = 0$ pour le papier, et faire une étude de sensibilité à $T_{\min} > 0$ plus tard ; la vraie question est matérielle (le moteur H2/O2 d'ENCORE se rallume-t-il ? se module-t-il ?).
 
 - **Cycle 4 du 11 nov.** : pour un moteur rallumable, $\{0\}\cup[T_{\min},T_{\max}]$ se relâche exactement en $[0,T_{\max}]$ (Malyuta & Açıkmeşe, un seul moteur) : garder $T_{\min}=0$, compter les rallumages, vérifier a posteriori. Moteur non coupable à 150 N : sans perte, ≤ 0,4 kg avec $t_f$ libre. Les moteurs réels de ~500 N sont plutôt à poussée fixe modulée par impulsions (SLIM, HiPAT d'Orbilander ; Terrain) : $\sigma$ = poussée moyenne. **Avis** : $T_{\min}=0$ dans le papier, 150 N continu en sensibilité.
+- **18 nov., cycle 3** : la sensibilité est faite. À $t_b$ fixe, la borne continue $[T_{\min},T_{\max}]$ remplace l'arc nul par un arc à $T_{\min}$ (arc singulier, primer = 1) : +0,006 kg à 150 N au nominal, +0,85 kg en MC à 0,4, relaxation exacte sur l'exécuté (journal du 18, cycle 3 ; Q70). L'« impossible sans binaire » du 10 nov. ne vaut que pour un moteur coupé.
 
 ### Q2. Collisions de notation
 - $r_1$, $r_2$ désignent à la fois les distances CR3BP à Saturne et à Encelade (`docs/maree-saturne-modele-dynamique.md:30`) et les composantes de la position dans le repère du site (même fichier, ligne 42).
@@ -358,6 +359,26 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 - **Constat** : seuil figé 0,88 : 60/60 et 30/30, +23,2 à +23,6 kg ; oracle : borne de ce que vaudrait Klumpp au mieux de son calage (+8,7 kg, impossible en vol) ; courbe du seuil : la falaise entre 0,88 et 0,89, ~3–5 kg par centième.
 - **Mon avis** : seuil figé comme résultat principal (pré-enregistré) ; oracle et courbe dans le corps, étiquetés exploratoires ; le message : la loi classique paie sa falaise, le convexe n'en a pas (≥ 56 s de marge au nominal).
+
+### Q67. Garder le critère principal « < 100 m du site de la carte » ? (18 nov., cycle 3)
+
+- **Constat** : le biais horizontal de carte est quasi inobservable (erreur relative médiane 0,93) ; le critère carte ne voit pas un filtre optimiste (site vrai 20/30, critère carte 30/30) et pénalise un filtre prudent (graine 974 : contact sain à 71 m du site vrai, 114,5 m du site de la carte).
+- **Mon avis** : ne pas changer le critère des campagnes déjà pré-enregistrées (ce serait guidé par les résultats) ; dans les prochains pré-enregistrements, rapporter carte ET site vrai en co-principaux ; et dire dans le papier que la précision au site vrai est fixée par la carte, pas par le guidage.
+
+### Q68. Tester la voie verticale avant d'écrire « robuste à la navigation » ? (18 nov., cycle 3)
+
+- **Constat** : les cas (i)–(iii) testent surtout la carte horizontale ; ni biais ou perte d'altimètre, ni erreur de poussée (−1 à −3 %), ni rejet des aberrants (le filtre n'en a pas, alors que SPLICE en a un : fritz2022splicenav §II-B) ; bruits TRN ×2 : $h_{\min}$ 16,1 m, NEES 28.
+- **Mon avis** : oui, c'est la prochaine étape (une nuit) ; d'ici là, « aucune métrique de sécurité ne bouge pour un désaccord ×2 de la carte ou du bruit TRN » est la seule phrase défendable.
+
+### Q69. Mesurer l'exactitude de la relaxation partout et ajouter un garde-fou ? (18 nov., cycle 3)
+
+- **Constat** : le premier itéré du SCvx à l'allumage n'est pas exact ($\varsigma$ 0,6–0,95, nœuds 1–8) quand $\nu$ domine, y compris à $T_{\min}$ = 0 ; jamais exécuté ; le simulateur brûlerait $m_k\sigma_k$ en ne poussant que $m_k u_k$.
+- **Mon avis** : mesurer $\varsigma$ à chaque sous-problème dans tous les MC (y compris $T_{\min}$ = 0) et refuser d'exécuter un plan avec $\max_k\varsigma_k > 10^{-4}$ ; c'est un point à écrire honnêtement dans le papier.
+
+### Q70. Quelle poussée minimale pour ENCORE ? (18 nov., cycle 3)
+
+- **Constat** : aucune source publique sur la modulation ni le rallumage du moteur H2/O2 d'ENCORE (Q1, Q20) ; jusqu'à $T_{\min}/T_{\max}$ = 0,4, le guidage ne coûte rien au nominal (arc singulier) et +0,85 kg en MC ; 0,6 : +0,76 kg au nominal ; 0,8 : +9,6 kg et risque d'horizon dégénéré ; la phase terminale ne respecte pas encore $T_{\min}$.
+- **Mon avis** : demander la valeur à la TUM via Tomohiro ; en attendant, présenter le balayage du nominal et un MC à 0,6, avec $T_{\min}$ imposé aussi sous 50 m.
 
 ## Tranchées
 

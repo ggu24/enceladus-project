@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Réécrite le 17 nov. 2026, cycles 1–3, mise à jour le 18 nov., cycles 1–2 (journaux : `journal/2026-11-17.md`, `journal/2026-11-18.md`). L'historique est dans les journaux.*
+*Réécrite le 17 nov. 2026, cycles 1–3, mise à jour le 18 nov., cycles 1–3 (journaux : `journal/2026-11-17.md`, `journal/2026-11-18.md`). L'historique est dans les journaux.*
 
 Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), RTI (Real-Time Iteration), MC (Monte Carlo), TRN (Terrain-Relative Navigation), EKF (filtre de Kalman étendu), NEES (test de cohérence d'un filtre), CP (borne de Clopper-Pearson), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids), IAC (International Astronautical Congress), JGCD (Journal of Guidance, Control, and Dynamics).
 
@@ -8,7 +8,7 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 
 **Exécution** (depuis le 17 nov., jusqu'au run du 25 ; bilan le 26). « Problème choisi » étant vide dans `CONSIGNES.md` au run du 17, la nuit a pris **le n° 1 de `DECISION.md`** : papier d'application, chaîne convexe séquentielle des orbites de Boone au sol du pôle Sud, MC avec filtre, sous-section P25. Aug peut changer de choix à tout moment dans `CONSIGNES.md`.
 
-## Où on en est (18 nov., cycle 2)
+## Où on en est (18 nov., cycle 3)
 
 | Brique | État | Où |
 |---|---|---|
@@ -19,6 +19,8 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 | Courbe du seuil d'allumage (exploratoire) | $\eta$ 0,86 / 0,87 / 0,88 : 30/30 ; 0,89 : 28/30 ; 0,90 : 25/30 ; ~3–5 kg par centième | `cycle2/experimentateur/STATS_THR.txt`, figure `docs/figures/recherche/2026-11-18_seuil_allumage_klumpp.png` |
 | **Falaise propre à la loi** | au nominal, le convexe à $t_f$ libre pose encore avec un allumage jusqu'à ≥ 290 s (Klumpp : 233,0 s) ; bord = mur d'ergols (272 kg) ; ~1,2 kg par seconde d'allumage, sans falaise [À CONSOLIDER : boucle ouverte, sans porte (Q65)] | `cycle2/theoricien/PROP_FALAISE.md` |
 | Référence d'optimum unique | convexe à $t_f$ libre : 215,6 kg ($\beta=0$), 217,9 kg ($\beta$ = 0,03), désorbitation comprise ; « 211,3 kg » = freinage du nominal, pas un optimum ; écart K au nominal ≈ 23 kg de calage + ≤ 1,6 kg de forme de loi [À CONSOLIDER, Q62] | `scripts/2026-11-18/cycle1/theoricien/TF_TABLE.txt` |
+| **Sensibilité navigation** (exploratoire, 960–989) | 4 × 30 : référence 30/30, filtre optimiste (carte ×2) 30/30 (site vrai 20/30), filtre pessimiste 29/30 (974 : artefact du critère carte), bruits TRN ×2 30/30 ($h_{\min}$ 16,1 m, NEES 28) ; 0 crash, ergols inchangés ; biais horizontal de carte quasi inobservable [À CONSOLIDER ; voie verticale à tester : Q68] | `scripts/2026-11-18/cycle3/experimentateur/STATS_NAV.txt` |
+| **Poussée minimale** | option `tmin` (nominal et replanifications) : +0,01 kg jusqu'à $\chi$ = 0,4 au nominal (arc singulier), +0,76 kg à 0,6, +9,6 kg à 0,8 ; MC 30/30 à 0,2 et 0,4 (+0,85 kg) ; relaxation exacte sur l'exécuté, pas au 1er itéré du SCvx (déjà à $T_{\min}$ = 0 : Q69) ; phase terminale sans $T_{\min}$ | `cycle3/ingenieur/`, `cycle3/theoricien/LCVX_TMIN.md` |
 | Q56 | réglée : $\nu$ aux nœuds 16–24 préexistant à poids uniforme (vraies infaisabilités), amplifié ×1,6–4,5 par la pondération | `experimentateur/Q56b.txt` |
 | Configuration finale figée : V1 + $\beta^\star$ + EKF à biais de carte (`ebias=1`) + filet `fb38=5`, un seul script | fait ; ciblage par homotopie avec `TargetingError` (Q51 réglée) | `scripts/2026-11-17/cycle1/ingenieur/mc_final.py`, `autonomy/targeting.py` |
 | **MC confirmatoire pré-enregistré**, graines neuves 190–419 | **L2 230/230, P3 230/230 au critère carte** ⇒ fiabilité ≥ 99,0 % à 90 % (CP) par orbite ; 0 crash ; $h_{\min}$ ≥ 20,8 m ; marge d'ergols ≥ 39 kg ; NEES cohérent ; site vrai 93,5 / 94,4 % [À CONSOLIDER : sol lisse, filtre accordé, ENCORE] | `scripts/2026-11-17/cycle1/experimentateur/` |
@@ -61,7 +63,8 @@ Viser l'IAC 2027 (Q54). Plan proposé par le Reviewer pour les nuits restantes, 
 | 17 (fait, cycle 3) | cumul L2 290/290, coût apparié du filet, configuration corrigée sur L2, certificat sur les cas du 16, Klumpp |
 | 18 (fait, cycle 1) | loi de Klumpp figée, MC apparié 60 paires (+23,6 kg), référence à $t_f$ libre, Q56 |
 | 18 (fait, cycle 2) | oracle, courbe du seuil, falaise propre à la loi, Q64 |
-| 19 | **sensibilité capteurs / filtre + poussée minimale** (manque n° 3 et 6) ; en tâche de fond : K avec $\beta^\star(t)$, porte haute dans la référence convexe (Q65) |
+| 18 (fait, cycle 3) | sensibilité carte / filtre / bruits TRN (4 × 30), poussée minimale (nominal + 2 × 30), théorie LCvx avec $T_{\min}$ |
+| 19 | **voie verticale** (biais et perte d'altimètre, erreur de poussée −1 à −3 %, rejet des aberrants : Q68) ; mesure de $\varsigma$ partout + garde-fou (Q69) ; MC $T_{\min}$ = 0,6 avec $T_{\min}$ sous 50 m (Q70) ; en tâche de fond : K avec $\beta^\star(t)$, porte haute dans la référence convexe (Q65) |
 | 20 | L4 ou balayage de T/W |
 | 21 | IPOPT + butterfly |
 | 22 | 1000 tirages + temps de calcul |
@@ -195,3 +198,9 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $\delta t_{\text{ign}}$ | décalage d'allumage le long de l'arc balistique (`s` dans les scripts) | 2026-11-18 |
 | $d$ | écart apparié d'ergols K − A — **collision** avec la marge d'arrêt $d$ du 17 : local au journal du 18 | 2026-11-18 |
 | $\mathcal K$ | ensemble des états d'allumage d'où le freinage convexe à $t_f$ libre reste faisable (ergols ≤ budget) | 2026-11-18 |
+| $\chi$ | fraction de poussée minimale $T_{\min}/T_{\max}$ (code `tmin`) — **collision** possible avec $\chi_T$ du lemme (17 nov.) | 2026-11-18 |
+| $\underline a_k$ | borne basse d'accélération de poussée au nœud $k$ | 2026-11-18 |
+| $\varsigma_k$ | écart de relaxation $(\sigma_k - \lVert u_k\rVert)/(T_{\max}e^{-z_k})$ (code `relax_gap`, écrit $\epsilon_k$ par l'Ingénieur) | 2026-11-18 |
+| $y_k$, $\pi_k$ | multiplicateur de la contrainte de dynamique $k$ ; primer discret normalisé (> 1 pleine poussée, < 1 borne basse) | 2026-11-18 |
+| $\dot m_{\max}$, $M_0^\star(t_f)$, $t_f^{\rm deg}$ | débit à pleine poussée ; ergols optimaux à $T_{\min}$ = 0 ; premier horizon où le sous-problème dégénère | 2026-11-18 |
+| $\rho_1$, $\rho_2$ | bornes de poussée d'Açıkmeşe & Ploen, en citation seulement — **collision** avec $\rho$ du SCvx et $\rho_E$ | 2026-11-18 |

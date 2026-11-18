@@ -135,6 +135,8 @@ Types d'accès :
 | calkins2022robust | Calkins, Woffinden & Putnam 2022, optimisation robuste des gains de descente propulsée (AAS 22-660) | `04 Incertitude - robuste, covariance, chance constraints` | `2022_Calkins_robust-trajectory-optimization-powered-descent.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20220010431/downloads/ROBUST_TRAJECTORY_OPTIMIZATION_FOR_GUIDED_POWERED_DESCENT_AND_LANDING.pdf | 2026-11-18 |
 | steinfeldt2008gnc | Steinfeldt et al. 2008, compromis GNC pour l'atterrissage de précision sur Mars (AIAA 2008-6216) | `07 GNC systeme - hardware, autonomie, missions` | `2008_Steinfeldt_GNC-trades-Mars-pinpoint.pdf` | ouvert | https://engineering.purdue.edu/~mjgrant/aiaa-atmospheric-flight-5.pdf | 2026-11-18 |
 | frenkel2026pyramid | Frenkel & Shaferman 2026, guidage de descente optimal sous contrainte d'angle d'approche en pyramide (arXiv:2606.17280) | `01 LCvx - atterrissage propulse` | `2026_Frenkel_pyramid-approach-angle-PDG.pdf` | ouvert | https://arxiv.org/pdf/2606.17280 | 2026-11-18 |
+| kiami2025pwl | Kiami 2025, LCvx avec commandes affines par morceaux (arXiv:2411.18004) | `01 LCvx - atterrissage propulse` | `2025_Kiami_lcvx-piecewise-linear-controls.pdf` | ouvert | https://arxiv.org/pdf/2411.18004v2 | 2026-11-18 |
+| fritz2022splicenav | Fritz et al. 2022, navigation et guidage SPLICE après vol sur New Shepard (AIAA SciTech 2022) | `07 GNC systeme - hardware, autonomie, missions` | `2022_Fritz_splice-new-shepard-nav-dqg.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20210023718/downloads/AIAA_SciTech2022_TP2_NAVDQG.pdf | 2026-11-18 |
 
 ## Téléchargés
 
