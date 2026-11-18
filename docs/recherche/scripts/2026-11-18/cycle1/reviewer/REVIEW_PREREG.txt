@@ -1,0 +1,65 @@
+REVIEW_PREREG -- Reviewer, 18 nov. 2026, ecrit a 02:24-02:30 CET, sur experimentateur/PREREG.txt (sha256 f41f792e...b0dd9, verifie : sha256sum = SHA_PREREG.txt).
+Renvois "A3"... = reviewer/PROTOCOLE_COMPARAISON.md (meme $SCRATCH/cycle1). [VERIFIE : lecture] sauf mention. Ne modifie pas le PREREG : a traiter
+par AMENDEMENT date, avant le 1er tirage K.
+
+P1. [OK] Horodatage 02:20:59 avant tout tirage 730 (1er tirage A lance 02:21:04, progress.txt) ; sha256 de A = ceux du 17 ; graine 190 rejouee a
+    l'identique (REPRO_190.txt). Critere principal, site vrai, CP unilaterale, McNemar exact, IC t + bootstrap : conformes a PROTOCOLE C.
+P2. [A CORRIGER, formulation] "memes tirages (... bruits)" : FAUX pour K. Le flux rn est consomme a la cadence de chaque loi (pas de 2 s pour K,
+    pas du convexe pour A) : appariement EXACT sur etat vrai initial, e0, biais d'accelerometre et de carte, PAS sur les bruits de processus
+    (PROTOCOLE A5 ; CODE_REVIEW du 17, L1). Ecrire "memes conditions initiales et meme carte ; bruits de meme loi, non apparies".
+P3. [A AJOUTER dans l'amendement K] Les choix de loyaute, sinon le MC K n'est pas interpretable :
+    (a) TIG constant gele ou calcule a bord sur l'estime (A3) ; avec une fenetre d'allumage ~3 s et e_ign_r_m ~ 0,6-1,6 km (graines 730, 731,
+        190), un TIG constant echouera pour une raison etrangere a la loi ;
+    (b) reserve : profil beta*(t) (primaire recommande) ou beta constant 0,02995 (A6) ; le K actuel est constant (mc_klumpp.py l. 132, 141) ;
+    (c) p63tgo=jerk ET p63tgo2=jerk obligatoires (defaut 'mod' = manette jamais active : CODE_REVIEW K4) ; p63nav != perfect ; p63disp=1 ;
+    (d) filet : A a fb38=5, K n'en a pas : compter les declenchements du filet cote A et donner les succes A hors tirages ou il a servi (A9) ;
+    (e) DUREE DE FREINAGE : A a t_b = 1800 s FIXE (mc_term_TR.py l. 3, l. 39 : "t_b = 1800 s fixe") ; K a un t_go libre (cubique du jerk).
+        Asymetrie EN FAVEUR de K sur les ergols (le Theoricien attribue l'arc balistique de l'optimum a l'heure d'arrivee imposee, journal
+        17 l. 283). A declarer ; la reference "convexe t_f libre" (ANGLE b) sert a la mesurer ;
+    (f) p63tmin (borne basse 10 % T_max pour K, aucune pour A) : declarer ou mettre 0 (CODE_REVIEW D3).
+P4. [A AJOUTER] Prevision pour K, ecrite avant le 1er tirage K (le PREREG n'en a que pour A) : au minimum signe attendu de d et nombre de
+    succes attendu. Sans prevision, rien n'est "confirmatoire" cote K.
+P5. [A AJOUTER] Identite des nominaux : A utilise final/mc_term_TR.py (ciblage par autonomy.targeting), K importe v4/mc_final_v4.py dont
+    mc_term_TR.py a une COPIE de o9.target (diff : seul bloc different). MEAS identique entre final et v4 [VERIFIE : diff vide de def MEAS].
+    Exiger dans l'amendement une ligne de controle : max|nom_K['xi'] - nom_A['xi']| et max|nom_K['t'] - nom_A['t']| (< 1e-12), sinon la paire
+    n'est pas appariee sur l'etat initial.
+P6. [A AJOUTER] Ergols apparies : donner aussi le NOMBRE de paires exclues (un des deux sans contact) et les ergols des echecs a part
+    (biais de survie, PROTOCOLE C). Ajouter : temps de calcul PAR APPEL de guidage (mediane, max), h_min q5, erreurs de porte, t_burn_s
+    et t_recov_s (marge de reprise de manette) cote K.
+P7. [REMARQUE] Cumul A k/350 (190-419, 440-499, 730-789) : desormais pre-enregistre (ici, avant tirage) : OK ; borne si 350/350 :
+    0,1^(1/350) = 99,34 % a 90 %. Le cumul 290 du 17 ne l'etait pas (journal 17, "Le debat") : ne pas le presenter comme tel.
+P8. [REMARQUE] Puissance : avec 60 paires, 60/60 -> 96,2 % a 90 % ; McNemar exact bilateral ne rejette a 10 % qu'a partir de 5 discordances
+    toutes du meme cote (2 * 0,5^5 = 0,0625). Dire d'avance : "< 5 discordances -> pas de difference de succes detectable", pas "equivalent".
+P9. [REMARQUE] Heure : A tourne a ~30 s par tirage (730, 731) [SUPPOSE : 2 lignes de log] -> 60 tirages ~30-45 min sur un coeur ; K n'est
+    pas fige a 02:24 : 30 paires K avant 03:12 sont improbables. Regle d'arret "n atteint, pas de conclusion si < 30" : bonne, la garder.
+P10. [REMARQUE] Q56 enchaine apres A sur 514, 521, 527 (graines deja vues de la configuration corrigee) : exploratoire, OK ; ne pas le
+    compter comme confirmatoire. Lecture de Q56.txt (graine 190) : infaisabilites 16/20/24 presentes AUSSI a poids uniforme (nuwk=0),
+    nu plus grands a nuwk=1 (7,2e-3 contre 1,5e-3) : la ponderation ne les cree pas sur cette graine, elle les amplifie [VERIFIE : Q56.txt].
+
+== Reprise apres redemarrage (Reviewer, 02:40-02:46 CET) : jugement du redemarrage, de l'amendement A1 et de la branche A ==
+R1. [OK, VERIFIE : sha256sum] Le corps du PREREG (sans la ligne A1) a le sha256 f41f792e...b0dd9 = SHA_PREREG.txt (ecrit 02:20:59, avant
+    le 1er tirage 02:21:04, progress.txt). A1 est une ligne AJOUTEE en bas, datee 02:36:07, conforme a "amendements dates en bas
+    seulement". Scripts A : sha256 de final/mc_final.py, mc_term_TR.py, seq.py, bstar.json et run_mc.sh inchanges (= PREREG).
+R2. [OK, VERIFIE : lecture du jsonl] Avant reprise : 34 lignes valides 730..763, aucune ligne partielle ; apres : 60 lignes, graines
+    730..789 contigues, 0 doublon, 0 manquante, 0 exception (stats_k.py : "[contig A] ... manquantes=[], doublons=[]").
+R3. [OK, VERIFIE : rejeu execute par moi, 02:41] La reprise a 764 (et non au debut du bloc 760) n'est loyale que si un tirage ne depend
+    pas de sa position dans le bloc (etat global, demarrage a chaud). Rejeu ISOLE de la graine 765 (2e du bloc de reprise) dans une copie
+    de final/ (reviewer/repro/R765.jsonl) : 0 champ different hors cpu/temps (cmp_rec.py). Les generateurs sont reinitialises par graine
+    (mc_final.py l. 137, 142, 143 : rng, rn, rm seedes par la graine et i). La reprise ne change donc aucun resultat.
+R4. [OK] Regle d'arret respectee : pas d'arret sur resultat ; l'interruption est externe ; le n final est complet (60/60), donc
+    l'exception "arret sur erreur systematique" n'a pas ete invoquee. "Aucun resultat de A n'a ete analyse avant la reprise" :
+    [SUPPOSE : non verifiable], mais sans consequence (aucune decision de A1 ne depend des resultats ; R3 montre que la reprise est neutre).
+R5. [A SIGNALER] run_mc_resume.sh OMET la suite Q56 (514, 521, 527 ; nuwk = 0/1 ; einfo = 2) que run_mc.sh enchainait apres A.
+    Q56 est exploratoire (P10) : pas une violation du PREREG, mais Q56 ne tournera pas sans relance explicite.
+R6. [RESULTAT A, VERIFIE : stats_k.py execute 02:44] 730..789 : 60/60 au critere principal (CP inf. 90 % = 96,24 %), site vrai 55/60,
+    0 crash, 0 exception, filet fb38 declenche 0 fois ; ergols mediane 221,42, moyenne 221,77, max 227,17 kg (marge 46,8 kg) ;
+    h_min min 32,2 m ; rh_map max 78,9 m ; nu36 > 1e-3 : 4 tirages, nu38 > 1e-3 : 0.
+    PREVISION (A) "60/60" : CONFIRMEE. Cumul pre-enregistre (P7) 190..419 + 440..499 + 730..789 : 350/350, CP inf. 90 % = 99,34 %,
+    site vrai 329/350 (94,0 %), ergols max 230,64 kg, h_min min 23,84 m.
+    Avocat du diable : (a) le site vrai (55/60) rappelle que le 99 % est "dans le repere de la carte" ; (b) 350/350 reste "a modele
+    juste" (MANQUES n. 3, 7) ; (c) nu36 > 1e-3 sur 4/60 : le filet n'a pas servi, mais les activations tardives de nu existent toujours.
+R7. [BRANCHE K] NON LANCEE a 02:44 : pas de FIGE.txt, pas d'amendement K, pas de prevision K [VERIFIE : ls]. La configuration K change
+    encore (p63igm=demand ajoute a 02:40, CODE_REVIEW K14-K15). Mon avis : NE PAS lancer K sur 730..789 cette nuit (PROTOCOLE F5).
+    Si l'equipe le lance quand meme : amendement A2 date AVANT le 1er tirage K, avec commande exacte, sha256 de mc_klumpp.py,
+    mc_final_v4.py, ingenieur/mc_term_TR.py, seq.py, bstar.json, prevision (signe de d, k/n attendu), et la mention EXPLORATOIRE si
+    900..929 ne sont pas finies. Les sorties A restent valides pour un appariement ulterieur (banc d'essai identique, CODE_REVIEW P-ID).

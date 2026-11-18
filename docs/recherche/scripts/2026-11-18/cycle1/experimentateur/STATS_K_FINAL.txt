@@ -1,0 +1,16 @@
+[contig A] graines 730..789 n=60, manquantes=[], doublons=[], hors plage=[]
+[A config finale 730..] n=60  critere principal 60/60 (CP inf 90% = 0.9624 ; H&B = 0.9624)  site vrai 55/60  crash 0  exceptions 0
+   ergols mediane 221.421 moyenne 221.771 p99 226.744 max 227.169 kg (marge vs 274 : 46.8 kg) ; h_min min 32.22 q1% 33.52 m ; rh_map max 78.9 m
+   nu36>1e-3 : 4 ; nu38>1e-3 : 0 ; filet declenche 0 [] ; echecs : []
+[contig cumul L2] 350 graines doublons []
+[cumul confirmatoire L2 (190..419, 440..499, 730..)] n=350  critere principal 350/350 (CP inf 90% = 0.9934 ; H&B = 0.9934)  site vrai 329/350  crash 0  exceptions 0
+   ergols mediane 221.583 moyenne 221.957 p99 227.758 max 230.642 kg (marge vs 274 : 43.4 kg) ; h_min min 23.84 q1% 33.25 m ; rh_map max 78.9 m
+   nu36>1e-3 : 15 ; nu38>1e-3 : 0 ; filet declenche 0 [] ; echecs : []
+[contig K] graines 730..789 n=60, manquantes=[], doublons=[], hors plage=[]
+[K Klumpp] n=60  critere principal 60/60 (CP inf 90% = 0.9624 ; H&B = 0.9624)  site vrai 57/60  crash 0  exceptions 0
+   ergols mediane 245.728 moyenne 245.401 p99 251.815 max 251.908 kg (marge vs 274 : 22.1 kg) ; h_min min 42.28 q1% 42.87 m ; rh_map max 50.6 m
+   nu36>1e-3 : 0 ; nu38>1e-3 : 0 ; filet declenche 0 [] ; echecs : []
+[apparie] paires terminees : 60 
+   succes A 60/60, K 60/60 ; discordantes A-seul 0, K-seul 0 ; McNemar exact bilateral p = 1
+   site vrai A 55/60, K 57/60
+   ergols K-A (m=60 paires a contact) : moyenne 23.630 kg, IC90 t [22.825, 24.436], IC90 bootstrap [22.842, 24.401], mediane 23.919, min 15.863, max 30.277

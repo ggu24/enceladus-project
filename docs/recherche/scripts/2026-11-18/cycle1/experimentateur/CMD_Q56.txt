@@ -1,0 +1,1 @@
+python mc_final_v4.py scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60 orb='NRHO L2' beta=0.02995 bprof=/tmp/claude-0/-home-claude-enceladus-project/90a4cb0a-a1e1-5616-98f1-1a7d43c4a263/scratchpad/cycle1/experimentateur/v4/bstar.json ebias=1 fb38=5 nuwk=0 einfo=2 i0=190 n=1 out=Q56_nuwk0_E2_190.jsonl

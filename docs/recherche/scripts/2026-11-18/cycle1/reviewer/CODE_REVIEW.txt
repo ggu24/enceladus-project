@@ -1,0 +1,157 @@
+CODE_REVIEW -- Reviewer, nuit du 18 nov. 2026, cycle 1, 02:22 CET.
+Fichiers lus en entier : docs/recherche/scripts/2026-11-17/cycle3/ingenieur/mc_p63.py (189 l.), $SCRATCH/cycle1/ingenieur/mc_klumpp.py (212 l., copie de 02:19),
+test_throttle.py, log_nom.txt. Copies de mc_final_v4.py et mc_p63.py dans $SCRATCH/cycle1/ingenieur : identiques au depot [VERIFIE : diff vide, chemins exclus].
+Tout ce qui suit : [VERIFIE : lecture du code, numeros de ligne de mc_klumpp.py a 02:19] sauf mention. Renvois "A3", "A6"... = PROTOCOLE_COMPARAISON.md.
+
+== Fidelite a Klumpp (NOTES_P63.md, Veille du 17) ==
+K1. Eq. 7 : quad_coef (l. 32-36) resout la quadratique en acceleration totale vers (rT, vT, aT) ; ecart 3e-15 a l'eq. 7 selon le journal du 17 l. 282
+    [SUPPOSE : non relance par moi]. OK.
+K2. Eq. 12 (t_go par le jerk) : l. 65 co = [J, 6 A_TZ, 18 V_TZ + 6 V_Z, 24 (R_TZ - R_Z)], racines T < 0, tau = -T : conforme a la cubique citee
+    (NOTES_P63 sec. 3). Unites : J en m/s^3 * 1e-3 -> km/s^3, positions modele en km, temps en s : coherent (L = 1000 m/km, cf. hgt()*L en m).
+    Resolution par np.roots + racine la plus proche de Tprev (Klumpp : Newton depuis le T precedent, arret |dT| < |T|/128) : equivalent, OK.
+    AU PREMIER APPEL : max(rts) = plus grande racine (l. 68) ; meme piege de t_go long que L4 du 17. A rapporter (t_burn_s) ; acceptable si le
+    ciblage hors ligne fixe J pour que la racine soit unique sur le nominal.
+K3. Routine de manette (l. 47-54) : sature a amax = (1-beta)T_max/m tant que |demande| >= p63thr * amax, reprise definitive ensuite, puis
+    clip(|demande|, p63tmin T_max/m, amax). Conforme a "maximum thrust until the GTC falls below 57 %" (NOTES_P63 sec. 4), seuil 78 % justifie
+    par T/W (test_seuil_tw : 0,57 * 1,426 < 1 < 0,78 * 1,426). Ecarts a Klumpp, a lister dans le papier : pas de zone interdite 65-93 %,
+    pas d'hysteresis (reprise definitive, pas de retour au mode "butee" si la demande remonte : on retombe seulement sur le clip a amax),
+    pas de phase de trim a poussee mini 26 s, pas de LEADTIME (sans retard : correct). Acceptables.
+K4. **DEFAUT DANGEREUX : p63tgo par defaut = 'mod'** (l. 57). Avec t_go 'mod' (module demande = disponible), la demande vaut amax par
+    construction, donc jamais < 0,78 amax : la routine de manette ne s'active jamais et la loi redevient celle, non loyale, d'hier.
+    Exiger p63tgo=jerk ET p63tgo2=jerk dans P63_CONFIG.txt, ou changer le defaut en 'jerk' et faire echouer (assert) si p63klump=1 et tgo=mod.
+K5. p63ez2=v (l. 58, 64) : cubique sur l'axe vertical en phase 2 = ecart a Klumpp (P64 garde l'axe de portee), marque [SUPPOSE] dans le code :
+    OK si declare ; si utilise, ne plus dire "Eq. 12" pour la phase 2.
+K6. Docstring (l. 9-19) encore celle de la loi a module fixe ("seule la direction est commandee", "t_go ... module demande = disponible") :
+    contredit la loi Klumpp. A corriger avant que quelqu'un copie la description dans le papier. Champ guid='p63' (l. 191, 211) : le meme
+    nom qu'hier pour une autre loi : risque de melanger des jsonl ; mettre guid='klumpp'.
+K7. Repere : EZ = horizontale du site le long de la vitesse nominale a t0 (l. 127, 130), cibles TG1/TG2 fixes dans le repere du modele
+    (CR3BP tournant) : elles tournent donc avec le site si le site est fixe dans le repere tournant (Encelade synchrone dans le modele)
+    [SUPPOSE : M.XG constant, non verifie dans seq.py ce soir]. L'arc de ~46 deg (journal 17 l. 282) reste : la verticale du site n'est pas la
+    verticale locale au debut ; la gravite de bord model.f(xh) (l. 149) au point ESTIME compense, OK.
+
+== Fuites verite -> estime ==
+F1. Aucune dans la loi : t_go, coefficients, direction, module utilisent xh et model.f(xh). Les seules lectures de xt dans la boucle :
+    exp(xh[6]-xt[6]) (l. 160, 167) = 1 car xh[6] = xn_[6] (l. 178) ; hmin (journalisation) ; M.step_dense (verite). OK.
+F2. Masse connue exactement (l. 178) : commune avec v4, loyale, a declarer (A7).
+F3. eb = xh - xt gele passe a M.terminal (l. 184-186) : artefact commun (MANQUES n. 12), loyal.
+F4. p63nav=perfect (l. 136, 179) ne sert qu'au nominal sans bruit : verifier dans P63_CONFIG que le MC apparie n'a PAS p63nav=perfect
+    (sinon fuite totale : estime = vrai).
+
+== Avantages deloyaux ==
+D1. (contre le classique) Reserve CONSTANTE BETA (l. 132, 141) contre profil beta* libere pour le convexe (v4 l. 319) : 3 % de poussee en
+    moins en fin de freinage, precisement quand la manette doit avoir de l'autorite. Non corrige depuis L3 du 17. A6 : profil beta*(t)
+    indexe sur les t_j, 5 lignes.
+D2. (contre le classique) TIG constant (l. 131) avec une fenetre de ~3 s sur le nominal d'hier : sous dispersion 300 m / 0,3 m/s et erreur
+    d'estime ~1,5 km a t0 (e_ign_r_m = 1559 m sur la graine 190, log_q56), une constante gelee echouera pour une raison etrangere a la loi.
+    A3 (ii) : TIG calcule a bord sur l'estime (tir 1-D sur une prediction balistique + loi), comme Klumpp Fig. 11.
+D3. (pour le classique) Poussee minimale p63tmin = 10 % T_max (l. 44) contre aucune borne basse pour le convexe (sigma >= 0) : avantage
+    au convexe en realite (il peut couper) ; faible. Pour la symetrie : p63tmin=0 en primaire, ou declarer.
+D4. (pour le convexe) Filet fb38=5 seulement cote convexe : A9 (compter les declenchements).
+D5. Mesures decalees (l. 134-139, L5 du 17, non corrige) : jusqu'a 2 s (20 s en balistique) de retard sur t0+45k. Faible, gratuit a corriger :
+    dtq = min(dtq, tnext - tt) apres l. 139.
+D6. Temps de calcul : seul cpu total (l. 197). Ajouter un chronometre par appel de guidage (solve_tgo + quad_coef + throttle) pour C.
+
+== Divers ==
+X1. Q56 (log_q56.txt, Experimentateur) graine 190 nuwk=0 einfo=2 : rh 119 m (echec au site vrai), hmin 42,5 m ; [VERIFIE : lecture de la ligne
+    jsonl tronquee] ; verdict Q56 a lire dans son rapport.
+X2. Nominal L2 recalcule : 6,5839 m/s de desorbitation (log_nom.txt) = 6,584 du contexte [VERIFIE : lecture].
+
+== Ajout 02:26 : premier nominal pose par mc_klumpp.py (ingenieur/K_g_0_3e-4.jsonl, ecrit 02:23) ==
+K8. [VERIFIE : lecture du jsonl, champs cfg/thr/trace] Nominal L2 sans bruit (p63nav=perfect, disp=0), p63tgo=p63tgo2=jerk, p63jz=p63jz2=3e-4,
+    p63ign=0, cible haute 1000 m : ok=True, contact vz -1,0 m/s, rh 0,01 m, h_min 50,3 m, porte 0,26 m / 0,036 m/s, ergols 256,08 kg,
+    t_burn 2269 s, bascule a 1814 s. => critere ANGLE (a) ATTEINT au sens strict (pose, h_min > 10 m, <= 274 kg).
+    MAIS :
+    (i) t_recov_s = 0,0 : la demande vaut 29 % de (1-beta)T_max a l'allumage (thr[0] = 0,288), donc la "reprise" est immediate et la loi
+        n'est JAMAIS saturee au debut ; le profil est 29 % -> 62 % (240 s) -> 86 % (480 s) -> ~100 % (720-960 s) -> 75-95 % ensuite.
+        C'est l'INVERSE du profil de Klumpp (butee d'abord, manette dans les ~2 dernieres minutes, NOTES_P63 sec. 4). Ce n'est donc pas
+        "fidele a Klumpp" : c'est un guidage polynomial (eq. 7 + eq. 12) a manette libre. Legitime comme loi classique, mais a nommer ainsi.
+    (ii) Cout : 256,08 kg contre 216,774 kg (nominal convexe, t_b fixe) = +39,3 kg (+18,1 %) et contre ~211,3 kg (optimum beta=0) = +21 %.
+        Cause probable [SUPPOSE] : pertes par gravite d'une poussee faible au debut et d'un freinage 469 s plus long (2269 s contre 1800 s).
+        Marge au budget : 17,9 kg seulement -> sous dispersion EKF, des echecs "ergols > 274" sont a prevoir (a ecrire dans la prevision K).
+    (iii) Piste fidele (ANGLE a) : retarder l'allumage (p63ign > 0) et/ou ajuster jz pour que la demande a l'allumage depasse 78 %, avec
+        t_recov visant t_gate - (60..120) s. C'est exactement le role du ciblage de Klumpp (Fig. 22 : correction de la portee initiale pour
+        caler la reprise de manette). Sur 900-929 / nominal seulement.
+    (iv) Si l'on fige quand meme cette configuration (manque de temps) : nom "polynomial guidance with free throttle (Apollo-type equations)",
+        et le +18 % d'ergols ne doit PAS etre presente comme "le cout d'Apollo".
+
+== Ajout 02:29 : balayage (p63ign, p63jz) de l'Ingenieur, nominaux sans bruit (K_g_<ign>_<jz>.jsonl) [VERIFIE : lecture des 14 jsonl] ==
+K9. Poses : seulement jz = 3e-4, pour ign = 0 / 100 / 200 s : ergols 256,08 / 254,65 / 256,02 kg ; h_min 50,2 m ; t_recov 0 / 100 / 1316 s ;
+    t_gate 2269 / 2248 / 2268 s ; demande a l'allumage 29 % / 53 % / 80 %.
+    -> ign=200, jz=3e-4 est le SEUL profil de type Klumpp (sature au debut, 80 % > seuil 78 %), mais reprise 952 s avant la porte (Klumpp : ~120 s).
+    -> le cout (~255 kg, +18 %) ne depend presque pas de l'allumage : il est fixe par la longue phase a manette moderee (jz eleve) [SUPPOSE :
+       lecture des profils] ; jz 1e-5..1e-4 epuisent les ergols (274 kg) en restant haut (h_min 260-4900 m) ; ign 239 coupe la surface avec
+       seulement 207-209 kg depenses : la falaise de faisabilite du Theoricien (journal 17 l. 283) est visible.
+    Suggestion (reglage autorise : nominal + 900-929) : jz entre 1e-4 et 3e-4 et ign 200-235, objectif t_gate - t_recov = 60-120 s ;
+    sinon figer ign=200, jz=3e-4 en le nommant honnetement (reprise precoce, pas le profil d'Apollo).
+    Marge au budget ~18 kg : sous EKF + dispersion, prevoir des echecs "ergols" (a mettre dans la prevision K du PREREG, P4).
+
+== Ajout 02:35 : balayage fin de p63ign a jz = 3e-4 (K_j_*.jsonl, K_h_*.jsonl) [VERIFIE : lecture des jsonl] ==
+K10. Poses (nominal sans bruit) : ign 220 / 228 / 232 / 232,5 / 233 s -> ergols 248,9 / 239,4 / 233,6 / 231,5 / 225,3 kg ;
+     t_gate - t_recov = 590 / 403 / 177 / 123 / 12 s ; demande a l'allumage 88-92 % (sature d'abord : profil de type Klumpp).
+     Echecs : 233,5 s (h_min 32,7 m, non pose) ; 234 s (h_min 10,4 m) ; 235, 239 s (sous la surface) ; jz = 1e-3 : reste a ~1280 m.
+     -> ign = 232,5 s est le point "Klumpp" (reprise de manette 123 s avant la porte ~ les 2 min d'Apollo) : 231,5 kg, soit +14,8 kg
+        (+6,8 %) sur le nominal convexe a t_b fixe (216,774 kg) et ~ +9,6 % sur l'optimum beta = 0 (~211,3 kg). Dans la plage de l'ANGLE.
+     -> MAIS la fenetre d'allumage utile est de ~5 s (228-233 s) et l'optimum d'ergols est colle a la falaise (233 -> 233,5 s : pose -> echec).
+        Avec e_ign_r_m ~ 0,6-1,6 km et 0,3 m/s de dispersion, un TIG CONSTANT echouera sur une part notable des tirages : PROTOCOLE A3 (ii)
+        (TIG calcule a bord sur l'estime, ou au minimum une marge d'allumage pre-declaree, p. ex. ign = 228-230 s) est indispensable pour que le
+        MC apparie mesure la loi et non le TIG. Choisir la marge sur 900-929, jamais sur 730-789.
+     -> Pour le papier : la comparaison loyale "a nominal egal" est 231,5 kg (marge 123 s) contre 216,8 kg ; la sensibilite ergols/TIG
+        (~1,2 kg/s entre 220 et 228 s, ~2,8 kg/s entre 228 et 233 s) est elle-meme un resultat a montrer (figure).
+
+== Reprise apres redemarrage, 02:40-02:50 CET : mc_klumpp.py version 02:33 (219 l.) relu EN ENTIER, + controles executes ==
+(Le predecesseur avait lu la copie de 02:19, 212 l. Nouveau : p63igm=range, l. 131-133 et 141-144.)
+K11. Eq. 7 et Eq. 12 : [VERIFIE : script < 1 s, 200 tirages aleatoires] c0 de quad_coef == Eq. 7 de Klumpp avec T = -tau, ecart relatif
+     max 4,2e-15 ; jerk de la quartique a la cible (c1 + 2 c2 tau) == J solution de la cubique Eq. 12 (-1,15556e-3 des deux cotes).
+     La loi codee EST l'eq. 7 + l'eq. 12 (quartique, snap libre). Fidelite des equations : OK.
+K12. Routine de manette (l. 47-54, 163-168) : inchangee depuis K3 ; direction = celle de la loi aussi en saturation (conforme Fig. 6).
+     Ecarts restants a declarer : seuil 78 % de (1-beta)T_max (Apollo 57 % du nominal), pas d'hysteresis, pas de zone interdite,
+     REC[0] non remis a zero a la bascule de phase 2 (Apollo : reprise une fois, OK), plancher 10 % T_max.
+K13. Defaut p63tgo='mod' (K4) TOUJOURS present (l. 57). run_mc.sh passe bien p63tgo=jerk p63tgo2=jerk [VERIFIE : lecture]. Exiger
+     que la commande figee (FIGE.txt) les contienne, ou assert. guid='p63' (l. 198, 218) toujours : renommer 'klumpp' (K6). Docstring
+     l. 9-19 toujours celle de la loi a module fixe (K6, non corrige).
+K14. Ciblage d'allumage p63igm=range (l. 131-144) : allumage quand la portee ESTIMEE (eh . C xh) atteint la portee du nominal balistique
+     a t0 + p63ign ; extrapolation lineaire entre mesures. Pas de fuite (xh seul ; XIGN calcule hors ligne sur le nominal). C'est une
+     version 1-D de Klumpp Fig. 11 (qui simule la phase d'allumage + le guidage et annule l'erreur Z_G a GUIDTIME, NOTES_P63 sec. 6) :
+     elle ne corrige ni l'altitude ni la vitesse. A nommer "range-triggered ignition", pas "Apollo ignition algorithm".
+     Controle nominal : K_r_232.7.jsonl (nav parfaite, disp=0) t_ign 232,72 s pour 232,7 s vises -> pas de biais sur le nominal ;
+     230,03 kg, h_min 50,3 m, marge de reprise 88,5 s [VERIFIE : lecture jsonl].
+K15. **Exploration 900-902 avec EKF (X_r.jsonl, 3 tirages) : 2/3** [VERIFIE : lecture jsonl] :
+     900 ok 248,5 kg (t_ign 227,4 s, marge 580 s) ; 901 ok 242,1 kg (t_ign 221,0 s, marge 434 s) ;
+     902 ECHEC (vz -16,2 m/s, vh 17,0 m/s, rh 160 m ; porte ratee de 120 m / 23,3 m/s) : manette JAMAIS reprise (t_recov null),
+     porte atteinte a 1600 s au lieu de ~2160 s : la loi a vole saturee jusqu'a la porte sans pouvoir freiner assez.
+     Lecture : (a) le declencheur en portee avance l'allumage de 5-12 s sur les 3 tirages -> +12 a +18 kg sur le nominal (230 kg) :
+     le cout de la loi sous navigation est domine par le ciblage, comme chez Johnson 2020 ; (b) 902 est un mode d'echec propre aux lois
+     explicites sans test de faisabilite (saturation permanente) : c'est un resultat, pas un bogue, MAIS il faut verifier qu'il ne vient
+     pas de p63sw=150 (bascule en phase 2 a 1466 s, coefficients de phase 2 vers la porte avec t_go court) [SUPPOSE : non diagnostique].
+     3 tirages ne permettent aucune conclusion ; 900-929 doivent etre finies (30 tirages) avant le gel, sinon le MC apparie mesure un
+     reglage inconnu. Avancee systematique de l'allumage sur 3/3 : hasard ou biais (portee estimee vs vraie, e_ign_r_m 470-640 m) ?
+     [SUPPOSE] -> donner e_ign en portee signee dans la sortie.
+F5. Fuites verite -> estime, version 02:33 : aucune nouvelle. Lectures de xt dans la boucle : exp(xh[6]-xt[6]) (l. 167, 174) = 1 exactement
+     (xh[6] = xn_[6] l. 185 ; xh = xt.copy() a l'initialisation l. 125), arret de simulation (l. 188), journalisation (l. 177), M.terminal
+     (eb = xh - xt, commun a A). OK.
+P-ID. Identite des banc d'essai A (final/) et K (ingenieur/, importe mc_final_v4) [VERIFIE : scripts executes 02:42-02:45] :
+     - nominal_NRHO_L2.pkl : xi, t, X, W, dv_deorb, fuel_deorb, err_m, T_peri ecarts max = 0,0 (seul r['cpu'] differe) -> PROTOCOLE A13 /
+       REVIEW_PREREG P5 : SATISFAIT ;
+     - MEAS, Phi_Q, prop_est : texte identique entre final/mc_final.py et mc_final_v4.py ; constantes SER0, SEV0, SB, QA, QB, SMAP, EBIAS,
+       QM, EBS, EBSZ identiques ;
+     - mc_term_TR.py : terminal, step_dense, hgt, nominal, run IDENTIQUES ; differences seulement dans le ciblage (target_homot,
+       check_target), sub, scvx, nu_weights (cote convexe, non utilises par K) ; seq.py et bstar.json identiques (cmp) ;
+     - tirages initiaux : K tire dsp (rng, 3 + 3), BMAP (rm, 4), e0 (rn, 9) dans le MEME ordre que v4/mc_final l. 273-297 -> appariement
+       exact sur etat vrai initial, biais de carte, erreur d'estime initiale et biais accelerometre ; bruits de mesure et de processus
+       NON apparies (rn consomme a la cadence de chaque loi) : P2 confirme.
+     - AIMMAP : defaut 0 dans v4, absent de mc_final : symetrique.
+D1-D2 (rappel) : reserve constante (D1) non corrigee ; TIG : passe de constante a declencheur en portee (D2 en partie traite, K14).
+D5 (rappel) : mesures decalees non corrigees (l. 137 : mesure seulement quand tt >= tnext, pas de dtq = min(dtq, tnext - tt)) :
+     en balistique (dtq jusqu'a 20 s) une mesure peut arriver 20 s en retard. Toujours gratuit a corriger.
+VERDICT CODE (02:44) : equations fideles (K11), pas de fuite (F5), meme banc d'essai que A (P-ID). NON PRET pour un MC apparie
+     confirmatoire tant que : (1) 900-929 pas finies avec la config candidate (3/30 faites, 1 echec) ; (2) FIGE.txt absent [VERIFIE : ls
+     ingenieur/ a 02:41] ; (3) prevision K et amendement K absents du PREREG. Si K est lance cette nuit quand meme, il est EXPLORATOIRE.
+P-CRIT. Champs du critere principal identiques entre A et K [VERIFIE : lecture] : rh_map_m = |PHs (C xt_final L + BMAP)| (mc_final.py
+     l. 255-258 ; mc_klumpp.py l. 197, 201) ; hmin_cont_m = min des hauteurs vraies de M.step_dense pendant le freinage (A l. 211, 220 ;
+     K l. 178) ; td de M.terminal (fonction identique). Resolution de h_min plus fine cote K (pas de 2 s, ns=8) : sans effet attendu sur
+     le seuil de 10 m [SUPPOSE]. stats_k.py (prim, site, contact) s'applique tel quel aux jsonl K.
+K16. (02:46) mc_klumpp.py modifie a 02:40 (copie avant : mc_klumpp_v0_avant_reprise.py ; diff relu en entier) : p63igm=demand (l. 147-154)
+     allume quand la demande ESTIMEE eta = |c0 - g| / ((1-beta) T_max / m) vers la cible haute, t_go par Eq. 12, atteint p63ignthr dans
+     [t0 + p63ignlo, t0 + p63ignhi]. Pas de fuite (xh, model.f(xh)). Plus proche de l'intention de Klumpp (caler la saturation) que
+     'range'. Nominal : eta = 0,86 / 0,88 / 0,91 a 218 / 225 / 232,7 s (N_d*.jsonl) -> la demande varie de 5 points sur 15 s : le seuil
+     p63ignthr est un reglage TRES sensible (0,88 donne t_ign 216-230 s sous EKF, X_d088 : 900 248,6 kg, 901 246,1 kg). Meme lecon que K15.

@@ -1,0 +1,28 @@
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+{"s": 0.0, "TB": 1600.0, "tf": 1600.0, "beta": 0.0, "feas": false, "fuel": 268.561, "miss_r": 0.00039524873831339545, "miss_v": 14.472056207937984, "cpu": 34.7}
+{"s": 0.0, "TB": 1700.0, "tf": 1700.0, "beta": 0.0, "feas": false, "fuel": 268.561, "miss_r": 0.00038247332860420345, "miss_v": 0.467909161329822, "cpu": 43.2}
+{"s": 0.0, "TB": 1900.0, "tf": 1900.0, "beta": 0.0, "feas": true, "fuel": 216.553, "miss_r": 3.3186943086803994e-05, "miss_v": 6.84196180129001e-08, "cpu": 15.7}
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+{"s": 100.0, "TB": 1500.0, "tf": 1600.0, "beta": 0.0, "feas": false, "fuel": 268.561, "miss_r": 0.0007937423457845395, "miss_v": 16.086935019118812, "cpu": 65.7}
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+{"s": 200.0, "TB": 1500.0, "tf": 1700.0, "beta": 0.0, "feas": false, "fuel": 268.561, "miss_r": 0.00017681069328067238, "miss_v": 3.2026764124754385, "cpu": 60.1}
+{"s": 200.0, "TB": 1550.0, "tf": 1750.0, "beta": 0.0, "feas": true, "fuel": 212.941, "miss_r": 0.00012204924703878575, "miss_v": 2.430770460864469e-07, "cpu": 18.0}
+{"s": 200.0, "TB": 1600.0, "tf": 1800.0, "beta": 0.0, "feas": true, "fuel": 211.404, "miss_r": 2.753726262620541e-05, "miss_v": 3.759030290370131e-08, "cpu": 15.7}
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+{"s": -150.0, "TB": 1700.0, "tf": 1550.0, "beta": 0.0, "feas": false, "fuel": 268.561, "miss_r": 0.0002993053839986005, "miss_v": 18.472329482056967, "cpu": 64.0}
+{"s": -150.0, "TB": 1950.0, "tf": 1800.0, "beta": 0.0, "feas": true, "fuel": 211.312, "miss_r": 6.476160962772629e-06, "miss_v": 1.108071050199209e-08, "cpu": 19.3}
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+{"s": 0.0, "TB": 1800.0, "tf": 1800.0, "beta": 0.03, "feas": true, "fuel": 212.416, "miss_r": 6.434929467231587e-06, "miss_v": 1.1390774572702451e-08, "cpu": 18.2}
+{"s": 0.0, "TB": 1700.0, "tf": 1700.0, "beta": 0.03, "feas": false, "fuel": 268.561, "miss_r": 0.000530136619345646, "miss_v": 5.515062538379023, "cpu": 53.9}
+{"s": 0.0, "TB": 2100.0, "tf": 2100.0, "beta": 0.03, "feas": true, "fuel": 228.009, "miss_r": 5.784300847100122e-05, "miss_v": 6.835144639275333e-08, "cpu": 18.2}
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+{"s": 200.0, "TB": 1600.0, "tf": 1800.0, "beta": 0.03, "feas": true, "fuel": 212.409, "miss_r": 4.978043078800749e-07, "miss_v": 8.016812336879609e-10, "cpu": 22.3}
+{"s": 200.0, "TB": 1700.0, "tf": 1900.0, "beta": 0.03, "feas": true, "fuel": 217.616, "miss_r": 9.276295121050072e-07, "miss_v": 2.6154722856122785e-10, "cpu": 15.4}
+{"s": 100.0, "TB": 1800.0, "tf": 1900.0, "beta": 0.03, "feas": true, "fuel": 217.041, "miss_r": 8.12306658325308e-06, "miss_v": 2.771526549718035e-08, "cpu": 17.2}
+{"s": 0.0, "TB": 1900.0, "tf": 1900.0, "beta": 0.03, "feas": true, "fuel": 216.945, "miss_r": 2.92205510692953e-06, "miss_v": 4.372636905844043e-09, "cpu": 20.0}

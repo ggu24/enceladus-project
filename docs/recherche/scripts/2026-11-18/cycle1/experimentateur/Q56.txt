@@ -1,0 +1,2 @@
+graine 190 nuwk=0 (Q56_nuwk0_E2_190.jsonl) : E infaisables aux noeuds [16, 20, 24] ; nu_j>1e-6 : {16: '4.2e-04', 20: '1.5e-03', 24: '6.3e-04'} ; nu_max 1.50e-03 ; ergols 221.054 kg ; h_min 42.51 m ; rh_map 24.69 m
+graine 190 nuwk=1 (NUWK_E2_190.jsonl) : E infaisables aux noeuds [16, 20, 24] ; nu_j>1e-6 : {16: '1.8e-03', 20: '7.2e-03', 24: '2.6e-03'} ; nu_max 7.22e-03 ; ergols 221.144 kg ; h_min 42.46 m ; rh_map 24.59 m

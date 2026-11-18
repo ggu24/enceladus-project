@@ -1,0 +1,16 @@
+diff --git a/mc_klumpp.py b/mc_klumpp.py
+index 3464b0b..2883268 100644
+--- a/mc_klumpp.py
++++ b/mc_klumpp.py
+@@ -56,6 +56,11 @@ def throttle(na, amax, recovered, thr=None, tmin_frac=None, amax_full=None):
+ 
+ P63TGO = kw.get('p63tgo', 'mod'); P63TGO2 = kw.get('p63tgo2', P63TGO); P63JZ = float(kw.get('p63jz', 1.0e-5))   # mod : |demande| = disponible ; jerk : cubique de Klumpp (Eq. 12), jerk cible en portee p63jz m/s^3
+ EZ = [None, None]; P63EZ2 = kw.get('p63ez2', 'z')
++# [K13 Reviewer, patch 03:15] garde-fou : la loi Klumpp fidele exige t_go par le jerk (Eq. 12) dans les deux phases ET la routine de manette.
++# Le defaut historique p63tgo='mod' (module fixe, mc_p63.py) desactive silencieusement la loi fidele. p63legacy=1 pour rejouer les essais d'hier.
++if kw.get('guid', 'cvx') == 'p63' and not int(kw.get('p63legacy', 0)):
++    assert P63TGO == 'jerk' and P63TGO2 == 'jerk', 'p63tgo=%s p63tgo2=%s : la loi Klumpp fidele exige p63tgo=jerk p63tgo2=jerk (ou p63legacy=1)' % (P63TGO, P63TGO2)
++    assert P63KL == 1, 'p63klump=%d : la routine de manette de Klumpp est desactivee (ou p63legacy=1)' % P63KL
+ 
+ 
+ def solve_tgo_jerk(xh, tgt, Tprev, Tlo=2.0, Thi=P63TF):

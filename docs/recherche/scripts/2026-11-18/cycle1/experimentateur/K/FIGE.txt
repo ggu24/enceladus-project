@@ -1,0 +1,41 @@
+GEL DE LA LOI KLUMPP (branche K) - Ingenieur, nuit du 18 nov. 2026, cycle 1
+Heure du gel : 02:55 (Europe/Paris), mercredi 18 nov. 2026 (TZ=Europe/Paris date : 02:54:46 au calcul des sha256)
+Aucune graine 730-789 (ni 0-729) n'a ete lue ni lancee par l'Ingenieur. Reglage sur le nominal sans bruit et sur 900-929 uniquement.
+
+=== sha256 (dossier D=/tmp/claude-0/-home-claude-enceladus-project/90a4cb0a-a1e1-5616-98f1-1a7d43c4a263/scratchpad/cycle1/ingenieur) ===
+0d806a66ace57a942265b0173ef3338d4727344f023a98a0a659b1bd65bbff26  mc_klumpp.py          (script de la loi, GELE)
+fab43c383c28f3a671fbcf5baffd3bc38b6ba054226355905b4a23a5174b2fc3  mc_final_v4.py        (importe par mc_klumpp : EKF MEAS/Phi_Q/prop_est, tirages)
+cc9e896cea96bf0518c58acbf6dd51d2968b4cb0e357cfb46920b4f9a774423f  mc_term_TR.py         (importe par mc_final_v4 : modele, step_dense, terminal, nominal)
+445cac7ff54025995ddbb1a2b791de6db8dd53b38018180519d6c54e93fd4698  seq.py                (importe par mc_term_TR ; identique a experimentateur/final/seq.py)
+2aaabc61389acfd489a9b5f2133988f7bc4a5a5f24f8b5f92088a1bcd7d209e6  bstar.json            (identique a experimentateur/final/bstar.json)
+471a85e3796a11702837974fb6a4ebf0934caa77c3523cd816bde640b53cef70  nominal_NRHO_L2.pkl   (octets differents de experimentateur/final/, CONTENU identique : max|xi,t,X,W,T_peri,dv_deorb| = 0.0, controle A13 du protocole)
+Repo : /home/claude/enceladus-project HEAD 6cbbf41d84958879470b8614d9ac11c582e3eb5d, arbre propre (git status vide).
+Sauvegarde de la version d'avant reprise : mc_klumpp_v0_avant_reprise.py sha256 d25a0e57c292af8846ec42a0b34996142fa223603e52709772ef8fd099cab1e1
+
+Controle d'identite avec la branche A (AST compares) : MEAS, Phi_Q, prop_est, site, terminal_pv identiques entre mc_final_v4.py et experimentateur/final/mc_final.py ;
+terminal, step_dense, hgt identiques entre ingenieur/mc_term_TR.py et experimentateur/final/mc_term_TR.py (les differences portent sur le ciblage de desorbitation, non utilise car nominal en cache, et sur des options du convexe nuw/nuwk/floorfix).
+
+=== COMMANDE EXACTE (un bloc de graines : remplacer <i0> <n> <out>) ===
+D=/tmp/claude-0/-home-claude-enceladus-project/90a4cb0a-a1e1-5616-98f1-1a7d43c4a263/scratchpad/cycle1/ingenieur
+cd /home/claude/enceladus-project && nice -n 10 python $D/mc_klumpp.py scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60 orb="NRHO L2" beta=0.02995 bprof=$D/bstar.json ebias=1 fb38=5 guid=p63 p63tgo=jerk p63tgo2=jerk p63jz=3e-4 p63h=1000 p63d=1000 p63vz=5 p63vh=10 p63az=0.03 p63sw=150 p63klump=1 p63thr=0.78 p63igm=demand p63ignthr=0.88 p63tgoc=10 i0=<i0> n=<n> out=<out>
+
+Notes : - out= est un NOM DE FICHIER ecrit (en ajout) dans $D (HERE du script), pas un chemin ; ex. out=K_L2_730_789.jsonl, puis i0=730 n=10, i0=740 n=10, ...
+        - fb38=5 est accepte et sans effet sur guid=p63 (FB38 n'est lu que par la chaine convexe, mc_final_v4.run) : garde pour la chaine C/F identique a la branche A.
+        - ~8-14 s de calcul par graine + ~30 s de chargement par processus (X_d088c_all.jsonl, champ cpu).
+        - Determinisme verifie : la commande ci-dessus avec i0=900 n=1 (FIGE_check_900.jsonl) redonne exactement la graine 900 de X_d088c_all.jsonl (ergols 246.097 kg, rh carte 14.28 m).
+        - Critere principal (PROTOCOLE A10) : NE PAS utiliser le champ ok (site vrai). Script : python3 $D/stats_x.py <out> (contact |vz|<=1,5 et vh<=0,5, hmin_cont_m>10, rh_map_m<100, fuel<=274).
+
+=== LOI GELEE (parametres) ===
+- Manette de Klumpp : saturation a (1-beta) T_max tant que la demande >= 0,78 (1-beta) T_max avant reprise, puis module clip(|F_c|, 0,10 T_max, (1-beta) T_max) (p63thr=0.78, p63tmin=0.10).
+- t_go par la cubique en jerk (Klumpp Eq. 12), jerk cible 3e-4 m/s^3 en phases 1 et 2 ; cible haute 1000 m / 1000 m en amont, -5 m/s, 10 m/s, a_T = 0,03 m/s^2 ; bascule a t_go < 150 s vers la porte XG ; gel 8 s.
+- NOUVEAU (02:45) allumage sur la demande estimee (p63igm=demand) : a partir de t0+150 s, toutes les 2 s, eta = |c0(t_go) - g|/((1-beta)T_max/m) calcule sur l'ESTIME EKF vers la cible haute ; allumage des que eta >= 0,88 (borne t0+300 s). Estime seul (protocole A3 (ii)).
+- NOUVEAU (02:50) continuite du t_go (p63tgoc=10) : si la racine de la cubique la plus proche du t_go precedent s'en ecarte de plus de max(10 s, 0,2 t_go), le t_go est decompte (racine suivie disparue en phase 2). [SUPPOSE : choix d'ingenierie, pas dans Klumpp].
+
+=== RESULTATS QUI ONT MOTIVE LE GEL ===
+Nominal L2 sans bruit (N_d088c.jsonl) : pose, contact vz -1,00 m/s vh 0,00, hmin 50,3 m, rh carte 46,56 m, ergols 242,5 kg, reprise de manette 438,9 s avant la porte, allumage t0+224 s (eta 0,88).
+Exploration 900-929 (X_d088c_all.jsonl, stats_x.py) : critere principal 30/30 ; site vrai 27/30 (911, 919, 923 : rh vrai 102-109 m, erreur de navigation a la porte ~100 m, rh carte 18-38 m) ;
+  ergols moy 244,7 kg, min 237,3, max 251,1 (<= 274) ; marge de reprise min 359 s.
+Avant les deux correctifs : config X_r (allumage par portee, p63ign=232,7) : 902 echoue (reste sature tout le freinage, porte a 23 m/s) ; 900-902 seulement (X_r.jsonl).
+Allumage sur demande seul (X_d088.jsonl) : principal 28/30, echecs 903 et 907 (vz -3,8 et -1,9 m/s : saut du t_go 89 s -> 15 s en phase 2, porte a 3-4 m/s) ; continuite du t_go corrige les deux (X_d088c.jsonl).
+Falaise du nominal (balayage du predecesseur, K_j_*.jsonl) : pose a p63ign <= 233,0 s, echec a 233,5 s ; eta(232,7 s) = 0,9085, eta(225 s) = 0,8832, eta(218 s) = 0,8605 (N_d*.jsonl) : seuil 0,88 = falaise - ~0,03 en eta (~9 s d'allumage).
+RESERVE : 900-929 ont servi A LA FOIS a trouver les correctifs et a les valider (pas de jeu tenu a l'ecart) ; 900-909 deja vues hier (P63).

@@ -1,0 +1,3 @@
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+{"nav": "ekf", "i": 765, "ok": true, "why": [], "gate_err_m": 48.95, "gate_err_v": 0.027, "fuel": 221.431, "fuel_brk": 217.044, "td": {"landed": true, "t_term": 50.3, "vz": -0.973, "vh": 0.014, "rh": 48.5, "hmin_before": 0.0003352723451541806}, "hmin_cont_m": 49.06, "d0_r_m": 569.1, "d0_v_ms": 1.76, "e_ign_r_m": 743.5, "e_ign_v": 0.416, "it0": 8, "fuel_plan0": 216.61, "n_rti_fail": 0, "n_rti": 11,

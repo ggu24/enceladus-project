@@ -1,0 +1,75 @@
+PREREG cycle 1 Experimentateur (nuit du 18 nov. 2026) -- ecrit le 2026-11-18 02:20:59 CET AVANT tout tirage des graines 730..789.
+Modele : docs/recherche/scripts/2026-11-17/cycle1/experimentateur/PREREG.txt et cycle3/experimentateur/PREREG3.txt (memes definitions).
+Repo : /home/claude/enceladus-project HEAD 6cbbf41d84958879470b8614d9ac11c582e3eb5d (non modifie).
+
+OBJET : MC APPARIE « loi Klumpp (P63 fidele a Klumpp 1971) vs configuration finale », NRHO L2, MEMES graines 730..789 (60 paires ; minimum
+ 30 paires pour une conclusion), memes EKF (12 etats a biais de carte), memes tirages (meme graine -> memes dispersions, biais de carte, bruits).
+ Branche A = configuration finale (doit tourner quoi qu'il arrive). Branche K = loi Klumpp : SEULEMENT si l'Ingenieur la fige dans
+ $SCRATCH/cycle1/ingenieur/FIGE.txt ; dans ce cas un AMENDEMENT date (script, sha256, commande exacte) est ajoute ici AVANT le 1er tirage K.
+ Aucun reglage sur 730..789 (reglage sur 900..929 seulement).
+
+BRANCHE A (figee) : final/mc_final.py (copie de cycle1/ingenieur/mc_final.py du 17, sha256 ci-dessous, identique), run_mc.sh :
+ scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60 orb="NRHO L2"
+ beta=0.02995 bprof=final/bstar.json ebias=1 fb38=5 (qm=1e-6 ebs=40 ebsz=60 fbth=1e-3 par defaut) ; blocs de 10, i0=730..780.
+ Sortie final/FINAL_L2_730_789.jsonl. CONTROLE AVANT LANCEMENT (fait) : graine 190 rejouee = FINAL_L2.jsonl du 17, 0 champ different
+ hors cpu/t_replan (REPRO_190.txt).
+
+DEFINITIONS (identiques au confirmatoire du 17) : contact = td.landed ET |v_z|<=1,5 m/s ET v_h<=0,5 m/s ET ergols<=274 kg.
+ CRITERE PRINCIPAL (par tirage, binaire) = contact ET h_min (hmin_cont_m) > 10 m ET rh_map_m < 100 m (site dans le repere de la carte).
+ Exception = ECHEC au critere principal (et crash). Site vrai : idem avec td.rh < 100 m.
+SECONDAIRES : (i) ergols apparies d = ergols(K) - ergols(A) sur les paires ou les deux ont un contact : moyenne, IC 90 % bilateral (t de Student)
+ et IC bootstrap percentile 90 % (10 000 reechantillonnages, graine 0), mediane, min, max ; (ii) succes au site vrai, par branche ;
+ (iii) McNemar EXACT bilateral (binomial sur les paires discordantes) sur les succes au critere principal ; (iv) h_min min et q1 %, nu36>1e-3, filet.
+STATISTIQUE : k/n par branche, borne inf. Clopper-Pearson unilaterale 90 % ; branche A : cumul confirmatoire L2 avec FINAL_L2 (190..419)
+ et C_L2 (440..499) du 17 -> k/350 si complet (meme script, memes options).
+REGLE D'ARRET : tout faire tourner dans l'ordre des graines ; pas d'arret sur resultat. Arret seulement sur erreur systematique (exception au
+ 1er tirage) ou heure limite 03:12 du rapport ; dans ce cas, n atteint rapporte tel quel (graines contigues depuis 730), stats PARTIELLES ;
+ la comparaison appariee n'utilise que les graines terminees dans LES DEUX branches. Moins de 30 paires -> pas de conclusion sur K vs A.
+PREVISION (A) : 60/60 au critere principal ; echec de la prevision si >= 1 echec ou >= 1 crash.
+Ce fichier ne change plus ; amendements dates en bas seulement.
+
+SHA256 :
+a7ec109b95db963aba16a6b5504abee5450a7f112c9c5a5ae07572ecfe4b32f2  final/mc_final.py
+7bc35ba7967e74768462455a62f8fdd4fef02e5306201f4c40ead794a1ce17cc  final/mc_term_TR.py
+445cac7ff54025995ddbb1a2b791de6db8dd53b38018180519d6c54e93fd4698  final/seq.py
+2aaabc61389acfd489a9b5f2133988f7bc4a5a5f24f8b5f92088a1bcd7d209e6  final/bstar.json
+fab43c383c28f3a671fbcf5baffd3bc38b6ba054226355905b4a23a5174b2fc3  v4/mc_final_v4.py
+cc9e896cea96bf0518c58acbf6dd51d2968b4cb0e357cfb46920b4f9a774423f  v4/mc_term_TR.py
+c427dd2f9d668f5d26437d22272400a0117c8ca7d420346475737d1e9c2ee6c8  run_mc.sh
+SHA256 references du 17 :
+a7ec109b95db963aba16a6b5504abee5450a7f112c9c5a5ae07572ecfe4b32f2  mc_final.py
+7bc35ba7967e74768462455a62f8fdd4fef02e5306201f4c40ead794a1ce17cc  mc_term_TR.py
+445cac7ff54025995ddbb1a2b791de6db8dd53b38018180519d6c54e93fd4698  seq.py
+2aaabc61389acfd489a9b5f2133988f7bc4a5a5f24f8b5f92088a1bcd7d209e6  bstar.json
+AMENDEMENT A1 2026-11-18 02:36:07 : redémarrage du conteneur vers 02:35 (tous les processus tués ; 730..763 complets, 34 lignes valides, aucune ligne partielle). Reprise à 764 par run_mc_resume.sh, même script (sha256 inchangé), mêmes options. Aucun résultat de A n'a été analysé avant la reprise.
+AMENDEMENT A2 2026-11-18 02:57:07 CET (Experimentateur, AVANT le 1er tirage K) : branche K.
+ Loi figee par l'Ingenieur : ingenieur/FIGE.txt (gel 02:55 ; il declare n'avoir lu/lance aucune graine 0..789). Fichiers COPIES dans experimentateur/K/ ;
+ sha256 verifies identiques a FIGE.txt (K/SHA_K.txt) :
+  0d806a66ace57a942265b0173ef3338d4727344f023a98a0a659b1bd65bbff26  K/mc_klumpp.py
+  fab43c383c28f3a671fbcf5baffd3bc38b6ba054226355905b4a23a5174b2fc3  K/mc_final_v4.py
+  cc9e896cea96bf0518c58acbf6dd51d2968b4cb0e357cfb46920b4f9a774423f  K/mc_term_TR.py
+  445cac7ff54025995ddbb1a2b791de6db8dd53b38018180519d6c54e93fd4698  K/seq.py
+  2aaabc61389acfd489a9b5f2133988f7bc4a5a5f24f8b5f92088a1bcd7d209e6  K/bstar.json
+  471a85e3796a11702837974fb6a4ebf0934caa77c3523cd816bde640b53cef70  K/nominal_NRHO_L2.pkl
+ Controle P5 (fait) : nominal K vs final/nominal_NRHO_L2.pkl : max|diff| = 0.0 sur xi, t, X, W, dv_deorb, fuel_deorb, err_m, T_peri ; seul r.cpu differe.
+ COMMANDE EXACTE (run_k.sh, K=experimentateur/K) : cd /home/claude/enceladus-project && nice -n 10 python $K/mc_klumpp.py scen=B kappa=1.5 nav=ekf trace=1
+  soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60 orb="NRHO L2" beta=0.02995 bprof=$K/bstar.json ebias=1 fb38=5 guid=p63
+  p63tgo=jerk p63tgo2=jerk p63jz=3e-4 p63h=1000 p63d=1000 p63vz=5 p63vh=10 p63az=0.03 p63sw=150 p63klump=1 p63thr=0.78 p63igm=demand p63ignthr=0.88
+  p63tgoc=10 i0=<i0> n=10 out=K_L2_730_789_f<1|2>.jsonl
+ DEUX FLUX (l'Ingenieur a fini : aucun processus python actif a la verification, ps) : flux 1 = 730..759, flux 2 = 760..789, blocs de 10 dans l'ordre,
+  chacun sur un coeur (nice -n 10). Fusion K/K_L2_730_789.jsonl = f1 + f2 pour stats_k.py. Regle d'arret inchangee (graines contigues PAR FLUX ;
+  paires = graines finies dans les deux branches).
+ Corrections du Reviewer (REVIEW_PREREG.txt) :
+  P2 : "memes tirages" se lit "memes conditions initiales (etat vrai, e0), memes biais d'accelerometre et de carte ; bruits de processus/mesure de meme loi,
+   NON apparies" (flux rn consomme a la cadence de chaque loi).
+  P3 (loyaute, declarees) : (a) allumage calcule a bord sur l'ESTIME EKF (p63igm=demand, seuil eta 0,88, fenetre t0+150..t0+300 s) ; (b) reserve K : beta
+   CONSTANT 0,02995 (A : profil beta*(t) bstar.json) ; (c) p63tgo=p63tgo2=jerk, p63nav=ekf (defaut), p63disp=1 (defaut) ; (d) filet : A fb38=5, sans effet
+   sur K ; declenchements cote A rapportes (stats_k) ; (e) A : t_b = 1800 s FIXE, K : t_go libre -> asymetrie EN FAVEUR de K sur les ergols, declaree ;
+   (f) p63tmin = 0,10 T_max cote K (aucune borne basse cote A) ; (g) p63tgoc=10 (continuite du t_go) = choix d'ingenierie hors Klumpp [SUPPOSE].
+  P4 PREVISION K (ecrite ici avant le 1er tirage K) : d = ergols(K) - ergols(A) > 0 ; moyenne de d dans [+15, +35] kg (exploration 900..929 : K moy.
+   244,7 kg ; A cumul ~222 kg) ; K >= 57/60 au critere principal (exploration 30/30). Echec de la prevision si moyenne de d hors [+15, +35] ou K < 57/60.
+  P6 : rapportes en plus (descriptif) : paires exclues, ergols des echecs a part, cpu, t_recov_s / marge_recov_s, h_min q5.
+ TRANSPARENCE : les stats de A (730..789 complet, 60/60) ont ete calculees a 02:44 (stats_A_0244.txt) AVANT cet amendement ; la loi K etait deja figee
+  par l'Ingenieur (02:55) sans acces a ces resultats [SUPPOSE : declaration FIGE.txt] ; la prevision ci-dessus s'appuie sur l'exploration 900..929 et la
+  moyenne de A connue depuis le 17 (~222 kg).
+AMENDEMENT A3 2026-11-18 03:03:23 CET (apres tirages, execution seulement) : K fini 03:02:26 (60/60 graines, 2 flux, 0 exception). stats_k.py l. 40 : correctif d'execution (la trace K n'a pas de noeud j -> KeyError) : entrees sans 'j' ignorees ; aucune definition changee ; nu36/nu38 cote K = sans objet. Descriptifs P6 : desc_k.py -> DESC_K.txt (non confirmatoires).

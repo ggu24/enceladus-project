@@ -1,0 +1,26 @@
+LANCEMENT run_mc.sh 2026-11-18 02:21:04 CET
+FINAL_L2_730 debut 730 02:21:04
+FINAL_L2_730 debut 740 02:25:35
+FINAL_L2_730 debut 750 02:29:56
+FINAL_L2_730 debut 760 02:33:38
+FINAL_L2_730 reprise debut 764 02:36:07
+FINAL_L2_730 reprise debut 770 02:37:49
+FINAL_L2_730 reprise debut 780 02:40:10
+FINAL_L2_730 FIN 02:44:18
+LANCEMENT run_q56b.sh 2026-11-18 02:44:28 CET (A fini 02:44:18, FIGE.txt absent)
+Q56 514 nuwk=0 debut 02:44:28
+Q56 514 nuwk=1 debut 02:44:58
+Q56 521 nuwk=0 debut 02:45:32
+Q56 521 nuwk=1 debut 02:46:03
+Q56 527 nuwk=0 debut 02:46:35
+Q56 527 nuwk=1 debut 02:47:09
+Q56 FIN 02:47:38
+LANCEMENT K (2 flux) 2026-11-18 02:57:18
+K f1 debut 730 02:57:18
+K f2 debut 760 02:57:18
+K f2 debut 770 02:58:58
+K f1 debut 740 02:59:02
+K f2 debut 780 03:00:37
+K f1 debut 750 03:00:44
+K f2 FIN 03:02:21
+K f1 FIN 03:02:26

@@ -1,0 +1,41 @@
+# Ébauche d'abstract IAC 2027, v1.2 (Reviewer, nuit du 18 nov. 2026, cycle 1 ; v1.1 à 02:50, v1.2 à 03:15 après le MC apparié K)
+
+*Diff par rapport à la v1 de 02:40 (copie : `ABSTRACT_IAC_v1_avant_reprise_copie.md`) : (a) la campagne neuve 730–789 est finie, 60/60, et le cumul L2 **pré-enregistré** passe à 350/350 (borne 99,3 %) [VÉRIFIÉ : `stats_k.py` exécuté à 02:44, `REVIEW_PREREG.txt` R6] ; (b) la phrase sur la loi classique reste **conditionnelle** mais reçoit son cadrage (position contre Steinfeldt 2008 / Johnson 2020, `PROTOCOLE_COMPARAISON.md` F4) ; (c) hauteur et ergols extrêmes : pire des deux orbites (P3) vérifié par script. Diff v0 → v1 : voir la v1. ≈ 350 mots.*
+
+---
+
+**Sequential convex guidance from Saturn–Enceladus libration-point orbits to the South Polar Terrain: a pre-registered Monte Carlo assessment with a navigation filter in the loop**
+
+Landing on the South Polar Terrain of Enceladus from libration-point orbits requires guidance that connects a three-body orbit to a powered descent with little thrust margin. We present a chain of sequential convex problems, simulated in the Saturn–Enceladus circular restricted three-body problem: a deorbit burn targeted at periapsis by homotopy with an explicit convergence check [1]; a fixed-duration braking phase solved by successive convexification in a real-time-iteration scheme, with a scheduled thrust reserve [2]; a soft terminal gate 50 m above the site (box tolerances 30 m, 0.5 m/s); and a vertical terminal phase. The vehicle, a 3 t lander with one 500 N engine (thrust-to-weight ratio 1.47 at ignition), is a deliberately low-margin case. A 12-state extended Kalman filter with a map-tie bias, fed by altimetry and terrain-relative fixes, runs inside the loop [3].
+
+Reliability was assessed by Monte Carlo campaigns pre-registered before the first run, with frozen scripts and fresh seeds, from a near-rectilinear halo orbit about L2 and a period-3 halo orbit about L1 [4]. All runs met the primary criterion (soft contact, minimum height above 10 m, within 100 m of the target in the map frame): 350 of 350 from L2 over three pre-registered campaigns, a one-sided Clopper–Pearson lower bound of 99.3 % at 90 % confidence, and 230 of 230 from the L1 halo (99.0 %) [5]. We show that most late activations of the virtual control are an artefact of the ℓ1 penalty competing with the soft gate, not true infeasibilities, and that a convex feasibility test separates the two [8]. Over both orbits, minimum braking height was 20.8 m and maximum propellant 234.8 kg for a 274 kg budget, and the end-of-braking fallback never triggered in the 350 L2 runs [6]. Accuracy with respect to the true site (329 of 350 within 100 m) is limited by the map-tie bias, not by guidance [7]. On the same 60 fresh seeds, filter and initial errors, a frozen Apollo-type explicit guidance law (Klumpp's quadratic law with throttle saturation and ignition timed on board from the filter estimate) also landed 60 of 60, but used 23.6 kg (10.7 %) more propellant (paired 90 % confidence interval 22.8–24.4 kg), halving the margin to the budget (22 kg versus 47 kg); about half of this gap on the nominal trajectory is the ignition margin the classical law needs to stay robust [11]. Forced activations of the fallback landed 60 of 60 runs [9]. The sensitivity of these figures to filter mistuning, altimeter loss and mass uncertainty, and the limitations of the smooth-sphere truth model, are quantified [10].
+
+---
+
+## Phrases fragiles
+
+| # | Phrase | Statut | Ce qui manque |
+|---|---|---|---|
+| [2] | « fixed-duration braking » | [VÉRIFIÉ : `mc_term_TR.py` l. 3, 39, $t_b$ = 1800 s] | — |
+| [5] | « 350 of 350 … three pre-registered campaigns, 99.3 % » | [VÉRIFIÉ : `stats_k.py` sur 190–419, 440–499, 730–789, 02:44] ; le cumul 350 **était pré-enregistré** ce soir (PREREG du 18, ligne STATISTIQUE ; REVIEW_PREREG P7) | **fragile sur un point** : les campagnes 190–419 et 440–499 ont été pré-enregistrées séparément, le cumul seulement le 18 : écrire « three campaigns, each pre-registered; pooled as pre-registered on 18 Nov. » dans le corps. P3 : 230/230 inchangé (graines identiques à L2, v0 [4]) |
+| [6] | « 20.8 m, 234.8 kg, fallback never triggered » | [VÉRIFIÉ : script 02:46 sur `cycle1/experimentateur/FINAL_P3.jsonl` du 17 : $h_{\min}$ min 20,84 m, ergols max 234,75 kg ; cumul L2 350 : 23,84 m, 230,64 kg ; filet : 0 déclenchement sur 730–789 (`stats_k.py`), à vérifier sur P3] | le pire des deux orbites, comme la v0 ; « never triggered » vérifié pour L2 seulement |
+| [7] | « 329 of 350 » | [VÉRIFIÉ : `stats_k.py`] | — |
+| [8] | diagnostic ℓ1 / porte molle | **[À CONSOLIDER]** ; Q56 (graine 190) : la pondération amplifie, ne crée pas, les infaisabilités 16–24 (REVIEW_PREREG P10) ; la suite Q56 (514, 521, 527) **n'a pas été relancée** après le redémarrage (R5) | relancer Q56 ; Prop. 6 avec $\Phi$ |
+| [11] | loi classique (**v1.2 : remplacée**, voir le tableau v1.2 ci-dessous) | ~~[NON PUBLIABLE]~~ : nominal posé (230,0 kg, +6 % sur le nominal convexe 216,8 kg) [VÉRIFIÉ : `K_r_232.7.jsonl`] mais 5 tirages sous EKF seulement (1 échec, 242–249 kg) et aucune paire 730–789 | si ≥ 30 paires pré-enregistrées : « …required X % more propellant on average (paired 90 % CI) and Y % more at the 90th percentile, with k/N successes; separating ignition timing from the law shows … » ; sinon supprimer et écrire la limite. Position dans le corps (pas dans l'abstract) : contre Steinfeldt 2008 (Apollo sans borne de poussée, navigation idéale) et Johnson 2020 (sans navigation, gain surtout dû à l'allumage) |
+| [9] | « 60 of 60 » forcés | v0, inchangé | — |
+| [10] | « are quantified » | **promesse** : rien n'a tourné | revenir à « are discussed » si la sensibilité n'a pas tourné au 25 |
+
+### Ce que l'abstract n'affirme toujours pas
+Pas de « first » / « novel » (Steinfeldt 2008 compare déjà Apollo et SOCP dans un même MC ; Calkins 2022 met déjà la navigation dans la boucle d'une loi explicite) ; pas de temps de calcul ; pas de nouveauté sur $\beta^\star$ ; pas de « necessary » pour $\beta^\star$ (Fisher p = 0,25) ; aucun ratio d'optimalité emprunté à Steinfeldt.
+
+## Phrases v1.2 (03:15) : verdicts après le MC apparié K (`experimentateur/STATS_K_FINAL.txt`, relu ; contrôles du Reviewer à 03:05–03:12)
+
+| # | Phrase | Verdict | Preuve / objection |
+|---|---|---|---|
+| [11a] | « also landed 60 of 60 » | **[PUBLIABLE]** comme comparaison (0 discordance, McNemar p = 1) ; **pas** comme « equally reliable » (60/60 ne borne qu'à 96,2 %) | `STATS_K_FINAL.txt` [VÉRIFIÉ : lecture] |
+| [11b] | « 23.6 kg (10.7 %) more, CI 22.8–24.4 » | **[PUBLIABLE] avec qualification** : confirmatoire pour la loi gelée et la métrique pré-enregistrée (A2 daté 02:57:07, avant le 1er tirage K à 02:57:18 ; sha256 du PREREG jusqu'à A2 = `SHA_PREREG_A2.txt` [VÉRIFIÉ : recalcul]) ; la **prévision** K a été écrite après les stats de A : la dire « registered after branch A was analysed » | même comptabilité des deux côtés [VÉRIFIÉ : code et jsonl, voir MANQUES §0 bis] |
+| [11c] | « halving the margin (22 vs 47 kg) » | **[PUBLIABLE]**, descriptif (max observé sur 60) | — |
+| [11d] | « about half … ignition margin » | **[À CONSOLIDER]** : nominal K 242,5 kg au seuil 0,88 contre 230,0 kg au ras de la falaise (FIGE.txt) contre 216,8 kg pour A ⇒ 12,5 / 25,7 kg ≈ la moitié **sur le nominal** ; sous EKF non mesuré (le contrôle « allumage oracle », PROTOCOLE F2, n'a pas tourné) | supprimer la proposition si F2 (ii) ne tourne pas |
+| [gate] | « 50 m above the site (box 30 m, 0.5 m/s) » | **correction** [VÉRIFIÉ : `mc_term_TR.py` l. 69, 71 : `HG = 0.050` km, `VG = 0.001` km/s, `XG` construit sur HG/VG] ; 30 m / 0,5 m/s sont les demi-largeurs de la boîte (ROADMAP, ligne $w_r$, $w_v$) | les deux lois visent le même `M.XG` |
+| [5] | « three pre-registered campaigns » | **[À CONSOLIDER]** : C_L2 (440–499) a tourné avec `mc_final_v2.py`, pas `mc_final.py` (synthèse, réserve de l'Expérimentateur) | écrire « three campaigns with the same configuration (two script revisions, identical guidance options) » après vérification du diff |
+| — | temps de calcul (8,8 s contre 20,7 s par tirage) | **[NON PUBLIABLE]** | `cpu` total par tirage (simulation comprise), charges différentes (K sur 2 flux) : pas un temps par appel de guidage (PROTOCOLE C) |

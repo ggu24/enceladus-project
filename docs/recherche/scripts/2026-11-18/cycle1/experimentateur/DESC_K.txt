@@ -1,0 +1,22 @@
+[A] h_min med 49.30 min 32.22 max 59.17 q5 38.87 q95 54.14
+[A] gate_err_m med 43.50 min 10.44 max 119.26 q5 17.85 q95 110.42 ; gate_err_v med 0.12 min 0.01 max 0.54 q5 0.03 q95 0.45
+[A] rh vrai med 43.73 min 9.61 max 117.69 q5 15.50 q95 112.71 ; rh carte med 21.50 min 2.67 max 78.94 q5 6.96 q95 53.31
+[A] cpu par tirage (s) med 20.70 min 10.30 max 33.00 q5 10.50 q95 30.41
+[A] fuel_brk med 217.11 min 214.39 max 222.35 q5 215.24 q95 221.97
+[A] site vrai echoue : [(738, 111.05), (745, 115.59), (777, 117.69), (784, 112.59), (787, 114.91)]
+[K] h_min med 49.59 min 42.28 max 53.79 q5 45.75 q95 53.10
+[K] gate_err_m med 44.30 min 9.75 max 128.41 q5 14.89 q95 85.20 ; gate_err_v med 0.18 min 0.01 max 1.09 q5 0.03 q95 0.84
+[K] rh vrai med 43.34 min 11.55 max 128.61 q5 15.20 q95 85.60 ; rh carte med 17.78 min 2.53 max 50.56 q5 7.47 q95 37.16
+[K] cpu par tirage (s) med 8.80 min 8.10 max 9.50 q5 8.29 q95 9.40
+[K] fuel_brk med 241.56 min 233.02 max 247.44 q5 234.01 q95 246.56
+[K] site vrai echoue : [(745, 112.9), (771, 128.61), (777, 109.25)]
+[K] t_burn_s med 1884.85 min 1767.10 max 1965.70 q5 1788.51 q95 1947.87 (n=60)
+[K] t_recov_s med 1615.00 min 1514.00 max 1700.00 q5 1558.00 q95 1649.80 (n=60)
+[K] marge_recov_s med 484.20 min 283.10 max 681.70 q5 395.96 q95 590.24 (n=60)
+[K] t_switch_s med 1659.00 min 1566.00 max 1742.00 q5 1583.50 q95 1710.50 (n=60)
+[K] t_gate_s med 2115.05 min 1983.10 max 2195.70 q5 2007.00 q95 2175.98 (n=60)
+[K] t_ign_s (allumage depuis t0) med 226.00 min 196.00 max 246.00 q5 209.90 q95 238.10
+[K] n_noroot>0 : 59
+[apparie site vrai, descriptif] A-seul 1, K-seul 3
+[apparie] fuel_brk K-A moy 23.487 med 23.857
+[apparie] correlation ergols A/K 0.252 ; d en % de A : 10.7 %

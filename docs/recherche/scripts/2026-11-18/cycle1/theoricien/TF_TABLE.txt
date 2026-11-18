@@ -1,0 +1,30 @@
+# ergols de freinage (kg, SCvx seq.brake, N=40, depart = etat d allumage nominal L2 apres desorbitation 5,439 kg), t_f compte depuis l allumage nominal
+beta=0.00
+  t_f=  1550 s  s= -150  TB= 1700  INF   268.561
+  t_f=  1600 s  s=    0  TB= 1600  INF   268.561
+  t_f=  1600 s  s=  100  TB= 1500  INF   268.561
+  t_f=  1700 s  s=    0  TB= 1700  INF   268.561
+  t_f=  1700 s  s=  200  TB= 1500  INF   268.561
+  t_f=  1740 s  s=    0  TB= 1740  ok    216.305
+  t_f=  1750 s  s=    0  TB= 1750  ok    212.413
+  t_f=  1750 s  s=  200  TB= 1550  ok    212.941
+  t_f=  1760 s  s=    0  TB= 1760  ok    210.155
+  t_f=  1775 s  s=    0  TB= 1775  ok    210.139
+  t_f=  1800 s  s= -150  TB= 1950  ok    211.312
+  t_f=  1800 s  s=    0  TB= 1800  ok    211.335
+  t_f=  1800 s  s=  200  TB= 1600  ok    211.404
+  t_f=  1825 s  s=    0  TB= 1825  ok    212.602
+  t_f=  1900 s  s=    0  TB= 1900  ok    216.553
+beta=0.03
+  t_f=  1700 s  s=    0  TB= 1700  INF   268.561
+  t_f=  1750 s  s=    0  TB= 1750  INF   252.697
+  t_f=  1775 s  s=    0  TB= 1775  ok    220.132
+  t_f=  1790 s  s=    0  TB= 1790  ok    214.124
+  t_f=  1800 s  s=    0  TB= 1800  ok    212.416
+  t_f=  1800 s  s=  200  TB= 1600  ok    212.409
+  t_f=  1815 s  s=    0  TB= 1815  ok    212.593
+  t_f=  1850 s  s=    0  TB= 1850  ok    214.321
+  t_f=  1900 s  s=    0  TB= 1900  ok    216.945
+  t_f=  1900 s  s=  100  TB= 1800  ok    217.041
+  t_f=  1900 s  s=  200  TB= 1700  ok    217.616
+  t_f=  2100 s  s=    0  TB= 2100  ok    228.009
