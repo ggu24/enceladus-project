@@ -304,6 +304,7 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 ### Q56. Comment définir l'infaisabilité dans le papier, et corriger le poids de $\nu$ ? (17 nov., cycle 2)
 
 - **Constat** : les $\nu_{36} > 10^{-3}$ du confirmatoire sont faisables sans $\nu$ ($\mathcal E_{36}$ 10/10) : la pénalité $\ell_1$ n'est pas exacte face à la porte molle quand $\tau_k \gtrsim$ 90–110 s (Prop. 6, Théoricien) ; poids ×2 ⇒ $\nu_{36}$ ≤ 2,5e-9 en boucle fermée sur 10/10 (Ingénieur), mais le ×2 ne suffit pas pour $\tau \gtrsim$ 190 s.
+- **Complément du 18 nov.** : à poids uniforme, les $\mathcal E_j$ des nœuds 16–24 sont déjà infaisables (4 graines certifiées ; 9/230 contre 10/230 tirages) : la pondération amplifie $\nu$ sans créer d'infaisabilité (journal du 18, §4).
 - **Mon avis** : définir l'infaisabilité par $\mathcal E_j$ (un SOCP de plus), pas par un seuil sur $\nu$ ; adopter un poids par intervalle $\lambda_k$ conforme à la Prop. 6 par un amendement pré-enregistré sur ≥ 230 graines neuves ; garder le confirmatoire actuel comme résultat principal.
 
 ### Q57. Quelle loi classique comme référence ? (17 nov., cycle 2)
@@ -325,6 +326,26 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 - **Constat** : Apollo module la manette sous 57 % (Klumpp 1971, lecture partielle) ; à poussée strictement fixe, notre P63 ne pose pas le nominal (fenêtre d'allumage ~3 s) ; la borne théorique à poussée fixe est à +0–1,2 % de l'optimum au bon allumage, au bord d'une falaise de faisabilité (Théoricien).
 - **Mon avis** : non : loi de Klumpp fidèle (saturation puis manette, seuil ≥ 75 % car 57 % donnerait T/W < 1 sur Encelade), même réserve que le convexe ; la variante à poussée fixe seulement comme borne.
+
+### Q61. Quelle phrase sur l'écart loi classique / convexe dans le papier ? (18 nov., cycle 1)
+
+- **Constat** : MC apparié pré-enregistré, graines neuves 730–789 : chaîne convexe 60/60, loi de Klumpp figée 60/60, +23,6 kg [22,8 ; 24,4] (+10,7 %) ; au nominal, ≈ 23 kg viennent du calage (allumage avec ~7 s de marge sur une falaise de faisabilité, arrivée ~320 s plus tard que l'optimum) et ≤ 1,6 kg de la forme de la loi (Théoricien, boucle ouverte). Johnson et al. 2020 trouvent −11,5 % pour FP2DG face à un Apollo réglable, surtout grâce à l'allumage (§II.A).
+- **Mon avis** : écrire « la loi classique figée pose aussi (aucune différence de succès détectée) et consomme +23,6 kg ; l'écart vient du calage, que le convexe choisit lui-même sans falaise » ; ne pas écrire « les lois classiques coûtent 10 % », ni « aussi fiable », ni « minorant ».
+
+### Q62. Faire un contrôle « allumage oracle » pour séparer calage et forme de loi en boucle fermée ? (18 nov., cycle 1)
+
+- **Constat** : l'attribution « calage ≈ 23 kg / forme ≈ 1,6 kg » repose sur des références convexes en boucle ouverte (SCvx, optimum local, cible au site sans porte) ; le Reviewer propose une branche K avec l'allumage optimal connu (fuite volontaire et déclarée), exploratoire, ~30 tirages ; et une variante K avec le profil $\beta^\star(t)$ pour fermer l'asymétrie de réserve (effet ≤ 2,3 kg).
+- **Mon avis** : oui, à la prochaine nuit, sur 30 graines d'exploration, en déclarant la fuite ; c'est ce qui rend l'attribution [PUBLIABLE].
+
+### Q63. Garder le seuil d'allumage 0,88 ou tester 0,89 ? (18 nov., cycle 1)
+
+- **Constat** : 0,88 : 30/30 en exploration, 60/60 en MC ; 0,90 : 23/30 (7 chutes de la falaise) pour −9,0 kg ; 0,89 non testé.
+- **Mon avis** : garder 0,88 (gelé, confirmé) ; 0,89 en exploration au plus, pour tracer la courbe « coût de la marge / taux de succès », qui est en soi un résultat sur la loi classique (la falaise).
+
+### Q64. Le cumul 350/350 peut-il être présenté comme une seule campagne ? (18 nov., cycle 1)
+
+- **Constat** : les graines 440–499 (17 nov.) ont tourné avec `mc_final_v2.py` (option `aimmap`=0 par défaut, gestion des exceptions, copie locale du ciblage), les 290 autres avec `mc_final.py` ; comportement supposé équivalent, non démontré.
+- **Mon avis** : rejouer 5 graines de 440–499 avec `mc_final.py` et comparer champ par champ (≈ 2 min) ; sinon, une note de bas de page et des bornes par campagne.
 
 ## Tranchées
 

@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Réécrite le 17 nov. 2026, cycles 1–3 (journal : `journal/2026-11-17.md`). L'historique est dans les journaux.*
+*Réécrite le 17 nov. 2026, cycles 1–3, mise à jour le 18 nov., cycle 1 (journaux : `journal/2026-11-17.md`, `journal/2026-11-18.md`). L'historique est dans les journaux.*
 
 Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), RTI (Real-Time Iteration), MC (Monte Carlo), TRN (Terrain-Relative Navigation), EKF (filtre de Kalman étendu), NEES (test de cohérence d'un filtre), CP (borne de Clopper-Pearson), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids), IAC (International Astronautical Congress), JGCD (Journal of Guidance, Control, and Dynamics).
 
@@ -8,16 +8,21 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 
 **Exécution** (depuis le 17 nov., jusqu'au run du 25 ; bilan le 26). « Problème choisi » étant vide dans `CONSIGNES.md` au run du 17, la nuit a pris **le n° 1 de `DECISION.md`** : papier d'application, chaîne convexe séquentielle des orbites de Boone au sol du pôle Sud, MC avec filtre, sous-section P25. Aug peut changer de choix à tout moment dans `CONSIGNES.md`.
 
-## Où on en est (17 nov., cycle 3)
+## Où on en est (18 nov., cycle 1)
 
 | Brique | État | Où |
 |---|---|---|
+| **Loi classique de Klumpp fidèle (figée)** | manette saturée puis modulée (0,78), $t_{go}$ par le jerk, allumage à bord sur la demande estimée $\eta \ge 0{,}88$, garde de continuité du $t_{go}$ (écart à Klumpp) ; nominal 242,5 kg ; exploration 900–929 : 30/30 ; seuil 0,90 : 23/30 (falaise d'allumage) | `scripts/2026-11-18/cycle1/ingenieur/FIGE.txt`, `mc_klumpp.py` |
+| **MC apparié pré-enregistré Klumpp vs convexe** (graines neuves 730–789) | **A 60/60, K 60/60**, aucune discordance ; **K +23,6 kg [22,8 ; 24,4] (+10,7 %)** ; marge sous 274 kg 22,1 kg contre 46,8 kg [PUBLIABLE] | `scripts/2026-11-18/cycle1/experimentateur/STATS_K_FINAL.txt`, figure `docs/figures/recherche/2026-11-18_klumpp_vs_convexe.png` |
+| **Cumul confirmatoire L2** | **350/350 ⇒ ≥ 99,34 % à 90 %** (graines 440–499 produites par `mc_final_v2.py` : Q64) | idem |
+| Référence d'optimum unique | convexe à $t_f$ libre : 215,6 kg ($\beta=0$), 217,9 kg ($\beta$ = 0,03), désorbitation comprise ; « 211,3 kg » = freinage du nominal, pas un optimum ; écart K au nominal ≈ 23 kg de calage + ≤ 1,6 kg de forme de loi [À CONSOLIDER, Q62] | `scripts/2026-11-18/cycle1/theoricien/TF_TABLE.txt` |
+| Q56 | réglée : $\nu$ aux nœuds 16–24 préexistant à poids uniforme (vraies infaisabilités), amplifié ×1,6–4,5 par la pondération | `experimentateur/Q56b.txt` |
 | Configuration finale figée : V1 + $\beta^\star$ + EKF à biais de carte (`ebias=1`) + filet `fb38=5`, un seul script | fait ; ciblage par homotopie avec `TargetingError` (Q51 réglée) | `scripts/2026-11-17/cycle1/ingenieur/mc_final.py`, `autonomy/targeting.py` |
 | **MC confirmatoire pré-enregistré**, graines neuves 190–419 | **L2 230/230, P3 230/230 au critère carte** ⇒ fiabilité ≥ 99,0 % à 90 % (CP) par orbite ; 0 crash ; $h_{\min}$ ≥ 20,8 m ; marge d'ergols ≥ 39 kg ; NEES cohérent ; site vrai 93,5 / 94,4 % [À CONSOLIDER : sol lisse, filtre accordé, ENCORE] | `scripts/2026-11-17/cycle1/experimentateur/` |
 | **Cumul confirmatoire L2** | **290/290** (graines 190–419 + 440–499, configuration figée) ⇒ ≥ 99,21 % à 90 % ; P3 230/230 | `cycle1/`, `cycle3/experimentateur/` |
-| Configuration corrigée (poids de $\nu$, `nuwk=1`, $c$ = 1,5) | L2, graines 500–729 : **230/230** (≥ 99,0 % à 90 %), $h_{\min}$ min 31,1 m ; artefacts $\nu_{36}$ 10/230 → 0 ; $\nu$ déplacé aux nœuds 16–24 sur quelques tirages (vraies infaisabilités) ; $c$ insuffisant au plan initial (prendre $c$ = 2 ou $F_g$) | `cycle3/ingenieur/mc_final_v4.py`, Q56 |
+| Configuration corrigée (poids de $\nu$, `nuwk=1`, $c$ = 1,5) | L2, graines 500–729 : **230/230** (≥ 99,0 % à 90 %), $h_{\min}$ min 31,1 m ; artefacts $\nu_{36}$ 10/230 → 0 ; $\nu$ préexistant aux nœuds 16–24 sur quelques tirages (vraies infaisabilités, même fréquence à poids uniforme : Q56, 18 nov.) ; $c$ insuffisant au plan initial (prendre $c$ = 2 ou $F_g$) | `cycle3/ingenieur/mc_final_v4.py`, Q56 |
 | $\beta^\star$ | supprime les artefacts (12 → 2, p = 0,006) ; effet sur la vraie faisabilité non démontré (2 → 0, p = 0,5) | `cycle3/theoricien/ana_d.txt` |
-| Nominaux | L2 6,584 m/s, 216,774 kg ; P3 6,417 m/s, 217,292 kg ; L1 ≈ miroir de L2 ; butterfly à faire | `ingenieur/nom_*.txt` |
+| Nominaux | L2 6,584 m/s, 216,774 kg (dont 5,439 kg de désorbitation) ; P3 6,417 m/s, 217,292 kg ; L1 ≈ miroir de L2 ; butterfly à faire | `ingenieur/nom_*.txt` |
 | Point visé avec biais estimé | `aimmap=1` pré-enregistré, 210 paires : carte −3,5 m (max 74 → 54 m), site vrai +1,9 m : arbitrage ; non adopté | `cycle2/experimentateur/`, Q52 |
 | Filet `fb38=5` | jamais déclenché (0/290 + 0/210) ; **forcé, pré-enregistré : 60/60, 0 crash** (crash ≤ 3,8 % à 90 %), **+3,3 kg apparié** ; sûr depuis les états typiques ; à tester avec un saut vertical injecté | `scripts/2026-11-17/cycle2/experimentateur/`, Q49 |
 | **$\nu_{36}$ = artefact du coût** | Prop. 6 : pénalité $\ell_1$ non exacte face à la porte molle pour $\tau \gtrsim$ 90–110 s ; $\mathcal E_{36}$ faisable 10/10 ; poids ×2 ⇒ $\nu_{36}$ ≤ 2,5e-9 en boucle fermée (10/10, mécanisme) ; « $\nu_{36}$ 14 → 2 » retiré comme preuve pour $\beta^\star$ | `cycle2/theoricien/`, `cycle2/ingenieur/nuw/`, Q56 |
@@ -34,7 +39,7 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 
 ## Ce qu'il faut pour un papier IAC 2027 (classé par le Reviewer, `scripts/2026-11-17/cycle1/reviewer/MANQUES_PAPIER.md`)
 
-1. Une loi classique (E-guidance / Apollo) dans le même MC, mêmes graines.
+1. ~~Une loi classique dans le même MC, mêmes graines~~ : **fait le 18** (Klumpp, 60 paires) ; reste le contrôle « allumage oracle » (Q62).
 2. Énoncé de nouveauté face à leung2023tdo et ridderhof2021throttle (à lire).
 3. Sensibilité aux hypothèses capteurs et filtre (filtre désaccordé, $\sigma_{\text{carte}}$, cadences).
 4. Lander sourcé (L4) ou balayage de T/W (ENCORE n'a pas de source publique chiffrée).
@@ -51,8 +56,8 @@ Viser l'IAC 2027 (Q54). Plan proposé par le Reviewer pour les nuits restantes, 
 |---|---|
 | 17 (fait) | confirmatoire L2/P3, filet forcé, `aimmap`, certificat, Prop. 6, figure 1 |
 | 17 (fait, cycle 3) | cumul L2 290/290, coût apparié du filet, configuration corrigée sur L2, certificat sur les cas du 16, Klumpp |
-| 18 | **loi classique de Klumpp fidèle** (saturation à $(1-\beta)T_{\max}$ puis manette, seuil ~75–80 %, ciblage sur 2 paramètres, cibles en repère tournant), réglage sur graines d'exploration puis ≥ 30 paires ; convexe à $t_f$ libre pour une référence d'optimum unique ; `einfo=2` sur la graine 190 à poids uniforme |
-| 19 | sensibilité capteurs / filtre + poussée minimale |
+| 18 (fait, cycle 1) | loi de Klumpp figée, MC apparié 60 paires (+23,6 kg), référence à $t_f$ libre, Q56 |
+| 18 (cycle 2) / 19 | contrôle « allumage oracle » et K avec $\beta^\star(t)$ (Q62) ; rejeu de 5 graines 440–499 (Q64) ; puis sensibilité capteurs / filtre + poussée minimale |
 | 20 | L4 ou balayage de T/W |
 | 21 | IPOPT + butterfly |
 | 22 | 1000 tirages + temps de calcul |
@@ -178,3 +183,10 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $d$ | marge d'arrêt vertical du filet, $v_z^2/(2(a_{\max}-g))$ | 2026-11-17 |
 | $F_g(\tau)$ | sensibilité corrigée de la gravité pour le poids de $\nu$ : $w_g((S_{x,v}/S_{x,r})\sinh(\omega_G\tau)/\omega_G+\cosh(\omega_G\tau))$ | 2026-11-17 |
 | $c$, $\lambda_k$ | facteur de sécurité et poids de $\nu$ par intervalle, $\lambda_k=\lambda\max(1,c\,w_g(\tau_kS_{x,v}/S_{x,r}+1))$ (`nuc`) — **collision** : $c$ désigne aussi la vitesse d'éjection chez Mahajan & Condon | 2026-11-17 |
+| $\eta$ | demande de poussée de la loi de Klumpp en fraction de $(1-\beta)T_{\max}$ ; seuil d'allumage $\eta \ge 0{,}88$ (distinct de $\bar\eta$ du 12) | 2026-11-18 |
+| $\eta_{\text{sat}}$, $\eta_f$, $\theta_f$ | seuil de saturation de la manette (code : `p63thr` = 0,78), fraction de poussée cible au terminus, inclinaison de la poussée cible | 2026-11-18 |
+| $n_{\text{eff}}$ | T/W effectif $(1-\beta)T_{\max}/(mg)$ (≈ 1,43–1,53) | 2026-11-18 |
+| $t_{\text{rec}}$ | avance de la reprise de la manette sur la porte | 2026-11-18 |
+| $J_{\text{cvx}}(t_f;\beta)$, $J^\star_{\text{cvx}}(\beta)$, $J_K$ | ergols convexes minimaux pour une arrivée à $t_f$, leur minimum sur $t_f$, ergols de la loi de Klumpp — **collision** avec $J$ (impulsion, 12 nov.) : à renommer $m_{\text{p}}$ dans le papier | 2026-11-18 |
+| $\delta t_{\text{ign}}$ | décalage d'allumage le long de l'arc balistique (`s` dans les scripts) | 2026-11-18 |
+| $d$ | écart apparié d'ergols K − A — **collision** avec la marge d'arrêt $d$ du 17 : local au journal du 18 | 2026-11-18 |
