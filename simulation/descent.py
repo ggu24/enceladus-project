@@ -116,7 +116,7 @@ class EnceladusDescent:
             g = g + k * np.array([r[0] * (1 - 5 * s2), r[1] * (1 - 5 * s2), r[2] * (3 - 5 * s2)])
         return g
 
-    # Cette fonction calcule le gradient de la gravite d'Encelade. On peut incllure aussi J2
+    # Cette fonction calcule le gradient de la gravite d'Encelade. On peut inclure aussi J2
     def _gravity_gradient_syn(self, r):
         rn = np.linalg.norm(r)
         r_hat = r / rn
