@@ -394,6 +394,7 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 ### Q73. Le garde-fou sur la relaxation : rejouer le cumul confirmatoire ? (19 nov., cycle 1)
 
 - **Constat** : $\varsigma$ mesuré sur 1288 sous-problèmes ; 2 plans sur 660 auraient été exécutés inexacts, dont 1 à $T_{\min}$ = 0 (graine 1072, $\varsigma$ = 0,27, $\nu \approx 10^{-11}$ : sous-problème faisable) ; sans garde-fou, 3,9 kg brûlés sans poussée, contact identique. « Relaxation exacte sur toutes les commandes exécutées » (18 nov.) est faux en général.
+- **Réglée le 19 nov. (cycle 3)** : rejeu sans garde-fou des 60 graines 730–789 : critère identique 60/60, 2 plans exécutés inexacts sur 660 (≤ 1,9 kg), note dans P25.
 - **Mon avis** (consensus des 5 agents) : garde-fou actif dans la configuration finale ; ne pas rejouer les 580 tirages (le succès n'est pas en jeu) mais rejouer sans garde-fou 60 graines confirmatoires (730–789) en mesurant $\varsigma$ pour déclarer fréquence et coût.
 
 ### Q74. L'altimètre : état d'échelle, démarrage plus bas, marge sur $h_{\min}$ ? (19 nov., cycle 1)
@@ -430,6 +431,21 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 - **Constat** : 0–1089 utilisées ; il reste 1090–1099 en exploration ; 1100+ réservées aux confirmatoires.
 - **Mon avis** : à partir du 20, **2000–2999 pour l'exploration**, 1100–1999 pour les confirmatoires ; Aug peut changer ce choix dans `CONSIGNES.md`.
+
+### Q81. Le plan du confirmatoire du 21 (19 nov., cycle 3)
+
+- **Constat** : A″ (`dhat=3 dhf=rls gb=1`) fait 30/30 à $\delta$ = 2 % et 0,8 %, −0,01 kg sans déficit (exploratoire, 2000–2029) ; jamais testé à $\delta$ < 0 ni avec un biais d'accéléromètre plus fort.
+- **Mon avis** : le 20, tester A″ à $\delta$ = −1 et −2 %, balayer $e_u$ (100, 300 µg), ablation de la borne (`dhat=1 dhf=rls`), MC de C2, corriger `hsub` ; puis plan du 21 haché : ≥ 230 (idéalement 350) graines dans 1100–1999, $\delta$ tiré dans [−2 ; +2] % avec une strate de déficit [0,5 ; 2] %, critère principal inchangé, $h_{\min}$ ≥ 20 m et taux de filet rapportés (seuils à fixer avant), site vrai en co-principal, bras A apparié sur ~100 graines. **À valider par Aug.**
+
+### Q82. Comment écrire l'écart de poussée dans le papier ? (19 nov., cycle 3)
+
+- **Constat** : Apollo 14 : +0,8 % en vol (sur-poussée, bénigne) ; SLIM : $\sigma(\Delta A) \approx$ 1,67 % en conception ; sans remède, −1 % → 30/30, +0,8 % → 9/30.
+- **Mon avis** : « deviation » pour Apollo 14, « design dispersion » pour SLIM ; « the planned braking tolerates ≈ 0.6–0.7 % of unmodelled thrust deficit, whereas a 1 % over-thrust is benign » ; aucun vol lu ne chiffre un déficit (Goto et al. 2025 à me trouver).
+
+### Q83. Adopter la proposition C2 (réserve « actionneur ») ? (19 nov., cycle 3)
+
+- **Constat** : C2 avec $\delta_{\text{prior}}$ = 0,8 % rétablit 97,5 % de couverture du certificat pour +0,9 kg au nominal (majorant) ; sans C2, A″ couvre 94,5 % à 0,8 % et 72,7 % à 2 % ; rien avant le nœud 28 dans tous les cas.
+- **Mon avis** : MC le 20 (30 graines, $\delta$ ∈ {0 ; 0,8 ; 2 %}) ; adopter si coût ≤ 1 kg sans déficit et $h_{\min}$ non dégradé ; écrire de toute façon « no replan before node 28 is certified ».
 
 ## Tranchées
 
