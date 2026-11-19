@@ -4,9 +4,10 @@ La seule exigence : respecter les conditions aux deux bouts (départ x_i, arriv�
 d'être réalisable : la commande virtuelle du sous-problème absorbe l'écart au début.
 """
 import numpy as np
+from autonomy import config
 
 
-def reference_initiale(m, xi, t, m_brulee=200.0):
+def reference_initiale(m, xi, t, m_brulee=None):
     """Renvoie (Xb, Wb).
 
     Position et vitesse : l'arc balistique depuis x_i, ramené linéairement vers 0 (le site, au repos) :
@@ -15,6 +16,7 @@ def reference_initiale(m, xi, t, m_brulee=200.0):
     Commande : la poussée qu'il faudrait pour passer d'une vitesse à la suivante (différences finies),
         u_k = (v_{k+1} - v_k) / dt - a(r_k, v_k),  sigma_k = ||u_k||.
     """
+    m_brulee = config.SCVX['m_brulee'] if m_brulee is None else m_brulee
     N = len(t) - 1
     s = (t - t[0]) / (t[-1] - t[0])
     Xbal = m.propagate(xi, t, np.zeros((N, 4)), rtol=1e-10, atol=1e-12)

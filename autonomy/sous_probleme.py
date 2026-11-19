@@ -17,11 +17,9 @@ Mise à l'échelle : on résout sur des variables réduites (x / S_x, u / S_U) p
 """
 import numpy as np
 import cvxpy as cp
+from autonomy import config
 
-SX = np.r_[1.0, 1.0, 1.0, 0.1, 0.1, 0.1, 1.0]   # échelles d'état : 1 km, 0,1 km/s (100 m/s), 1 sur z
-SU = 1e-4                                       # échelle de commande : 1e-4 km/s^2 = 0,1 m/s^2
-LAMBDA = 1e3                                    # poids de la commande virtuelle
-POIDS_ERGOLS = 100.0                            # poids de -(z_N - z_0)
+# échelles SX, SU, poids LAMBDA et POIDS_ERGOLS, solveur : autonomy/config/autonomy.yaml, section scvx
 
 
 def altitude_lin(m, rb):
@@ -31,8 +29,11 @@ def altitude_lin(m, rb):
     return n_rho - m.R / m.L, m.C.T @ rho / n_rho 
 
 
-def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None, lam=LAMBDA):
+def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None, lam=None):
     """Résout le SOCP. Renvoie un dict : statut, X (N+1, 7), W (N, 4), nu (N, 7, réduit), nu_max, cout_predit."""
+    SX, SU = np.asarray(config.SCVX['sx'], float), float(config.SCVX['su'])
+    POIDS_ERGOLS = float(config.SCVX['poids_ergols'])
+    lam = float(config.SCVX['lambda']) if lam is None else lam
     N = len(Wb)
     x_but = np.zeros(6) if x_but is None else np.asarray(x_but, float)
     T_max, T_min = m.lander.T_max / m.L, m.lander.T_min / m.L      # N/kg -> km/s^2 une fois divisé par la masse
@@ -64,7 +65,7 @@ def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None,
     cout = -POIDS_ERGOLS * (X[N, 6] - x_init[6]) + lam * cp.sum(cp.abs(nu))
     pb = cp.Problem(cp.Minimize(cout), cons)
     try:
-        pb.solve(solver='CLARABEL')
+        pb.solve(solver=config.SCVX['solveur'])
     except cp.SolverError as e:
         return dict(statut='erreur solveur : %s' % e)
     if pb.status not in ('optimal', 'optimal_inaccurate'):

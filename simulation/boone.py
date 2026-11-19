@@ -4,14 +4,11 @@ Partage entre scripts : `from simulation.boone import boone_orbits`.
 """
 import numpy as np
 from src.orbits.halo import Halo
+from simulation.config import P
 
 # x0, z0, vy0, tau (periode adimensionnee), point de Lagrange -- Table 5 de Boone
-BOONE_TABLE5 = {
-    'NRHO L1':    (0.999939102017, -0.001183305369, -0.016861277284, 2.282108846114, 'l1'),
-    'NRHO L2':    (1.000064575407, -0.001183305369,  0.016851760881, 2.287781993612, 'l2'),
-    'Halo P3 L1': (0.997367566463,  0.004768373628,  0.005703664094, 6.856114820633, 'l1'),
-    'Butterfly':  (0.997939485517,  0.003723544485, -0.000852214992, 3.593492349525, 'l2'),
-}
+# valeurs dans simulation/config/parametres.yaml (section orbites_boone)
+BOONE_TABLE5 = {nom: tuple(v) for nom, v in P['orbites_boone'].items()}
 
 
 def boone_orbits(cr3bp, names=None):

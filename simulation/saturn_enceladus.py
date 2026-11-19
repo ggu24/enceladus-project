@@ -8,11 +8,13 @@ import numpy as np
 
 from src.init.cr3bp import Cr3bp
 import src.init.defaults as dft
+from simulation.config import P
 
-MU = 1.901149789329e-7          # = GM_602 / (GM_699 + GM_602) dans gm_de431.tpc
-LU = 238400.0                   # km
-TU = 18899.965056082812         # s  (= sqrt(LU^3 / GM_tot))
-R_SATURN, R_ENCELADUS = 58300.0, 252.1  # km
+# valeurs dans simulation/config/parametres.yaml (section cr3bp)
+MU = P['cr3bp']['mu']           # = GM_602 / (GM_699 + GM_602) dans gm_de431.tpc
+LU = P['cr3bp']['lu']           # km
+TU = P['cr3bp']['tu']           # s  (= sqrt(LU^3 / GM_tot))
+R_SATURN, R_ENCELADUS = P['cr3bp']['r_saturne'], P['cr3bp']['r_encelade']  # km
 
 
 def saturn_enceladus_cr3bp(mu=MU, lu=LU, tu=TU, r1=R_SATURN, r2=R_ENCELADUS):

@@ -1,0 +1,35 @@
+# Constantes de la simulation (lues par simulation/saturn_enceladus.py, boone.py et descent.py).
+# Les valeurs ci-dessous sont les valeurs par défaut du code : les changer ici change tout le repo.
+# Attention au format YAML : écrire les flottants avec un point (1.0e-4, pas 1e-4, sinon c'est lu comme du texte).
+
+# CR3BP Saturne-Encelade (Boone, ASR 2026, Table 1)
+cr3bp:
+  mu: 1.901149789329e-7          # = GM_602 / (GM_699 + GM_602) dans gm_de431.tpc
+  lu: 238400.0                   # km
+  tu: 18899.965056082812         # s  (= sqrt(LU^3 / GM_tot))
+  r_saturne: 58300.0             # km
+  r_encelade: 252.1              # km
+
+j2: 0.0025                       # J2 d'Encelade (Boone, Table 1), rayon de référence R
+g0: 9.80665                      # gravité standard terrestre, uniquement pour convertir l'Isp [m/s^2]
+
+# Lander ENCORE (TUM). Les valeurs marquées HYPOTHESE sont à confirmer.
+lander:
+  m0: 3000.0                     # masse humide [kg]
+  m_dry: 2726.0                  # m0 - contenu des réservoirs tampons (H2 39 kg + O2 235 kg) [kg]
+  isp: 370.0                     # [s], valeur conservatrice d'ENCORE
+  t_max: 500.0                   # rho2 [N] (T/W = 1,5 à m0)
+  t_min: 150.0                   # rho1 [N], HYPOTHESE : 30 % de T_max ; est-ce qu'on peut couper les moteurs pendant la descente ?
+
+# Site d'atterrissage. Longitude comptée depuis la direction anti-Saturne (+xi), positive vers +eta.
+site:
+  lat_deg: -90.0
+  lon_deg: 0.0
+  altitude: 0.0                  # [m] au-dessus de la sphère de rayon R
+
+# Orbites de référence de Boone (Table 5) : [x0, z0, vy0, tau (période adimensionnée), point de Lagrange]
+orbites_boone:
+  NRHO L1:    [0.999939102017, -0.001183305369, -0.016861277284, 2.282108846114, l1]
+  NRHO L2:    [1.000064575407, -0.001183305369,  0.016851760881, 2.287781993612, l2]
+  Halo P3 L1: [0.997367566463,  0.004768373628,  0.005703664094, 6.856114820633, l1]
+  Butterfly:  [0.997939485517,  0.003723544485, -0.000852214992, 3.593492349525, l2]

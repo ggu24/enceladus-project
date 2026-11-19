@@ -22,20 +22,22 @@ import numpy as np
 from scipy.integrate import solve_ivp
 
 from simulation import perturbations as pt
+from simulation.config import P
 from simulation.saturn_enceladus import saturn_enceladus_cr3bp
 
-G0 = 9.80665          # gravite standard terrestre, uniquement pour convertir l'Isp [m/s^2]
-J2_BOONE = 0.0025     # J2 d'Encelade (Boone, Table 1), rayon de reference R
+# valeurs dans simulation/config/parametres.yaml
+G0 = P['g0']          # gravite standard terrestre, uniquement pour convertir l'Isp [m/s^2]
+J2_BOONE = P['j2']    # J2 d'Encelade (Boone, Table 1), rayon de reference R
 
 
 @dataclass(frozen=True)
 class Lander:
     """Lander ENCORE (TUM). Les valeurs marquees HYPOTHESE sont a confirmer."""
-    m0: float = 3000.0              # masse humide [kg]
-    m_dry: float = 3000.0 - 274.0   # m0 - contenu des reservoirs tampons (H2 39 kg + O2 235 kg) [kg]
-    isp: float = 370.0              # [s], valeur conservatrice d'ENCORE
-    T_max: float = 500.0            # rho2 [N] (T/W = 1,5 a m0)
-    T_min: float = 150.0            # rho1 [N], HYPOTHESE : 30 % de T_max reste une hypothese pour l'instant, est ce qu'on peut couper les moteurs pendant la descente ?
+    m0: float = P['lander']['m0']          # masse humide [kg]
+    m_dry: float = P['lander']['m_dry']    # m0 - contenu des reservoirs tampons (H2 39 kg + O2 235 kg) [kg]
+    isp: float = P['lander']['isp']        # [s], valeur conservatrice d'ENCORE
+    T_max: float = P['lander']['t_max']    c
+    T_min: float = P['lander']['t_min']    # rho1 [N], HYPOTHESE : 30 % de T_max reste une hypothese pour l'instant, est ce qu'on peut couper les moteurs pendant la descente ?
 
     @property
     def alpha(self):
@@ -47,9 +49,9 @@ class Lander:
 class LandingSite:
     """Site sur la sphere de rayon R. Longitude comptee depuis la direction anti-Saturne (+xi),
     positive vers +eta (hemisphere avant). C'est en fait la position du site dans le repre synodique, et on s'en sert ensuite pour calculer la site frame, notre matrice C""" 
-    lat_deg: float = -90.0
-    lon_deg: float = 0.0
-    altitude: float = 0.0           # [m] au-dessus de la sphere de rayon R
+    lat_deg: float = P['site']['lat_deg']
+    lon_deg: float = P['site']['lon_deg']
+    altitude: float = P['site']['altitude']    # [m] au-dessus de la sphere de rayon R
 
 
 def site_frame(site):

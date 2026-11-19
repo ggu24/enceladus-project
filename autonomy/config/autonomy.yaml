@@ -1,0 +1,38 @@
+# Paramètres du guidage v2 (formulation v0, 19 nov. 2026).
+# Ce sont les valeurs par défaut. Un test peut en changer une partie avec son propre fichier dans
+# autonomy/tests/configs/ (voir autonomy/tests/configs/LISEZMOI.md).
+# Les constantes physiques (lander, CR3BP, J2, site) sont dans simulation/config/parametres.yaml.
+# Attention au format YAML : écrire les flottants avec un point (1.0e-4, pas 1e-4, sinon c'est lu comme du texte).
+
+mission:
+  orbite: NRHO L2
+  h_p: 3.0              # km : périapse visé à la verticale du site
+  t_lead: 960.0         # s : allumage avant le périapse visé
+  t_b: 1800.0           # s : durée du freinage (fixe en v0)
+  n: 40                 # nombre d'intervalles : nœuds t_0..t_N répartis uniformément sur [allumage, allumage + t_b]
+  t_min: 0.0            # N : poussée minimale (décision du 9 nov. avec Tomohiro : 0 <= T <= T_max)
+
+# Désorbitation : Newton + homotopie (autonomy/ciblage.py)
+ciblage:
+  horizon_periapse: 32400.0   # s : on cherche le passage naturel le plus proche du site sur [0, horizon] (9 h)
+  n_points_periapse: 2001     # échantillons pour cette recherche
+  n_etapes: 4                 # étapes de l'homotopie (cible P_0 -> P_f)
+  itmax: 60                   # itérations max de Newton par étape
+  tol_position: 1.0e-6        # km : arrêt de Newton sur la position (1 mm)
+  tol_periapse: 1.0e-7        # arrêt de Newton sur la condition de périapse r.v (x 1e2, unités du modèle)
+  pas_dv: 1.0e-7              # km/s : pas des différences finies sur dv
+  pas_tau: 1.0e-2             # s : pas des différences finies sur tau
+  max_pas_tau: 600.0          # s : amortissement, |d tau| max par pas de Newton
+  max_pas_dv: 5.0e-3          # km/s : amortissement, |d dv| max par pas de Newton (5 m/s)
+  s_min: 1.0e-3               # recherche linéaire : plus petit facteur de pas essayé
+  tol_m: 1.0                  # m : erreur de position admise au périapse (sinon TargetingError)
+  tol_rv: 1.0e-5              # résidu admis sur la condition de périapse (sinon TargetingError)
+
+# Sous-problème convexe et référence initiale du SCvx (autonomy/sous_probleme.py, reference.py)
+scvx:
+  sx: [1.0, 1.0, 1.0, 0.1, 0.1, 0.1, 1.0]   # échelles d'état : 1 km, 0,1 km/s (100 m/s), 1 sur z
+  su: 1.0e-4                  # échelle de commande : 1e-4 km/s^2 = 0,1 m/s^2
+  lambda: 1.0e+3              # poids de la commande virtuelle
+  poids_ergols: 100.0         # poids de -(z_N - z_0)
+  solveur: CLARABEL
+  m_brulee: 200.0             # kg : masse brûlée supposée par la référence initiale (« ligne droite »)

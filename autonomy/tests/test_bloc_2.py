@@ -5,11 +5,14 @@
 2. Le plan obtenu respecte les contraintes « dures » : poussée <= T_max, relaxation ||u|| <= sigma, arrivée au site.
 3. Une référence qui ne respecte pas les conditions aux bouts rend le SOCP infaisable : nu ne peut rien contre
    la région de confiance + la contrainte d'arrivée.
-Lancer depuis la racine du repo :  python -m autonomy.test_bloc2
+Lancer depuis la racine du repo :  python -m autonomy.tests.test_bloc_2  [config]
+Config : autonomy/tests/configs/bloc_2.yaml (ou celle donnée en argument).
 """
+import sys
 import time
 import numpy as np
 from autonomy import config
+config.charge(sys.argv[1] if len(sys.argv) > 1 else 'bloc_2')
 from autonomy.etat_initial import etat_allumage
 from autonomy.discretisation import discretise
 from autonomy.reference import reference_initiale

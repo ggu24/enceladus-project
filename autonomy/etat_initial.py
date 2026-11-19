@@ -1,8 +1,11 @@
 """État d'allumage x_i et grille de temps du freinage.
 
 Apoapse de la NRHO -> désorbitation ciblée par Newton + homotopie (ciblage.py) -> vol balistique ->
-allumage T_LEAD secondes avant le périapse visé. Le résultat est mis en cache (cache/allumage_<orbite>.npz).
+allumage T_LEAD secondes avant le périapse visé. Le résultat est mis en cache par jeu de paramètres
+(cache/allumage_<orbite>_<empreinte>.npz) : changer la config relance le calcul au lieu de relire un cache faux.
 """
+import hashlib
+import json
 import os
 import numpy as np
 from autonomy import config
@@ -15,13 +18,16 @@ CLES = ('xi', 't', 'x0', 'dv', 'T')
 
 def _charge(m, recalcul):
     """Lit le cache, ou recalcule toute la chaîne apoapse -> allumage et la met en cache."""
-    f = os.path.join(CACHE, 'allumage_%s.npz' % config.ORBITE.replace(' ', '_'))
+    cle = dict(mission={k: v for k, v in config.P['mission'].items() if k != 't_min'}, ciblage=config.CIBLAGE,
+               m0=m.lander.m0, isp=m.lander.isp)            # tout ce dont dépend l'allumage
+    empreinte = hashlib.md5(json.dumps(cle, sort_keys=True).encode()).hexdigest()[:8]
+    f = os.path.join(CACHE, 'allumage_%s_%s.npz' % (config.ORBITE.replace(' ', '_'), empreinte))
     if os.path.exists(f) and not recalcul:
         d = np.load(f)
         if all(k in d for k in CLES):
             return {k: d[k] for k in d}
     x0 = etat_apoapse(m, config.ORBITE)                          # apoapse de la NRHO, repère du site
-    tp = temps_periapse(m, x0, 9 * 3600)                         # passage naturel le plus proche du site
+    tp = temps_periapse(m, x0)                                   # passage naturel le plus proche du site
     dv, T, err_m, rv = cibler(m, x0, config.H_P, tp)             # Newton + homotopie
     verifier(err_m, rv, quoi=config.ORBITE)
     dvn = np.linalg.norm(dv) * m.L                               # m/s

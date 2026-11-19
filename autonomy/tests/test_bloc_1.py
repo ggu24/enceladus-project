@@ -4,11 +4,14 @@
 2. En (Xb[k], Wb[k]), A x + B w + c doit redonner exactement l'état suivant du rejeu.
 3. On perturbe (x_k, w_k) d'un pas eps : l'écart entre le vrai pas et la prédiction linéaire doit être en eps^2
    (diviser eps par 2 => écart divisé par ~4).
-Lancer depuis la racine du repo :  python -m guidage_v2.test_bloc1
+Lancer depuis la racine du repo :  python -m autonomy.tests.test_bloc_1  [config]
+Config : autonomy/tests/configs/bloc_1.yaml (ou celle donnée en argument).
 """
+import sys
 import time
 import numpy as np
 from autonomy import config
+config.charge(sys.argv[1] if len(sys.argv) > 1 else 'bloc_1')
 from autonomy.etat_initial import etat_allumage
 from autonomy.discretisation import pas_exact, discretise
 

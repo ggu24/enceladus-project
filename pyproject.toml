@@ -23,6 +23,8 @@ dependencies = [
     "tqdm",
     # guidage convexe
     "cvxpy",
+    # configs YAML (simulation/config, autonomy/config)
+    "pyyaml",
 ]
 
 [project.optional-dependencies]
