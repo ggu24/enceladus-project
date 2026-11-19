@@ -411,5 +411,25 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - **Constat** : le poids en fin de descente vaut 0,62–0,63 $T_{\max}$ : au-delà de $\chi \approx$ 0,62, plus de descente à vitesse constante possible sans coupure. À $\chi$ = 0,6 (imposé jusqu'au contact, phase terminale et filet compris) : 30/30, mais **+4,0 kg** apparié [3,2 ; 4,7] (5 fois le coût du nominal : les dispersions se corrigent par des arcs quasi balistiques que $T_{\min}$ interdit).
 - **Mon avis** : complète Q70 : demander à la TUM la plage de manette et la capacité de rallumage ; présenter le balayage $\chi$ ∈ {0,4 ; 0,5 ; 0,6}.
 
+### Q77. Quel remède au déficit de poussée pour le papier : `dhat=1`, A′, A″ ? (19 nov., cycle 2)
+
+- **Constat** : à $\delta$ = 2 % (graines 1000–1029) : commande compensée (`dhat=1`) 30/30, +4,0 kg, $h_{\min}$ min 10,2 m, non couverte par P25 quand $\beta_j < \hat\delta$ ; borne $(1-\beta_j)(1-\hat\delta)T_{\max}$ (A′) 25/30 avec 17 filets (latence de l'estimé, corollaire B) ; oracle calibré (R4′) 29/30 mais trajectoire qui plonge.
+- **Mon avis** (consensus des 5 agents) : **A″ = borne $\min(1-\beta_j, 1-\hat\delta)T_{\max}$ + commande compensée**, démontrable avec $\beta_{\text{eff}} = \max(\beta_j, \hat\delta)$ ; à tester le 20 à $\delta$ ∈ {−1 ; 0 ; 0,8 ; 2 %} avec un estimateur aux moindres carrés pondérés par $\lVert u\rVert^2$. Reste à trancher : redimensionner $\beta^\star$ pour couvrir aussi le déficit (≥ +9 kg) ou écrire que, sous déficit, les sauts de navigation tardifs ne sont plus certifiés.
+
+### Q78. Le repli (b) du garde-fou ? (19 nov., cycle 2)
+
+- **Constat** : reprendre le plan précédent décalé a fait passer la graine 1021 (R4′) sous la surface ; sans garde-fou elle réussit.
+- **Mon avis** : conditionner (b) à $\nu_{j'} \approx 0$ et $\lvert\Delta\hat\delta\rvert < 10^{-3}$, sinon (a) prolongé puis (c) ; test avant/après sur 1015, 1021, 1072.
+
+### Q79. Plancher d'altitude entre les nœuds ? (19 nov., cycle 2)
+
+- **Constat** : `hfloor` n'est imposé qu'aux nœuds (45 s) ; sous autorité réduite (R4′) la trajectoire descend à 28 m et −19 m aux nœuds 12–28 (médiane 1197 m contre 2620 m).
+- **Mon avis** : contrainte sur des sous-nœuds ou cône de pente avant tout confirmatoire ; vérifier $h$ dense sur le cumul A (non en cause a priori : ~2,6 km).
+
+### Q80. Nouvelle plage de graines exploratoires ? (19 nov., cycle 2)
+
+- **Constat** : 0–1089 utilisées ; il reste 1090–1099 en exploration ; 1100+ réservées aux confirmatoires.
+- **Mon avis** : à partir du 20, **2000–2999 pour l'exploration**, 1100–1999 pour les confirmatoires ; Aug peut changer ce choix dans `CONSIGNES.md`.
+
 ## Tranchées
 

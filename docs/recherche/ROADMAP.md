@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Réécrite le 19 nov. 2026, cycle 1 (journal : `journal/2026-11-19.md`). L'historique est dans les journaux des 17, 18 et 19.*
+*Réécrite le 19 nov. 2026, cycles 1–2 (journal : `journal/2026-11-19.md`). L'historique est dans les journaux des 17, 18 et 19.*
 
 Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), MC (Monte Carlo), EKF (filtre de Kalman étendu), NEES (test de cohérence d'un filtre), CP (borne de Clopper-Pearson), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids), IAC (International Astronautical Congress), JGCD (Journal of Guidance, Control, and Dynamics).
 
@@ -8,23 +8,23 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 
 **Exécution** (depuis le 17 nov., jusqu'au run du 25 ; bilan le 26). « Problème choisi » étant vide dans `CONSIGNES.md`, la nuit a pris **le n° 1 de `DECISION.md`** : papier d'application, chaîne convexe séquentielle des orbites de Boone au sol du pôle Sud, MC avec filtre, sous-section P25. Aug peut changer de choix à tout moment dans `CONSIGNES.md`.
 
-## Où on en est (19 nov., cycle 1)
+## Où on en est (19 nov., cycle 2)
 
 | Brique | État | Verdict |
 |---|---|---|
 | Cumul confirmatoire, configuration A | L2 350/350 (≥ 99,34 % à 90 %, CP), P3 230/230, critère carte ; **à poussée nominale** (voir ligne suivante) | [PUBLIABLE] avec cette réserve |
-| **Déficit de poussée non modélisé** (19 nov.) | $\delta$ = 2 % : **0/30** (3 % : 0/25), filet au nœud 38 ; nominal saturé sur 30/40 nœuds, $\beta^\star$ planifiée ⇒ $\delta_{\max} \approx$ 0,6 % sans compensation ; $\hat\delta$ estimé par l'accéléromètre : 5/5 (n = 5) | limite [À CONSOLIDER] ; **priorité n° 1** |
+| **Déficit de poussée non modélisé** (19 nov.) | sans remède : 30 / 26 / 9 / 0 / 0 sur 30 à $\delta$ = 0 / 0,5 / 1 / 1,5 / 2 % ; seuil ≈ 0,6 % (sans filet), 0,8 % (avec), filets dès 0,5 % ; écart de vol Apollo 14 ≈ +0,8 % ⇒ remède obligatoire. Commande compensée `dhat=1` : 30/30 à 2 %, +4,0 kg ($h_{\min}$ 10,2 m) ; A′ : 25/30 (17 filets) ; coût sans déficit +0,01 kg. **A″ (borne $\min(1-\beta_j,1-\hat\delta)T_{\max}$) recommandé, non testé** | limite [À CONSOLIDER] ; **priorité n° 1** |
 | Loi classique de Klumpp (MC apparié pré-enregistré, 60 paires) | 60/60 contre 60/60, Klumpp +23,6 kg [22,8 ; 24,4] ; à la porte (Q65) : K − convexe 21,8 kg au nominal, entièrement dû au calage ; marge d'allumage ≥ 54 s (sans cône) | [PUBLIABLE] / [À CONSOLIDER] |
-| Garde-fou sur la relaxation | $\varsigma$ mesuré partout ; 2 plans refusés sur 660, dont 1 à $T_{\min}$ = 0 (3,9 kg sinon brûlés sans poussée) | [PUBLIABLE] une fois figé |
+| Garde-fou sur la relaxation | $\varsigma$ mesuré partout ; 2 plans refusés sur 660, dont 1 à $T_{\min}$ = 0 (3,9 kg sinon brûlés sans poussée) ; **le repli (b) a causé un crash sous déficit (Q78)** | [À CONSOLIDER] |
 | Voie verticale | biais d'altimètre : $e_z \approx b_a$ (inobservable avec $b_{c,z}$), NEES 53, +20 m au site vrai ; perte sous 2 km : 30/30, $h_{\min}$ min 15,7 m | [À CONSOLIDER] |
 | Voie horizontale (18 nov.) | carte ×2, EKF ×2, TRN ×2 : 0 crash ; biais horizontal de carte quasi inobservable | [À CONSOLIDER] |
 | Poussée minimale | gratuite jusqu'à $\chi$ = 0,4 au nominal (arc singulier) ; MC $\chi$ = 0,6 jusqu'au contact : 30/30, +4,0 kg ; limite $\chi < mg/T_{\max} \approx$ 0,62 | [À CONSOLIDER] |
-| Antériorité | marge stochastique = Ridderhof & Tsiotras 2021 (lu via la thèse) ; mécanisme de P25 ≈ leung2023tdo ; Açıkmeşe et al. 2011 à lire (Q72) ; contribution = la chaîne + MC pré-enregistré | énoncé v2 [À CONSOLIDER] |
-| Scripts | configuration A : `scripts/2026-11-18/cycle3/experimentateur/final/` ; garde-fou + $T_{\min}$ : `scripts/2026-11-19/cycle1/ingenieur/garde.diff` ; voie verticale : `.../experimentateur/vert.diff`, `vert2.diff` ; $\hat\delta$ : `.../ingenieur/dhat.diff` | — |
+| Antériorité | marge stochastique = Ridderhof & Tsiotras 2021 (lu via la thèse) ; estimation de poussée par l'IMU = Green & Lindberg 2018 ; mécanisme de P25 ≈ leung2023tdo ; Açıkmeşe et al. 2011 à lire (Q72) ; contribution = la chaîne + MC pré-enregistré | énoncé v2 [À CONSOLIDER] |
+| Scripts | configuration A : `scripts/2026-11-18/cycle3/experimentateur/final/` ; garde-fou + $T_{\min}$ : `scripts/2026-11-19/cycle1/ingenieur/garde.diff` ; voie verticale : `.../experimentateur/vert.diff`, `vert2.diff` ; $\hat\delta$ : `.../ingenieur/dhat.diff` ; A′ et `dhat=1` : `scripts/2026-11-19/cycle2/ingenieur/aprime.diff` | — |
 
 ## Ce qu'il faut pour un papier IAC 2027 (Reviewer, `scripts/2026-11-19/cycle1/reviewer/MANQUES_PAPIER_v1_4.md`)
 
-0. **Déficit de poussée** : seuil ($\delta$ ∈ {0,5 ; 1 ; 1,5 ; 2 ; 3 %}) et remède ($\hat\delta$ dans la borne $(1-\beta_j)(1-\hat\delta)T_{\max}$), MC apparié ; puis configuration A′ = A + remède + garde-fou, et un confirmatoire pré-enregistré (≥ 60 graines ≥ 1100, site vrai en co-principal).
+0. **Déficit de poussée** : seuil fait ; remède A″ à tester (Q77), repli (b) conditionné (Q78), plancher entre les nœuds (Q79) ; puis configuration finale A* = A + A″ + garde-fou, confirmatoire pré-enregistré (≥ 230 graines dans 1100–1999, $\delta$ tiré dans une dispersion bilatérale + points de stress, site vrai et taux de filet en co-critères).
 1. Énoncé de nouveauté (Açıkmeşe et al. 2011).
 2. Relief du terrain ($h_{\min}$ au-dessus d'une sphère), altimètre sur ce relief.
 3. Voie verticale : état d'échelle d'altimètre (Q74), aberrant +10σ.
@@ -36,8 +36,9 @@ Retirés par le Reviewer : 1000 tirages, référence IPOPT.
 | Run | Travail |
 |---|---|
 | 19 (fait, cycle 1) | voie verticale, déficit de poussée (0/30), garde-fou, $\chi$ = 0,6, Q65 à la porte, Ridderhof lu |
-| 20 | **déficit de poussée** : balayage du seuil, remède $\hat\delta$ en planification, MC apparié 30 graines à 2 % ; rejeu $\varsigma$ des graines 730–789 sans garde-fou |
-| 21 | confirmatoire pré-enregistré de A′ (≥ 60 graines ≥ 1100) |
+| 19 (fait, cycle 2) | seuil sans remède, remèdes `dhat=1` / A′ / oracle, P25 avec $\hat\delta$, abstract v1.4 |
+| 20 | **A″** + estimateur aux moindres carrés pondérés + repli (b) conditionné + plancher entre les nœuds ; MC exploratoire apparié (graines 2000+) à $\delta$ ∈ {−1 ; 0 ; 0,8 ; 2 %} ; rejeu $\varsigma$ des graines 730–789 sans garde-fou |
+| 21 | confirmatoire pré-enregistré de la configuration finale (≥ 230 graines dans 1100–1999) si A″ ≥ 29/30 à 0,8 % sans crash et ≤ 1 kg à $\delta$ = 0 |
 | 22 | T/W et temps de calcul ; butterfly en demi-nuit |
 | 23 | relief simplifié + altimètre ; cône à $t_f$ libre (homotopie sur l'angle) |
 | 24–25 | écriture, figures |
@@ -183,3 +184,7 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $\bar s$ | majorant local du bord de $\mathcal K_G$ par certificat de Phase I | 2026-11-19 |
 | $m_{\text{term}}$ | ergols de la phase terminale sous la porte (4,34 kg au nominal) | 2026-11-19 |
 | $\delta_R(t)$, $\varepsilon_{\text{sat}}$ | marge de manette et probabilité de saturation de Ridderhof (leurs $\delta$ et $\beta$), en citation seulement | 2026-11-19 |
+| A′, A″ | configurations avec $\hat\delta$ : borne $(1-\beta_j)(1-\hat\delta)T_{\max}$ ; borne $\min(1-\beta_j, 1-\hat\delta)T_{\max}$, avec commande compensée $u/(1-\hat\delta)$ | 2026-11-19 |
+| $\beta_{\text{eff}}$, $\tilde r_j$ | réserve effective $\max(\beta_j,\hat\delta_j)$ ; libération effective certifiée par P25 | 2026-11-19 |
+| $\hat\delta_0$, $\hat\delta^{\text{pl}}_j$, $\Delta\hat\delta_j$, $\delta_{\text{prior}}$ | initialisation de l'estimé ; valeur gelée dans le plan $j$ ; saut de l'estimé entre deux plans ; borne a priori (proposition C) | 2026-11-19 |
+| $\sigma_\varepsilon$, $e_u$, $g_k$ | écart-type de $\delta-\hat\delta$ ; biais d'accéléromètre résiduel projeté sur la poussée ; gain du filtre de $\hat\delta$ | 2026-11-19 |
