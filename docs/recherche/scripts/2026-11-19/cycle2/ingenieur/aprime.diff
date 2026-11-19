@@ -1,0 +1,196 @@
+diff --git a/mc_final_vert2.py b/mc_final_vert2.py
+index b43013e..0594885 100644
+--- a/mc_final_vert2.py
++++ b/mc_final_vert2.py
+@@ -41,7 +41,36 @@ DCOMP = int(kw.get('dcomp', 0))   # [critique 19 nov.] 1 : estimateur ideal de d
+ THF = np.r_[(1.0 - DTHR) * np.ones(3), (1.0 - DTHR) if DMF else 1.0]; CURJ = [0]
+ 
+ 
++DHAT = int(kw.get('dhat', 0)); DHG = float(kw.get('dhg', 0.5)); DH = [0.0]; DHT = []
++DH0 = float(kw.get('dh0', 0.0)); DHM = float(kw.get('dhm', 0.0)); DHS = float(kw.get('dhs', 0.005))   # [Ingenieur 19 nov. c2, A'] init., marge ajoutee a delta_hat dans la borne, seuil de replanification SCvx
++DHP = [0.0]; DHLOG = []   # [c2] delta_hat utilise par le dernier plan ; journal (j, delta_hat, borne, mode)   # [Ingenieur 19 nov. critique] estimateur de delta par accelerometre, gain DHG
++SIGA = np.sqrt(float(kw.get('qa', 2.5e-7)) / 45.0)   # m/s^2 : bruit accelerometre moyenne sur un noeud (meme QA que l'EKF)
++
++
++def plan_bound(tf):
++    """[Ingenieur 19 nov. c2, A'] borne de planification : dhat=2 -> (tf (1-d), 1-d, d), d = min(delta_hat + dhm, 0,2) ; sinon (tf, 1, 0)."""
++    if DHAT != 2: return tf, 1.0, 0.0
++    d = float(min(DH[0] + DHM, 0.2)); return tf * (1.0 - d), 1.0 - d, d
++
++
++def wcmd(w, x):
++    """[dhat=1] commande moteur u/(1 - delta_hat) (sigma aussi : debit = commande), plafonnee a T_max."""
++    if not DHAT: return np.asarray(w, float)
++    wc = np.asarray(w, float) / (1.0 - DH[0]); umax = ld.T_max / L * np.exp(-x[6]); nn = np.linalg.norm(wc[:3])
++    if nn > umax: wc = wc * umax / nn
++    return wc
++
++
++def dh_update(wc, x, b, bh, rn_):
++    """[dhat=1] observation de delta : 1 - <a_mes - b_hat, u_cmd>/|u_cmd|^2, a_mes = poussee reelle + biais + bruit (flux separe) ; filtre du 1er ordre, borne [0 ; 0,2]."""
++    a = np.linalg.norm(wc[:3]); umax = ld.T_max / L * np.exp(-x[6])
++    if a < 0.05 * umax: return
++    am = wc[:3] * THF[:3] + Ci @ ((b - bh) + SIGA * rn_.standard_normal(3)) / L
++    d = 1.0 - float(am @ wc[:3]) / a ** 2; DH[0] = float(np.clip(DH[0] + DHG * (d - DH[0]), 0.0, 0.2)); DHT.append(round(DH[0], 5))
++
++
+ def wtrue(w, x):
++    if DHAT: return wcmd(w, x) * THF
+     if not DCOMP: return w * THF
+     c = 1.0 / (1.0 - DTHR); wc = np.asarray(w, float) * c; umax = ld.T_max / L * np.exp(-x[6]); nn = np.linalg.norm(wc[:3])
+     if nn > umax: wc = wc * umax / nn
+@@ -137,6 +166,7 @@ def terminal_pv(x, t0, eb, dt=0.5, tmax=400.0, kv=0.3, retarget=False, kpos=0.01
+         uz = float(np.clip(uz, -umax, umax)); hmax = np.sqrt(max(umax ** 2 - uz ** 2, 0.0))
+         if np.linalg.norm(uhv) > hmax: uhv = uhv * hmax / np.linalg.norm(uhv)
+         u = Ci @ (uz * UH + uhv); nu_ = np.linalg.norm(u)
++        u, nu_ = M.tfloor(u, umax)   # [19 c1, Q70] T_min dans le filet
+         w = np.r_[u, nu_]; p = np.exp(x[6]) * wtrue(w, x)
+         ev = lambda s_, y: M.hgt(y); ev.terminal = True; ev.direction = -1
+         sol = solve_ivp(lambda s_, y: model.f(y, p / np.exp(y[6])), (tt, tt + dt), x, method='DOP853', rtol=1e-10, atol=1e-12, events=ev)
+@@ -163,6 +193,7 @@ def terminal_v(x, t0, eb, dt=0.5, tmax=300.0, kv=0.3, kp=0.02):
+         fn = model.f(np.r_[xh[:6], xh[6]], np.zeros(4))[3:6]
+         u = Ci @ a_s - fn; umax = ld.T_max / L * np.exp(-x[6]); nu_ = np.linalg.norm(u)
+         if nu_ > umax: u = u * umax / nu_; nu_ = umax
++        u, nu_ = M.tfloor(u, umax)   # [19 c1]
+         w = np.r_[u, nu_]; p = np.exp(x[6]) * wtrue(w, x)
+         ev = lambda s_, y: hgt(y); ev.terminal = True; ev.direction = -1
+         sol = solve_ivp(lambda s_, y: model.f(y, p / np.exp(y[6])), (tt, tt + dt), x, method='DOP853', rtol=1e-10, atol=1e-12, events=ev)
+@@ -185,6 +216,7 @@ def run(i, nom):
+     XT0 = xt.copy()
+     d0 = (float(np.linalg.norm(xt[:3] - nom['xi'][:3]) * L), float(np.linalg.norm(xt[3:6] - nom['xi'][3:6]) * L))
+     rn = np.random.default_rng(7000000 + 1000 * seed + i)   # flux separe pour la navigation
++    RD = np.random.default_rng(11000000 + 1000 * seed + i); DH[0] = 0.0; del DHT[:]   # [dhat] flux separe (n'altere pas les autres)
+     rm = np.random.default_rng(9000000 + 1000 * seed + i)   # flux separe pour la carte (ne perturbe pas les autres flux : appariement exact smap=0 / smap>0)
+     zz = rm.standard_normal(4); BMAP[0] = SMAP * (PHs @ zz[:3]) + SMAPZ * zz[3] * UHs
+     TRC = []
+@@ -208,10 +240,37 @@ def run(i, nom):
+         xh = xt.copy(); xh[:3] -= Ci @ e0[:3] / L; xh[3:6] -= Ci @ e0[3:6] / L
+         xh0 = xh.copy(); NEES9 = []; NEES6 = []
+     TF = M.TF; BETA = M.BETA; TF[0] = 1.0 - BETA
++    EXE = []; del M.GAPS[:]
++    del M.GTR[:]; del M.TTR[:]; GD = dict(n_check=0, n_bad=0, a=0, b=0, c=0, c_nodes=0); GPL = []   # [19 c1] garde-fou : compteurs, max varsigma par plan
++    DH[0] = DH0; DHP[0] = DH0 if DHAT == 2 else 0.0; del DHLOG[:]; NSCV = [0]   # [c2] delta_hat initial (dh0) ; borne d'allumage (1-beta)(1-dh0)
++    TF[0], M.DHF[0], _ = plan_bound(1.0 - BETA)   # [c2] dhat=2 : (1-beta)(1-dh0) a l'allumage ; sinon inchange
+     tic = time.time()
++    M.CTX[0] = 0
+     X, W, it0, nu0 = M.scvx(t, xh0, nom['X'], nom['W'], iters=int(kwm.get('it0', 12)))
+-    fuel_plan0 = float(ld.m0 - np.exp(X[-1, 6]))
+     replan = set(range(4, N - 3, 4)) | ({N - 2} if not NO38 else set())
++    nxt = lambda j: min([q for q in replan if q > j] + [N]) - j   # nombre de commandes executees avant la prochaine replanification
++
++    def guard(j, X, W, x0, Dj=None, prev=None):
++        """[19 c1, Q69] refuse d'executer un plan dont max varsigma > gthr sur la fenetre executee ; replis (a) SCvx/RTI prolonge,
++        (b) plan precedent (decale) s'il est exact sur la fenetre, (c) projection M.project (declaree)."""
++        nw = nxt(j); g0 = M.gap_win(X, W, nw); GD['n_check'] += 1; rec = dict(j=j, g=g0, act=None)
++        if g0 > M.GTHR and M.GUARD:
++            GD['n_bad'] += 1
++            if Dj is None: Xa, Wa, _, _ = M.scvx(t, x0, X, W, iters=M.GEXTRA)
++            else:
++                Xa, Wa = X, W
++                for _ in range(M.GEXTRA):
++                    st_, Xn_, Wn_, nu_, _ = M.sub(t[j:], x0, Xa, Wa, Dj)
++                    if Xn_ is None: break
++                    Xa, Wa = Xn_, Wn_
++                    if M.gap_win(Xa, Wa, nw) <= M.GTHR and nu_ < 1e-6: break
++            if M.gap_win(Xa, Wa, nw) <= M.GTHR: X, W = Xa, Wa; GD['a'] += 1; rec['act'] = 'a'
++            elif prev is not None and M.gap_win(prev[0], prev[1], nw) <= M.GTHR: X, W = prev; GD['b'] += 1; rec['act'] = 'b'
++            else: W, nm = M.project(X, W, nw); GD['c'] += 1; GD['c_nodes'] += nm; rec['act'] = 'c'
++            rec['g_after'] = M.gap_win(X, W, nw)
++        GPL.append(rec); return X, W
++    X0G = (X.copy(), W.copy()); X, W = guard(0, X, W, xh0)
++    fuel_plan0 = float(ld.m0 - np.exp(X[-1, 6]))
+     NFB = [0]; TRIG = [None]; nfail = 0; nrti = 0; hmin = 1e9; nus = [nu0]; INNOV = []; TREP = []
+     for j in range(N):
+         if NAV == 'ekf' and j > 0:
+@@ -228,12 +287,20 @@ def run(i, nom):
+             BREL = int(kwm.get('brel', 0))   # V2 : reserve beta tenue jusqu'au noeud BREL inclus, puis liberee (0)
+             TF[0] = (1.0 - BETA if j <= BREL else 1.0) if BREL > 0 else 1.0 - BETA * (1.0 if M.BCONST else (1 - j / N))
+             if BPROF is not None: TF[0] = 1.0 - BPROF[j]
++            MODE = 'rti'
++            if DHAT == 2:   # [c2, A'] borne (1-beta_j)(1-delta_hat)T_max (et T_min (1-delta_hat)) : plan en poussee REELLE, commande u/(1-delta_hat)
++                TF[0], M.DHF[0], dpl = plan_bound(TF[0])
++                if abs(dpl - DHP[0]) > DHS: MODE = 'scvx'   # saut de borne > DHS : nominal replanifie (SCvx complet) au lieu de l'iteration RTI
++                DHP[0] = dpl; DHLOG.append((j, round(dpl, 5), round(TF[0], 5), MODE))
+             xhj = est(xt, j) if NAV == 'gm' else xh.copy()
+             xref = X[0].copy(); Xs = X.copy(); Xs[0] = xhj
+             innov = float(np.abs((xhj - xref) / Sx).max()); D0 = float(kwm.get('Delta', 0.5)); KAP = float(kwm.get('kappa', 0))
+             Dj = max(D0, KAP * innov) if KAP > 0 else D0; INNOV.append(innov); tic_r = time.time(); kk = 0; nuv = np.nan
+             Xo, Wo = X.copy(), W.copy()   # plan precedent (decale), pour le repli R2
++            M.CTX[0] = j
+             KM = int(kwm.get('kmaxl', kwm.get('kmax', 3))) if j >= N - 4 else int(kwm.get('kmax', 3))   # R3 : SCvx (kmaxl iterations) aux 2 dernieres replanifications (36, 38)
++            if MODE == 'scvx':   # [c2] nominal replanifie : SCvx converge sur t[j:] depuis le plan courant (meme logique que l'allumage)
++                Xn, Wn, kk, nuv = M.scvx(t[j:], xhj, Xs, W, iters=int(kwm.get('it0', 12))); X, W = Xn, Wn; nrti += kk; NSCV[0] += 1; KM = 0
+             for k_ in range(KM):
+                 st, Xn, Wn, nuv, _ = M.sub(t[j:], xhj, Xs, W, Dj)
+                 if Xn is None: nfail += 1; break
+@@ -244,6 +311,7 @@ def run(i, nom):
+             nus.append(nuv); TREP.append(time.time() - tic_r)
+             fbn = ({N - 2} if FB38 in (1, 3, 4, 5) else {N - 4, N - 2}) if FB38 else set()
+             if j in fbn and (Xn is None or not (nuv <= FBTH)): TRIG[0] = j
++            if TRIG[0] is None: X, W = guard(j, X, W, xhj, Dj, (Xo, Wo))   # [19 c1] (si le filet se declenche, le plan n'est pas execute)
+             if TRACE:
+                 er = (xhj - xt)[:6]
+                 TRC.append(dict(j=j, h_m=round(M.hgt(xt) * L, 1), innov=round(innov, 3), Dj=round(Dj, 3), k=kk, nu=float(nuv) if nuv == nuv else None,
+@@ -251,6 +319,8 @@ def run(i, nom):
+                                 ez_m=round(float(UHs @ (C @ er[:3]) * L), 2), evz=round(float(UHs @ (C @ er[3:6]) * L), 3), sz_m=round(float(np.sqrt(UHs @ P[:3,:3] @ UHs)), 2) if NAV == 'ekf' else None))
+         if TRIG[0] is not None: break
+         wj = W[0].copy()
++        if True:   # [19 c1] commande executee (plan) : fraction de poussee ||T||/T_max et ecart de relaxation
++            EXE.append((float(np.linalg.norm(wj[:3]) / (ld.T_max / L * np.exp(-xt[6]))), float((wj[3] - np.linalg.norm(wj[:3])) / (ld.T_max / L * np.exp(-xt[6])))))
+         if NAV == 'ekf' and SUB > 1:   # cadence fine : propagation + mesures toutes les dt/SUB secondes
+             ts_ = np.linspace(t[j], t[j + 1], SUB + 1); xs_ = xt
+             for q in range(SUB):
+@@ -264,6 +334,7 @@ def run(i, nom):
+                 xh, P, bh = MEAS(xs_, xh, P, bh, rn)
+             xt = xs_; X, W = X[1:], W[1:]; continue
+         xt_new, hseg = M.step_dense(xt, wtrue(wj, xt), t[j], t[j + 1]); hmin = min(hmin, hseg)
++        if DHAT and NAV == 'ekf': dh_update(wcmd(wj, xt), xt, b, bh, RD)
+         if NAV == 'ekf':
+             dt = t[j + 1] - t[j]
+             Phi, Qd = Phi_Q(xh, dt); P = Phi @ P @ Phi.T + Qd
+@@ -308,6 +379,15 @@ def run(i, nom):
+     if FB38: out['fb38'] = fbinfo if TRIG[0] is not None else None
+     if TRACE: out['trace'] = TRC
+     if VERT is not None: out['vert'] = VERT
++    if DHAT: out.update(dhat=DHAT, dh_final=DH[0], dh_trace=DHT[::4], dh_all=DHT, dh_plan=DHLOG, n_scvx_replan=NSCV[0], dhg=DHG, dh0=DH0, dhm=DHM)
++    # [19 c1, Q69/Q70] champs du garde-fou (les champs d'origine sont inchanges)
++    gt = M.GTR
++    out.update(guard=M.GUARD, gthr=M.GTHR, tterm=M.TTERM, gd=GD, gplan=[dict(r, g=float('%.3g' % r['g'])) for r in GPL],
++               gap_sub_max=max(g[2] for g in gt), gap_sub_n=len(gt), gap_it1_max=max([g[2] for g in gt if g[0] == 0 and g[1] == 0] or [None]),
++               gap_scvx0_final=float(M.relax_gap(*X0G).max()),
++               gap_exe_max=float(max(e[1] for e in EXE)), thr_exe_min=float(min(e[0] for e in EXE)), n_exe_gap=int(sum(e[1] > M.GTHR for e in EXE)),
++               thr_exe_max=float(max(e[0] for e in EXE)),
++               thr_term=dict(n=len(M.TTR), min=round(min(M.TTR), 4), max=round(max(M.TTR), 4)) if M.TTR else None)
+     return out
+ 
+ 
+diff --git a/mc_term_TR.py b/mc_term_TR.py
+index bdc12b0..bdbcc3c 100644
+--- a/mc_term_TR.py
++++ b/mc_term_TR.py
+@@ -76,6 +76,7 @@ TMIN = float(kw.get('tmin', 0.0)); TMINLIN = int(kw.get('tminlin', 0))   # [Inge
+ GAPS = []   # [c3] par sous-probleme resolu : max_k (sigma_k - ||u_k||) / (T_max e^{-z_k}) (exactitude de la relaxation), rempli seulement si tmin > 0
+ # [Ingenieur 19 nov. c1, Q69] mesure de varsigma a CHAQUE sous-probleme resolu, y compris tmin = 0 : GTR = [(contexte, iteration, max_k varsigma_k)]
+ GTR = []; CTX = ['?']; LASTG = [None]
++DHF = [1.0]   # [Ingenieur 19 nov. c2, A'] facteur (1 - delta_hat) de la borne basse T_min (fixe par mc_final_vert2.py, dhat=2)
+ TTERM = float(kw.get('tterm', TMIN))   # [19 c1, Q70] poussee minimale chi en phase terminale (< 50 m) et dans le filet ; defaut = tmin (0 : code inchange)
+ TTR = []   # [19 c1] fraction ||T||/T_max commandee a chaque pas de la phase terminale / du filet (enregistree aussi a tmin = 0)
+ if TMIN > 0 and 'nomcache' not in kw: NOM = NOM[:-4] + '_tmin%g%s.pkl' % (TMIN, 'lin' if TMINLIN else '')
+@@ -93,7 +94,7 @@ def sub(t, x0, X, W, Delta, lam=1e3):
+                  cp.norm(us[k]) <= ss[k], ss[k] >= 0, sg[k] <= TF[0] * ld.T_max / L * np.exp(-zr) * (1 - (xx[k, 6] - zr))]
+         if TMIN > 0:   # [c3] borne basse LCvx sigma >= rho1 e^{-z0}(1 - dz + dz^2/2) (tminlin=1 : linearisee), z0 = reference SCvx
+             dz = xx[k, 6] - zr
+-            cons += [sg[k] >= TMIN * ld.T_max / L * np.exp(-zr) * (1 - dz + (0 if TMINLIN else 0.5 * cp.square(dz)))]
++            cons += [sg[k] >= DHF[0] * TMIN * ld.T_max / L * np.exp(-zr) * (1 - dz + (0 if TMINLIN else 0.5 * cp.square(dz)))]   # [19 c2] DHF = 1 - delta_hat (dhat=2), 1 sinon
+         if k == 0: continue
+         p_ = model.r_site / L + model.C @ X[k, :3]; g_ = model.C.T @ p_ / np.linalg.norm(p_)
+         if np.linalg.norm(p_) - model.R / L < 0: continue
+@@ -165,7 +166,7 @@ def project(X, W, nwin):
+         a = ld.T_max / L * np.exp(-X[k, 6]); nu_ = float(np.linalg.norm(W[k, :3]))
+         if (W[k, 3] - nu_) / a <= GTHR: continue
+         nm += 1
+-        if nu_ >= TMIN * a or nu_ < 1e-15: W[k, 3] = nu_
++        if nu_ >= DHF[0] * TMIN * a or nu_ < 1e-15: W[k, 3] = nu_
+         else: W[k, :3] *= W[k, 3] / nu_
+     return W, nm
+ 

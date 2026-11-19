@@ -1,0 +1,5 @@
+min h aux noeuds de replanification 12-28 (m) : graine VERT_iv R2 R1 R4p
+1015 1503.2 1212.2 2029.1 28.3
+1021 1784.6 1736.9 2457.2 -18.8
+1027 2483.3 2410.2 2897.1 147.9
+mediane VERT_iv 2620.15 R4p 1197.4

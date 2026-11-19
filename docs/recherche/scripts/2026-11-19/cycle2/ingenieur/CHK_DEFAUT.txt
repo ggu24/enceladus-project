@@ -1,0 +1,1 @@
+seed 1000 champs communs 40 (hors cpu, t_replan_med_s) ; differents : [] ; champs ajoutes : ['gap_exe_max', 'gap_it1_max', 'gap_scvx0_final', 'gap_sub_max', 'gap_sub_n', 'gd', 'gplan', 'gthr', 'guard', 'n_exe_gap', 'thr_exe_max', 'thr_exe_min', 'thr_term', 'tterm'] ; manquants : []

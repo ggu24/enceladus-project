@@ -1,0 +1,37 @@
+PLAN MC EXPLORATOIRE -- Ingenieur, nuit du 19 nov. 2026, cycle 2 -- configuration A' (ecrit avant tout tirage du MC, 03:43)
+Code : work/mc_final_vert2.py + work/mc_term_TR.py (= scripts du cycle 1 + aprime.diff). Configuration A (run_vert.sh du cycle 1 :
+C="scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60",
+F="beta=0.02995 bprof=bstar.json ebias=1 fb38=5", orb="NRHO L2") + garde-fou (guard=1 defaut, gthr=1e-4, gextra=10) + tmin=0.
+A' = dhat=2 : delta_hat (filtre du 1er ordre sur l'accelerometre, gain dhg=0,5 par noeud de 45 s, init dh0=0, borne [0 ; 0,2], marge dhm=0)
+injecte dans la borne de planification (1-beta_j)(1-delta_hat)T_max de chaque sous-probleme (et T_min (1-delta_hat), sans objet a tmin=0),
+SCvx complet (it0=12) au lieu des 3 iterations RTI quand la borne saute de plus de dhs=0,005 ; commande moteur u/(1-delta_hat) plafonnee a T_max.
+dhat=1 : compensation de commande seule (cycle 1). Deficit simule : dthr=delta (debit = commande, dmf=0 ; accelerometre voit la poussee reelle, dimu=1).
+Graines 1000-1029 (30), appariees a VERT_vii (delta=0,02 sans remede, 0/30) et VERT_iv (reference delta=0, 30/30) du cycle 1.
+Ordre (un processus, nice -n 10, run_mc.sh) : R1 dhat=2 dthr=0.02 ; R2 dhat=2 dthr=0 ; R3 dhat=1 dthr=0.02 ; R4 dhat=2 dthr=0.03 (si le temps le permet ;
+interrompu a 04:25 au plus tard, tirages faits rapportes tels quels).
+Metriques (stats_aprime.py) : principal = td.landed ET hmin_cont_m > 10 ET rh_map_m < 100 (+ |vz|<=1,5, vh<=0,5, ergols<=274 comme stats_k.prim) ; co-principal site vrai
+(td.rh < 100) ; crash (non pose ou |vz|>1,5) ; h_min ; v_z contact ; nu_max ; filet (fb38 non nul) ; ergols apparies vs VERT_iv (moyenne, IC t 90 %) ;
+delta_hat final ; temps de convergence = 1er noeud ou |delta_hat - delta| < 0,002 et y reste ; plans refuses par le garde-fou (gd.n_bad, actions a/b/c) ;
+n_scvx_replan. IC binomiaux Clopper-Pearson 90 % bilateraux.
+PREVISIONS (avant tirage) :
+ P1 R1 : principal 28/30 (intervalle predit [25 ; 30]) ; crash <= 1 ; filet <= 3 ; delta_hat final dans [0,017 ; 0,023] 30/30 ; convergence avant le noeud 6 sur >= 27/30.
+ P2 R1 : ergols apparies vs VERT_iv : +4,5 kg [+3 ; +6] (debit = commande : +delta x ~220 kg inevitable).
+ P3 R2 : principal 30/30 ; delta_hat final < 0,003 sur 30/30 ; cout ergols vs VERT_iv : +0,3 kg [0 ; +1] (critere ANGLE : <= +1 kg).
+ P4 R3 (dhat=1) : principal [24 ; 30], filet plus frequent qu'en R1 (>= R1 + 1) ; ergols a +-1 kg de R1 hors filet.
+ P5 R4 (delta=0,03) : principal >= 26/30 ; ergols +6,8 kg [+5 ; +9] vs VERT_iv.
+ P6 plans refuses par le garde-fou : <= 2 par serie.
+Ecarts : aucun prevu ; tout ecart sera declare dans RAPPORT.md.
+
+AMENDEMENT 1 (03:48, ecrit pendant R1 apres 8 tirages R1 vus, AVANT tout tirage R2/R3/R4) :
+Constat (vu sur 1000-1007 de R1, a declarer comme tel) : avec dhat=2 la commande virtuelle nu reste > 0 (0,01-0,08) apres le noeud 8 sur certaines graines
+(1002 : filet au noeud 38) ; chk_feas.py montre que depuis l'etat d'allumage la porte reste atteignable a temps fixe avec (1-beta)(1-0,02)T_max (nu ~ 3e-11,
++6,7 kg planifies) : la perte vient de ce que delta_hat n'est connu qu'apres la phase ou le plan pouvait encore s'adapter (noeuds 0-8).
+Temps de calcul : ~34 s par tirage (machine partagee) => R3 et R4 ne tiennent pas en entier avant 04:30.
+Modification : R1 et R2 inchanges (30 graines). R3 (dhat=1 dthr=0.02) reduit aux graines 1000-1009. R4 (delta=0,03) REMPLACE par
+R4' = dhat=2 dthr=0.02 dh0=0.02 (delta_hat initialise a la valeur vraie : modele d'une calibration de la poussee pendant la manoeuvre de desorbitation),
+graines 1000-1009. Arret dur a 04:30.
+Previsions ajoutees : P7 R4' : principal 10/10, nu_max < 1e-3 sur >= 9/10, aucun filet ; ergols vs VERT_iv : +6 kg [+4 ; +9].
+P4 (R3) inchangee mais sur 10 graines : principal >= 8/10.
+
+AMENDEMENT 2 (04:01, avant tout tirage R3/R4') : la machine est plus rapide (~17 s/tirage). R4' etendu a 30 graines (1000-1029), lance juste apres R3 (1000-1009) ;
+puis R3 complete sur 1010-1029 (fichier APRIME_R3b.jsonl) tant que le temps le permet. Arret dur 04:28. Previsions inchangees (P7 rapportee sur n=30 : principal >= 28/30).

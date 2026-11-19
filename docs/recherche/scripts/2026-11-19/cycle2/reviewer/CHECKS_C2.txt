@@ -1,0 +1,75 @@
+VERIFICATIONS INDEPENDANTES -- Reviewer, nuit du 19 nov. 2026, cycle 2 (03:45-04:25 CET)
+Scripts (reviewer/) : chk2.py + chk2_lib.py (definitions copiees de cycle1/reviewer/chk_stats.py, qui reecrit stats_k.py du 17 sans
+l'importer ; + nu_max, 1er noeud nu > 1e-4 de la trace, dh_final), cmp.py (comparaison recursive feuille par feuille, hors cpu et
+t_replan), chk/run.sh (rejeu). Sorties brutes : out_R1.txt, out_R2_seuil.txt, out_R3.txt, out_final.txt. nice -n 15, tout < 2 min.
+Criteres : contact = pose ET |vz| <= 1,5 ET vh <= 0,5 ET ergols <= 274 ; principal = contact ET h_min > 10 m ET rh_carte < 100 m ;
+site vrai = contact ET td.rh < 100 m ET h_min > 10 m. "filet" = champ fb38 non nul. IC = t de Student apparie ; CP = Clopper-Pearson.
+Limite : champs JSON arrondis ; "0 difference" = a la precision enregistree.
+
+K1. Defaut du script de l'Ingenieur (work/mc_final_vert2.py 73a0bcdb..., mc_term_TR.py b75c2faa...) = configuration A
+    - Rejeu graine 1000, dhat=0 guard=0 dthr=0 (03:46-03:47) : 464 feuilles communes avec VERT_iv (cycle 1), 0 difference ; +53
+      champs ajoutes. [VERIFIE : reviewer/chk/w/D0.jsonl, cmp.py]
+    - aprime.diff (git apply sur work/orig/) reproduit work/ octet pour octet. work/orig/ = cycle1 vert2 (b06b13a9) + mc_term_TR
+      amende du cycle 1 (2b00f715). [VERIFIE : cmp]
+    - Le CHK_DEFAUT de l'Ingenieur (40 champs de 1er niveau, contre VERT_vii a 2 %) a ete ecrit 2,9 s apres la derniere sauvegarde
+      du script : il porte probablement sur une version anterieure. K1 leve le doute.
+K2. Scripts de l'Experimentateur = cycle 1 a l'octet (mc_final_vert.py 70064c81, bstar 2aaabc61, seq 445cac7f, mc_term_TR
+    7bc35ba7, nominal 5d4bfc53 ; mc_final.py a7ec109b = repo 18/cycle3). [VERIFIE : sha256sum]
+K3. R3 (dhat=1, 2 %, guard=1) sur 1000-1004 = DHAT_1000_1004.jsonl du cycle 1 (dhat=1, sans garde-fou) : 480-481 feuilles
+    communes, 0 difference, sur 5/5 graines. Le garde-fou ne s'est pas declenche (0/10) et le code dhat est le meme. [VERIFIE : cmp.py]
+K4. Coherence avec le 0/30 du cycle 1 : SEUIL_S0 (1030-1059, graines neuves) = 30/30, 0 filet, ergols med 221,4 kg, h_min med
+    48,9 m, comme VERT_iv sur 1000-1029 (30/30, 221,4 kg, 47,9 m). R1 contre VERT_vii (memes graines, 2 %, sans remede) : 25 contre 0,
+    McNemar exact p < 1e-6. Monotonie : principal 30 / 26 / 9 / 0 / 0 (2 %, cycle 1) ; nu_max med 0 / 0,000 / 0,10 / 0,23 / 0,40 ;
+    1er noeud nu > 1e-4 : aucun ou 24-36 / 16-36 / 12-24 / 12-20 / 12-16. Coherent. [VERIFIE : chk2.py]
+
+K5. SEUIL SANS REMEDE (Experimentateur, 1030-1059, complet sauf S15) [VERIFIE : chk2.py, 04:05]
+    | delta_T | principal | CP90 inf | filet | principal SANS filet | crash | h_min <= 10 | nu_max med | d ergols vs S0 [IC90] |
+    | 0      | 30/30 | 92,6 % | 0/30  | 30/30 | 0  | 0 | ~0    | --                     |
+    | 0,5 %  | 26/30 | 75,1 % | 10/30 | 19/30 | 3  | 1 | 0,000 | +2,55 [+0,32 ; +4,78]  |
+    | 1,0 %  |  9/30 | 19,0 % | 30/30 |  0/30 | 21 | 0 | 0,10  | +6,55 [+1,45 ; +11,66] |
+    | 1,5 %  |  0/30 |  0,0 % | 30/30 |  0/30 | 29 | 0 | 0,23  | -4,96 [-5,63 ; -4,29]  |
+    Seuil a 50 % de reussite (interpolation lineaire entre 0,5 et 1 %) : ~0,82 %. Seuil a 50 % de reussite SANS filet : ~0,6 %,
+    soit le delta_max ~ 0,6 % du Theoricien (cycle 1). Le filet fait donc passer le seuil de ~0,6 a ~0,8 % : la borne en budget de
+    Delta v predit le seuil du freinage planifie, pas celui de la chaine avec filet. [VERIFIE : interpolation ; SUPPOSE : linearite]
+    Echecs a 0,5 % : 2 contacts durs apres filet (1035, 1052 : vz), 1 h_min 9,94 m (1044), 1 vh/rh (1054).
+    Previsions : Experimentateur S05 27/30 [24-30] tenue, filet 3/30 FAUSSE (10) ; S10 8/30 [0-18] tenue, filet 20/30 FAUSSE (30) ;
+    seuil 0,7 % (0,5-1) tenu. Theoricien S05 27/30 tenue, filet 1/30 [0-4] FAUSSE ; S10 4/30 [0-12] tenue, filet 15/30 [5-30] tenue
+    (en borne), crash 5/30 [0-15] FAUSSE (21) ; seuil 0,75 % [0,55-1,0] tenu. Moi (E5) : S05 26-30 tenue, mode h_min FAUX, filet 0-2
+    FAUX ; S10 5-20 tenue ; seuil 0,6-1,1 tenu. Les trois predisent le seuil ; aucun ne predit que le filet sauve 1/3 des tirages a 0,5 %.
+    Critere (b) de l'ANGLE (seuil localise a 0,5 % pres) : ATTEINT (entre 0,5 et 1 %). S15 (complet, 04:13) : 0/30, 29 crashs,
+    filet 30/30 ; previsions S15 Exp. 1/30 (0-5) tenue, Theoricien 0/30 (0-2) tenue, crash 25/30 (15-30) tenue.
+
+K6. A' = dhat=2 (Ingenieur, 1000-1029) [VERIFIE : chk2.py, 03:59 et 04:05]
+    R1 (2 %) : principal 25/30 (CP90 inf 71,3 %), site vrai 23/30, crash 4, FILET 17/30 (dont 12 reussis ; sans filet 13/13 reussis),
+       nu > 1e-4 des le noeud 8 sur 25/30 ; dh_final 0,0195-0,0212 ; ergols vs VERT_iv +14,69 kg IC90 [+10,43 ; +18,95] ; garde-fou
+       1/30. Sur 1005-1029 seules (hors graines de developpement) : 22/25, filet 14/25.
+       Les tirages qui evitent le filet ont une altitude plus basse au noeud 8 (mediane 16,6 km contre 17,7 km) : ce sont les
+       dispersions favorables qui passent.
+    R2 (0 %) : 30/30, site vrai 28/30, 0 filet, 0 discordance avec VERT_iv ; ergols +0,01 kg IC90 [-0,20 ; +0,22] ; dh_final moy
+       1,5e-4, max 1,1e-3 ; SCvx de replanification 3 en tout (graines 1010, 1023) ; garde-fou 1/30 (graine 1015 : -3,28 kg, effet du
+       garde-fou et non de delta_hat) ; hors 1015, moyenne ~+0,12 kg. Critere "<= +1 kg" : ATTEINT. Mon objection I2 (pas de bras
+       garde-fou seul) est levee ici au cas par cas : 1 seule graine touchee, identifiee.
+    R3 (dhat=1, commande compensee seule, 2 %, 1000-1009) : 10/10, filet 1/10, crash 0 ; ergols vs VERT_iv +4,48 kg [+1,13 ; +7,83]
+       (mediane ~2,9 ; 1000 : +20,7 au filet) ; h_min med 26 m, min 13,1 m (ref. 48 m) : marge au sol reduite.
+       Sur les memes graines, A' fait 7/10 et 5 filets : R3 - R1 discordances 3/0, McNemar p = 0,25 (n = 10, non significatif) ;
+       ergols R3 - R1 -5,8 kg [-14,9 ; +3,2].
+    R4' (dh0 = 0,02 = valeur VRAIE, oracle ; partiel 21/30 a 04:13) : 21/21, site vrai 21/21, filet 1/21 (1014), crash 0, nu_max med ~0 ;
+       ergols vs VERT_iv +9,83 kg [+7,78 ; +11,88] (prevision P7 +6 [+4 ; +9] : FAUSSE de peu) ; h_min med 48,5 m. Sur 1000-1009 :
+       R4' 10/10 et R3 10/10 ; R4' - R3 ergols +5,0 kg [+1,5 ; +8,6], mais h_min R4' 40-57 m contre 13-52 m pour R3 (R3 depense la
+       reserve, donc la marge au sol). Garde-fou 1/21 (repli b). R4' contre R1 : discordances 4/0, McNemar p = 0,125.
+       => le defaut de A' est bien la LATENCE (C1 de REVIEW_PLANS_C2) : connu des l'allumage, delta_hat dans la borne marche.
+    Previsions : Ingenieur P1 28/30 [25-30] tenue en borne (25), filet <= 3 FAUSSE (17), dh_final [0,017 ; 0,023] tenue ; P2 +4,5
+    [+3 ; +6] FAUSSE (+14,7) ; P3 30/30 et +0,3 [0 ; +1] tenue ; P4 (R3 >= 8/10) tenue ; P6 tenue. Theoricien : R1 29/30 [26-30]
+    FAUSSE, filet 0/30 FAUSSE, +3,5 kg FAUSSE ; R2 30/30, +0,1 kg tenue.
+    Critere (a) de l'ANGLE (>= 25/30 a 2 % ET <= +1 kg a 0) : ATTEINT A LA LETTRE, mais par le filet (17/30) et a +14,7 kg. A mon
+    avis, ce n'est pas un remede publiable. Le remede qui marche est la commande compensee qui depense la reserve (R3, 10/10 sur 10).
+
+K7. (04:15) R4' a 27/30 : 26/27, 1 CRASH = graine 1021 ("surface_freinage", h_min -53,6 m pendant le freinage, ergols 273,3 kg),
+    filet 3/27 (1014, 1021, 1022) ; ergols vs VERT_iv +11,58 kg [+8,48 ; +14,67]. Sur 1021, le garde-fou s'est declenche 2 fois et
+    a pris le repli (b) (plan precedent decale) les deux fois.
+    REJEU 1021, memes options mais guard=0 (04:15-04:16, reviewer/chk/w/G0_1021.jsonl) : principal REUSSI, h_min 55,4 m, 236,4 kg,
+    pas de filet, avec une commande executee a varsigma max = 0,037. [VERIFIE : rejeu < 1 min]
+    => Le garde-fou (repli b) a TRANSFORME UN SUCCES EN CRASH sur 1021 : sous deficit de poussee, le plan precedent decale est
+    perime, et le repli (b) l'execute sans re-verifier qu'il atteint la porte. Le garde-fou n'est donc pas "sans risque" ; le repli
+    (b) doit etre conditionne (plan precedent faisable, nu ~ 0) ou remplace par (c) (projection) / (a) prolonge. A signaler a
+    l'Ingenieur. Fréquence : 1 cas sur 2 x 30 (R1 : 1/30 repli a ; R2 : 1/30 repli a ; R4' : 1/27 repli b x2).

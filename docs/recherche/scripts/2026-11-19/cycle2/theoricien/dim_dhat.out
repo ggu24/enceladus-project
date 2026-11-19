@@ -1,0 +1,13 @@
+SIGA m/s2 7.454e-05  abar 0.1695  sigma_w(obs) 4.40e-04
+traces: eps tardif par graine [ 8.00e-05 -4.00e-04  1.48e-03 -4.30e-04  1.30e-04] moy 1.7e-04 ect 7.8e-04
+g=1.0  ect blanc regime 4.40e-04  noeuds pour 5% du transitoire 1.0  deficit transitoire Dv=abar*DT*delta/g a delta=2%: 0.153 m/s
+g=0.7  ect blanc regime 3.23e-04  noeuds pour 5% du transitoire 2.5  deficit transitoire Dv=abar*DT*delta/g a delta=2%: 0.218 m/s
+g=0.5  ect blanc regime 2.54e-04  noeuds pour 5% du transitoire 4.3  deficit transitoire Dv=abar*DT*delta/g a delta=2%: 0.305 m/s
+g=0.3  ect blanc regime 1.85e-04  noeuds pour 5% du transitoire 8.4  deficit transitoire Dv=abar*DT*delta/g a delta=2%: 0.508 m/s
+g=0.2  ect blanc regime 1.47e-04  noeuds pour 5% du transitoire 13.4  deficit transitoire Dv=abar*DT*delta/g a delta=2%: 0.763 m/s
+delta=0.00 g=0.5 gmin=0.5 clip=(0, 0.2) : E[dh]=2.04e-04 ect(eps)=2.74e-04  deficit Dv cumule (inclut biais) med -0.032 m/s p95 0.166
+delta=0.00 g=0.5 gmin=0.5 clip=(-0.05, 0.1) : E[dh]=5.63e-06 ect(eps)=4.74e-04  deficit Dv cumule (inclut biais) med -0.001 m/s p95 0.200
+delta=0.00 g=rls gmin=0.3 clip=(-0.05, 0.1) : E[dh]=2.97e-06 ect(eps)=4.40e-04  deficit Dv cumule (inclut biais) med -0.001 m/s p95 0.207
+delta=0.02 g=0.5 gmin=0.5 clip=(0, 0.2) : E[dh]=2.00e-02 ect(eps)=4.71e-04  deficit Dv cumule (inclut biais) med 0.306 m/s p95 0.472
+delta=0.02 g=0.5 gmin=0.5 clip=(-0.05, 0.1) : E[dh]=2.00e-02 ect(eps)=4.74e-04  deficit Dv cumule (inclut biais) med 0.305 m/s p95 0.473
+delta=0.02 g=rls gmin=0.3 clip=(-0.05, 0.1) : E[dh]=2.00e-02 ect(eps)=4.41e-04  deficit Dv cumule (inclut biais) med 0.150 m/s p95 0.326

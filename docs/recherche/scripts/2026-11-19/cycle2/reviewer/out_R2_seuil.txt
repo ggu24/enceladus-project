@@ -1,0 +1,61 @@
+=== SORTIE chk2.py 04:05:15 : R2 complet vs VERT_iv
+APRIME_R2.jsonl n=30 principal 30/30 (CP90 inf 92.6 %) site vrai 28/30 crash 0 filet []
+            h_min n=30 med 48.45 min 31.05 max 65.44 ; ergols n=30 med 221.42 min 218.11 max 226.99 ; vz n=30 med -0.99 min -1.05 max -0.96
+            e_z porte n=30 med -0.00 min -4.86 max 4.69 ; e_vz n=30 med -0.01 min -0.04 max 0.05 ; rh carte n=30 med 23.12 min 6.04 max 58.10 ; rh vrai n=30 med 49.00 min 7.23 max 122.71
+            NEES12 porte moy 12.3 med 11.7
+            biais vertical de carte : erreur |b_z - b_z_hat| n=30 med 3.39 min 0.05 max 14.56
+            echecs (graine, P, S, why, h_min, rh carte, rh vrai) : [(1000, '', 'S', ['rh'], 48.46, 27.25, 122.71), (1016, '', 'S', ['rh'], 48.16, 24.45, 117.77)]
+            garde-fou : tirages avec declenchement 1/30 (dont a j=0 : 0), total 1, (a,b,c) = (1, 0, 0)
+            gap_exe_max n=30 med 0.00 min 0.00 max 0.00 ; gap_it1_max n=30 med 0.87 min 0.61 max 0.90 ; thr_exe_min n=30 med 0.00 min 0.00 max 0.00
+            phase terminale ||T||/T_max : min n=30 med 0.63 min 0.23 max 0.63 ; tirages au plancher 0/30
+            nu_max n=30 med 0.00 min 0.00 max 0.00 ; 1er j nu>1e-4 : [36, None, None, None, None, None, None, None, None, None, 8, None, None, None, 36, None, None, None, None, None, None, None, None, None, None, 36, None, None, 24, None]
+            dh_final n=30 med 0.00 min 0.00 max 0.00
+            fuel_brk n=30 med 217.31 min 213.99 max 222.93
+   APRIME_R2.jsonl - REF (30 paires) principal : REF seul 0, APRIME_R2.jsonl seul 0, McNemar exact p = 1.000
+   APRIME_R2.jsonl - REF (30 paires) site vrai : REF seul 0, APRIME_R2.jsonl seul 0, McNemar exact p = 1.000
+      d ergols kg    moy +0.010 IC90 [-0.204 ; +0.224] IC95 [-0.247 ; +0.267] min -3.28 max +1.36
+      d h_min m      moy +0.425 IC90 [-0.061 ; +0.911] IC95 [-0.160 ; +1.010] min -4.56 max +5.52
+      d e_z porte m  moy -0.025 IC90 [-0.047 ; -0.003] IC95 [-0.052 ; +0.001] min -0.21 max +0.11
+      d vz contact   moy +0.000 IC90 [+0.000 ; +0.001] IC95 [-0.000 ; +0.001] min -0.00 max +0.00
+      d rh vrai m    moy +0.114 IC90 [-0.024 ; +0.252] IC95 [-0.052 ; +0.280] min -0.47 max +1.51
+      d t_term s     moy +0.413 IC90 [-0.097 ; +0.924] IC95 [-0.201 ; +1.027] min -4.90 max +5.50
+=== S0 / S05 / S10 complets
+SEUIL_S05.jsonl n=30 principal 26/30 (CP90 inf 75.1 %) site vrai 24/30 crash 3 filet [1033, 1035, 1036, 1037, 1039, 1041, 1048, 1052, 1054, 1057]
+            h_min n=30 med 44.69 min 9.94 max 382.48 ; ergols n=30 med 221.63 min 217.27 max 249.57 ; vz n=30 med -1.00 min -2.15 max -0.68
+            e_z porte n=30 med 0.04 min -6.29 max 4.52 ; e_vz n=30 med -0.01 min -0.04 max 0.08 ; rh carte n=30 med 21.47 min 4.33 max 134.25 ; rh vrai n=30 med 53.21 min 17.05 max 164.20
+            NEES12 porte moy 11.5 med 10.4
+            biais vertical de carte : erreur |b_z - b_z_hat| n=30 med 5.76 min 0.01 max 20.26
+            echecs (graine, P, S, why, h_min, rh carte, rh vrai) : [(1035, 'P', 'S', ['vz'], 354.39, 53.96, 96.45), (1043, '', 'S', ['rh'], 24.46, 36.44, 164.2), (1044, 'P', 'S', [], 9.94, 10.9, 50.16), (1051, '', 'S', ['rh'], 33.13, 16.48, 106.75), (1052, 'P', 'S', ['vz'], 352.39, 13.21, 52.9), (1054, 'P', 'S', ['vh', 'rh'], 382.48, 134.25, 132.64)]
+            nu_max n=30 med 0.00 min 0.00 max 0.03 ; 1er j nu>1e-4 : [24, 24, None, 32, 20, 20, 20, 24, 32, 36, 20, 24, None, 36, 36, 24, None, 36, 20, 24, 16, 32, 24, None, 24, None, 20, 24, None, 24]
+            fuel_brk n=30 med 217.21 min 203.42 max 224.28
+   SEUIL_S05.jsonl - REF (30 paires) principal : REF seul 4, SEUIL_S05.jsonl seul 0, McNemar exact p = 0.125
+   SEUIL_S05.jsonl - REF (30 paires) site vrai : REF seul 4, SEUIL_S05.jsonl seul 0, McNemar exact p = 0.125
+      d ergols kg    moy +2.553 IC90 [+0.322 ; +4.784] IC95 [-0.132 ; +5.239] min -3.38 max +22.34
+      d h_min m      moy +76.385 IC90 [+33.920 ; +118.850] IC95 [+25.271 ; +127.500] min -33.60 max +343.98
+      d e_z porte m  moy -0.171 IC90 [-0.744 ; +0.402] IC95 [-0.861 ; +0.519] min -7.62 max +2.80
+      d vz contact   moy -0.051 IC90 [-0.131 ; +0.028] IC95 [-0.147 ; +0.044] min -1.14 max +0.30
+      d rh vrai m    moy +6.156 IC90 [+0.636 ; +11.676] IC95 [-0.488 ; +12.800] min -14.57 max +77.95
+      d t_term s     moy +45.680 IC90 [+10.902 ; +80.458] IC95 [+3.818 ; +87.542] min -34.50 max +330.10
+SEUIL_S10.jsonl n=30 principal 9/30 (CP90 inf 19.0 %) site vrai 8/30 crash 21 filet [1030, 1031, 1032, 1033, 1034, 1035, 1036, 1037, 1038, 1039, 1040, 1041, 1042, 1043, 1044, 1045, 1046, 1047, 1048, 1049, 1050, 1051, 1052, 1053, 1054, 1055, 1056, 1057, 1058, 1059]
+            h_min n=30 med 352.57 min 307.22 max 398.90 ; ergols n=30 med 220.16 min 214.29 max 264.58 ; vz n=30 med -2.42 min -3.89 max -0.32
+            e_z porte n=30 med -0.11 min -6.33 max 7.27 ; e_vz n=30 med 0.00 min -0.04 max 0.09 ; rh carte n=30 med 329.76 min 9.63 max 697.78 ; rh vrai n=30 med 325.23 min 26.44 max 689.70
+            NEES12 porte moy 11.1 med 10.5
+            biais vertical de carte : erreur |b_z - b_z_hat| n=30 med 6.05 min 0.36 max 18.63
+            echecs (graine, P, S, why, h_min, rh carte, rh vrai) : [(1031, 'P', 'S', ['vz', 'vh', 'rh'], 358.05, 496.62, 538.39), (1032, 'P', 'S', ['vz', 'vh', 'rh'], 361.89, 290.26, 242.36), (1033, 'P', 'S', ['vz', 'vh', 'rh'], 329.67, 330.15, 317.79), (1034, '', 'S', ['rh'], 350.25, 91.79, 117.48), (1035, 'P', 'S', ['vz', 'vh', 'rh'], 339.65, 633.74, 675.86), (1036, 'P', 'S', ['vz', 'rh'], 336.11, 588.31, 590.01), (1039, 'P', 'S', ['vh', 'rh'], 325.01, 266.02, 268.69), (1040, 'P', 'S', ['vz', 'vh', 'rh'], 386.1, 572.24, 529.54), (1041, 'P', 'S', ['vz', 'vh', 'rh'], 351.38, 550.84, 569.01), (1043, 'P', 'S', ['vz', 'vh', 'rh'], 381.39, 457.16, 496.44), (1044, 'P', 'S', ['vz', 'vh', 'rh'], 307.22, 237.58, 249.98), (1045, 'P', 'S', ['vh', 'rh'], 398.9, 464.55, 461.77), (1046, 'P', 'S', ['vz', 'rh'], 348.46, 325.32, 307.43), (1047, 'P', 'S', ['vz', 'vh', 'rh'], 336.45, 323.92, 309.14), (1050, 'P', 'S', ['vz', 'rh'], 365.11, 458.56, 462.39), (1051, 'P', 'S', ['vz', 'rh'], 347.18, 388.04, 332.66), (1052, 'P', 'S', ['vz', 'rh'], 356.62, 547.94, 584.72), (1054, 'P', 'S', ['vz', 'rh'], 368.24, 697.78, 689.7), (1055, 'P', 'S', ['vz', 'rh'], 372.54, 347.89, 380.46), (1056, 'P', 'S', ['vz', 'vh', 'rh'], 342.9, 430.13, 431.27), (1057, 'P', 'S', ['vh', 'rh'], 358.74, 610.18, 651.36), (1058, 'P', 'S', ['vz', 'rh'], 360.42, 329.38, 340.31)]
+            nu_max n=30 med 0.10 min 0.04 max 0.16 ; 1er j nu>1e-4 : [16, 12, 12, 16, 20, 16, 20, 20, 20, 20, 16, 20, 20, 20, 20, 16, 20, 20, 20, 20, 12, 16, 20, 24, 20, 16, 16, 20, 20, 20]
+            fuel_brk n=30 med 205.69 min 202.93 max 211.93
+   SEUIL_S10.jsonl - REF (30 paires) principal : REF seul 21, SEUIL_S10.jsonl seul 0, McNemar exact p = 0.000
+   SEUIL_S10.jsonl - REF (30 paires) site vrai : REF seul 20, SEUIL_S10.jsonl seul 0, McNemar exact p = 0.000
+      d ergols kg    moy +6.554 IC90 [+1.453 ; +11.655] IC95 [+0.414 ; +12.694] min -6.16 max +37.36
+      d h_min m      moy +304.110 IC90 [+298.303 ; +309.917] IC95 [+297.120 ; +311.100] min +263.68 max +349.39
+      d e_z porte m  moy -0.125 IC90 [-1.169 ; +0.918] IC95 [-1.382 ; +1.131] min -7.66 max +6.28
+      d vz contact   moy -1.133 IC90 [-1.489 ; -0.777] IC95 [-1.561 ; -0.704] min -2.90 max +0.69
+      d rh vrai m    moy +281.381 IC90 [+213.271 ; +349.490] IC95 [+199.397 ; +363.364] min -16.70 max +635.01
+      d t_term s     moy +146.810 IC90 [+92.416 ; +201.204] IC95 [+81.336 ; +212.284] min +19.10 max +474.50
+R2 garde-fou declenche sur [1015]
+R2-iv ergols: moy 0.010, med 0.035, n>0.5 kg: [(1009, 1.36), (1015, -3.28), (1027, 0.79)]
+R2 dh_final max 0.00106 moy 0.00015
+R2 n_scvx_replan [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0]
+S0 n 30 principal 30 filet 0 principal sans filet 30 crash 0 hmin<10 0
+S05 n 30 principal 26 filet 10 principal sans filet 19 crash 3 hmin<10 1
+S10 n 30 principal 9 filet 30 principal sans filet 0 crash 21 hmin<10 0

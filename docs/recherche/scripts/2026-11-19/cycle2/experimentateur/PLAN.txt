@@ -1,0 +1,27 @@
+PLAN PRE-ENREGISTRE -- Experimentateur, nuit du 19 nov. 2026, cycle 2, ANGLE (b) : seuil de deficit de poussee sans remede.
+Ecrit le 2026-11-19 vers 03:42 CET AVANT tout tirage des graines 1030..1059. Statut : EXPLORATOIRE.
+Configuration : finale A, script cycle1/experimentateur/final/mc_final_vert.py COPIE A L'IDENTIQUE (sha256 70064c81...a965a2,
+ identique a l'original : pas de controle de defaut a refaire, la sortie (iv) du cycle 1 a ete controlee champ par champ vs mc_final.py),
+ bstar.json (sha256 2aaabc61...), seq.py, mc_term_TR.py, cache nominal_NRHO_L2.pkl copies dans cycle2/experimentateur/final/.
+Commande = run_vert.sh du cycle 1 : scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0
+ smap=40 smapz=60 beta=0.02995 bprof=final/bstar.json ebias=1 fb38=5 orb="NRHO L2" ; dimu=1 (defaut : accelerometre voit la poussee reelle).
+Cas, dans cet ordre, un seul processus nice -n 10, graines 1030..1059 (30 chacun) :
+ 1. S0   : reference (aucune option dthr)
+ 2. S05  : dthr=0.005
+ 3. S10  : dthr=0.010
+ 4. S15  : dthr=0.015
+Arret dur : processus tue a 04:26 CET quoi qu'il arrive ; cas en cours tronque, n effectif declare (paires completes avec S0 seulement).
+Rien n'est relance ni prolonge apres lecture des resultats.
+Metriques (stats_vert.py / stats_k.py du cycle 1, definitions inchangees) : principal k/n + CP inf 90 % unilaterale ; site vrai co-principal ;
+ crash et cause ; h_min ; vz contact ; nu_max (mediane, max) et premier noeud j avec nu > 1e-4 (trace) ; filet fb38 (nombre, graines) ;
+ ergols et ecarts apparies (cas - S0) IC t 90 % sur paires posees ; e_z porte ; NEES12/NEES6 porte ; McNemar exact vs S0.
+Courbe : reussite principale et nu_max median vs delta, points 0 / 0,5 / 1 / 1,5 % (ce cycle, 1030..1059) et 2 / 3 % (cycle 1,
+ graines 1000..1029 / 1000..1024 : AUTRES graines, signale sur la figure).
+PREVISIONS (ecrites avant) -- reference theorique delta_max ~ 0,6 % (Theoricien, budget de Delta v) :
+ S0  : principal 30/30 ; nu_max med ~1e-10 (<1e-6) ; filet 0 ; ergols med ~205 kg.
+ S05 : principal 27/30 (fourchette 24-30) ; nu_max med ~1e-3 ; 1er noeud nu>1e-4 vers j~30-36 (quand beta_j < delta) ; filet 3/30 ;
+       ergols apparies +1,0 kg (fourchette +0,3 a +3).
+ S10 : principal 8/30 (fourchette 0-18) ; nu_max med ~1e-1 ; 1er noeud nu>1e-4 vers j~25 ; filet 20/30 ; ergols +2,5 kg sur paires posees.
+ S15 : principal 1/30 (0-5) ; nu_max med ~3e-1 ; 1er noeud nu>1e-4 vers j~15-25 ; filet 28/30 ; crashs majoritaires.
+ Seuil (50 % de reussite) predit entre 0,5 et 1 %, vers 0,7 %. Critere de l'angle : localise a 0,5 % pres.
+Si fini tot (hors MC, diagnostic < 2 min) : graine 1002 cas (v) cycle 1 rejouee avec abias=5 asc=0, puis asc=0.01 abias=0.

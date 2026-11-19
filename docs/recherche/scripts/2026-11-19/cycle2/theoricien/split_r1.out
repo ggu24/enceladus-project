@@ -1,0 +1,2 @@
+groupe 1 (dhat(j=4)>0) : n=6 ok(site, champ ok)=5 filet=0 nu_max med 8.7e-04 max 1.0e-02 graines [1000, 1001, 1005, 1007, 1009, 1011]
+groupe 0 (dhat(j=4)=0) : n=7 ok(site, champ ok)=4 filet=7 nu_max med 6.0e-02 max 8.3e-02 graines [1002, 1003, 1004, 1006, 1008, 1010, 1012]

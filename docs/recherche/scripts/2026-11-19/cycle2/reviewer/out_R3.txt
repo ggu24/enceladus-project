@@ -1,0 +1,27 @@
+=== SORTIE chk2.py 04:09:12 : R3 (dhat=1, 2 %) vs VERT_iv, puis R1 restreint aux memes graines
+APRIME_R3.jsonl n=10 principal 10/10 (CP90 inf 79.4 %) site vrai 9/10 crash 0 filet [1000]
+            h_min n=10 med 26.05 min 13.06 max 224.90 ; ergols n=10 med 223.16 min 222.11 max 244.94 ; vz n=10 med -0.99 min -1.01 max -0.98
+            e_z porte n=10 med -1.98 min -4.64 max 2.59 ; e_vz n=10 med -0.01 min -0.02 max 0.01 ; rh carte n=10 med 25.93 min 3.66 max 58.07 ; rh vrai n=10 med 48.84 min 3.82 max 134.87
+            NEES12 porte moy 14.0 med 14.0
+            biais vertical de carte : erreur |b_z - b_z_hat| n=10 med 3.79 min 0.50 max 13.47
+            echecs (graine, P, S, why, h_min, rh carte, rh vrai) : [(1000, '', 'S', ['rh'], 224.9, 27.86, 134.87)]
+            garde-fou : tirages avec declenchement 0/10 (dont a j=0 : 0), total 0, (a,b,c) = (0, 0, 0)
+            gap_exe_max n=10 med 0.00 min 0.00 max 0.00 ; gap_it1_max n=10 med 0.85 min 0.78 max 0.90 ; thr_exe_min n=10 med 0.00 min 0.00 max 0.00
+            phase terminale ||T||/T_max : min n=10 med 0.63 min 0.40 max 0.64 ; tirages au plancher 0/10
+            nu_max n=10 med 0.00 min 0.00 max 0.00 ; 1er j nu>1e-4 : [36, None, None, None, 20, None, None, 36, None, None]
+            dh_final n=10 med 0.02 min 0.02 max 0.02
+            fuel_brk n=10 med 221.14 min 211.02 max 224.06
+   APRIME_R3.jsonl - REF (10 paires) principal : REF seul 0, APRIME_R3.jsonl seul 0, McNemar exact p = 1.000
+   APRIME_R3.jsonl - REF (10 paires) site vrai : REF seul 0, APRIME_R3.jsonl seul 0, McNemar exact p = 1.000
+      d ergols kg    moy +4.478 IC90 [+1.128 ; +7.828] IC95 [+0.344 ; +8.612] min +1.26 max +20.71
+      d h_min m      moy +1.370 IC90 [-33.912 ; +36.652] IC95 [-42.170 ; +44.910] min -31.77 max +171.88
+      d e_z porte m  moy +0.199 IC90 [-0.216 ; +0.614] IC95 [-0.313 ; +0.711] min -0.23 max +2.20
+      d vz contact   moy -0.002 IC90 [-0.005 ; +0.001] IC95 [-0.006 ; +0.002] min -0.02 max +0.00
+      d rh vrai m    moy +0.412 IC90 [-2.625 ; +3.449] IC95 [-3.336 ; +4.160] min -4.32 max +11.75
+      d t_term s     moy +10.880 IC90 [-43.300 ; +65.060] IC95 [-55.981 ; +77.741] min -34.20 max +275.00
+graines [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009]
+R1 (A prime) sur ces graines: principal 7 filet 5
+R3 (dhat=1)  sur ces graines: principal 10 filet 1 hmin [224.9, 51.6, 13.06, 21.55, 43.7, 28.44, 51.69, 17.81, 20.95, 23.66]
+McNemar R3 vs R1 (3, 0, np.float64(0.25))
+R3 - iv ergols (np.float64(4.4779), np.float64(1.128036220762814), np.float64(7.827763779237186)) par graine [20.71, 3.97, 2.39, 1.86, 3.05, 2.72, 3.92, 1.6, 1.26, 3.3]
+R3 - R1 ergols (np.float64(-5.828899999999999), np.float64(-14.898198747152675), np.float64(3.2403987471526765))

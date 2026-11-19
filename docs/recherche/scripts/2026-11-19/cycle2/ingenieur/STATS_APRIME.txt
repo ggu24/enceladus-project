@@ -1,0 +1,39 @@
+[R1] delta=0.02 dhat=2 n=30 graines 1000..1029
+  principal 25/30 (CP 90 % [0.681 ; 0.932]) ; site vrai 23/30 [0.606 ; 0.885] ; crash 4 ; echecs principal : [1002, 1003, 1008, 1013, 1025] ; echecs site : [1000, 1002, 1003, 1008, 1013, 1016, 1025]
+  h_min med 254 min 46.3 max 371 m ; v_z contact med -0.996 min -3.28 max -0.656 m/s ; nu_max med 0.0207 min 5.76e-10 max 0.151 ; filet 17 [(1002, 38), (1003, 38), (1004, 38), (1006, 38), (1008, 38), (1010, 38), (1012, 38), (1013, 38), (1014, 38), (1015, 38), (1017, 38), (1021, 38), (1022, 38), (1024, 38), (1025, 38), (1027, 38), (1028, 38)]
+  rh_map med 27.6 min 6.29 max 482 m ; rh vrai med 54.8 min 4.56 max 475 m ; ergols med 232 min 216 max 260 kg
+  delta_hat final med 0.02 min 0.0193 max 0.0212 ; |delta_hat-delta| max 0.0012 ; convergence (n-ieme mesure motorisee ou |dh-delta|<0,002 et y reste) med 6 min 1 max 27 ; jamais : 0
+  borne planif. au noeud 4 : delta_hat med 0 min 0 max 0.0272 ; SCvx de replanification med 1 min 1 max 2
+  garde-fou : plans controles 313, refuses 1 (a 1, b 0, c 0) ; graines refusees [1015] ; gap_exe_max 4.28e-05
+  [post hoc] dh(4)=0 : n=16 principal 11 filet 16 ; dh(4)>0 : n=14 principal 14 filet 1
+  ergols vs VERT_iv (ref. delta=0) apparies : +14.69 kg [+10.43 ; +18.95] (IC t 90 %, n=30) ; hors filet : +8.10 kg [+6.05 ; +10.14] (IC t 90 %, n=13)
+  ergols vs R2 (A' delta=0) apparies : +14.68 kg [+10.41 ; +18.96] (IC t 90 %, n=30)
+[R2] delta=0.00 dhat=2 n=30 graines 1000..1029
+  principal 30/30 (CP 90 % [0.905 ; 1.000]) ; site vrai 28/30 [0.805 ; 0.988] ; crash 0 ; echecs principal : [] ; echecs site : [1000, 1016]
+  h_min med 48.5 min 31.1 max 65.4 m ; v_z contact med -0.994 min -1.05 max -0.96 m/s ; nu_max med 3.97e-09 min 4.1e-10 max 0.00208 ; filet 0 []
+  rh_map med 23.1 min 6.04 max 58.1 m ; rh vrai med 49 min 7.23 max 123 m ; ergols med 221 min 218 max 227 kg
+  delta_hat final med 0 min 0 max 0.00106 ; |delta_hat-delta| max 0.0011 ; convergence (n-ieme mesure motorisee ou |dh-delta|<0,002 et y reste) med 1 min 1 max 25 ; jamais : 0
+  borne planif. au noeud 4 : delta_hat med 0 min 0 max 0.00987 ; SCvx de replanification med 0 min 0 max 2
+  garde-fou : plans controles 330, refuses 1 (a 1, b 0, c 0) ; graines refusees [1015] ; gap_exe_max 2.98e-05
+  ergols vs VERT_iv (ref. delta=0) apparies : +0.01 kg [-0.20 ; +0.22] (IC t 90 %, n=30) ; hors filet : +0.01 kg [-0.20 ; +0.22] (IC t 90 %, n=30)
+[R3] delta=0.02 dhat=1 n=30 graines 1000..1029
+  principal 30/30 (CP 90 % [0.905 ; 1.000]) ; site vrai 28/30 [0.805 ; 0.988] ; crash 0 ; echecs principal : [] ; echecs site : [1000, 1016]
+  h_min med 38.9 min 10.2 max 225 m ; v_z contact med -0.994 min -1.05 max -0.972 m/s ; nu_max med 5.89e-09 min 5.4e-10 max 0.00469 ; filet 2 [(1000, 38), (1025, 38)]
+  rh_map med 23.8 min 2.32 max 58.1 m ; rh vrai med 49.2 min 3.82 max 135 m ; ergols med 224 min 220 max 246 kg
+  delta_hat final med 0.0199 min 0.0192 max 0.0211 ; |delta_hat-delta| max 0.0011 ; convergence (n-ieme mesure motorisee ou |dh-delta|<0,002 et y reste) med 6 min 1 max 25 ; jamais : 0
+  borne planif. au noeud 4 : delta_hat n/a ; SCvx de replanification med 0 min 0 max 0
+  garde-fou : plans controles 328, refuses 1 (a 1, b 0, c 0) ; graines refusees [1015] ; gap_exe_max 3.25e-05
+  ergols vs VERT_iv (ref. delta=0) apparies : +4.03 kg [+2.43 ; +5.63] (IC t 90 %, n=30) ; hors filet : +2.71 kg [+2.35 ; +3.06] (IC t 90 %, n=28)
+  ergols vs R2 (A' delta=0) apparies : +4.02 kg [+2.41 ; +5.62] (IC t 90 %, n=30)
+  ergols R3 - R1 apparies : -10.66 kg [-15.61 ; -5.71] (IC t 90 %, n=30) ; principal R1 sur ces graines 25/30
+[R4p] delta=0.02 dhat=2 n=30 graines 1000..1029
+  principal 29/30 (CP 90 % [0.851 ; 0.998]) ; site vrai 29/30 [0.851 ; 0.998] ; crash 1 ; echecs principal : [1021] ; echecs site : [1021]
+  h_min med 49.3 min -53.6 max 432 m ; v_z contact med -0.994 min -1.05 max -0.309 m/s ; nu_max med 8.5e-09 min 4.9e-10 max 0.147 ; filet 4 [(1014, 38), (1021, 38), (1022, 38), (1028, 38)]
+  rh_map med 27.4 min 9.33 max 74.3 m ; rh vrai med 46.6 min 4.12 max 95.9 m ; ergols med 231 min 226 max 273 kg
+  delta_hat final med 0.0201 min 0.0195 max 0.0208 ; |delta_hat-delta| max 0.0008 ; convergence (n-ieme mesure motorisee ou |dh-delta|<0,002 et y reste) med 8 min 1 max 26 ; jamais : 0
+  borne planif. au noeud 4 : delta_hat med 0.02 min 0.00061 max 0.032 ; SCvx de replanification med 0 min 0 max 2
+  garde-fou : plans controles 326, refuses 9 (a 0, b 9, c 0) ; graines refusees [1015, 1021, 1028] ; gap_exe_max 4.63e-05
+  ergols vs VERT_iv (ref. delta=0) apparies : +12.48 kg [+9.30 ; +15.65] (IC t 90 %, n=30) ; hors filet : +9.23 kg [+7.97 ; +10.49] (IC t 90 %, n=26)
+  ergols vs R2 (A' delta=0) apparies : +12.47 kg [+9.27 ; +15.66] (IC t 90 %, n=30)
+  ergols R4p - R1 apparies : -2.21 kg [-6.04 ; +1.61] (IC t 90 %, n=30) ; principal R1 sur ces graines 25/30
+[ref VERT_iv] principal 30/30 site 28 ; [VERT_vii delta=0,02 sans remede] principal 0/30 crash 30

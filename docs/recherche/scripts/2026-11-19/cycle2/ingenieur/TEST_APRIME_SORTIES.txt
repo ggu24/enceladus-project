@@ -1,0 +1,8 @@
+== dhat=1
+{"dhat": 1, "J": 32, "beta_J": 0.016, "TF": 0.984, "status": "optimal", "nu": 0.008878896412906005, "max_ratio": 1.0040815660976035, "max_thrust_loss_frac": 0.003999934775651251, "n_clip": 7, "n": 8}
+FAIL
+code retour 0
+== dhat=2
+{"dhat": 2, "J": 32, "beta_J": 0.016, "TF": 0.96432, "status": "optimal", "nu": 0.018697504290650004, "max_ratio": 0.983999992227028, "max_thrust_loss_frac": 1.0835991596869207e-16, "n_clip": 0, "n": 8}
+PASS
+code retour 0

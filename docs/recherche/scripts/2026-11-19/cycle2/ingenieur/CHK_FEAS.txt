@@ -1,0 +1,5 @@
+nominal ||T||/T_max par noeud : [np.float64(0.998), np.float64(0.999), np.float64(0.948), np.float64(0.003), np.float64(0.002), np.float64(0.002), np.float64(0.002), np.float64(0.005), np.float64(0.127), np.float64(0.998), np.float64(0.999), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0), np.float64(1.0)]
+{"d": 0.0, "TF": 0.97005, "it": 15, "nu": 6.952108345344759e-12, "fuel": 216.432}
+{"d": 0.01, "TF": 0.96035, "it": 7, "nu": 3.62124448127602e-11, "fuel": 218.037}
+{"d": 0.02, "TF": 0.95065, "it": 7, "nu": 3.424668299269166e-11, "fuel": 223.147}
+{"d": 0.03, "TF": 0.94095, "it": 13, "nu": 1.601421827752457e-11, "fuel": 232.628}

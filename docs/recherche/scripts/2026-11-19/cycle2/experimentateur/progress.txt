@@ -1,0 +1,5 @@
+S0 debut 03:39:34 
+S05 debut 03:47:14 dthr=0.005
+S10 debut 03:55:07 dthr=0.010
+S15 debut 04:03:43 dthr=0.015
+FIN 04:12:20

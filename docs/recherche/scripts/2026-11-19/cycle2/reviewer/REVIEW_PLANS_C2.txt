@@ -1,0 +1,121 @@
+REVUE DES PLANS -- Reviewer, nuit du 19 nov. 2026, cycle 2 (03:45-03:55 CET ; mises a jour datees plus bas)
+Heures : mtime des fichiers (ls en UTC, +1 h = CET) et progress.txt des agents. sha256 recalcules par moi (sha256sum).
+Notation : delta_T = deficit relatif de poussee (option dthr) ; delta_hat son estimee ; beta_j la reserve du profil bstar.json.
+
+======================================================================================================================
+E. EXPERIMENTATEUR -- seuil sans remede, S0 / S05 / S10 / S15, graines 1030-1059
+======================================================================================================================
+E0. Chronologie [VERIFIE : stat, sha256sum, progress.txt]
+    PLAN.txt sha256 18f05f36...105fb04b = SHA_PLAN.txt ; mtime 03:39:34.349 CET ; S0 lance 03:39:34 (progress.txt) ; premier
+    jsonl ecrit apres. Le plan precede le premier tirage, mais de < 1 s : il a ete ecrit et lance dans la meme commande.
+    Ecart : le texte dit "ecrit vers 03:42 CET" ; le fichier est date 03:39:34. L'heure ecrite est fausse de ~3 min (dans le sens
+    sans danger). A corriger dans le RAPPORT de l'Experimentateur.
+E1. Defaut / scripts [VERIFIE : sha256sum]
+    final/mc_final_vert.py 70064c81, bstar.json 2aaabc61, seq.py 445cac7f, mc_term_TR.py 7bc35ba7, nominal 5d4bfc53 = cycle 1
+    a l'octet ; mc_final.py a7ec109b = repo docs/recherche/scripts/2026-11-18/cycle3/experimentateur/final/. Le controle de defaut
+    (464/464 feuilles, cycle 1, K1) reste valable : pas besoin de le refaire. Accord.
+E2. Graines : 1030-1059, neuves, conformes au CONTEXTE (ajout cycle 2). Appariement S0/Sx exact par graine (memes flux). Accord.
+E3. Previsions ecrites avant : oui (dans PLAN.txt). Theoricien PREVISIONS_C2.md (sha 5e629b7a..., mtime 03:43:33 CET) : APRES le
+    debut de S0 (03:39:34) mais AVANT le premier tirage a delta > 0 (S05 lance 03:47:14). Les previsions a delta > 0 sont donc
+    valides ; celle de S0 (30/30) n'est pas une prevision au sens strict (4 min de tirages S0 deja faits, non lus a ma
+    connaissance). [VERIFIE : mtimes]
+E4. Objections
+    a. "1er noeud j avec nu > 1e-4 (trace)" : la trace n'enregistre que j = 4, 8, ..., 36, 38 (10 entrees) [VERIFIE : VERT_vii,
+       len(trace) = 10]. Resolution 4 noeuds : les previsions "j ~ 30-36" et "j ~ 25" ne sont verifiables qu'a +-4 noeuds. De plus,
+       en reference, 3/30 (cycle 1, VERT_iv) et 5/30 (SEUIL_S0) ont nu > 1e-4 a j = 24 ou 36 : ce marqueur a un taux de base de
+       10-17 % sans deficit. A declarer.
+    b. Prevision "ergols med ~205 kg" en S0 : la reference de la meme configuration vaut 221,4 kg (VERT_iv, cycle 1). Cette
+       prevision etait fausse avant meme le tirage (erreur de lecture d'un champ ?). Sans consequence sur le seuil, mais a dire.
+    c. Mode d'echec attendu : le plan predit le filet. Ma prevision (ci-dessous) : a 0,5 %, l'echec viendra de h_min, pas du
+       filet. Les 2 premiers tirages S05 ont h_min = 13,8 et 22,3 m, contre 48,9 m en mediane en S0, et nu ~ 0 : la reserve libere
+       en fin de freinage ce qui manque, et le vehicule finit le freinage plus bas. [VERIFIE : chk2.py, 03:47]
+    d. Ordre S0 -> S15 en serie, coupure 04:26 : a ~15 s/tirage (S0 : 30 en 7,7 min), tout tient (fin ~04:10) sauf si le second
+       coeur ralentit. Accord.
+    e. Critere "seuil localise a 0,5 % pres" : avec 30 tirages par point, un point a 15/30 a un IC 90 % [35 ; 65 %] ; un saut
+       30/30 -> 0/30 entre deux points localise le seuil a l'intervalle, pas mieux. Accord sur le critere tel qu'il est ecrit.
+E5. MA PREVISION (ecrite 03:49, avant lecture de S05 au-dela de 2 tirages, de S10 et de S15) :
+    S05 : principal 26-30/30, echecs par h_min < 10 m (pas par le filet) ; filet 0-2 ; nu_max med < 1e-3.
+    S10 : principal 5-20/30, melange h_min et filet ; S15 : 0-5/30, filet majoritaire. Seuil (50 %) entre 0,6 et 1,1 %.
+
+======================================================================================================================
+I. INGENIEUR -- A' (dhat=2), R1 delta 2 % / R2 delta 0 / R3 dhat=1 delta 2 % / R4 delta 3 %, graines 1000-1029
+======================================================================================================================
+I0. Chronologie [VERIFIE : stat, sha256sum]
+    PLAN.txt sha256 aac3474f...b175b81d304 = SHA_PLAN.txt ; mtime 03:42:45.195 CET ; run_mc.sh 03:42:45.204 ; R1 debut 03:42:45.
+    Plan avant le premier tirage (meme seconde). Accord. Theoricien PREVISIONS_C2 (03:43:33) : ~48 s APRES le debut de R1 ; un
+    tirage R1 dure ~33 s (12 en ~6 min) : le premier resultat (graine 1000) a pu etre ecrit avant la prevision. Je n'ai aucune
+    preuve qu'il a ete lu (la prevision 29/30 est contredite par les tirages : rien ne suggere une fuite). Strictement : la
+    prevision du Theoricien pour R1 n'est pas "avant le premier tirage". A declarer.
+I1. Defaut identique [VERIFIE : rejeu independant + cmp.py recursif]
+    - aprime.diff (14007 o) applique par git apply sur work/orig/ reproduit work/mc_final_vert2.py et work/mc_term_TR.py octet
+      pour octet. work/orig/ = cycle1/experimentateur/final/mc_final_vert2.py (b06b13a9) + cycle1/ingenieur/work/mc_term_TR.py
+      (2b00f715, amendement 1 du cycle 1).
+    - Rejeu graine 1000, work/ a dhat=0 guard=0, dthr=0 (= configuration A) : 464 feuilles communes avec VERT_iv (cycle 1),
+      0 difference (+53 champs ajoutes par le garde-fou). Fichier : reviewer/chk/w/D0.jsonl.
+    - Le controle de l'Ingenieur (CHK_DEFAUT.txt) porte sur 40 champs de premier niveau, graine 1000 a dthr=0.02 contre VERT_vii,
+      et son jsonl (CHK1000_d0g0.jsonl, 03:41:40.6) est ecrit 2,9 s apres la derniere sauvegarde de mc_final_vert2.py
+      (03:41:37.7), alors qu'un tirage dure ~15-30 s : son controle a probablement tourne sur une version ANTERIEURE du script.
+      Mon rejeu sur la version finale leve le doute. [VERIFIE : mtimes ; SUPPOSE : interpretation]
+I2. Appariement : 1000-1029 = memes graines que VERT_iv / VERT_vii (cycle 1) : appariement voulu, accord. MAIS
+    - 1000-1004 ont servi au developpement du remede (cycle 1, DHAT_1000_1004.jsonl, gain dhg = 0,5 choisi la) : 5 des 30 graines
+      ne sont pas neuves pour A'. Exploratoire : acceptable si declare ; donner aussi le resultat sur 1005-1029 seul.
+    - Ligne de comparaison des ergols : R1 contre VERT_iv (meme script ? non : VERT_iv vient de mc_final_vert.py, R1 de
+      work/mc_final_vert2.py + garde-fou). Le garde-fou peut changer les ergols d'une graine (cycle 1 : 1072, -3,9 kg). Pour R2 -
+      VERT_iv ("cout du remede a delta = 0"), l'ecart melange donc remede ET garde-fou. Il faut le bras "garde-fou seul, dhat=0,
+      dthr=0" sur 1000-1029 pour isoler le cout de delta_hat. Absent du plan : OBJECTION PRINCIPALE sur P3 / critere <= +1 kg.
+I3. Previsions ecrites avant : oui (P1-P6). Theoricien : 29/30 [26-30] a 2 % ; 30/30 et +0,1 kg a 0.
+I4. Objections de fond sur A' (ecrites 03:50, apres lecture de 9 tirages R1 -- donc PAS une prevision)
+    a. A' NE DONNE PAS D'AUTORITE SUPPLEMENTAIRE. Sans remede (VERT_vii), la poussee reelle maximale est (1-delta)(1-beta_j)T_max ;
+       avec A', le planificateur se borne a (1-beta_j)(1-delta_hat)T_max en poussee reelle : MEME plafond physique (0,9506 T_max
+       pour beta = 2,995 %, delta = 2 %). A' rend le plan coherent (il sait qu'il n'a pas l'autorite), il ne la cree pas. Or le
+       nominal est sature sur les noeuds 9-39 a duree fixe (cycle 1, CRITIQUE P1) : le sous-probleme a la borne reduite est
+       infaisable des le noeud 8 (nu ~ 1e-2 sur 6/9 premiers tirages) et le filet se declenche au noeud 38. [VERIFIE : traces R1]
+    b. Le controle du cycle 1 (dhat=1 : commande compensee SEULE, borne de planification inchangee (1-beta_j)T_max) DEPENSE la
+       reserve : poussee reelle jusqu'a (1-beta_j)T_max, marge de commande restante 1 - (1-beta)/(1-delta) = 1,0 %. C'est pour cela
+       qu'il marchait (5/5 sur 1000-1004, nu ~ 0 sauf 1000). Sur les memes graines, A' fait 3/5 (1002 et 1003 echouent, 1004 au
+       filet). "Seule la borne (1-beta_j)(1-delta_hat) est exacte au sens de P25" (Theoricien, cycle 1) est vrai, mais l'exactitude
+       suppose un sous-probleme faisable : ici il ne l'est plus.
+    c. Le remede coherent avec P25 est donc A'' : borne reelle min(1-beta_j, 1-delta_hat) T_max (la reserve de navigation
+       restante vaut max(beta_j - delta_hat, 0) ; P25 s'applique avec cette reserve reduite), commande u/(1-delta_hat). C'est dhat=1
+       sauf en fin de profil (beta_j < delta_hat, noeuds >= 25), ou dhat=1 planifie plus que le moteur ne peut donner. R3 (dhat=1)
+       dans le plan de l'Ingenieur est le bon temoin : il faut le garder, meme partiel, et ne pas le couper au profit de R4.
+    d. Avec delta_hat plafonne a [0 ; 0,2] : une sur-poussee (delta < 0) n'est jamais estimee ; a delta = 0 le bruit est redresse
+       (E[delta_hat] > 0). Le Theoricien chiffre +2e-4 : effet negligeable sur R2, mais la dispersion de poussee d'un vrai moteur
+       est bilaterale.
+    e. dhs = 0,005 declenche une SCvx complete (12 iterations) aux noeuds 4 et 8 (delta_hat 0 -> 0,008 -> 0,017) : 1-2 SCvx par
+       tirage (n_scvx_replan) ; le temps de calcul de ces replans doit figurer dans le papier si A' est retenu.
+I5. Ecart au plan : aucun constate a 03:50.
+
+======================================================================================================================
+T. THEORICIEN -- PREVISIONS_C2.md (sha 5e629b7a... = SHA_PREVISIONS_C2.txt ; DIM_DHAT.md 8d83f0c8...)
+======================================================================================================================
+T1. Ecrites et hachees a 03:43:35, avant 04:00 (critere (c) de l'ANGLE) : tenu. Avant le premier tirage a delta > 0 de
+    l'Experimentateur (S05 03:47:14) : oui. Avant le premier tirage de R1 (03:42:45) : NON, de 48 s (I0).
+T2. La prevision R1 29/30 repose sur l'idee que la borne (1-delta_hat) "devrait relever h_min" ; elle n'examine pas la
+    faisabilite du sous-probleme a la borne reduite (I4a). C'est l'erreur de mecanisme a corriger dans P25 avec delta_hat :
+    le saut epsilon = delta - delta_hat n'est pas le seul terme ; le terme dominant est le deficit d'autorite persistant delta,
+    qui doit etre paye par la reserve (beta_j >= delta) ou par la duree (t_b libre).
+
+======================================================================================================================
+MISE A JOUR 03:58 (apres lecture de ingenieur/CHK_FEAS.txt, PLAN.txt amende, run_mc2.sh) -- les lignes ci-dessus sont gardees
+======================================================================================================================
+C1. CORRECTION de I4a (je me suis trompe sur la cause) : le plafond physique est bien le meme qu'en VERT_vii, mais il ne mord
+    PAS sur tout le vol. Le nominal a un arc balistique aux noeuds 3-8 (||T||/T_max = 0,002-0,005, puis 0,127 au noeud 8)
+    [VERIFIE : CHK_FEAS.txt, ligne 1] et le freinage a duree fixe reste faisable depuis l'etat d'allumage a la borne
+    (1-beta)(1-0,02) T_max (nu = 3e-11, +6,7 kg planifies) [VERIFIE : CHK_FEAS.txt ; non rejoue par moi]. A' echoue donc parce
+    que delta_hat (gain 0,5, mis a jour seulement en poussee) n'est connu qu'apres l'arc ou le plan pouvait encore s'adapter :
+    delta_hat = 0,008 a j = 4, 0,017 a j = 8 [VERIFIE : dh_plan de R1, graine 1000]. Probleme de LATENCE de l'estimation par
+    rapport a la position de la marge dans le plan, pas d'infaisabilite. dhat=1 marche parce qu'il paie avec la reserve, qui est
+    encore la en fin de freinage. I4b-c restent valables (A'' = min(1-beta_j, 1-delta_hat) paie toujours au bon moment).
+C2. Amendement 1 de l'Ingenieur (sha b688b8a6..., 03:47:39 CET) : ecrit apres 8 tirages R1 vus, avant R2/R3/R4, et declare comme
+    tel. Accord sur la forme. Sur le fond :
+    a. R4' (dh0 = 0,02 = valeur VRAIE) est un oracle, pas une calibration : une calibration pendant la desorbitation (6,58 m/s,
+       ~40 s de poussee) aurait l'erreur sigma_eps ~ 8e-4 du Theoricien (dominee par le biais d'accelerometre) plus la
+       non-repetabilite d'un rallumage. Demander dh0 = delta + N(0, sigma) (ou au moins dh0 = 0,018 et 0,022) avant d'ecrire
+       "calibration". Sans cela, R4' mesure le "meilleur cas" de A', ce qui reste utile.
+    b. R3 reduit a 10 graines (1000-1009) dont 1000-1004 deja tirees au cycle 1 avec le meme code (dhat=1) : R3 sur 1000-1004
+       DOIT reproduire DHAT_1000_1004.jsonl a l'identique (meme code + garde-fou) ; c'est un controle gratuit. Seules 1005-1009
+       sont informatives.
+    c. P3 (cout a delta = 0) : l'objection I2 (pas de bras "garde-fou seul") reste. Je calcule moi-meme R2 - VERT_iv ET je
+       compte les graines ou le garde-fou s'est declenche, pour separer les deux effets au cas par cas.
+C3. Mon E5 (a 0,5 % : echecs par h_min, filet 0-2) est FAUX sur le filet : 9/27 filets a 03:54 (le filet sauve la plupart).

@@ -1,0 +1,28 @@
+=== SORTIE chk2.py 03:59:23 : R1 complet vs VERT_iv et vs VERT_vii
+APRIME_R1.jsonl n=30 principal 25/30 (CP90 inf 71.3 %) site vrai 23/30 crash 4 filet [1002, 1003, 1004, 1006, 1008, 1010, 1012, 1013, 1014, 1015, 1017, 1021, 1022, 1024, 1025, 1027, 1028]
+            h_min n=30 med 253.97 min 46.34 max 371.20 ; ergols n=30 med 232.11 min 216.16 max 259.67 ; vz n=30 med -1.00 min -3.28 max -0.66
+            e_z porte n=30 med -0.17 min -11.67 max 8.93 ; e_vz n=30 med -0.01 min -0.06 max 0.05 ; rh carte n=30 med 27.58 min 6.29 max 481.91 ; rh vrai n=30 med 54.80 min 4.56 max 475.16
+            NEES12 porte moy 13.2 med 12.4
+            biais vertical de carte : erreur |b_z - b_z_hat| n=30 med 3.16 min 0.46 max 19.03
+            echecs (graine, P, S, why, h_min, rh carte, rh vrai) : [(1000, '', 'S', ['rh'], 49.98, 26.51, 127.16), (1002, 'P', 'S', ['rh'], 337.15, 481.91, 475.16), (1003, 'P', 'S', ['vz', 'vh', 'rh'], 309.52, 284.08, 288.88), (1008, 'P', 'S', ['vz', 'vh', 'rh'], 282.29, 280.51, 275.79), (1013, 'P', 'S', ['vz', 'vh', 'rh'], 306.12, 404.7, 371.94), (1016, '', 'S', ['rh'], 48.23, 23.77, 117.0), (1025, 'P', 'S', ['vz', 'vh'], 237.57, 110.59, 67.98)]
+            garde-fou : tirages avec declenchement 1/30 (dont a j=0 : 0), total 1, (a,b,c) = (1, 0, 0)
+            gap_exe_max n=30 med 0.00 min 0.00 max 0.00 ; gap_it1_max n=30 med 0.87 min 0.61 max 0.90 ; thr_exe_min n=30 med 0.00 min 0.00 max 0.00
+            phase terminale ||T||/T_max : min n=30 med 0.63 min 0.40 max 1.00 ; tirages au plancher 0/30
+            nu_max n=30 med 0.02 min 0.00 max 0.15 ; 1er j nu>1e-4 : [8, 8, 8, 8, 8, 24, 8, 24, 8, None, 8, None, 8, 8, 8, 8, 8, 8, 8, 12, 8, 8, 8, None, 8, 8, None, 8, 8, 8]
+            dh_final n=30 med 0.02 min 0.02 max 0.02
+            fuel_brk n=30 med 209.05 min 204.66 max 232.91
+   APRIME_R1.jsonl - REF (30 paires) principal : REF seul 5, APRIME_R1.jsonl seul 0, McNemar exact p = 0.062
+   APRIME_R1.jsonl - REF (30 paires) site vrai : REF seul 5, APRIME_R1.jsonl seul 0, McNemar exact p = 0.062
+      d ergols kg    moy +14.691 IC90 [+10.430 ; +18.951] IC95 [+9.562 ; +19.819] min -5.20 max +40.76
+      d h_min m      moy +145.960 IC90 [+105.220 ; +186.700] IC95 [+96.921 ; +194.999] min -3.04 max +326.15
+      d e_z porte m  moy -0.478 IC90 [-1.417 ; +0.462] IC95 [-1.609 ; +0.654] min -9.29 max +5.51
+      d vz contact   moy -0.218 IC90 [-0.415 ; -0.021] IC95 [-0.455 ; +0.019] min -2.28 max +0.33
+      d rh vrai m    moy +41.688 IC90 [+9.428 ; +73.948] IC95 [+2.857 ; +80.520] min -13.46 max +421.92
+      d t_term s     moy +154.303 IC90 [+96.217 ; +212.389] IC95 [+84.385 ; +224.221] min -4.50 max +488.20
+   APRIME_R1.jsonl - REF (30 paires) principal : REF seul 0, APRIME_R1.jsonl seul 25, McNemar exact p = 0.000
+   APRIME_R1.jsonl - REF (30 paires) site vrai : REF seul 0, APRIME_R1.jsonl seul 23, McNemar exact p = 0.000
+      d ergols kg    moy +21.684 IC90 [+17.672 ; +25.697] IC95 [+16.854 ; +26.515] min +3.43 max +45.61
+=== R1 sur 1005-1029 seulement
+n 25 principal 22 site 21 filet 14 crash 3
+filet 17 dont principal 12 ; sans filet 13 dont principal 13
+h a j=8 (trace) succes sans filet vs filet: [15414, 15538, 16112, 16468, 16500, 16572, 16582, 16702, 16749, 17372, 17722, 17915, 19267] [16671, 16700, 16900, 16964, 17313, 17531, 17555, 17613, 17739, 17739, 18108, 18412, 18493, 18518, 18523, 18876, 19223]

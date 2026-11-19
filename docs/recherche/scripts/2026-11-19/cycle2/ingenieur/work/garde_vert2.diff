@@ -1,0 +1,89 @@
+diff --git a/mc_final_vert2.py b/mc_final_vert2.py
+index 557c48a..3bf463c 100644
+--- a/mc_final_vert2.py
++++ b/mc_final_vert2.py
+@@ -118,6 +118,7 @@ def terminal_pv(x, t0, eb, dt=0.5, tmax=400.0, kv=0.3, retarget=False, kpos=0.01
+         uz = float(np.clip(uz, -umax, umax)); hmax = np.sqrt(max(umax ** 2 - uz ** 2, 0.0))
+         if np.linalg.norm(uhv) > hmax: uhv = uhv * hmax / np.linalg.norm(uhv)
+         u = Ci @ (uz * UH + uhv); nu_ = np.linalg.norm(u)
++        u, nu_ = M.tfloor(u, umax)   # [19 c1, Q70] T_min dans le filet
+         w = np.r_[u, nu_]; p = np.exp(x[6]) * w
+         ev = lambda s_, y: M.hgt(y); ev.terminal = True; ev.direction = -1
+         sol = solve_ivp(lambda s_, y: model.f(y, p / np.exp(y[6])), (tt, tt + dt), x, method='DOP853', rtol=1e-10, atol=1e-12, events=ev)
+@@ -164,10 +165,34 @@ def run(i, nom):
+         xh0 = xh.copy(); NEES9 = []; NEES6 = []
+     TF = M.TF; BETA = M.BETA; TF[0] = 1.0 - BETA
+     EXE = []; del M.GAPS[:]
++    del M.GTR[:]; del M.TTR[:]; GD = dict(n_check=0, n_bad=0, a=0, b=0, c=0, c_nodes=0); GPL = []   # [19 c1] garde-fou : compteurs, max varsigma par plan
+     tic = time.time()
++    M.CTX[0] = 0
+     X, W, it0, nu0 = M.scvx(t, xh0, nom['X'], nom['W'], iters=int(kwm.get('it0', 12)))
+-    fuel_plan0 = float(ld.m0 - np.exp(X[-1, 6]))
+     replan = set(range(4, N - 3, 4)) | ({N - 2} if not NO38 else set())
++    nxt = lambda j: min([q for q in replan if q > j] + [N]) - j   # nombre de commandes executees avant la prochaine replanification
++
++    def guard(j, X, W, x0, Dj=None, prev=None):
++        """[19 c1, Q69] refuse d'executer un plan dont max varsigma > gthr sur la fenetre executee ; replis (a) SCvx/RTI prolonge,
++        (b) plan precedent (decale) s'il est exact sur la fenetre, (c) projection M.project (declaree)."""
++        nw = nxt(j); g0 = M.gap_win(X, W, nw); GD['n_check'] += 1; rec = dict(j=j, g=g0, act=None)
++        if g0 > M.GTHR and M.GUARD:
++            GD['n_bad'] += 1
++            if Dj is None: Xa, Wa, _, _ = M.scvx(t, x0, X, W, iters=M.GEXTRA)
++            else:
++                Xa, Wa = X, W
++                for _ in range(M.GEXTRA):
++                    st_, Xn_, Wn_, nu_, _ = M.sub(t[j:], x0, Xa, Wa, Dj)
++                    if Xn_ is None: break
++                    Xa, Wa = Xn_, Wn_
++                    if M.gap_win(Xa, Wa, nw) <= M.GTHR and nu_ < 1e-6: break
++            if M.gap_win(Xa, Wa, nw) <= M.GTHR: X, W = Xa, Wa; GD['a'] += 1; rec['act'] = 'a'
++            elif prev is not None and M.gap_win(prev[0], prev[1], nw) <= M.GTHR: X, W = prev; GD['b'] += 1; rec['act'] = 'b'
++            else: W, nm = M.project(X, W, nw); GD['c'] += 1; GD['c_nodes'] += nm; rec['act'] = 'c'
++            rec['g_after'] = M.gap_win(X, W, nw)
++        GPL.append(rec); return X, W
++    X0G = (X.copy(), W.copy()); X, W = guard(0, X, W, xh0)
++    fuel_plan0 = float(ld.m0 - np.exp(X[-1, 6]))
+     NFB = [0]; TRIG = [None]; nfail = 0; nrti = 0; hmin = 1e9; nus = [nu0]; INNOV = []; TREP = []
+     for j in range(N):
+         if NAV == 'ekf' and j > 0:
+@@ -188,6 +213,7 @@ def run(i, nom):
+             innov = float(np.abs((xhj - xref) / Sx).max()); D0 = float(kwm.get('Delta', 0.5)); KAP = float(kwm.get('kappa', 0))
+             Dj = max(D0, KAP * innov) if KAP > 0 else D0; INNOV.append(innov); tic_r = time.time(); kk = 0; nuv = np.nan
+             Xo, Wo = X.copy(), W.copy()   # plan precedent (decale), pour le repli R2
++            M.CTX[0] = j
+             KM = int(kwm.get('kmaxl', kwm.get('kmax', 3))) if j >= N - 4 else int(kwm.get('kmax', 3))   # R3 : SCvx (kmaxl iterations) aux 2 dernieres replanifications (36, 38)
+             for k_ in range(KM):
+                 st, Xn, Wn, nuv, _ = M.sub(t[j:], xhj, Xs, W, Dj)
+@@ -199,6 +225,7 @@ def run(i, nom):
+             nus.append(nuv); TREP.append(time.time() - tic_r)
+             fbn = ({N - 2} if FB38 in (1, 3, 4, 5) else {N - 4, N - 2}) if FB38 else set()
+             if j in fbn and (Xn is None or not (nuv <= FBTH)): TRIG[0] = j
++            if TRIG[0] is None: X, W = guard(j, X, W, xhj, Dj, (Xo, Wo))   # [19 c1] (si le filet se declenche, le plan n'est pas execute)
+             if TRACE:
+                 er = (xhj - xt)[:6]
+                 TRC.append(dict(j=j, h_m=round(M.hgt(xt) * L, 1), innov=round(innov, 3), Dj=round(Dj, 3), k=kk, nu=float(nuv) if nuv == nuv else None,
+@@ -206,7 +233,7 @@ def run(i, nom):
+                                 ez_m=round(float(UHs @ (C @ er[:3]) * L), 2), evz=round(float(UHs @ (C @ er[3:6]) * L), 3), sz_m=round(float(np.sqrt(UHs @ P[:3,:3] @ UHs)), 2) if NAV == 'ekf' else None))
+         if TRIG[0] is not None: break
+         wj = W[0].copy()
+-        if M.TMIN > 0:   # [c3] commande executee : fraction de poussee ||T||/T_max et ecart de relaxation
++        if True:   # [c3 ; 19 c1 : toujours] commande executee : fraction de poussee ||T||/T_max et ecart de relaxation
+             EXE.append((float(np.linalg.norm(wj[:3]) / (ld.T_max / L * np.exp(-xt[6]))), float((wj[3] - np.linalg.norm(wj[:3])) / (ld.T_max / L * np.exp(-xt[6])))))
+         if NAV == 'ekf' and SUB > 1:   # cadence fine : propagation + mesures toutes les dt/SUB secondes
+             ts_ = np.linspace(t[j], t[j + 1], SUB + 1); xs_ = xt
+@@ -264,6 +291,15 @@ def run(i, nom):
+                                          bh_err_m=round(float(np.linalg.norm(PHs @ (BMAP[0] - BMH[0]))), 2))
+     if FB38: out['fb38'] = fbinfo if TRIG[0] is not None else None
+     if TRACE: out['trace'] = TRC
++    # [19 c1, Q69/Q70] champs ajoutes (les champs d'origine sont inchanges)
++    gt = M.GTR
++    out.update(guard=M.GUARD, gthr=M.GTHR, tterm=M.TTERM, gd=GD, gplan=[dict(r, g=float('%.3g' % r['g'])) for r in GPL],
++               gap_sub_max=max(g[2] for g in gt), gap_sub_n=len(gt), gap_it1_max=max([g[2] for g in gt if g[0] == 0 and g[1] == 0] or [None]),
++               gap_scvx0_final=float(M.relax_gap(*X0G).max()),
++               gap_exe_max=float(max(e[1] for e in EXE)), thr_exe_min=float(min(e[0] for e in EXE)), n_exe_gap=int(sum(e[1] > M.GTHR for e in EXE)),
++               gtr=[[g[0], g[1], float('%.3g' % g[2])] for g in gt],
++               thr_term=dict(n=len(M.TTR), min=round(min(M.TTR), 4), max=round(max(M.TTR), 4), n_floor=int(sum(abs(v - M.TTERM) < 1e-9 for v in M.TTR)) if M.TTERM > 0 else 0,
++                             serie2s=[round(v, 3) for v in M.TTR[::4]]) if M.TTR else None)
+     if M.TMIN > 0:
+         out.update(tmin=M.TMIN, tminlin=M.TMINLIN, gap_plan_max=float(max(M.GAPS)) if M.GAPS else None, n_sub=len(M.GAPS),
+                    gap_exec_max=float(max(e[1] for e in EXE)), thr_exec_min=float(min(e[0] for e in EXE)), thr_exec_max=float(max(e[0] for e in EXE)),
