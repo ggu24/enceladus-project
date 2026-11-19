@@ -1,77 +1,48 @@
 # Feuille de route
 
-*Réécrite le 17 nov. 2026, cycles 1–3, mise à jour le 18 nov., cycles 1–3 (journaux : `journal/2026-11-17.md`, `journal/2026-11-18.md`). L'historique est dans les journaux.*
+*Réécrite le 19 nov. 2026, cycle 1 (journal : `journal/2026-11-19.md`). L'historique est dans les journaux des 17, 18 et 19.*
 
-Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), RTI (Real-Time Iteration), MC (Monte Carlo), TRN (Terrain-Relative Navigation), EKF (filtre de Kalman étendu), NEES (test de cohérence d'un filtre), CP (borne de Clopper-Pearson), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids), IAC (International Astronautical Congress), JGCD (Journal of Guidance, Control, and Dynamics).
+Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), MC (Monte Carlo), EKF (filtre de Kalman étendu), NEES (test de cohérence d'un filtre), CP (borne de Clopper-Pearson), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids), IAC (International Astronautical Congress), JGCD (Journal of Guidance, Control, and Dynamics).
 
 ## Phase
 
-**Exécution** (depuis le 17 nov., jusqu'au run du 25 ; bilan le 26). « Problème choisi » étant vide dans `CONSIGNES.md` au run du 17, la nuit a pris **le n° 1 de `DECISION.md`** : papier d'application, chaîne convexe séquentielle des orbites de Boone au sol du pôle Sud, MC avec filtre, sous-section P25. Aug peut changer de choix à tout moment dans `CONSIGNES.md`.
+**Exécution** (depuis le 17 nov., jusqu'au run du 25 ; bilan le 26). « Problème choisi » étant vide dans `CONSIGNES.md`, la nuit a pris **le n° 1 de `DECISION.md`** : papier d'application, chaîne convexe séquentielle des orbites de Boone au sol du pôle Sud, MC avec filtre, sous-section P25. Aug peut changer de choix à tout moment dans `CONSIGNES.md`.
 
-## Où on en est (18 nov., cycle 3)
+## Où on en est (19 nov., cycle 1)
 
-| Brique | État | Où |
+| Brique | État | Verdict |
 |---|---|---|
-| **Loi classique de Klumpp fidèle (figée)** | manette saturée puis modulée (0,78), $t_{go}$ par le jerk, allumage à bord sur la demande estimée $\eta \ge 0{,}88$, garde de continuité du $t_{go}$ (écart à Klumpp) ; nominal 242,5 kg ; exploration 900–929 : 30/30 ; seuil 0,90 : 23/30 (falaise d'allumage) | `scripts/2026-11-18/cycle1/ingenieur/FIGE.txt`, `mc_klumpp.py` |
-| **MC apparié pré-enregistré Klumpp vs convexe** (graines neuves 730–789) | **A 60/60, K 60/60**, aucune discordance ; **K +23,6 kg [22,8 ; 24,4] (+10,7 %)** ; marge sous 274 kg 22,1 kg contre 46,8 kg [PUBLIABLE] | `scripts/2026-11-18/cycle1/experimentateur/STATS_K_FINAL.txt`, figure `docs/figures/recherche/2026-11-18_klumpp_vs_convexe.png` |
-| **Cumul confirmatoire L2** | **350/350 ⇒ ≥ 99,34 % à 90 %** ; Q64 levée (`mc_final_v2.py` identique sur 5 graines, 463 champs) | idem, `scripts/2026-11-18/cycle2/experimentateur/Q64.txt` |
-| Réplication et allumage oracle (exploratoire, 930–959) | K − A = +23,2 kg [22,1 ; 24,3] (réplication) ; oracle (fuite déclarée) −14,5 kg, résidu K-oracle − A = +8,7 kg [7,4 ; 10,0] (borne basse) [À CONSOLIDER] | `scripts/2026-11-18/cycle2/ingenieur/ANA_ORACLE.txt` |
-| Courbe du seuil d'allumage (exploratoire) | $\eta$ 0,86 / 0,87 / 0,88 : 30/30 ; 0,89 : 28/30 ; 0,90 : 25/30 ; ~3–5 kg par centième | `cycle2/experimentateur/STATS_THR.txt`, figure `docs/figures/recherche/2026-11-18_seuil_allumage_klumpp.png` |
-| **Falaise propre à la loi** | au nominal, le convexe à $t_f$ libre pose encore avec un allumage jusqu'à ≥ 290 s (Klumpp : 233,0 s) ; bord = mur d'ergols (272 kg) ; ~1,2 kg par seconde d'allumage, sans falaise [À CONSOLIDER : boucle ouverte, sans porte (Q65)] | `cycle2/theoricien/PROP_FALAISE.md` |
-| Référence d'optimum unique | convexe à $t_f$ libre : 215,6 kg ($\beta=0$), 217,9 kg ($\beta$ = 0,03), désorbitation comprise ; « 211,3 kg » = freinage du nominal, pas un optimum ; écart K au nominal ≈ 23 kg de calage + ≤ 1,6 kg de forme de loi [À CONSOLIDER, Q62] | `scripts/2026-11-18/cycle1/theoricien/TF_TABLE.txt` |
-| **Sensibilité navigation** (exploratoire, 960–989) | 4 × 30 : référence 30/30, filtre optimiste (carte ×2) 30/30 (site vrai 20/30), filtre pessimiste 29/30 (974 : artefact du critère carte), bruits TRN ×2 30/30 ($h_{\min}$ 16,1 m, NEES 28) ; 0 crash, ergols inchangés ; biais horizontal de carte quasi inobservable [À CONSOLIDER ; voie verticale à tester : Q68] | `scripts/2026-11-18/cycle3/experimentateur/STATS_NAV.txt` |
-| **Poussée minimale** | option `tmin` (nominal et replanifications) : +0,01 kg jusqu'à $\chi$ = 0,4 au nominal (arc singulier), +0,76 kg à 0,6, +9,6 kg à 0,8 ; MC 30/30 à 0,2 et 0,4 (+0,85 kg) ; relaxation exacte sur l'exécuté, pas au 1er itéré du SCvx (déjà à $T_{\min}$ = 0 : Q69) ; phase terminale sans $T_{\min}$ | `cycle3/ingenieur/`, `cycle3/theoricien/LCVX_TMIN.md` |
-| Q56 | réglée : $\nu$ aux nœuds 16–24 préexistant à poids uniforme (vraies infaisabilités), amplifié ×1,6–4,5 par la pondération | `experimentateur/Q56b.txt` |
-| Configuration finale figée : V1 + $\beta^\star$ + EKF à biais de carte (`ebias=1`) + filet `fb38=5`, un seul script | fait ; ciblage par homotopie avec `TargetingError` (Q51 réglée) | `scripts/2026-11-17/cycle1/ingenieur/mc_final.py`, `autonomy/targeting.py` |
-| **MC confirmatoire pré-enregistré**, graines neuves 190–419 | **L2 230/230, P3 230/230 au critère carte** ⇒ fiabilité ≥ 99,0 % à 90 % (CP) par orbite ; 0 crash ; $h_{\min}$ ≥ 20,8 m ; marge d'ergols ≥ 39 kg ; NEES cohérent ; site vrai 93,5 / 94,4 % [À CONSOLIDER : sol lisse, filtre accordé, ENCORE] | `scripts/2026-11-17/cycle1/experimentateur/` |
-| **Cumul confirmatoire L2** | **290/290** (graines 190–419 + 440–499, configuration figée) ⇒ ≥ 99,21 % à 90 % ; P3 230/230 | `cycle1/`, `cycle3/experimentateur/` |
-| Configuration corrigée (poids de $\nu$, `nuwk=1`, $c$ = 1,5) | L2, graines 500–729 : **230/230** (≥ 99,0 % à 90 %), $h_{\min}$ min 31,1 m ; artefacts $\nu_{36}$ 10/230 → 0 ; $\nu$ préexistant aux nœuds 16–24 sur quelques tirages (vraies infaisabilités, même fréquence à poids uniforme : Q56, 18 nov.) ; $c$ insuffisant au plan initial (prendre $c$ = 2 ou $F_g$) | `cycle3/ingenieur/mc_final_v4.py`, Q56 |
-| $\beta^\star$ | supprime les artefacts (12 → 2, p = 0,006) ; effet sur la vraie faisabilité non démontré (2 → 0, p = 0,5) | `cycle3/theoricien/ana_d.txt` |
-| Nominaux | L2 6,584 m/s, 216,774 kg (dont 5,439 kg de désorbitation) ; P3 6,417 m/s, 217,292 kg ; L1 ≈ miroir de L2 ; butterfly à faire | `ingenieur/nom_*.txt` |
-| Point visé avec biais estimé | `aimmap=1` pré-enregistré, 210 paires : carte −3,5 m (max 74 → 54 m), site vrai +1,9 m : arbitrage ; non adopté | `cycle2/experimentateur/`, Q52 |
-| Filet `fb38=5` | jamais déclenché (0/290 + 0/210) ; **forcé, pré-enregistré : 60/60, 0 crash** (crash ≤ 3,8 % à 90 %), **+3,3 kg apparié** ; sûr depuis les états typiques ; à tester avec un saut vertical injecté | `scripts/2026-11-17/cycle2/experimentateur/`, Q49 |
-| **$\nu_{36}$ = artefact du coût** | Prop. 6 : pénalité $\ell_1$ non exacte face à la porte molle pour $\tau \gtrsim$ 90–110 s ; $\mathcal E_{36}$ faisable 10/10 ; poids ×2 ⇒ $\nu_{36}$ ≤ 2,5e-9 en boucle fermée (10/10, mécanisme) ; « $\nu_{36}$ 14 → 2 » retiré comme preuve pour $\beta^\star$ | `cycle2/theoricien/`, `cycle2/ingenieur/nuw/`, Q56 |
-| Certificat (vraies matrices) | 0 faux « faisable » hors nœud 36 / 180 ; couverture 95–100 % aux nœuds 28–38 | `cycle2/theoricien/cert_run.py` |
-| Loi classique | E-guidance une phase : non loyale ; P63 à poussée strictement fixe : ne pose pas le nominal (réglage inachevé, contrainte trop forte : Apollo module la manette) ; borne théorique à poussée fixe +0 à +1,2 % au bon allumage | `cycle2/ingenieur/`, `cycle3/ingenieur/mc_p63.py`, `cycle3/theoricien/P63_THEORIE.md`, Q57 |
-| Figure 1 | poses, site vrai vs biais, $h_{\min}$, ergols | `docs/figures/recherche/2026-11-17_confirmatoire.png` |
-| $q_c$ (Q50) | sans effet entre $10^{-7}$ et $10^{-5}$ m²/s (9 couples) ; la covariance initiale du biais compte (20 m : NEES 15,8 ; 80 m : erreur carte ×2) | `experimentateur/QC_*.jsonl` |
-| Lemme P25 v2 | certificat exact $m_j$ (convexe), Grönwall en remarque, H2 fausse dans le code (Prop. 3) ; L&K Th. 15 inapplicable au coût en ergols ; jouet double intégrateur | `theoricien/lemme_P25_v2.md` |
-| Antériorité de $\beta^\star$ | menace : ridderhof2021throttle (abstract seulement) | Q55 |
+| Cumul confirmatoire, configuration A | L2 350/350 (≥ 99,34 % à 90 %, CP), P3 230/230, critère carte ; **à poussée nominale** (voir ligne suivante) | [PUBLIABLE] avec cette réserve |
+| **Déficit de poussée non modélisé** (19 nov.) | $\delta$ = 2 % : **0/30** (3 % : 0/25), filet au nœud 38 ; nominal saturé sur 30/40 nœuds, $\beta^\star$ planifiée ⇒ $\delta_{\max} \approx$ 0,6 % sans compensation ; $\hat\delta$ estimé par l'accéléromètre : 5/5 (n = 5) | limite [À CONSOLIDER] ; **priorité n° 1** |
+| Loi classique de Klumpp (MC apparié pré-enregistré, 60 paires) | 60/60 contre 60/60, Klumpp +23,6 kg [22,8 ; 24,4] ; à la porte (Q65) : K − convexe 21,8 kg au nominal, entièrement dû au calage ; marge d'allumage ≥ 54 s (sans cône) | [PUBLIABLE] / [À CONSOLIDER] |
+| Garde-fou sur la relaxation | $\varsigma$ mesuré partout ; 2 plans refusés sur 660, dont 1 à $T_{\min}$ = 0 (3,9 kg sinon brûlés sans poussée) | [PUBLIABLE] une fois figé |
+| Voie verticale | biais d'altimètre : $e_z \approx b_a$ (inobservable avec $b_{c,z}$), NEES 53, +20 m au site vrai ; perte sous 2 km : 30/30, $h_{\min}$ min 15,7 m | [À CONSOLIDER] |
+| Voie horizontale (18 nov.) | carte ×2, EKF ×2, TRN ×2 : 0 crash ; biais horizontal de carte quasi inobservable | [À CONSOLIDER] |
+| Poussée minimale | gratuite jusqu'à $\chi$ = 0,4 au nominal (arc singulier) ; MC $\chi$ = 0,6 jusqu'au contact : 30/30, +4,0 kg ; limite $\chi < mg/T_{\max} \approx$ 0,62 | [À CONSOLIDER] |
+| Antériorité | marge stochastique = Ridderhof & Tsiotras 2021 (lu via la thèse) ; mécanisme de P25 ≈ leung2023tdo ; Açıkmeşe et al. 2011 à lire (Q72) ; contribution = la chaîne + MC pré-enregistré | énoncé v2 [À CONSOLIDER] |
+| Scripts | configuration A : `scripts/2026-11-18/cycle3/experimentateur/final/` ; garde-fou + $T_{\min}$ : `scripts/2026-11-19/cycle1/ingenieur/garde.diff` ; voie verticale : `.../experimentateur/vert.diff`, `vert2.diff` ; $\hat\delta$ : `.../ingenieur/dhat.diff` | — |
 
-## Le problème (n° 1 de `DECISION.md`)
+## Ce qu'il faut pour un papier IAC 2027 (Reviewer, `scripts/2026-11-19/cycle1/reviewer/MANQUES_PAPIER_v1_4.md`)
 
-**Papier d'application** : chaîne de problèmes convexes séquentiels d'une orbite CR3BP de Boone jusqu'au sol, EKF dans la boucle, fiabilité démontrée par MC pré-enregistré (critère principal dans le repère de la carte, site vrai en secondaire), sous-section P25 (certificat de faisabilité de la replanification, réserve $\beta^\star$, résultat négatif à 37 %). Énoncé de nouveauté : « à notre connaissance, première… » (journal du 17, §5), sans comparaison à Konstantinidis 2020 (terrain et HDA dans leur MC).
+0. **Déficit de poussée** : seuil ($\delta$ ∈ {0,5 ; 1 ; 1,5 ; 2 ; 3 %}) et remède ($\hat\delta$ dans la borne $(1-\beta_j)(1-\hat\delta)T_{\max}$), MC apparié ; puis configuration A′ = A + remède + garde-fou, et un confirmatoire pré-enregistré (≥ 60 graines ≥ 1100, site vrai en co-principal).
+1. Énoncé de nouveauté (Açıkmeşe et al. 2011).
+2. Relief du terrain ($h_{\min}$ au-dessus d'une sphère), altimètre sur ce relief.
+3. Voie verticale : état d'échelle d'altimètre (Q74), aberrant +10σ.
+4. Lander sourcé ou balayage de T/W ; temps de calcul embarqué ; butterfly ; cône à $t_f$ libre.
+Retirés par le Reviewer : 1000 tirages, référence IPOPT.
 
-## Ce qu'il faut pour un papier IAC 2027 (classé par le Reviewer, `scripts/2026-11-17/cycle1/reviewer/MANQUES_PAPIER.md`)
-
-1. ~~Une loi classique dans le même MC, mêmes graines~~ : **fait le 18** (Klumpp, 60 paires) ; reste le contrôle « allumage oracle » (Q62).
-2. Énoncé de nouveauté face à leung2023tdo et ridderhof2021throttle (à lire).
-3. Sensibilité aux hypothèses capteurs et filtre (filtre désaccordé, $\sigma_{\text{carte}}$, cadences).
-4. Lander sourcé (L4) ou balayage de T/W (ENCORE n'a pas de source publique chiffrée).
-5. Référence IPOPT (CasADi non installé ; à installer).
-6. Poussée minimale dans le sous-problème.
-7. Relief du terrain ($h_{\min}$ est mesuré au-dessus d'une sphère).
-8. Temps de calcul embarqué ; 9. 1000 tirages sur le cas final ; 10. butterfly ; 11. allocation de $\beta^\star$ avec $m_j$ ; 12. artéfacts de simulation (fuites mineures vérité → estimé).
-
-## Recommandation
-
-Viser l'IAC 2027 (Q54). Plan proposé par le Reviewer pour les nuits restantes, à ajuster :
+## Recommandation et plan (à ajuster par Aug)
 
 | Run | Travail |
 |---|---|
-| 17 (fait) | confirmatoire L2/P3, filet forcé, `aimmap`, certificat, Prop. 6, figure 1 |
-| 17 (fait, cycle 3) | cumul L2 290/290, coût apparié du filet, configuration corrigée sur L2, certificat sur les cas du 16, Klumpp |
-| 18 (fait, cycle 1) | loi de Klumpp figée, MC apparié 60 paires (+23,6 kg), référence à $t_f$ libre, Q56 |
-| 18 (fait, cycle 2) | oracle, courbe du seuil, falaise propre à la loi, Q64 |
-| 18 (fait, cycle 3) | sensibilité carte / filtre / bruits TRN (4 × 30), poussée minimale (nominal + 2 × 30), théorie LCvx avec $T_{\min}$ |
-| 19 | **voie verticale** (biais et perte d'altimètre, erreur de poussée −1 à −3 %, rejet des aberrants : Q68) ; mesure de $\varsigma$ partout + garde-fou (Q69) ; MC $T_{\min}$ = 0,6 avec $T_{\min}$ sous 50 m (Q70) ; en tâche de fond : K avec $\beta^\star(t)$, porte haute dans la référence convexe (Q65) |
-| 20 | L4 ou balayage de T/W |
-| 21 | IPOPT + butterfly |
-| 22 | 1000 tirages + temps de calcul |
-| 23 | relief du terrain |
+| 19 (fait, cycle 1) | voie verticale, déficit de poussée (0/30), garde-fou, $\chi$ = 0,6, Q65 à la porte, Ridderhof lu |
+| 20 | **déficit de poussée** : balayage du seuil, remède $\hat\delta$ en planification, MC apparié 30 graines à 2 % ; rejeu $\varsigma$ des graines 730–789 sans garde-fou |
+| 21 | confirmatoire pré-enregistré de A′ (≥ 60 graines ≥ 1100) |
+| 22 | T/W et temps de calcul ; butterfly en demi-nuit |
+| 23 | relief simplifié + altimètre ; cône à $t_f$ libre (homotopie sur l'angle) |
 | 24–25 | écriture, figures |
 
-Si une nuit tombe : sacrifier dans l'ordre butterfly, 1000 tirages, IPOPT ; jamais 1–3. À demander à Tomohiro : Q52, Q54 (et Q39, Q44, Q45, Q47). Pas de MPC + RL (`DECISION.md` §6). Convention : Clopper-Pearson unilatérale à 90 %.
+Si une nuit tombe : sacrifier le relief en boucle fermée, jamais le déficit de poussée. À demander à Tomohiro / TUM : dispersion de poussée et plage de manette d'ENCORE (Q70, Q71, Q76). Pas de MPC + RL (`DECISION.md` §6). Convention : Clopper-Pearson unilatérale à 90 %.
 
 ## Notations ajoutées par la recherche quotidienne
 
@@ -204,3 +175,11 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $y_k$, $\pi_k$ | multiplicateur de la contrainte de dynamique $k$ ; primer discret normalisé (> 1 pleine poussée, < 1 borne basse) | 2026-11-18 |
 | $\dot m_{\max}$, $M_0^\star(t_f)$, $t_f^{\rm deg}$ | débit à pleine poussée ; ergols optimaux à $T_{\min}$ = 0 ; premier horizon où le sous-problème dégénère | 2026-11-18 |
 | $\rho_1$, $\rho_2$ | bornes de poussée d'Açıkmeşe & Ploen, en citation seulement — **collision** avec $\rho$ du SCvx et $\rho_E$ | 2026-11-18 |
+| $\delta_T$ | déficit relatif de poussée non modélisé (option `dthr`), même objet que $\delta$ du 12 nov. ; distinct du saut $\delta x_j$ de P25 | 2026-11-19 |
+| $\hat\delta$ | estimé du déficit de poussée par l'accéléromètre | 2026-11-19 |
+| $\delta_{\max}$ (19 nov.) | déficit tolérable sans compensation, $(\beta_\ell-\bar\beta_\ell)/(1-\bar\beta_\ell)$ ($\ell$ : dernier nœud non saturé, $\bar\beta_\ell$ : moyenne pondérée par $\bar a$) — **collision** avec $\delta_{\max}(\tau)$ du 12 nov. | 2026-11-19 |
+| $b_a$, $\eta_a$ | biais fixe et facteur d'échelle de l'altimètre (vrais, non modélisés par l'EKF) | 2026-11-19 |
+| $\mathcal K_G$ | ensemble des allumages faisables avec la porte haute de Klumpp dans la référence convexe | 2026-11-19 |
+| $\bar s$ | majorant local du bord de $\mathcal K_G$ par certificat de Phase I | 2026-11-19 |
+| $m_{\text{term}}$ | ergols de la phase terminale sous la porte (4,34 kg au nominal) | 2026-11-19 |
+| $\delta_R(t)$, $\varepsilon_{\text{sat}}$ | marge de manette et probabilité de saturation de Ridderhof (leurs $\delta$ et $\beta$), en citation seulement | 2026-11-19 |

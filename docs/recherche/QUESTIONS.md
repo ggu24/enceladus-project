@@ -301,6 +301,7 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 - **Constat** : titre et abstract seulement (« stochastically derived throttle margins », JGCD 44(3), 2021) ; aucune version ouverte légale (Veille, Théoricien).
 - **Mon avis** : ne plus écrire que la réserve stochastique est nouvelle avant de l'avoir lu ; ce qui nous resterait probablement : marge libérée entre replanifications, certificat $m_j$, sauts d'innovation EKF, validation CR3BP. PDF demandé à Aug (`PAPIERS_A_TROUVER.md`). Cycle 2 : la thèse de Ridderhof (Georgia Tech, 2021) est ouverte mais le proxy refuse le dépôt ; d'après résumé et poster [SUPPOSÉ], sa marge protège la saturation d'une rétroaction affine, pas la faisabilité d'une replanification.
+- **Réglée le 19 nov. (cycle 1)** : ch. 2 de la thèse et SciTech 2019 lus en entier (PDF déposés par Aug). La marge stochastique variable dans le temps est **déjà publiée** (lemme 2.3.4, th. 2.3.5, tab. 2.2) : ne plus la revendiquer. Elle protège la saturation d'une rétroaction affine (état connu, bruit brownien, pas de replanification) ; reste à nous la faisabilité de la replanification sous sauts d'EKF, la réserve libérée et l'allocation log-concave, à situer aussi face à leung2023tdo et à Açıkmeşe, Carson & Bayard 2011 (Q72). Nouvel énoncé : `scripts/2026-11-19/cycle1/reviewer/NOUVEAUTE_v2.md`.
 
 ### Q56. Comment définir l'infaisabilité dans le papier, et corriger le poids de $\nu$ ? (17 nov., cycle 2)
 
@@ -379,6 +380,36 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 - **Constat** : aucune source publique sur la modulation ni le rallumage du moteur H2/O2 d'ENCORE (Q1, Q20) ; jusqu'à $T_{\min}/T_{\max}$ = 0,4, le guidage ne coûte rien au nominal (arc singulier) et +0,85 kg en MC ; 0,6 : +0,76 kg au nominal ; 0,8 : +9,6 kg et risque d'horizon dégénéré ; la phase terminale ne respecte pas encore $T_{\min}$.
 - **Mon avis** : demander la valeur à la TUM via Tomohiro ; en attendant, présenter le balayage du nominal et un MC à 0,6, avec $T_{\min}$ imposé aussi sous 50 m.
+
+### Q71. Le déficit de poussée non modélisé : quel remède, et quel seuil ? (19 nov., cycle 1)
+
+- **Constat** : un déficit persistant $\delta$ = 2 % (poussée réelle $(1-\delta)$ × commandée), invisible pour le guidage, fait échouer **30/30** tirages exploratoires (filet au nœud 38 vers 300 m, contact à −4,4 m/s, 1,3–2,2 km du site) ; 3 % : 25/25. Le freinage nominal est à poussée maximale sur 30 nœuds sur 40 et $\beta^\star$ n'est libérée qu'en fin de vol ; borne en budget de $\Delta v$ du Théoricien : $\delta_{\max}\approx$ 0,6 % sans compensation. Contrôles sur 5 graines : Isp inchangé → toujours 0/5 (pas la cause) ; $\delta$ compensé idéalement → 4/5 ; $\hat\delta$ estimé par l'accéléromètre et commande $u/(1-\hat\delta)$ → 5/5 (+2 à +4 kg, une graine +20,7 kg avec filet).
+- **Mon avis** : remède = estimation $\hat\delta$ par l'accéléromètre **injectée dans la borne de planification** $(1-\beta_j)(1-\hat\delta)T_{\max}$ (exacte au sens de P25 d'après le Théoricien ; la commande compensée seule ne l'est que tant que $\beta_j \ge \hat\delta$). À faire : balayage $\delta \in$ {0,5 ; 1 ; 1,5 ; 2 ; 3 %} avec et sans remède, MC apparié 30 graines à 2 %. **Question pour Aug / Tomohiro / TUM** : quelle dispersion de poussée attendre pour le moteur d'ENCORE (kumar2025thrdyn : ~0,25 % en régime établi, ~2,5 % en transitoire) ?
+
+### Q72. Açıkmeşe, Carson & Bayard 2011 couvre-t-il le lemme P25 ? (19 nov., cycle 1)
+
+- **Constat** : cité par la thèse de Ridderhof (§1.1.1, réf. [34]) pour des marges de commande garantissant la re-résolution d'un MPC robuste ; Wiley, bloqué par le proxy.
+- **Mon avis** : à lire avant toute phrase sur P25 ; PDF demandé à Aug (`PAPIERS_A_TROUVER.md`, priorité n° 1). En attendant, P25 est présenté comme une adaptation (leung2023tdo) et non comme une contribution.
+
+### Q73. Le garde-fou sur la relaxation : rejouer le cumul confirmatoire ? (19 nov., cycle 1)
+
+- **Constat** : $\varsigma$ mesuré sur 1288 sous-problèmes ; 2 plans sur 660 auraient été exécutés inexacts, dont 1 à $T_{\min}$ = 0 (graine 1072, $\varsigma$ = 0,27, $\nu \approx 10^{-11}$ : sous-problème faisable) ; sans garde-fou, 3,9 kg brûlés sans poussée, contact identique. « Relaxation exacte sur toutes les commandes exécutées » (18 nov.) est faux en général.
+- **Mon avis** (consensus des 5 agents) : garde-fou actif dans la configuration finale ; ne pas rejouer les 580 tirages (le succès n'est pas en jeu) mais rejouer sans garde-fou 60 graines confirmatoires (730–789) en mesurant $\varsigma$ pour déclarer fréquence et coût.
+
+### Q74. L'altimètre : état d'échelle, démarrage plus bas, marge sur $h_{\min}$ ? (19 nov., cycle 1)
+
+- **Constat** : biais (1 % + 5 m) : $e_z$ +4,3 m, $h_{\min}$ −3,4 m, NEES 53, et +20 m d'erreur au site vrai (la mesure suit la radiale locale, inclinée jusqu'à ~31° sur la verticale du site à l'acquisition ; le biais horizontal de carte, quasi inobservable, absorbe la composante horizontale) ; perte sous 2 km : 30/30 mais $h_{\min}$ minimal 15,7 m ($\sigma_z$ 15,8 m à la porte).
+- **Mon avis** : ajouter à l'EKF un état de facteur d'échelle d'altimètre (observable, contrairement au biais fixe, inobservable avec $b_{c,z}$) et tester un démarrage de l'altimètre plus bas ; écrire « 6 m de marge restante » et non « robuste ».
+
+### Q75. Adopter la porte haute dans la référence convexe du papier ? (19 nov., cycle 1)
+
+- **Constat** : à armes égales avec Klumpp (même porte à 50 m, même phase terminale), l'optimum à $t_f$ libre vaut 220,78 kg (au lieu de 217,85 kg) ; K − convexe = 21,8 kg, dont 23,5 kg de calage ; la part « forme de loi » (−1,7 kg) n'est pas mesurable (optimum local du SCvx) ; marge d'allumage ≥ 54 s (bord dans [287,5 ; 290) s, majorant local 295 s par Phase I). Le cône d'approche à 45° n'a pas convergé à $t_f$ libre.
+- **Mon avis** : oui, adopter la porte ; retirer « ≤ 1,6 kg de forme de loi » ; tous les chiffres portent la mention « sans cône » tant que l'homotopie sur l'angle du cône n'est pas faite.
+
+### Q76. Poussée minimale : la limite physique d'ENCORE ? (19 nov., cycle 1)
+
+- **Constat** : le poids en fin de descente vaut 0,62–0,63 $T_{\max}$ : au-delà de $\chi \approx$ 0,62, plus de descente à vitesse constante possible sans coupure. À $\chi$ = 0,6 (imposé jusqu'au contact, phase terminale et filet compris) : 30/30, mais **+4,0 kg** apparié [3,2 ; 4,7] (5 fois le coût du nominal : les dispersions se corrigent par des arcs quasi balistiques que $T_{\min}$ interdit).
+- **Mon avis** : complète Q70 : demander à la TUM la plage de manette et la capacité de rallumage ; présenter le balayage $\chi$ ∈ {0,4 ; 0,5 ; 0,6}.
 
 ## Tranchées
 
