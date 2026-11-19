@@ -1,0 +1,16 @@
+== AVANT (base/ = scripts du 18) mode term
+terminal (<50 m) : pose=True t=52.2 s v_z=-1.0 v_h=0.0 ; 105 pas ; ||T||/T_max min 0.0203 max 0.6276 ; pas < chi : 23
+filet terminal_pv : pose=True t=145.6 s v_z=-1.0 v_h=0.0 ; 292 pas ; ||T||/T_max min 0.6252 max 0.9153 ; pas < chi : 0
+filet terminal_pv (v_z=0) : pose=True t=200.1 s v_z=-1.0 v_h=0.0 ; 401 pas ; ||T||/T_max min 0.4054 max 0.9155 ; pas < chi : 84
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude-enceladus-project/12a8cc9d-7485-5b7b-9aa5-974b55b97991/scratchpad/cycle1/ingenieur/test_garde.py", line 52, in <module>
+    assert not fails, ' ; '.join(fails)
+           ^^^^^^^^^
+AssertionError: terminal (<50 m) : ||T||/T_max = 0.0203 < chi ; filet terminal_pv (v_z=0) : ||T||/T_max = 0.4054 < chi
+exit=1
+== APRES (work/, code final) mode term
+terminal (<50 m) : pose=True t=93.8 s v_z=-0.762 v_h=0.0 ; 188 pas ; ||T||/T_max min 0.6000 max 0.6000 ; pas < chi : 0
+filet terminal_pv : pose=True t=145.6 s v_z=-1.0 v_h=0.0 ; 292 pas ; ||T||/T_max min 0.6252 max 0.9153 ; pas < chi : 0
+filet terminal_pv (v_z=0) : pose=True t=286.6 s v_z=-1.0 v_h=0.0 ; 574 pas ; ||T||/T_max min 0.6000 max 0.6429 ; pas < chi : 0
+OK
+exit=0

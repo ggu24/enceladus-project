@@ -1,0 +1,5 @@
+tmin=0.6 debut 02:24:01
+ARRET 02:28:16 : defaut de tfloor (poussee retournee vers le bas), voir AMENDEMENT dans PLAN.txt
+tmin=0.6 debut 02:28:45
+tmin=0 debut 02:42:02
+FIN 02:50:56

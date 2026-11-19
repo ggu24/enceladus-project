@@ -1,0 +1,29 @@
+== T06 (tmin=0.6, tterm=0.6) : n = 30 (graines 1060-1089)
+  principal (projet, stats_k.prim) 30/30 (CP inf 90 % 0.9261) ; site vrai 28/30 ; definition PLAN.txt (ok ET h_min>10 ET rh_map<100) 28/30 (CP inf 90 % 0.8322) ; crash (non pose ou |v_z|>1,5 ou v_h>0,5 ou h_min<=0) 0
+  echecs (def. PLAN) : [(1065, ['rh'], 'h_min', 44.08, 'rh_map', 11.59, 'rh_vrai', 129.57, 'bmap_h', 121.32), (1085, ['rh'], 'h_min', 52.3, 'rh_map', 25.35, 'rh_vrai', 110.57, 'bmap_h', 88.53)]
+  garde-fou : controles 330 ; refus (max varsigma fenetre > 1e-4) 1 dans 1 tirages ; replis a/b/c = 1/0/0 ; noeuds projetes 0
+    tirages avec refus : [(1070, [(8, 0.14, 'a')])]
+  1er itere SCvx d'allumage : max varsigma min/med/max = 0.841/0.856/0.878 ; dans [0,5;0,95] : 30/30
+  tous sous-problemes : 646 resolus ; max varsigma max = 0.878
+  plans controles (fenetre executee, avant repli) : 330 ; max varsigma med 6.45e-08, max 1.40e-01 ; > 1e-4 : 1
+  commandes executees : max varsigma max = 5.98e-06 ; tirages avec > 1e-4 : 0 ; min ||T||/T_max execute (freinage) = 0.6000
+  phase terminale/filet : min ||T||/T_max min/med = 0.6000/0.6284 ; max max = 1.0000 ; tirages au plancher (n_floor>0) : 4 (dont filet 0) ; filet declenche : 0 []
+    pas au plancher par tirage : {1061: 2, 1072: 41, 1077: 1, 1078: 26}
+  v_z contact min/med/max = -1.027/-1.009/-0.970 ; |v_z|<=1,5 : 30/30 ; ergols moy 225.935 (min 221.003 max 232.587) kg ; h_min min 44.1 m ; t_term med 48.8 s
+== T00 (tmin=0) : n = 30 (graines 1060-1089)
+  principal (projet, stats_k.prim) 30/30 (CP inf 90 % 0.9261) ; site vrai 27/30 ; definition PLAN.txt (ok ET h_min>10 ET rh_map<100) 27/30 (CP inf 90 % 0.7907) ; crash (non pose ou |v_z|>1,5 ou v_h>0,5 ou h_min<=0) 0
+  echecs (def. PLAN) : [(1065, ['rh'], 'h_min', 40.64, 'rh_map', 18.7, 'rh_vrai', 107.64, 'bmap_h', 121.32), (1072, ['rh'], 'h_min', 51.23, 'rh_map', 41.33, 'rh_vrai', 107.57, 'bmap_h', 89.36), (1085, ['rh'], 'h_min', 51.84, 'rh_map', 26.99, 'rh_vrai', 114.58, 'bmap_h', 88.53)]
+  garde-fou : controles 330 ; refus (max varsigma fenetre > 1e-4) 1 dans 1 tirages ; replis a/b/c = 1/0/0 ; noeuds projetes 0
+    tirages avec refus : [(1072, [(4, 0.274, 'a')])]
+  1er itere SCvx d'allumage : max varsigma min/med/max = 0.563/0.873/0.908 ; dans [0,5;0,95] : 30/30
+  tous sous-problemes : 642 resolus ; max varsigma max = 0.908
+  plans controles (fenetre executee, avant repli) : 330 ; max varsigma med 4.15e-07, max 2.74e-01 ; > 1e-4 : 1
+  commandes executees : max varsigma max = 3.66e-05 ; tirages avec > 1e-4 : 0 ; min ||T||/T_max execute (freinage) = 0.0000
+  phase terminale/filet : min ||T||/T_max min/med = 0.3682/0.6290 ; max max = 1.0000 ; tirages au plancher (n_floor>0) : 0 (dont filet 0) ; filet declenche : 0 []
+    pas au plancher par tirage : {}
+  v_z contact min/med/max = -1.042/-1.007/-0.950 ; |v_z|<=1,5 : 30/30 ; ergols moy 221.939 (min 217.508 max 228.688) kg ; h_min min 35.0 m ; t_term med 50.0 s
+== APPARIE T06 - T00 sur 30 graines communes
+  ergols totaux : moyenne +3.995 kg, IC 95 % [+3.092 ; +4.899], min -0.932 max +11.438 ; dont freinage +3.944 kg, terminal +0.051 kg
+  v_z contact : ecart median -0.004 m/s (min -0.038 max +0.025)
+  concordance par graine : def. PLAN 29/30 ; principal projet 30/30 ; site vrai 29/30
+  rh_map : ecart moyen +1.36 m (max |.| 30.15) ; h_min : ecart moyen +0.88 m ; graines au plancher terminal en T06 : ergols T06-T00 {1061: 4.428, 1072: 10.101, 1077: 6.175, 1078: -0.932}

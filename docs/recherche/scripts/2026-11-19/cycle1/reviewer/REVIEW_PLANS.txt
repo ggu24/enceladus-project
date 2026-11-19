@@ -1,0 +1,150 @@
+RELECTURE DES PLANS PRE-ENREGISTRES -- Reviewer, nuit du 19 nov. 2026, cycle 1
+Partie E ecrite 02:22-02:25 CET (apres le debut des tirages VERT_iv a 02:22:08 : le plan etait deja fige ; mes objections servent a la
+critique croisee et a l'interpretation, pas a modifier le plan). Les heures des fichiers (ls) sont en UTC : +1 h pour Paris.
+
+==================================================================================================================================
+E. EXPERIMENTATEUR -- PLAN.txt (voie verticale, graines 1000-1029)
+==================================================================================================================================
+E0. Integrite et chronologie [VERIFIE]
+ - sha256(PLAN.txt) = 079964858c64bf55... = valeur de SHA_PLAN.txt (sha256sum relance par moi).
+ - PLAN.txt modifie 02:21:13.49 CET, SHA_PLAN.txt 02:21:21.72, progress.txt : "CHK1000 debut 02:21:21", "VERT_iv debut 02:22:08".
+   => plan et previsions ecrits et haches AVANT le premier tirage (8 s avant). OK.
+ - mc_final.py = a7ec109b... (configuration A d'origine) ; mc_final_vert.py = 70064c81... ; vert.diff = acee546a... ; le diff publie
+   correspond exactement a diff -u mc_final.py mc_final_vert.py (verifie par diff de diffs, seule la ligne d'en-tete differe).
+ - Le script ne s'arrete PAS automatiquement si CHK1000 differe (VERT_iv demarre 47 s apres CHK1000 sans comparaison) : la regle
+   "si difference : arret" ne peut etre appliquee qu'a posteriori. Sans consequence ici (voir E1), a corriger dans les prochains run_*.sh.
+
+E1. Defaut identique [VERIFIE : recalcul independant, chk/cmp.py]
+ - Graine 1000, cas (iv), mc_final.py d'origine contre mc_final_vert.py sans option, executes par moi dans une copie isolee
+   (reviewer/chk/) : 464 feuilles JSON (trace et NEES compris, cpu et t_replan exclus), 0 difference. Mon orig_1000 est aussi identique
+   (464/464) au CHK1000_orig.jsonl de l'Experimentateur : reproductible d'un processus a l'autre.
+ - Lecture du diff : avec dthr=0, THF = (1,1,1,1) et w*THF = w exactement ; ajout de 0.0 au bruit altimetre ; terminal_v = copie
+   ligne a ligne de mc_term_TR.terminal (l. 149-171) avec THF ; Ci identique. Rien d'autre ne change. OK.
+ - NB : la graine 1000 ECHOUE au critere principal dans la reference (why = rh : rh carte 123 m, erreur de navigation a la porte
+   121 m, contact sain, h_min 53 m). La prevision "(iv) 29-30/30" est donc deja a 29 au mieux.
+
+E2. Le critere est quasi aveugle a l'erreur verticale de position dans la phase terminale [VERIFIE : lecture mc_term_TR.py l. 149-171]
+ - La phase verticale (M.terminal, chemin nominal, hover=0) commande v_z = -VG (1 m/s) quel que soit h estime ; le contact est un
+   evenement sur la VERITE (hgt). Une erreur verticale e_z a la porte ne change ni v_z au contact ni le succes : elle change seulement
+   la duree de la descente (donc un peu les ergols). Seul le filet fb38=5 (terminal_pv, desc=True) utilise h estime.
+ - Le seul chemin d'echec vertical est donc h_min (vraie) > 10 m pendant le freinage. Avec h_min median ~48-53 m et e_z prevu de
+   +6 a +8 m en (v), le cas (v) NE PEUT PAS echouer par construction. C'est le meme defaut que A3 d'hier (critere carte aveugle au biais
+   horizontal) transpose a la verticale. A dire dans le papier : "the terminal phase is velocity-commanded; altimeter errors act only
+   through the braking clearance". Un vrai P66 (consigne de vitesse fonction de h, coupure moteur a une hauteur) serait sensible.
+
+E3. Valeurs (v) asc=0.01, abias=5 m : realistes mais trop douces pour etre informatives
+ - Le modele de bruit du filtre est sigma = 1 m + 0,01 h : un facteur d'echelle de 1 % vaut exactement 1 sigma par mesure, et 5 m vaut
+   ~1,4 sigma au noeud 38 (h ~ 260 m, sigma ~ 3,6 m). L'EKF absorbe en partie cela dans le biais vertical de carte (etat 11).
+ - Le test n'est pas un test de robustesse mais de "biais de l'ordre du bruit". Ajouter (dans un cycle suivant, plan neuf) un balayage
+   de rupture : abias = 20 / 40 / 60 m (ou e_z force a la porte) pour trouver le seuil ou h_min < 10 m. Le vrai "biais d'altimetre"
+   d'Encelade est le RELIEF (sol = sphere lisse, manque n. 7) : un biais constant de quelques metres n'en est pas le bon proxy.
+
+E4. (vi) aloss=2000 m : probablement le cas qui mord, et la prevision est peut-etre optimiste [SUPPOSE : raisonnement, a confronter au
+    vert1d.py du Theoricien]
+ - Sans altimetre, la seule information verticale est le TRN 3D (sigma 20 m sous 4 km) BIAISE par la carte verticale (smapz = 60 m,
+   P0 ebsz = 60 m). Le biais vertical de carte n'est observable que par la difference altimetre - TRN. Sous 2 km, l'erreur verticale
+   remonte vers l'erreur residuelle de b_z estimee au-dessus de 2 km (ou sigma_alt = 1 % h = 20 m a 2 km). La prevision "sigma_z porte
+   5-10 m" suppose que b_z est appris a mieux que 10 m au-dessus de 2 km : a verifier (champ bz_hat_m contre bmap_z_m).
+ - Si e_z porte atteint +40 m sur une graine, la porte vraie est a ~10 m et h_min peut passer sous 10 m : premier echec "vertical"
+   possible. A lire en priorite : e_z, h_min et (bz_hat_m - bmap_z_m) en (vi).
+ - Ordre des cas : (vi) est en 4e position ; a ~25 s/tirage sur 2 coeurs charges, (iv), (vii), (v) finissent vers 02:58 et (vi) est
+   tronque vers 03:10 (arret dur). (vii') et (viii) ne tourneront probablement pas. J'aurais mis (vi) en 2e. Le plan etant fige :
+   rapporter le n effectif de (vi) et ne rien relancer.
+
+E5. (vii) dthr=0.02 : modelisation a declarer
+ - Debit = commande => Isp effectif x 0,98 : la hausse d'ergols prevue (+4,5 kg) vient d'abord de CE choix de modele, pas du guidage.
+   Un deficit par baisse de pression chambre baisse aussi le debit (Isp ~ constant) [SUPPOSE : physique moteur generale]. Rapporter
+   aussi fuel_brk et separer "ergols dus a l'Isp" (~2 % de ~220 kg) de "ergols dus au guidage" (le reste).
+ - dimu=1 (accelerometre voit la poussee reelle) : choix realiste et le bon (sinon le deficit devient un biais accelero de
+   ~18 sigma_b : 0,02 x 500 N / 2800 kg = 3,6e-3 m/s2 contre SB = 3e-4, un test de navigation et non de guidage).
+ - Point de theorie : beta* vaut 3 % jusqu'au noeud 24 puis 2,31 / 1,60 / 0,81 / 0 % (noeuds 28-38). Un deficit de 2 % depasse la
+   reserve des le noeud 32 : la prevision "beta* = 3 % > delta : la reserve couvre" n'est vraie qu'avant le noeud 28. Attendu :
+   nu_36 / nu_38 en hausse et filet plus frequent sur la FIN du freinage, la ou la marge de poussee est la plus faible. Lire la trace nu
+   par noeud, pas seulement nu_max.
+ - umax de la phase terminale = ld.T_max (pas (1-delta) T_max) dans la commande : la saturation effective est (1-delta) T_max, sans
+   consequence a T/W 1,47.
+
+E6. (viii) aberrant +10 sigma au noeud 38 : OK comme test de l'absence de rejet ; la mesure du noeud 39 corrige en partie, mais le plan
+    du noeud 38 est execute jusqu'a la porte (pas de replanification apres 38). Sans rejet, l'effet est deterministe (+gain x 36 m) :
+    30 graines n'apportent presque rien de plus que 5 ; c'est le cas a sacrifier.
+
+E7. Appariement "exact" : vrai pour les tirages initiaux (rng, rm) et pour le flux rn tant que le NOMBRE de mesures par noeud est le
+    meme (MEAS tire rn seulement si h < 20 km / 30 km). Avec dthr, la trajectoire change ; si un noeud franchit 20 ou 30 km
+    differemment, le flux rn se decale pour la suite. Peu probable a 2 % [SUPPOSE], mais "appariement exact" est trop fort : ecrire
+    "paired initial dispersions and noise seeds".
+
+E8. Metriques et criteres : complets (principal + site vrai co-principal, e_z/e_vz signe defini, NEES, McNemar, IC t apparies). Deux
+    ajouts sans changer le plan (descriptifs) : (a) bz_hat_m - bmap_z_m (apprentissage du biais vertical de carte) en (v) et (vi) ;
+    (b) la duree de la phase verticale t_term (effet direct de e_z, E2). n = 30 => borne CP <= 92,6 % : aucune phrase de fiabilite,
+    seulement des ecarts apparies. 6 cas sans correction de multiplicite : exploratoire, a dire.
+
+E9. Previsions : ecrites avant, chiffrees, falsifiables (OK). Celles qui me semblent fragiles : (vi) sigma_z 5-10 m (E4) ; (vii)
+    "filet 0-4" (E5 : la fin du freinage n'a plus de reserve) ; (iv) 29-30/30 deja entamee par la graine 1000.
+
+==================================================================================================================================
+I. INGENIEUR -- PLAN.txt (garde-fou varsigma, T_min en phase terminale, MC chi = 0,6 ; graines 1060-1089)
+   Partie ecrite 02:25-02:26 CET, AVANT d'avoir ouvert TMIN06_T06_1060_1089.jsonl (deja en cours d'ecriture).
+==================================================================================================================================
+I0. Integrite et chronologie [VERIFIE]
+ - sha256(PLAN.txt) = c286440e0d6adf27... = SHA_PLAN.txt ; run_mc.sh f294f357..., work/mc_final.py 6bd4edf4..., work/mc_term_TR.py
+   6cda3451..., work/seq.py e3928d65... : tous conformes (sha256sum relance par moi).
+ - PLAN.txt 02:22:49 CET, SHA 02:22:56, "tmin=0.6 debut 02:24:01" : plan haché avant le premier tirage. OK.
+ - garde.diff n'existe pas encore dans le dossier (le plan y renvoie) ; j'ai relu le diff base -> work moi-meme (diff -u, 88 lignes
+   pour mc_final.py ; mc_term_TR.py non relu en entier : tfloor, gap_win, project, GTR/TTR).
+
+I1. Defaut identique [VERIFIE : recalcul independant]
+ - J'ai execute la configuration A d'ORIGINE (mc_final.py a7ec109b, mc_term_TR.py 7bc35ba7, seq.py 445cac7f) sur la graine 1060 :
+   identique a base/CHK1060_base.jsonl (scripts tmin du 18, 22a52b0e) ET a work/CHK1060_work_g0.jsonl (guard=0, tmin=0) sur 463
+   feuilles JSON (trace comprise), 0 difference. La chaine original -> tmin (18) -> garde (19) est donc neutre a ce defaut.
+   Le "41/41 champs" du plan ne comparait que le niveau haut ; la comparaison complete est plus forte et passe.
+ - ATTENTION : le defaut du script modifie est guard=0, mais les DEUX bras du MC tournent avec guard=1. Le bras T00 n'est donc pas la
+   configuration A si le garde-fou s'y declenche une seule fois ; le plan predit 0 declenchement (P2) : le verifier et, sinon,
+   comparer T00 a A sur les graines concernees.
+
+I2. Le garde-fou mordra probablement en T06, et P2 / P4 sont a risque (mes previsions, ecrites avant lecture)
+ - Sources : test_garde_out.txt (graine 1060, chi = 0,6) : SANS garde-fou, commandes EXECUTEES avec varsigma = 0,40 aux noeuds 1-4
+   (plan initial j = 0 execute jusqu'a la 1re replanification), ergols 234,26 kg ; AVEC garde-fou, 1 declenchement a j = 0, repli (a),
+   varsigma ramene a 2e-7, ergols 223,70 kg. La meme graine a chi = 0 : 220,53 kg (base). [VERIFIE : lecture des sorties]
+ - Donc (1) l'affirmation du 18 "relaxation exacte sur toutes les commandes executees" ne tient PAS a chi = 0,6 sans garde-fou :
+   c'est le premier cas ou le defaut d'exactitude du 1er itere passe dans l'execution ; le garde-fou n'est pas cosmetique.
+   (2) Le declenchement a j = 0 vient du SCvx d'allumage, commun a toutes les graines : MA PREVISION : declenchement a j = 0 dans
+   >= 20/30 tirages T06 (P2 du plan : <= 2). (3) Ecart apparie T06 - T00 : sur 1060, +3,2 kg (223,70 - 220,53) ; MA PREVISION :
+   moyenne +2 a +4 kg, au-dessus de l'intervalle P4 [+0,3 ; +1,5]. (4) T00 : 0 declenchement (d'accord avec P2).
+ - Question de fond pour le papier : avec guard=0, a chi = 0,6, le simulateur "brule m sigma en poussant m u" sur 4 noeuds (~10 kg
+   perdus sur 1060) : un vrai moteur ne fait pas cela ; il pousserait sigma. Le defaut n'est donc pas seulement une perte d'ergols
+   mais une commande non realisable. Le garde-fou doit etre dans la configuration A du papier (defaut actif), sinon ecrire
+   "executed commands were checked for exactness".
+
+I3. Replis (a)/(b)/(c) : (a) = 10 iterations SCvx de plus ; (b) plan precedent ; (c) projection (declaree). Objections :
+ - Le temps de calcul de (a) n'est pas compte (manque n. 8) : 10 iterations de plus a j = 0 = x2 environ sur le plan initial.
+ - (c) "projection" (W, nm = M.project) : si elle met sigma = ||u||, le plan n'est plus solution du sous-probleme et la dynamique
+   linearisee n'est plus verifiee (H2 du lemme P25 encore plus fausse). A declarer s'il se declenche ; P25 ne couvre pas ce cas.
+ - Seuil gthr = 1e-4 et gextra = 10 : choisis avant le MC (OK), non justifies. Rapporter la distribution de g avant repli.
+
+I4. T_min en phase terminale (tterm = 0,6) : physique a surveiller
+ - En fin de freinage le poids vaut ~0,63 T_max (P5 du plan, et 2783 x 0,1135 / 500 = 0,63 calcule le 18). Avec un plancher a 0,60,
+   la phase verticale ne dispose que de ~0,03 T_max (~0,005 m/s2) pour DECELERER vers le bas : une consigne qui demande moins de
+   poussee que le poids pendant plus que quelques secondes sature au plancher. Sans plancher (base), le min observe etait 0,02 T_max
+   (23 pas sous chi, test_garde_term_out.txt) : la loi actuelle utilise bien la poussee basse. Attendu : |v_z| au contact moins bien
+   tenu, ou descente plus lente. P6 (v_z median [-1,03 ; -0,99]) est plausible ; regarder le PIRE v_z et la duree t_term.
+ - A chi = 0,7 (> poids/T_max), la phase verticale ne pourrait plus descendre a vitesse constante : chi = 0,6 est donc pres du maximum
+   physiquement admissible pour ENCORE (Q70) ; a dire.
+
+I5. Metriques et stats : OK (principal, garde-fou, poussee, ergols, v_z). Deux remarques : (a) l'IC est a 95 % t ici, a 90 % chez
+    l'Experimentateur et dans le papier (convention CP 90 %) : harmoniser ; (b) ajouter le site vrai (co-principal, Q67) qui n'est pas
+    dans la liste.
+
+==================================================================================================================================
+C. CORRECTIONS (ecrites 02:27 CET, APRES lecture des 15 premiers VERT_iv et 9 premiers TMIN06_T06 ; la version
+   hachee a 02:26:51 (SHA_REVIEW_PLANS.txt) garde mes previsions d'origine)
+==================================================================================================================================
+C1. E1, graine 1000 : ERREUR de ma part. why = ['rh'] vient du champ ok du code, qui teste td.rh (distance au site VRAI, 123,1 m) ;
+    le critere PRINCIPAL (rh carte 27,5 m) est REUSSI. La graine 1000 echoue au SITE VRAI seulement. [VERIFIE : chk_stats.py]
+C2. I2 : ERREUR d'inference. test_garde.py tourne avec it0=1 (SCvx d'allumage tronque au 1er itere : cas jouet volontaire, l. 3 et 15
+    du script), pas avec it0=12 du MC. Dans le MC reel, le SCvx d'allumage converge (gap_scvx0_final 4e-8 a 3e-7 sur 9/9) et le
+    garde-fou ne se declenche pas (0/9 a j = 0). Ma prevision ">= 20/30 declenchements" est donc fausse sur les 9 premiers tirages ;
+    P2 du plan (<= 2) tient pour l'instant. Ce que le test montre reste vrai et utile : un plan NON converge a chi = 0,6 aurait des
+    commandes executees inexactes (varsigma 0,40) ; le garde-fou est la protection contre un SCvx tronque (temps de calcul limite),
+    pas contre un defaut observe dans la configuration actuelle. La phrase "relaxation exacte sur l'execute" reste [A CONSOLIDER].
+C3. I2 (3) : l'ecart de +3,2 kg sur la graine 1060 (223,70 contre 220,53 kg) est, lui, un vrai ecart a convergence (les deux plans
+    convergent) ; ma prevision +2 a +4 kg en moyenne reste a juger quand T00 sera disponible.

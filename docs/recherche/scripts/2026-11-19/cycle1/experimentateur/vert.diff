@@ -1,0 +1,121 @@
+diff --git a/mc_final.py b/mc_final_vert.py
+--- a/mc_final.py
++++ b/mc_final_vert.py
+@@ -30,6 +30,14 @@
+ SER0 = float(kw.get('ser0n', 491.1)); SEV0 = float(kw.get('sev0n', 0.2291))      # m, m/s par axe (tau_bias.jsonl, tau=0, a=1e-8, biais 10 m, cut 0)
+ SB = float(kw.get('sb', 3e-4)); QA = float(kw.get('qa', 2.5e-7)); QB = float(kw.get('qb', 1e-12))   # m/s^2 ; m^2/s^3 ; m^2/s^5 [SUPPOSE]
+ HALT = float(kw.get('halt', 20.0)); PALT = float(kw.get('palt', 0.01)); HTRN = float(kw.get('htrn', 5.0)); STRN = float(kw.get('strn', 20.0)); PTRN = float(kw.get('ptrn', 0.0))   # sigma TRN = max(strn, ptrn*h) par axe
++# [Experimentateur, 19 nov. 2026 cycle 1, Q68] VOIE VERTICALE : perturbations de la VERITE seulement (EKF, R, Q et guidage inchanges). Defauts = code d'origine.
++ASC = float(kw.get('asc', 0.0)); ABIAS = float(kw.get('abias', 0.0))   # altimetre vrai : h_mes = (1+ASC) h + ABIAS (m) + bruit ; EKF : h_mes = h + bruit
++ALOSS = float(kw['aloss']) if 'aloss' in kw else None   # m : altimetre perdu (aucune mesure) quand h_vrai < ALOSS ; le bruit est tire quand meme (flux rn apparies)
++AOUT = int(kw.get('aout', -1)); AOUTK = float(kw.get('aoutk', 10.0))   # aberrant : mesure altimetre du noeud AOUT decalee de +AOUTK sigma (pas de rejet dans l'EKF)
++DTHR = float(kw.get('dthr', 0.0))   # deficit de poussee delta : acceleration de poussee reelle = (1-delta) x commandee ; debit massique = commande (Isp effectif x (1-delta))
++DIMU = int(kw.get('dimu', 1))       # 1 : l'accelerometre mesure la poussee REELLE (l'EKF la voit) ; 0 : l'EKF propage la poussee commandee
++THF = np.r_[(1.0 - DTHR) * np.ones(3), 1.0]; CURJ = [0]
++VERT = dict(asc=ASC, abias=ABIAS, aloss=ALOSS, aout=AOUT, dthr=DTHR, dimu=DIMU) if (ASC or ABIAS or ALOSS is not None or AOUT >= 0 or DTHR) else None
+ MU = float(kw.get('mu', 7.211e9))   # m^3/s^2, GM d'Encelade
+ C = model.C; Ci = np.linalg.inv(C)
+ # [cycle1 16 nov., Reviewer] BIAIS DE CARTE : erreur constante (par graine) du repere de la carte, vue par la mesure TRN seule.
+@@ -80,7 +88,9 @@
+     if h_true < HALT * 1e3:
+         p = model.r_site + C @ xh[:3] * L; u = p / np.linalg.norm(p)
+         s_ = max(1.0, PALT * max(h_true, 0)) if ALTMAX else 1.0 + PALT * max(h_true, 0)
+-        Hs.append(np.r_[u, np.zeros(NX - 3)]); ys.append(h_true + s_ * rn.standard_normal() - h_est); Rs.append(s_ ** 2)
++        nz_ = s_ * rn.standard_normal() + (AOUTK * s_ if CURJ[0] == AOUT else 0.0)
++        if not (ALOSS is not None and h_true < ALOSS):
++            Hs.append(np.r_[u, np.zeros(NX - 3)]); ys.append((1.0 + ASC) * h_true + ABIAS + nz_ - h_est); Rs.append(s_ ** 2)
+     if h_true < HTRN * 1e3:
+         rt, _ = site(xt); rh_, _ = site(xh); st_ = max(STRN, PTRN * h_true)
+         for a in range(3):
+@@ -118,7 +128,7 @@
+         uz = float(np.clip(uz, -umax, umax)); hmax = np.sqrt(max(umax ** 2 - uz ** 2, 0.0))
+         if np.linalg.norm(uhv) > hmax: uhv = uhv * hmax / np.linalg.norm(uhv)
+         u = Ci @ (uz * UH + uhv); nu_ = np.linalg.norm(u)
+-        w = np.r_[u, nu_]; p = np.exp(x[6]) * w
++        w = np.r_[u, nu_]; p = np.exp(x[6]) * (w * THF)
+         ev = lambda s_, y: M.hgt(y); ev.terminal = True; ev.direction = -1
+         sol = solve_ivp(lambda s_, y: model.f(y, p / np.exp(y[6])), (tt, tt + dt), x, method='DOP853', rtol=1e-10, atol=1e-12, events=ev)
+         x = sol.y[:, -1]; tt = sol.t[-1]
+@@ -129,6 +139,32 @@
+     return x, dict(landed=False, t_term=tmax, vz=np.nan, vh=np.nan, rh=np.nan, hmin_before=hmin_b, h_desc=h_desc, t_hover=t_hov)
+ 
+ 
++def terminal_v(x, t0, eb, dt=0.5, tmax=300.0, kv=0.3, kp=0.02):
++    """[Experimentateur 19 nov.] copie de mc_term_TR.terminal (l. 149-171) avec poussee reelle w*THF dans l'integration de la verite (THF = 1 : identique)."""
++    UH, VG, HOVER, hgt = M.UH, M.VG, M.HOVER, M.hgt
++    P = np.eye(3) - np.outer(UH, UH); tt = t0; hmin_b = 1e9
++    for _ in range(int(tmax / dt)):
++        xh = x.copy(); xh[:6] += eb
++        r_s = model.C @ xh[:3]; v_s = model.C @ xh[3:6]
++        vdz = VG
++        if HOVER and np.linalg.norm(P @ v_s) * L > 0.2: vdz = 0.0
++        if HOVER and UH @ r_s * L < 2.0: vdz = VG
++        a_s = kv * (-vdz * UH - v_s) + kp * (-(P @ r_s))
++        a_s = a_s + kv * 0
++        fn = model.f(np.r_[xh[:6], xh[6]], np.zeros(4))[3:6]
++        u = Ci @ a_s - fn; umax = ld.T_max / L * np.exp(-x[6]); nu_ = np.linalg.norm(u)
++        if nu_ > umax: u = u * umax / nu_; nu_ = umax
++        w = np.r_[u, nu_]; p = np.exp(x[6]) * (w * THF)
++        ev = lambda s_, y: hgt(y); ev.terminal = True; ev.direction = -1
++        sol = solve_ivp(lambda s_, y: model.f(y, p / np.exp(y[6])), (tt, tt + dt), x, method='DOP853', rtol=1e-10, atol=1e-12, events=ev)
++        x = sol.y[:, -1]; tt = sol.t[-1]
++        if sol.status == 1:
++            v_s = model.C @ x[3:6]; vz = float(UH @ v_s * L); vh = float(np.linalg.norm(P @ v_s) * L); rh = float(np.linalg.norm(P @ (model.C @ x[:3])) * L)
++            return x, dict(landed=True, t_term=round(tt - t0, 1), vz=round(vz, 3), vh=round(vh, 3), rh=round(rh, 2), hmin_before=hmin_b)
++        hmin_b = min(hmin_b, hgt(x))
++    return x, dict(landed=False, t_term=tmax, vz=np.nan, vh=np.nan, rh=np.nan, hmin_before=hmin_b)
++
++
+ assert np.allclose(C @ C.T, np.eye(3))
+ 
+ 
+@@ -171,6 +207,7 @@
+     for j in range(N):
+         if NAV == 'ekf' and j > 0:
+             # ---------- mesures au noeud j ----------
++            CURJ[0] = j
+             if SUB == 1: xh, P, bh = MEAS(xt, xh, P, bh, rn)
+             rt, vt = site(xt); rh_, vh_ = site(xh); e = np.r_[rt - rh_, vt - vh_, b - bh]
+             NEES9.append(float(e @ np.linalg.solve(P[:9, :9], e))); NEES6.append(float(e[:6] @ np.linalg.solve(P[:6, :6], e[:6])))
+@@ -208,20 +245,20 @@
+         if NAV == 'ekf' and SUB > 1:   # cadence fine : propagation + mesures toutes les dt/SUB secondes
+             ts_ = np.linspace(t[j], t[j + 1], SUB + 1); xs_ = xt
+             for q in range(SUB):
+-                xn_, hs_ = M.step_dense(xs_, wj, ts_[q], ts_[q + 1], ns=12); hmin = min(hmin, hs_)
++                xn_, hs_ = M.step_dense(xs_, wj * THF, ts_[q], ts_[q + 1], ns=12); hmin = min(hmin, hs_)
+                 dt = ts_[q + 1] - ts_[q]; Phi, Qd = Phi_Q(xh, dt); P = Phi @ P @ Phi.T + Qd
+-                wm = wj.copy(); wm[:3] = wj[:3] + Ci @ (b - bh) / L
++                wm = wj.copy(); wm[:3] = (THF[:3] if DIMU else 1.0) * wj[:3] + Ci @ (b - bh) / L
+                 xh = prop_est(xh, wm, ts_[q], ts_[q + 1])
+                 nz = np.linalg.cholesky(Qd[:6, :6] + 1e-18 * np.eye(6)) @ rn.standard_normal(6)
+                 xh[:3] += Ci @ nz[:3] / L; xh[3:6] += Ci @ nz[3:6] / L
+                 b = b + np.sqrt(QB * dt) * rn.standard_normal(3); xh[6] = xn_[6]; xs_ = xn_
+                 xh, P, bh = MEAS(xs_, xh, P, bh, rn)
+             xt = xs_; X, W = X[1:], W[1:]; continue
+-        xt_new, hseg = M.step_dense(xt, wj, t[j], t[j + 1]); hmin = min(hmin, hseg)
++        xt_new, hseg = M.step_dense(xt, wj * THF, t[j], t[j + 1]); hmin = min(hmin, hseg)
+         if NAV == 'ekf':
+             dt = t[j + 1] - t[j]
+             Phi, Qd = Phi_Q(xh, dt); P = Phi @ P @ Phi.T + Qd
+-            wm = wj.copy(); wm[:3] = wj[:3] + Ci @ (b - bh) / L        # acceleration de poussee mesuree moins biais estime (km/s^2, modele)
++            wm = wj.copy(); wm[:3] = (THF[:3] if DIMU else 1.0) * wj[:3] + Ci @ (b - bh) / L        # acceleration de poussee mesuree moins biais estime (km/s^2, modele)
+             xh = prop_est(xh, wm, t[j], t[j + 1])
+             nz = np.linalg.cholesky(Qd[:6, :6] + 1e-18 * np.eye(6)) @ rn.standard_normal(6)   # bruit accelerometre integre
+             xh[:3] += Ci @ nz[:3] / L; xh[3:6] += Ci @ nz[3:6] / L
+@@ -243,7 +280,7 @@
+     if TRIG[0] is not None and FB38 == 3: xt, td = terminal_pv(xt, t[TRIG[0]], eb)
+     elif TRIG[0] is not None and FB38 == 5: xt, td = terminal_pv(xt, t[TRIG[0]], eb, tmax=700.0, retarget=True, desc=True)
+     elif TRIG[0] is not None and FB38 == 4: xt, td = terminal_pv(xt, t[TRIG[0]], eb, tmax=700.0, retarget=True)
+-    else: xt, td = M.terminal(xt, t[-1] if TRIG[0] is None else t[TRIG[0]], eb, kp=float(kw.get('kp', 0.02)))   # V1 : kp=0 -> 'atterrir ou l'on est' (amortissement de v_h seul)
++    else: xt, td = terminal_v(xt, t[-1] if TRIG[0] is None else t[TRIG[0]], eb, kp=float(kw.get('kp', 0.02)))   # V1 : kp=0 -> 'atterrir ou l'on est' (amortissement de v_h seul)
+     fuel = float(ld.m0 - np.exp(xt[6]))
+     vz, vh, rh = td['vz'], td['vh'], td['rh']
+     ok = bool(td['landed'] and hmin > 0 and abs(vz) <= 1.5 and vh <= 0.5 and rh < 100 and fuel <= 274.0)
+@@ -261,6 +298,7 @@
+                                          bh_err_m=round(float(np.linalg.norm(PHs @ (BMAP[0] - BMH[0]))), 2))
+     if FB38: out['fb38'] = fbinfo if TRIG[0] is not None else None
+     if TRACE: out['trace'] = TRC
++    if VERT is not None: out['vert'] = VERT
+     return out
+ 
+ 

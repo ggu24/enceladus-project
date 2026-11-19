@@ -1,0 +1,6 @@
+#!/bin/sh
+cd /home/claude/enceladus-project
+while pgrep -f "q65.py pts=0:1800,226:1895 gate=1 beta=0.03 cone" >/dev/null || pgrep -f "out=G_nom.jsonl" > /dev/null; do sleep 5; done
+nice -n 15 python3 /tmp/claude-0/-home-claude-enceladus-project/12a8cc9d-7485-5b7b-9aa5-974b55b97991/scratchpad/cycle1/theoricien/q65/q65.py pts=280:2020,285:2015,290:2010,293:2007,290:2060,295:2005 gate=1 beta=0.03 mterm=4.34 out=G_fal.jsonl > /tmp/claude-0/-home-claude-enceladus-project/12a8cc9d-7485-5b7b-9aa5-974b55b97991/scratchpad/cycle1/theoricien/q65/log_g3.txt 2>&1
+nice -n 15 python3 /tmp/claude-0/-home-claude-enceladus-project/12a8cc9d-7485-5b7b-9aa5-974b55b97991/scratchpad/cycle1/theoricien/q65/q65.py pts=295:2055,300:2050,310:2040 gate=1 beta=0.03 mterm=4.34 phase1=1 out=G_ph1.jsonl > /tmp/claude-0/-home-claude-enceladus-project/12a8cc9d-7485-5b7b-9aa5-974b55b97991/scratchpad/cycle1/theoricien/q65/log_g4.txt 2>&1
+nice -n 15 python3 /tmp/claude-0/-home-claude-enceladus-project/12a8cc9d-7485-5b7b-9aa5-974b55b97991/scratchpad/cycle1/theoricien/q65/q65.py pts=226:1895 gate=1 beta=0.03 N=80 out=G_N80.jsonl > /tmp/claude-0/-home-claude-enceladus-project/12a8cc9d-7485-5b7b-9aa5-974b55b97991/scratchpad/cycle1/theoricien/q65/log_g5.txt 2>&1

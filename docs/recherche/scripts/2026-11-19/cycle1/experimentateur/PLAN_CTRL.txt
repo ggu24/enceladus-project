@@ -1,0 +1,8 @@
+PLAN CONTROLE (P1) -- Experimentateur, critique croisee 19 nov. 2026, ecrit 03:16 CET AVANT tirage. EXPLORATOIRE, graines 1000..1004 (deja tirees en iv/vii).
+Script final/mc_final_vert2.py = mc_final_vert.py + options (vert2.diff) : dmf=1 (debit massique suit la poussee reelle, Isp inchange) ;
+ dcomp=1 (estimateur ideal de delta : moteur commande u/(1-delta) plafonne a T_max ; poussee reelle = u tant que |u|/(1-delta) <= T_max).
+ Defauts dmf=0 dcomp=0 = mc_final_vert.py (memes operations). Meme commande que run_vert.sh (C, F).
+Cas : (a) dthr=0.02 dmf=1 ; (b) dthr=0.02 dcomp=1. Un processus, nice -n 10, ~10 tirages. Comparaison appariee a VERT_iv / VERT_vii.
+Prevision : (a) 0/5 principal, 5/5 crash, nu_max ~0,4 (l'Isp n'est pas la cause ; masse un peu plus haute => un peu pire) ;
+ (b) 4-5/5 principal, 0-1 crash, nu_max < 1e-2, ergols +3 a +6 kg vs iv (Isp effectif -2 %) : la cause est le deficit NON CONNU, pas
+ l'absence de marge (beta_j >= 2 % jusqu'au noeud 28 ; deficit residuel seulement apres, quand beta_j < delta).

@@ -1,0 +1,42 @@
+PLAN PRE-ENREGISTRE — Ingenieur, nuit du 19 nov. 2026, cycle 1 (Q69, Q70). Ecrit et hache AVANT le premier tirage. EXPLORATOIRE (pas confirmatoire).
+
+Code : work/mc_final.py + work/mc_term_TR.py + work/seq.py (= scripts du 18 cycle3/ingenieur + garde.diff).
+  Defaut (tmin=0, guard=0) verifie identique a l'original sur la graine 1060 : 41/41 champs d'origine egaux hors cpu/temps (CHK1060_cmp.txt).
+Configuration (finale A + options) : scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60
+  orb="NRHO L2" beta=0.02995 bprof=bstar.json ebias=1 fb38=5 ; garde-fou guard=1 (defaut), gthr=1e-4, gextra=10.
+Bras :
+  T06 : tmin=0.6 (borne basse LCvx dans le planificateur ; tterm = tmin = 0.6 : ||T|| >= 0,6 T_max aussi en phase terminale < 50 m et dans le filet)
+  T00 : tmin=0   (reference appariee, meme code, garde-fou actif, tterm=0)
+Graines : 1060..1089 (30), memes graines dans les deux bras (appariement exact des flux aleatoires).
+Ordre : T06 (30 tirages) puis T00 (30 tirages), un seul processus nice -n 10 (run_mc.sh). Si l'heure limite (03:20) arrive avant la fin de T00 :
+  analyse appariee sur les graines communes terminees, declaree ; aucun autre arret anticipe, aucun tirage retire.
+
+Criteres et sorties (STATS_TMIN06.txt, par stats_garde.py) :
+  - principal : ok ET hmin_cont_m > 10 ET rh_map_m < 100 ; comptes par bras, Clopper-Pearson unilaterale 90 %.
+  - garde-fou : declenchements (n_bad) par bras, repartition des replis a/b/c, noeuds projetes ; max varsigma par plan (gplan), max varsigma
+    des commandes executees (gap_exe_max), max varsigma au 1er itere du SCvx d'allumage (gap_it1_max), nombre de sous-problemes.
+  - poussee : min ||T||/T_max execute (thr_exe_min) ; phase terminale/filet : min, max, nombre de pas au plancher (n_floor), tirages concernes.
+  - ergols : difference appariee T06 - T00 (moyenne, IC 95 % t de Student), v_z au contact, h_min, filet declenche.
+
+PREVISIONS (ecrites avant tirage) :
+  P1 succes principal 30/30 dans les deux bras.
+  P2 garde-fou : 0 declenchement en T00 (330 controles) ; <= 2 tirages avec declenchement en T06.
+  P3 1er itere du SCvx d'allumage inexact : gap_it1_max dans [0,5 ; 0,95] pour >= 25/30 tirages de chaque bras ; commandes executees
+     gap_exe_max < 1e-4 pour 30/30 (apres garde-fou).
+  P4 ergols T06 - T00 : moyenne appariee dans [+0,3 ; +1,5] kg (nominal : +0,76 kg ; MC a 0,4 : +0,85 kg le 18).
+  P5 phase terminale : plancher 0,6 atteint (n_floor > 0) dans <= 5/30 tirages hors filet ; dans TOUS les tirages ou le filet se declenche.
+     min ||T||/T_max en phase terminale sans plancher ~0,62-0,63 (poids ~0,63 T_max a ~228 kg d'ergols).
+  P6 contact : |v_z| <= 1,5 m/s 30/30 en T06 ; v_z median dans [-1,03 ; -0,99] m/s ; ecart median T06 - T00 sur v_z < 0,02 m/s.
+Interpretation : P1 et P3 tenues -> chi = 0,6 compatible et relaxation exacte sur le plan execute ; un repli (c) declenche = point a ecrire
+  dans le papier (plan execute corrige) ; tout echec analyse graine par graine, sans retrait.
+
+AMENDEMENT 1 (02:31, avant analyse des resultats ; ecart declare) :
+  Le premier lancement (02:24, sha PLAN c286440e...) a ete ARRETE apres 11 tirages T06 (graines 1060-1070, gardes dans
+  TMIN06_T06_v1_ABANDON.jsonl, NON analyses dans STATS) : defaut de M.tfloor decouvert par le test jouet (mode term) -- quand la loi
+  terminale demande une acceleration descendante > g (v_z plus lent que ~-0,62 m/s), u pointe vers le BAS et le plancher l'allongeait
+  dans cette direction (poussee 0,6 T_max dirigee vers le sol : retournement du vehicule, non physique).
+  Correction : composante verticale (repere du site) bornee a >= 0, puis relevee pour ||T|| = chi T_max (horizontale conservee) ;
+  acceleration descendante maximale g - chi T_max/m (~0,005 m/s^2 a chi = 0,6). Seul tfloor change (tterm = 0 : code inchange).
+  Les 4 premiers tirages abandonnes ont ete regardes (1060-1063 : 4/4 ok) avant l'arret. Tout le reste du plan est inchange ;
+  relance complete T06 puis T00 sur 1060-1089.
+  P5 complete : quand le plancher agit en terminal, contact plus lent que -1 m/s possible (test jouet : -0,76 m/s depuis -0,3 m/s a 50 m).

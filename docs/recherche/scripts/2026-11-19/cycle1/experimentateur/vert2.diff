@@ -1,0 +1,63 @@
+--- final/mc_final_vert.py	2026-11-19 01:19:59.132899399 +0000
++++ final/mc_final_vert2.py	2026-11-19 02:13:36.928835689 +0000
+@@ -36,7 +36,16 @@
+ AOUT = int(kw.get('aout', -1)); AOUTK = float(kw.get('aoutk', 10.0))   # aberrant : mesure altimetre du noeud AOUT decalee de +AOUTK sigma (pas de rejet dans l'EKF)
+ DTHR = float(kw.get('dthr', 0.0))   # deficit de poussee delta : acceleration de poussee reelle = (1-delta) x commandee ; debit massique = commande (Isp effectif x (1-delta))
+ DIMU = int(kw.get('dimu', 1))       # 1 : l'accelerometre mesure la poussee REELLE (l'EKF la voit) ; 0 : l'EKF propage la poussee commandee
+-THF = np.r_[(1.0 - DTHR) * np.ones(3), 1.0]; CURJ = [0]
++DMF = int(kw.get('dmf', 0))   # [critique 19 nov.] 1 : debit massique suit la poussee REELLE (Isp inchange)
++DCOMP = int(kw.get('dcomp', 0))   # [critique 19 nov.] 1 : estimateur ideal de delta : moteur commande u/(1-delta), plafonne a T_max (poussee reelle = u tant que possible)
++THF = np.r_[(1.0 - DTHR) * np.ones(3), (1.0 - DTHR) if DMF else 1.0]; CURJ = [0]
++
++
++def wtrue(w, x):
++    if not DCOMP: return w * THF
++    c = 1.0 / (1.0 - DTHR); wc = np.asarray(w, float) * c; umax = ld.T_max / L * np.exp(-x[6]); nn = np.linalg.norm(wc[:3])
++    if nn > umax: wc = wc * umax / nn
++    return wc * THF
+ VERT = dict(asc=ASC, abias=ABIAS, aloss=ALOSS, aout=AOUT, dthr=DTHR, dimu=DIMU) if (ASC or ABIAS or ALOSS is not None or AOUT >= 0 or DTHR) else None
+ MU = float(kw.get('mu', 7.211e9))   # m^3/s^2, GM d'Encelade
+ C = model.C; Ci = np.linalg.inv(C)
+@@ -128,7 +137,7 @@
+         uz = float(np.clip(uz, -umax, umax)); hmax = np.sqrt(max(umax ** 2 - uz ** 2, 0.0))
+         if np.linalg.norm(uhv) > hmax: uhv = uhv * hmax / np.linalg.norm(uhv)
+         u = Ci @ (uz * UH + uhv); nu_ = np.linalg.norm(u)
+-        w = np.r_[u, nu_]; p = np.exp(x[6]) * (w * THF)
++        w = np.r_[u, nu_]; p = np.exp(x[6]) * wtrue(w, x)
+         ev = lambda s_, y: M.hgt(y); ev.terminal = True; ev.direction = -1
+         sol = solve_ivp(lambda s_, y: model.f(y, p / np.exp(y[6])), (tt, tt + dt), x, method='DOP853', rtol=1e-10, atol=1e-12, events=ev)
+         x = sol.y[:, -1]; tt = sol.t[-1]
+@@ -154,7 +163,7 @@
+         fn = model.f(np.r_[xh[:6], xh[6]], np.zeros(4))[3:6]
+         u = Ci @ a_s - fn; umax = ld.T_max / L * np.exp(-x[6]); nu_ = np.linalg.norm(u)
+         if nu_ > umax: u = u * umax / nu_; nu_ = umax
+-        w = np.r_[u, nu_]; p = np.exp(x[6]) * (w * THF)
++        w = np.r_[u, nu_]; p = np.exp(x[6]) * wtrue(w, x)
+         ev = lambda s_, y: hgt(y); ev.terminal = True; ev.direction = -1
+         sol = solve_ivp(lambda s_, y: model.f(y, p / np.exp(y[6])), (tt, tt + dt), x, method='DOP853', rtol=1e-10, atol=1e-12, events=ev)
+         x = sol.y[:, -1]; tt = sol.t[-1]
+@@ -245,20 +254,20 @@
+         if NAV == 'ekf' and SUB > 1:   # cadence fine : propagation + mesures toutes les dt/SUB secondes
+             ts_ = np.linspace(t[j], t[j + 1], SUB + 1); xs_ = xt
+             for q in range(SUB):
+-                xn_, hs_ = M.step_dense(xs_, wj * THF, ts_[q], ts_[q + 1], ns=12); hmin = min(hmin, hs_)
++                xn_, hs_ = M.step_dense(xs_, wtrue(wj, xs_), ts_[q], ts_[q + 1], ns=12); hmin = min(hmin, hs_)
+                 dt = ts_[q + 1] - ts_[q]; Phi, Qd = Phi_Q(xh, dt); P = Phi @ P @ Phi.T + Qd
+-                wm = wj.copy(); wm[:3] = (THF[:3] if DIMU else 1.0) * wj[:3] + Ci @ (b - bh) / L
++                wm = wj.copy(); wm[:3] = (wtrue(wj, xh)[:3] if DIMU else wj[:3]) + Ci @ (b - bh) / L
+                 xh = prop_est(xh, wm, ts_[q], ts_[q + 1])
+                 nz = np.linalg.cholesky(Qd[:6, :6] + 1e-18 * np.eye(6)) @ rn.standard_normal(6)
+                 xh[:3] += Ci @ nz[:3] / L; xh[3:6] += Ci @ nz[3:6] / L
+                 b = b + np.sqrt(QB * dt) * rn.standard_normal(3); xh[6] = xn_[6]; xs_ = xn_
+                 xh, P, bh = MEAS(xs_, xh, P, bh, rn)
+             xt = xs_; X, W = X[1:], W[1:]; continue
+-        xt_new, hseg = M.step_dense(xt, wj * THF, t[j], t[j + 1]); hmin = min(hmin, hseg)
++        xt_new, hseg = M.step_dense(xt, wtrue(wj, xt), t[j], t[j + 1]); hmin = min(hmin, hseg)
+         if NAV == 'ekf':
+             dt = t[j + 1] - t[j]
+             Phi, Qd = Phi_Q(xh, dt); P = Phi @ P @ Phi.T + Qd
+-            wm = wj.copy(); wm[:3] = (THF[:3] if DIMU else 1.0) * wj[:3] + Ci @ (b - bh) / L        # acceleration de poussee mesuree moins biais estime (km/s^2, modele)
++            wm = wj.copy(); wm[:3] = (wtrue(wj, xh)[:3] if DIMU else wj[:3]) + Ci @ (b - bh) / L        # acceleration de poussee mesuree moins biais estime (km/s^2, modele)
+             xh = prop_est(xh, wm, t[j], t[j + 1])
+             nz = np.linalg.cholesky(Qd[:6, :6] + 1e-18 * np.eye(6)) @ rn.standard_normal(6)   # bruit accelerometre integre
+             xh[:3] += Ci @ nz[:3] / L; xh[3:6] += Ci @ nz[3:6] / L

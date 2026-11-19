@@ -1,0 +1,2 @@
+19abf16775f7e354e993dc9b30930ecb8be8b952c85b66b559b0cdd38e462fb8  /tmp/claude-0/-home-claude-enceladus-project/12a8cc9d-7485-5b7b-9aa5-974b55b97991/scratchpad/cycle1/reviewer/MANQUES_PAPIER_v1_4.md
+hache 02:39:54 : contient ma prevision delta_T critique 0,5-1 %

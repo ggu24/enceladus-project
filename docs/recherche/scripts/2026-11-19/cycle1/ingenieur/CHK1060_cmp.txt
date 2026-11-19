@@ -1,0 +1,1 @@
+graine 1060 : champs d'origine 41 ; differents (hors cpu/temps): [] ; champs ajoutes: ['gap_exe_max', 'gap_it1_max', 'gap_scvx0_final', 'gap_sub_max', 'gap_sub_n', 'gd', 'gplan', 'gthr', 'gtr', 'guard', 'n_exe_gap', 'thr_exe_min', 'thr_term', 'tterm']

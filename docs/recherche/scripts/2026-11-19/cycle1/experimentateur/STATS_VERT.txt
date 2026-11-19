@@ -1,0 +1,114 @@
+[controle 1000 mc_final.py vs mc_final_vert.py (defaut)] champs compares 39, differents : AUCUN
+[iv reference] n=30 graines 1000..1029 ; principal 30/30 (CP inf 90% 0.926) ; SITE VRAI 28/30 (CP inf 90% 0.832) ; crash 0 ; exceptions 0
+   h_min m : med 47.86 min 31.03 max 65.28 ; vz contact m/s : med -0.99 min -1.05 max -0.96
+   e_z porte (estime-vrai) m : med -0.01 min -4.79 max 4.69 ; e_vz m/s : med -0.01 min -0.04 max 0.05 ; sigma_z dernier noeud replanifie m : med 2.75 min 2.17 max 3.01
+   NEES12 porte moy 12.2 med 11.9 ; NEES6 porte moy 6.4 med 5.2 ; rh_map med 23.31 min 5.33 max 58.08 ; rh vrai med 48.70 min 7.50 max 123.12
+   ergols kg med 221.38 min 218.11 max 227.01 ; nu_max med 4.92e-09 max 2.08e-03 ; filet fb38 0 []
+   ECHEC(site vrai) 1000 : why=['rh'] exc=None td={'landed': True, 'vz': -0.96, 'vh': 0.073, 'rh': 123.12} hmin=53.02 rh_map=27.5 ez=-3.81 fb38=None
+   ECHEC(site vrai) 1016 : why=['rh'] exc=None td={'landed': True, 'vz': -1.027, 'vh': 0.072, 'rh': 117.58} hmin=48.18 rh_map=24.3 ez=1.55 fb38=None
+[vii delta=0.02] n=30 graines 1000..1029 ; principal 0/30 (CP inf 90% 0.000) ; SITE VRAI 0/30 (CP inf 90% 0.000) ; crash 30 ; exceptions 0
+   h_min m : med 299.72 min 256.23 max 354.66 ; vz contact m/s : med -4.41 min -5.56 max -2.14
+   e_z porte (estime-vrai) m : med -0.99 min -12.55 max 8.99 ; e_vz m/s : med -0.01 min -0.07 max 0.06 ; sigma_z dernier noeud replanifie m : med 3.33 min 3.02 max 3.67
+   NEES12 porte moy 13.0 med 11.4 ; NEES6 porte moy 6.9 med 5.6 ; rh_map med 1633.06 min 1318.54 max 2208.72 ; rh vrai med 1645.86 min 1376.73 max 2182.12
+   ergols kg med 214.03 min 209.88 max 219.76 ; nu_max med 4.01e-01 max 4.95e-01 ; filet fb38 30 [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019, 1020, 1021, 1022, 1023, 1024, 1025, 1026, 1027, 1028, 1029]
+   ECHEC(principal) 1000 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -4.073, 'vh': 5.394, 'rh': 1675.19} hmin=269.92 rh_map=1587.2 ez=-1.15 fb38={'j': 38, 'h_m': 269.9, 'vz': -6.059, 'vh': 10.339, 'rh_m': 1252.1, 'hmin_m': 269.92}
+   ECHEC(principal) 1001 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -4.148, 'vh': 5.499, 'rh': 1675.13} hmin=268.85 rh_map=1728.3 ez=-2.74 fb38={'j': 38, 'h_m': 268.9, 'vz': -6.103, 'vh': 10.368, 'rh_m': 1255.6, 'hmin_m': 268.85}
+   ECHEC(principal) 1002 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -4.672, 'vh': 5.138, 'rh': 1586.39} hmin=275.94 rh_map=1593.2 ez=0.58 fb38={'j': 38, 'h_m': 275.9, 'vz': -6.509, 'vh': 9.702, 'rh_m': 1217.4, 'hmin_m': 275.94}
+   ECHEC(principal) 1003 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -5.559, 'vh': 5.251, 'rh': 1645.08} hmin=261.69 rh_map=1651.9 ez=0.18 fb38={'j': 38, 'h_m': 261.7, 'vz': -7.097, 'vh': 9.056, 'rh_m': 1350.6, 'hmin_m': 261.69}
+   ECHEC(principal) 1004 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -3.116, 'vh': 3.959, 'rh': 2058.73} hmin=328.71 rh_map=2069.4 ez=-2.64 fb38={'j': 38, 'h_m': 328.7, 'vz': -5.855, 'vh': 10.767, 'rh_m': 1512.5, 'hmin_m': 328.71}
+   ECHEC(principal) 1005 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -4.314, 'vh': 4.184, 'rh': 1881.71} hmin=322.21 rh_map=1845.9 ez=-3.93 fb38={'j': 38, 'h_m': 322.2, 'vz': -6.528, 'vh': 9.701, 'rh_m': 1467.4, 'hmin_m': 322.21}
+   ECHEC(principal) 1006 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -3.578, 'vh': 4.403, 'rh': 1622.47} hmin=305.84 rh_map=1626.9 ez=-2.74 fb38={'j': 38, 'h_m': 305.8, 'vz': -5.966, 'vh': 10.351, 'rh_m': 1145.5, 'hmin_m': 305.84}
+   ECHEC(principal) 1007 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -4.611, 'vh': 5.674, 'rh': 1599.37} hmin=256.23 rh_map=1639.2 ez=3.18 fb38={'j': 38, 'h_m': 256.2, 'vz': -6.351, 'vh': 9.996, 'rh_m': 1230.4, 'hmin_m': 256.23}
+   ECHEC(principal) 1008 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -4.978, 'vh': 5.326, 'rh': 1552.13} hmin=274.98 rh_map=1561.7 ez=-1.69 fb38={'j': 38, 'h_m': 275.0, 'vz': -6.726, 'vh': 9.659, 'rh_m': 1198.8, 'hmin_m': 274.98}
+   ECHEC(principal) 1009 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -4.497, 'vh': 4.08, 'rh': 1737.1} hmin=328.73 rh_map=1745.8 ez=-0.84 fb38={'j': 38, 'h_m': 328.7, 'vz': -6.685, 'vh': 9.517, 'rh_m': 1334.4, 'hmin_m': 328.73}
+   ECHEC(principal) 1010 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -4.043, 'vh': 4.179, 'rh': 1585.34} hmin=315.85 rh_map=1555.9 ez=-1.73 fb38={'j': 38, 'h_m': 315.9, 'vz': -6.313, 'vh': 9.815, 'rh_m': 1155.5, 'hmin_m': 315.85}
+   ECHEC(principal) 1011 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -4.855, 'vh': 4.529, 'rh': 1703.02} hmin=304.82 rh_map=1741.2 ez=2.59 fb38={'j': 38, 'h_m': 304.8, 'vz': -6.801, 'vh': 9.366, 'rh_m': 1346.1, 'hmin_m': 304.82}
+   ECHEC(principal) 1012 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -3.732, 'vh': 3.45, 'rh': 1853.64} hmin=354.66 rh_map=1812.3 ez=-12.55 fb38={'j': 38, 'h_m': 354.7, 'vz': -6.352, 'vh': 9.936, 'rh_m': 1388.0, 'hmin_m': 354.66}
+   ECHEC(principal) 1013 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -4.637, 'vh': 5.184, 'rh': 1575.74} hmin=267.72 rh_map=1611.8 ez=-1.37 fb38={'j': 38, 'h_m': 267.7, 'vz': -6.436, 'vh': 9.633, 'rh_m': 1214.8, 'hmin_m': 267.72}
+   ECHEC(principal) 1014 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -3.191, 'vh': 4.288, 'rh': 2182.12} hmin=321.87 rh_map=2208.7 ez=8.99 fb38={'j': 38, 'h_m': 321.9, 'vz': -5.854, 'vh': 10.906, 'rh_m': 1634.4, 'hmin_m': 321.87}
+   ECHEC(principal) 1015 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -2.431, 'vh': 3.826, 'rh': 1623.51} hmin=298.65 rh_map=1614.1 ez=-3.49 fb38={'j': 38, 'h_m': 298.6, 'vz': -5.31, 'vh': 11.016, 'rh_m': 1044.8, 'hmin_m': 298.65}
+   ECHEC(principal) 1016 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -5.168, 'vh': 4.384, 'rh': 1376.73} hmin=300.30 rh_map=1318.5 ez=-0.1 fb38={'j': 38, 'h_m': 300.3, 'vz': -7.001, 'vh': 8.953, 'rh_m': 1050.7, 'hmin_m': 300.3}
+   ECHEC(principal) 1017 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -4.854, 'vh': 4.698, 'rh': 2094.39} hmin=318.53 rh_map=2052.6 ez=4.45 fb38={'j': 38, 'h_m': 318.5, 'vz': -6.878, 'vh': 9.731, 'rh_m': 1699.3, 'hmin_m': 318.53}
+   ECHEC(principal) 1018 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -5.039, 'vh': 4.609, 'rh': 1798.38} hmin=305.49 rh_map=1833.2 ez=-2.23 fb38={'j': 38, 'h_m': 305.5, 'vz': -6.938, 'vh': 9.298, 'rh_m': 1443.3, 'hmin_m': 305.49}
+   ECHEC(principal) 1019 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -5.064, 'vh': 4.542, 'rh': 1907.16} hmin=321.63 rh_map=1924.0 ez=2.7 fb38={'j': 38, 'h_m': 321.6, 'vz': -7.042, 'vh': 9.439, 'rh_m': 1534.9, 'hmin_m': 321.63}
+   ECHEC(principal) 1020 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -3.533, 'vh': 4.264, 'rh': 1856.14} hmin=312.39 rh_map=1884.2 ez=-4.27 fb38={'j': 38, 'h_m': 312.4, 'vz': -5.983, 'vh': 10.35, 'rh_m': 1371.6, 'hmin_m': 312.39}
+   ECHEC(principal) 1021 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -2.686, 'vh': 3.257, 'rh': 1552.78} hmin=324.12 rh_map=1539.3 ez=0.4 fb38={'j': 38, 'h_m': 324.1, 'vz': -5.6, 'vh': 10.52, 'rh_m': 1009.0, 'hmin_m': 324.12}
+   ECHEC(principal) 1022 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -5.351, 'vh': 4.705, 'rh': 1609.28} hmin=284.49 rh_map=1586.7 ez=4.17 fb38={'j': 38, 'h_m': 284.5, 'vz': -7.056, 'vh': 8.937, 'rh_m': 1295.4, 'hmin_m': 284.49}
+   ECHEC(principal) 1023 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -5.396, 'vh': 4.767, 'rh': 1735.79} hmin=295.28 rh_map=1758.0 ez=1.05 fb38={'j': 38, 'h_m': 295.3, 'vz': -7.147, 'vh': 9.097, 'rh_m': 1409.2, 'hmin_m': 295.28}
+   ECHEC(principal) 1024 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -2.931, 'vh': 4.528, 'rh': 1596.29} hmin=289.89 rh_map=1585.7 ez=-7.47 fb38={'j': 38, 'h_m': 289.9, 'vz': -5.497, 'vh': 10.89, 'rh_m': 1060.5, 'hmin_m': 289.89}
+   ECHEC(principal) 1025 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -4.668, 'vh': 5.377, 'rh': 1497.13} hmin=272.57 rh_map=1541.4 ez=-1.27 fb38={'j': 38, 'h_m': 272.6, 'vz': -6.486, 'vh': 9.883, 'rh_m': 1123.0, 'hmin_m': 272.57}
+   ECHEC(principal) 1026 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -3.942, 'vh': 4.438, 'rh': 1453.14} hmin=299.13 rh_map=1434.8 ez=5.3 fb38={'j': 38, 'h_m': 299.1, 'vz': -6.147, 'vh': 9.915, 'rh_m': 1024.8, 'hmin_m': 299.13}
+   ECHEC(principal) 1027 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -3.742, 'vh': 5.097, 'rh': 1646.64} hmin=283.94 rh_map=1625.3 ez=0.5 fb38={'j': 38, 'h_m': 283.9, 'vz': -5.931, 'vh': 10.536, 'rh_m': 1186.2, 'hmin_m': 283.94}
+   ECHEC(principal) 1028 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -2.143, 'vh': 3.908, 'rh': 1437.46} hmin=273.50 rh_map=1380.0 ez=4.71 fb38={'j': 38, 'h_m': 273.5, 'vz': -4.999, 'vh': 11.01, 'rh_m': 860.7, 'hmin_m': 273.5}
+   ECHEC(principal) 1029 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -4.548, 'vh': 3.928, 'rh': 1957.37} hmin=344.71 rh_map=1916.2 ez=-5.51 fb38={'j': 38, 'h_m': 344.7, 'vz': -6.809, 'vh': 9.544, 'rh_m': 1544.8, 'hmin_m': 344.71}
+[v altimetre 1.01h+5m] n=30 graines 1000..1029 ; principal 29/30 (CP inf 90% 0.876) ; SITE VRAI 25/30 (CP inf 90% 0.713) ; crash 0 ; exceptions 0
+   h_min m : med 44.45 min 26.97 max 60.61 ; vz contact m/s : med -0.95 min -1.00 max -0.92
+   e_z porte (estime-vrai) m : med 4.27 min -0.63 max 8.92 ; e_vz m/s : med -0.05 min -0.08 max 0.00 ; sigma_z dernier noeud replanifie m : med 2.65 min 2.14 max 2.92
+   NEES12 porte moy 53.2 med 49.4 ; NEES6 porte moy 41.2 med 39.5 ; rh_map med 50.35 min 1.91 max 100.39 ; rh vrai med 65.16 min 16.04 max 159.95
+   ergols kg med 221.38 min 217.93 max 226.92 ; nu_max med 4.02e-09 max 2.37e-03 ; filet fb38 0 []
+   ECHEC(site vrai) 1000 : why=['rh'] exc=None td={'landed': True, 'vz': -0.916, 'vh': 0.073, 'rh': 159.95} hmin=50.10 rh_map=49.5 ez=0.48 fb38=None
+   ECHEC(principal) 1002 : why=[] exc=None td={'landed': True, 'vz': -0.941, 'vh': 0.101, 'rh': 94.45} hmin=26.97 rh_map=100.4 ez=1.15 fb38=None
+   ECHEC(site vrai) 1016 : why=['rh'] exc=None td={'landed': True, 'vz': -0.979, 'vh': 0.071, 'rh': 146.83} hmin=44.61 rh_map=58.2 ez=5.6 fb38=None
+   ECHEC(site vrai) 1017 : why=['rh'] exc=None td={'landed': True, 'vz': -0.923, 'vh': 0.074, 'rh': 103.78} hmin=42.62 rh_map=41.5 ez=5.76 fb38=None
+   ECHEC(site vrai) 1021 : why=['rh'] exc=None td={'landed': True, 'vz': -0.999, 'vh': 0.046, 'rh': 100.15} hmin=42.64 rh_map=88.0 ez=6.99 fb38=None
+   ECHEC(site vrai) 1027 : why=['rh'] exc=None td={'landed': True, 'vz': -0.97, 'vh': 0.032, 'rh': 101.72} hmin=41.57 rh_map=70.6 ez=6.11 fb38=None
+[vi perte altimetre <2 km] n=30 graines 1000..1029 ; principal 30/30 (CP inf 90% 0.926) ; SITE VRAI 28/30 (CP inf 90% 0.832) ; crash 0 ; exceptions 0
+   h_min m : med 43.25 min 15.67 max 86.75 ; vz contact m/s : med -1.01 min -1.09 max -0.92
+   e_z porte (estime-vrai) m : med 0.30 min -39.73 max 35.70 ; e_vz m/s : med 0.01 min -0.08 max 0.08 ; sigma_z dernier noeud replanifie m : med 15.77 min 14.90 max 18.74
+   NEES12 porte moy 12.1 med 10.8 ; NEES6 porte moy 6.4 med 5.8 ; rh_map med 20.78 min 4.00 max 51.11 ; rh vrai med 50.80 min 4.61 max 123.68
+   ergols kg med 220.99 min 216.48 max 227.64 ; nu_max med 3.28e-09 max 2.08e-03 ; filet fb38 0 []
+   ECHEC(site vrai) 1000 : why=['rh'] exc=None td={'landed': True, 'vz': -0.925, 'vh': 0.073, 'rh': 123.68} hmin=48.15 rh_map=27.0 ez=-14.57 fb38=None
+   ECHEC(site vrai) 1016 : why=['rh'] exc=None td={'landed': True, 'vz': -1.033, 'vh': 0.072, 'rh': 119.76} hmin=56.03 rh_map=25.6 ez=0.66 fb38=None
+[vii3 delta=0.03] n=25 graines 1000..1024 ; principal 0/25 (CP inf 90% 0.000) ; SITE VRAI 0/25 (CP inf 90% 0.000) ; crash 25 ; exceptions 0
+   h_min m : med 250.26 min 209.56 max 298.64 ; vz contact m/s : med -5.95 min -6.99 max -4.38
+   e_z porte (estime-vrai) m : med -1.01 min -11.49 max 8.17 ; e_vz m/s : med -0.01 min -0.07 max 0.06 ; sigma_z dernier noeud replanifie m : med 3.01 min 2.76 max 3.35
+   NEES12 porte moy 13.5 med 12.1 ; NEES6 porte moy 7.4 med 5.9 ; rh_map med 2919.08 min 2622.49 max 3474.53 ; rh vrai med 2880.41 min 2645.00 max 3447.66
+   ergols kg med 211.70 min 208.07 max 216.14 ; nu_max med 7.24e-01 max 8.37e-01 ; filet fb38 25 [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019, 1020, 1021, 1022, 1023, 1024]
+   ECHEC(principal) 1000 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -5.595, 'vh': 8.592, 'rh': 2740.1} hmin=220.37 rh_map=2653.3 ez=-0.53 fb38={'j': 38, 'h_m': 220.4, 'vz': -6.868, 'vh': 11.879, 'rh_m': 2372.0, 'hmin_m': 220.37}
+   ECHEC(principal) 1001 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -5.737, 'vh': 8.572, 'rh': 2874.96} hmin=222.95 rh_map=2928.8 ez=-2.84 fb38={'j': 38, 'h_m': 223.0, 'vz': -6.998, 'vh': 11.832, 'rh_m': 2512.2, 'hmin_m': 222.95}
+   ECHEC(principal) 1002 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -6.096, 'vh': 7.987, 'rh': 2818.62} hmin=234.79 rh_map=2825.4 ez=0.57 fb38={'j': 38, 'h_m': 234.8, 'vz': -7.351, 'vh': 11.223, 'rh_m': 2478.0, 'hmin_m': 234.79}
+   ECHEC(principal) 1003 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -6.986, 'vh': 7.934, 'rh': 2880.41} hmin=209.56 rh_map=2888.1 ez=-0.16 fb38={'j': 38, 'h_m': 209.6, 'vz': -7.99, 'vh': 10.515, 'rh_m': 2620.5, 'hmin_m': 209.56}
+   ECHEC(principal) 1004 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -4.528, 'vh': 7.896, 'rh': 3432.16} hmin=272.99 rh_map=3443.0 ez=-2.54 fb38={'j': 38, 'h_m': 273.0, 'vz': -6.349, 'vh': 12.592, 'rh_m': 2905.4, 'hmin_m': 272.99}
+   ECHEC(principal) 1005 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -5.785, 'vh': 7.371, 'rh': 3171.94} hmin=263.69 rh_map=3136.3 ez=-3.53 fb38={'j': 38, 'h_m': 263.7, 'vz': -7.243, 'vh': 11.145, 'rh_m': 2792.3, 'hmin_m': 263.69}
+   ECHEC(principal) 1006 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -5.304, 'vh': 7.742, 'rh': 2914.91} hmin=266.88 rh_map=2919.1 ez=-2.59 fb38={'j': 38, 'h_m': 266.9, 'vz': -6.882, 'vh': 11.821, 'rh_m': 2479.0, 'hmin_m': 266.88}
+   ECHEC(principal) 1007 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -5.945, 'vh': 8.48, 'rh': 2802.94} hmin=215.73 rh_map=2842.8 ez=3.08 fb38={'j': 38, 'h_m': 215.7, 'vz': -7.132, 'vh': 11.54, 'rh_m': 2467.4, 'hmin_m': 215.73}
+   ECHEC(principal) 1008 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -6.491, 'vh': 8.143, 'rh': 2808.36} hmin=228.15 rh_map=2818.4 ez=-1.62 fb38={'j': 38, 'h_m': 228.2, 'vz': -7.65, 'vh': 11.125, 'rh_m': 2493.4, 'hmin_m': 228.15}
+   ECHEC(principal) 1009 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -6.135, 'vh': 7.328, 'rh': 2987.28} hmin=269.85 rh_map=2996.1 ez=-1.01 fb38={'j': 38, 'h_m': 269.9, 'vz': -7.552, 'vh': 10.984, 'rh_m': 2620.7, 'hmin_m': 269.85}
+   ECHEC(principal) 1010 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -5.671, 'vh': 7.274, 'rh': 2818.68} hmin=277.54 rh_map=2789.7 ez=-1.52 fb38={'j': 38, 'h_m': 277.5, 'vz': -7.219, 'vh': 11.264, 'rh_m': 2413.6, 'hmin_m': 277.54}
+   ECHEC(principal) 1011 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -6.053, 'vh': 7.653, 'rh': 2884.45} hmin=251.82 rh_map=2922.4 ez=2.03 fb38={'j': 38, 'h_m': 251.8, 'vz': -7.399, 'vh': 11.13, 'rh_m': 2532.6, 'hmin_m': 251.82}
+   ECHEC(principal) 1012 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -5.482, 'vh': 7.04, 'rh': 3030.77} hmin=298.64 rh_map=2989.3 ez=-11.49 fb38={'j': 38, 'h_m': 298.6, 'vz': -7.18, 'vh': 11.413, 'rh_m': 2593.0, 'hmin_m': 298.64}
+   ECHEC(principal) 1013 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -6.074, 'vh': 8.007, 'rh': 2838.61} hmin=226.36 rh_map=2875.0 ez=-1.19 fb38={'j': 38, 'h_m': 226.4, 'vz': -7.292, 'vh': 11.131, 'rh_m': 2509.5, 'hmin_m': 226.36}
+   ECHEC(principal) 1014 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -4.691, 'vh': 8.04, 'rh': 3447.66} hmin=274.37 rh_map=3474.5 ez=8.17 fb38={'j': 38, 'h_m': 274.4, 'vz': -6.473, 'vh': 12.634, 'rh_m': 2927.8, 'hmin_m': 274.37}
+   ECHEC(principal) 1015 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -4.379, 'vh': 8.2, 'rh': 2827.91} hmin=254.34 rh_map=2818.3 ez=-3.3 fb38={'j': 38, 'h_m': 254.3, 'vz': -6.128, 'vh': 12.728, 'rh_m': 2310.7, 'hmin_m': 254.34}
+   ECHEC(principal) 1016 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -6.685, 'vh': 7.452, 'rh': 2680.14} hmin=244.01 rh_map=2623.4 ez=0.38 fb38={'j': 38, 'h_m': 244.0, 'vz': -7.886, 'vh': 10.559, 'rh_m': 2376.7, 'hmin_m': 244.01}
+   ECHEC(principal) 1017 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -6.547, 'vh': 7.936, 'rh': 3337.59} hmin=250.26 rh_map=3296.2 ez=4.33 fb38={'j': 38, 'h_m': 250.3, 'vz': -7.803, 'vh': 11.178, 'rh_m': 2998.7, 'hmin_m': 250.26}
+   ECHEC(principal) 1018 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -6.525, 'vh': 7.611, 'rh': 3048.72} hmin=243.89 rh_map=3083.6 ez=-2.3 fb38={'j': 38, 'h_m': 243.9, 'vz': -7.753, 'vh': 10.763, 'rh_m': 2731.4, 'hmin_m': 243.89}
+   ECHEC(principal) 1019 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -6.608, 'vh': 7.533, 'rh': 3172.52} hmin=260.01 rh_map=3190.1 ez=2.63 fb38={'j': 38, 'h_m': 260.0, 'vz': -7.897, 'vh': 10.85, 'rh_m': 2839.4, 'hmin_m': 260.01}
+   ECHEC(principal) 1020 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -5.161, 'vh': 7.734, 'rh': 3095.01} hmin=266.88 rh_map=3123.3 ez=-3.96 fb38={'j': 38, 'h_m': 266.9, 'vz': -6.775, 'vh': 11.893, 'rh_m': 2647.7, 'hmin_m': 266.88}
+   ECHEC(principal) 1021 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -4.74, 'vh': 7.6, 'rh': 2713.64} hmin=274.94 rh_map=2700.0 ez=0.77 fb38={'j': 38, 'h_m': 274.9, 'vz': -6.502, 'vh': 12.149, 'rh_m': 2222.1, 'hmin_m': 274.94}
+   ECHEC(principal) 1022 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -6.523, 'vh': 7.251, 'rh': 2645.0} hmin=234.67 rh_map=2622.5 ez=3.83 fb38={'j': 38, 'h_m': 234.7, 'vz': -7.705, 'vh': 10.297, 'rh_m': 2352.9, 'hmin_m': 234.67}
+   ECHEC(principal) 1023 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -6.798, 'vh': 7.613, 'rh': 2951.97} hmin=235.70 rh_map=2974.7 ez=0.93 fb38={'j': 38, 'h_m': 235.7, 'vz': -7.946, 'vh': 10.564, 'rh_m': 2658.5, 'hmin_m': 235.7}
+   ECHEC(principal) 1024 : why=['vz', 'vh', 'rh'] exc=None td={'landed': True, 'vz': -4.762, 'vh': 8.438, 'rh': 2723.06} hmin=244.14 rh_map=2712.8 ez=-6.84 fb38={'j': 38, 'h_m': 244.1, 'vz': -6.348, 'vh': 12.512, 'rh_m': 2254.4, 'hmin_m': 244.14}
+[viii] vide
+[apparie vii - iv, principal] paires 30 ; iv 30 / vii 0 ; discordantes iv-seul 30, vii-seul 0, McNemar exact p=1.86e-09
+[apparie vii - iv, site vrai] paires 30 ; iv 28 / vii 0 ; discordantes iv-seul 28, vii-seul 0, McNemar exact p=7.45e-09
+[apparie v - iv, principal] paires 30 ; iv 30 / v 29 ; discordantes iv-seul 1, v-seul 0, McNemar exact p=1
+[apparie v - iv, site vrai] paires 30 ; iv 28 / v 25 ; discordantes iv-seul 3, v-seul 0, McNemar exact p=0.25
+   ergols kg (cas - iv, m=30) : moyenne -0.084 IC90 t [-0.135, -0.032] ; mediane -0.096 ; min -0.321 max 0.549
+   h_min m (cas - iv, m=30) : moyenne -3.356 IC90 t [-3.961, -2.751] ; mediane -3.795 ; min -4.670 max 5.540
+   e_z porte m (cas - iv, m=30) : moyenne 4.256 IC90 t [4.169, 4.344] ; mediane 4.210 ; min 3.830 max 4.910
+   e_vz porte m/s (cas - iv, m=30) : moyenne -0.043 IC90 t [-0.046, -0.041] ; mediane -0.044 ; min -0.054 max -0.023
+   vz contact m/s (cas - iv, m=30) : moyenne 0.043 IC90 t [0.041, 0.046] ; mediane 0.044 ; min 0.023 max 0.054
+   rh vrai m (cas - iv, m=30) : moyenne 20.549 IC90 t [13.047, 28.051] ; mediane 29.440 ; min -40.020 max 52.050
+   t_term s (cas - iv, m=30) : moyenne -1.297 IC90 t [-1.966, -0.627] ; mediane -1.650 ; min -3.400 max 8.200
+[apparie vi - iv, principal] paires 30 ; iv 30 / vi 30 ; discordantes iv-seul 0, vi-seul 0, McNemar exact p=1
+[apparie vi - iv, site vrai] paires 30 ; iv 28 / vi 28 ; discordantes iv-seul 0, vi-seul 0, McNemar exact p=1
+   ergols kg (cas - iv, m=30) : moyenne -0.352 IC90 t [-0.823, 0.120] ; mediane -0.497 ; min -3.536 max 3.744
+   h_min m (cas - iv, m=30) : moyenne -4.500 IC90 t [-9.505, 0.505] ; mediane -4.670 ; min -37.950 max 35.280
+   e_z porte m (cas - iv, m=30) : moyenne 1.550 IC90 t [-3.612, 6.713] ; mediane 2.380 ; min -40.810 max 38.890
+   e_vz porte m/s (cas - iv, m=30) : moyenne 0.002 IC90 t [-0.010, 0.014] ; mediane 0.005 ; min -0.083 max 0.093
+   vz contact m/s (cas - iv, m=30) : moyenne -0.002 IC90 t [-0.015, 0.010] ; mediane -0.005 ; min -0.099 max 0.083
+   rh vrai m (cas - iv, m=30) : moyenne 0.681 IC90 t [-1.264, 2.625] ; mediane 0.355 ; min -14.130 max 16.400
+   t_term s (cas - iv, m=30) : moyenne -3.963 IC90 t [-9.385, 1.459] ; mediane -5.100 ; min -40.600 max 42.700
+[apparie vii3 - iv, principal] paires 25 ; iv 25 / vii3 0 ; discordantes iv-seul 25, vii3-seul 0, McNemar exact p=5.96e-08
+[apparie vii3 - iv, site vrai] paires 25 ; iv 23 / vii3 0 ; discordantes iv-seul 23, vii3-seul 0, McNemar exact p=2.38e-07

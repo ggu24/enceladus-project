@@ -1,0 +1,7 @@
+PREVISION (ecrite avant tirage, 03:2x) -- EXPLORATOIRE, Ingenieur, critique croisee P1.
+Code : dhat/mc_final_vert2.py (= experimentateur/final/mc_final_vert2.py + dhat.diff), option dhat=1 : delta_hat estime par
+l'accelerometre (poussee mesuree / commandee, biais estime retranche, bruit sqrt(QA/45 s)), filtre du 1er ordre gain 0,5, mis a jour a chaque
+noeud de freinage ; commande moteur u/(1-delta_hat) plafonnee a T_max (debit = commande : Isp effectif reduit, comme dthr), delta_hat gele en terminal.
+Cas : configuration A (run_vert.sh, cas vii) dthr=0.02 dhat=1, graines 1000-1004 (5), un processus nice -n 10.
+Reference : VERT_vii (dthr=0.02 sans compensation, 0/30, 30 crashs) et VERT_iv (reference) de l'Experimentateur, memes graines.
+Previsions : delta_hat final dans [0,015 ; 0,025] 5/5 ; principal 5/5 ; crash 0/5 ; ergols +3 a +7 kg vs VERT_iv apparie.

@@ -1,0 +1,2 @@
+nominal_NRHO_L2.pkl fuel_total 216.774 max varsigma 1.032785216533997e-06 noeuds>1e-4 0 ||u||/Tmax min 0.0016514014956923466
+nominal_NRHO_L2_tmin0.6.pkl fuel_total 217.532 max varsigma 5.688941239396564e-06 noeuds>1e-4 0 ||u||/Tmax min 0.6000028008552228

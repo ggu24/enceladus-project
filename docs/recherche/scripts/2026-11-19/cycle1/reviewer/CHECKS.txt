@@ -1,0 +1,67 @@
+VERIFICATIONS INDEPENDANTES -- Reviewer, nuit du 19 nov. 2026, cycle 1
+Scripts : reviewer/chk/cmp.py (comparaison champ par champ, recursive, JSON entier y compris trace et NEES, hors cpu/t_replan),
+          reviewer/chk_stats.py (statistiques reecrites sans importer les scripts des agents), reviewer/chk/run_chk.sh (rejeux).
+Tous les rejeux : copies isolees dans reviewer/chk/ et reviewer/chkI/, nice -n 15, < 2 min chacun, graines deja tirees par les agents
+(rejeu, pas de tirage neuf).
+Limite commune : les champs JSON sont ARRONDIS (2-4 decimales pour la plupart) : "0 difference" = identite a la precision enregistree,
+pas identite binaire.
+
+K1. Defaut de mc_final_vert.py (Experimentateur) = configuration A d'origine
+    - Rejeu graine 1000, cas (iv) : mc_final.py a7ec109b contre mc_final_vert.py 70064c81 : 464 feuilles, 0 difference. [VERIFIE]
+    - Mon rejeu de l'original = CHK1000_orig.jsonl de l'Experimentateur : 464/464. [VERIFIE]
+    - vert.diff (acee546a) = diff -u reel des deux fichiers (diff de diffs : seule la ligne d'en-tete differe). [VERIFIE]
+K2. Defaut des scripts de l'Ingenieur = configuration A d'origine
+    - Rejeu graine 1060 de l'ORIGINAL (a7ec109b / 7bc35ba7 / 445cac7f) : identique a base/CHK1060_base.jsonl (scripts tmin du 18) et a
+      work/CHK1060_work_g0.jsonl (garde, ancien tfloor) : 463 feuilles, 0 difference. [VERIFIE]
+    - Apres l'amendement 1 (nouveau tfloor, mc_term_TR.py 2b00f715) : rejeu de work/ a guard=0, tmin=0, graine 1060 : 463/463, 0
+      difference avec l'original (+ 10 champs ajoutes). [VERIFIE] (l'Ingenieur ne l'avait pas refait apres l'amendement)
+    - garde.diff (86877a34) applique par moi (git apply) sur base/ reproduit work/ octet pour octet (3 fichiers). [VERIFIE]
+K3. Chronologie des plans : voir REVIEW_PLANS.txt E0 et I0 (plans haches avant le premier tirage ; amendement 1 de l'Ingenieur
+    declare, 11 tirages T06 abandonnes et conserves dans TMIN06_T06_v1_ABANDON.jsonl). [VERIFIE]
+    - Ecart mineur : l'amendement est date "02:31" dans le texte mais PLAN.txt et SHA_PLAN.txt ont ete modifies a 02:28:45 CET et la
+      relance a eu lieu a 02:28:45 (progress.txt) : l'heure ecrite est fausse de ~2 min, l'ordre amendement -> relance est respecte.
+K4. Lemme / test jouet du garde-fou : test_garde.py utilise it0=1 (SCvx d'allumage tronque) : le "echec avant / passe apres" est
+    reel mais porte sur un cas construit, pas sur la configuration du MC (it0=12) ou le garde-fou ne s'est pas declenche (9/9 v1).
+K5. Statistiques recalculees (chk_stats.py) -- voir les blocs "SORTIE" ci-dessous, horodates.
+K6. Amendement 1 de l'Ingenieur : effet du nouveau tfloor sur les tirages deja faits. Graines 1060-1068 communes a
+    TMIN06_T06_v1_ABANDON.jsonl et a la relance : ergols, fuel_brk, v_z au contact et n_floor IDENTIQUES sur 9/9 (dont 1061, au
+    plancher sur 2 pas, poussee vers le haut). Le defaut corrige (poussee dirigee vers le sol) ne s'etait produit sur aucune de ces
+    graines : la relance est neutre ici et l'amendement ne biaise rien. [VERIFIE : comparaison des jsonl]
+    Question ouverte : dans la configuration A (tterm = 0), la loi terminale peut-elle aussi pointer la poussee vers le sol (v_z porte
+    plus lent que -0,62 m/s, kv = 0,3) ? Les jsonl n'enregistrent pas la direction ; sur 1060, la poussee terminale demarre a
+    0,70 T_max et descend vers 0,63 (decelere), donc non. Frequence sur les 350 tirages : inconnue [SUPPOSE rare].
+K7. Le garde-fou a-t-il servi dans la configuration A ? Rejeu de la graine 1072 avec work/ a guard=0, tmin=0 (= A, cf. K2) :
+    commande EXECUTEE avec varsigma = 0,274 (1 noeud, fenetre de la replanification j = 4), ergols 226,38 kg contre 222,49 kg avec
+    garde-fou (T00) : 3,9 kg brules "pour rien" (le simulateur brule m sigma en poussant m u). Contact identique dans les deux cas
+    (principal reussi, site vrai rate a 107,6-107,8 m). [VERIFIE : rejeu chkI/g0_1072.jsonl, < 2 min]
+    => L'affirmation du 18 "relaxation exacte sur toutes les commandes executees" (mesuree sur 960-989) est FAUSSE en general pour A :
+    1 graine sur 30 ici. Les 350 tirages confirmatoires peuvent en contenir (~1/30 => ~10 attendus [SUPPOSE : extrapolation]) ; leur
+    critere principal n'est probablement pas change (ici, contact identique), mais leurs ergols le sont. A declarer ou a mesurer.
+
+SORTIE chk_stats.py, 02:55 CET (recalcul independant)
+ VERT (graines 1000-1029) :
+  iv   n=30 principal 30/30 (CP90 inf 92,6 %) site vrai 28/30 crash 0 ; h_min min 31,0 med 47,9 m ; ergols med 221,4 max 227,0 kg ;
+       NEES12 porte moy 12,2 ; |b_z - b_z_hat| med 3,4 m
+  vii  (dthr = 0,02) n=30 principal 0/30 site vrai 0/30 CRASH 30/30, filet 30/30 ; contact v_z med -4,41 (min -5,56) m/s ; rh vrai med
+       1646 m ; h_min med 300 m (le freinage s'arrete haut) ; McNemar exact p = 2 x 0,5^30 ; d ergols -7,0 kg [-7,5 ; -6,5] (moins de
+       freinage execute)
+  v    (asc = 0,01, abias = 5 m) n=26 (en cours) principal 25/26 (echec 1002 : rh carte 100,4 m, h_min 27,0 m), site vrai 22/26 ;
+       d e_z porte +4,25 m [+4,16 ; +4,35] ; d h_min -3,4 m [-4,1 ; -2,8] ; d rh vrai +16,9 m [+8,9 ; +24,9] ; rh carte med 51 m
+       (contre 23 m en iv) ; NEES12 porte moy 53 (filtre tres incoherent) ; |b_z - b_z_hat| med 20 m (contre 3,4) ; v_z contact +0,044
+ GARDE (graines 1060-1089), complet :
+  T00  30/30 principal, site vrai 27/30, 0 crash ; garde-fou 1/30 (1072, j = 4, varsigma 0,274 -> 5e-7, repli a)
+  T06  30/30 principal, site vrai 28/30, 0 crash ; garde-fou 1/30 (1070, j = 8, 0,14 -> 8e-7) ; ||T||/T_max execute >= 0,600 ;
+       plancher terminal 4/30
+  T06 - T00 : 0 discordance ; d ergols +4,00 kg IC90 [+3,24 ; +4,75] IC95 [+3,09 ; +4,90] (min -0,93, max +11,44) ;
+       d h_min +0,9 m [-0,5 ; +2,3] ; d v_z -0,004 m/s
+ Previsions de l'Ingenieur : P1 tenue ; P2 (0 en T00) FAUSSE de justesse (1/30) ; P4 [+0,3 ; +1,5] FAUSSE (+4,0) ; P6 tenue.
+ Previsions de l'Experimentateur : (vii) "28-30/30, crash 0-1" FAUSSE (0/30, 30 crashs).
+
+SORTIE chk_stats.py, 03:05 CET (VERT complet pour iv, vii, v, vi ; vii3 partiel)
+  v    n=30 : principal 29/30 (CP90 inf 87,6 %), site vrai 25/30, 0 crash ; d e_z +4,26 m [+4,17 ; +4,34] ; d h_min -3,36 m
+       [-3,96 ; -2,75] ; d rh vrai +20,5 m [+13,0 ; +28,1] ; rh carte med 50 m (iv : 23) ; NEES12 porte moy 53 ; |b_z - b_z_hat| med 20 m
+  vi   (aloss = 2000 m) n=30 : principal 30/30, site vrai 28/30, 0 crash, 0 discordance ; e_z porte de -39,7 a +35,7 m (iv : -4,8 a +4,7) ;
+       h_min min 15,7 m (iv : 31,0) ; d h_min moy -4,5 m [-9,5 ; +0,5], pire paire -38,0 m ; NEES12 moy 12,1 (filtre coherent : il sait
+       qu'il ne mesure plus) => ma prevision E4 (sigma_z porte > 10 m, h_min qui approche 10 m) et celle du Theoricien (15,7 m) tenues ;
+       celle du plan (5-10 m) fausse.
+  vii3 (dthr = 0,03) n=9 (partiel, arret 03:10) : 0/9, 9 crashs, contact v_z med -5,8 m/s, 2,7-3,4 km du site.

@@ -1,0 +1,5 @@
+(v) e_z porte=+4.31 m e_vz=-0.0538 m/s ; bcz err=-23.48 ; contact vz prevu=-0.946 ; frac hmin<10 (ref decalee)=0.000, hmin med=44.5 min=19.1
+    NEES_z porte ~ (e_z/2.72)^2 = 2.5  NEES_vz ~ 5.0
+(vi) sigma_z porte=15.68 m sigma_vz=0.0415 ; frac hmin<10 simulee=0.0164 ; q05 hmin=19.1
+dthr=0.02 : arc ouvert 38->porte 90 s, a_z~0.14 : dvz=0.252 m/s dz=11.3 m ; Isp eff : +4.5 kg
+dthr=0.03 : arc ouvert 38->porte 90 s, a_z~0.14 : dvz=0.378 m/s dz=17.0 m ; Isp eff : +6.9 kg

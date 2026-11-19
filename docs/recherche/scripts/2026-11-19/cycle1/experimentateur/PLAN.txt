@@ -1,0 +1,63 @@
+PLAN PRE-ENREGISTRE -- Experimentateur, nuit du 19 nov. 2026, cycle 1, ANGLE (a) : voie verticale (QUESTIONS.md Q68)
+Ecrit le 2026-11-19 vers 02:22 CET AVANT tout tirage de graine 1000..1059 (seul le nominal NRHO L2 a ete recalcule, n=0, aucun tirage).
+Statut : EXPLORATOIRE (graines d'exploration 1000..1029 ; 1030..1059 non utilisees sauf mention). Aucune conclusion confirmatoire.
+
+Configuration : finale A = 2026-11-18/cycle3/experimentateur/final/mc_final.py (sha256 a7ec109b...) copiee dans cycle1/experimentateur/final/
+ (avec mc_term_TR.py, seq.py, bstar.json ; nominal recalcule localement, cache pickle dans final/).
+Commande (= run_nav.sh du 18, cas (iv)) : scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0
+ smap=40 smapz=60 beta=0.02995 bprof=final/bstar.json ebias=1 fb38=5 orb="NRHO L2". Defauts non passes : halt=20 km, palt=0.01
+ (sigma altimetre = 1 m + 0,01 h, mesure a chaque noeud de 45 s), strn=20 m, qm=1e-6, ebs=40, ebsz=60.
+Script des tirages : final/mc_final_vert.py = mc_final.py + options de VERITE (vert.diff) ; EKF (H, R, Q) et guidage inchanges :
+ asc, abias : altimetre vrai h_mes = (1+asc) h + abias + bruit ; aloss : pas de mesure altimetre quand h_vrai < aloss (m), bruit tire
+ quand meme ; aout/aoutk : aberrant +aoutk sigma sur l'altimetre du noeud aout ; dthr = delta : acceleration de poussee reelle
+ = (1-delta) x commandee (freinage, phase terminale P66 et filet fb38=5), debit massique = commande (Isp effectif x (1-delta)) ;
+ dimu=1 (defaut) : l'accelerometre mesure la poussee REELLE (la mecanisation de l'EKF propage l'acceleration mesuree, comme le code
+ le modelise deja, l. 226) ; ni le filtre ni le guidage ne connaissent delta (le SCvx planifie avec T_max et la reserve beta*).
+Controle de defaut : graine 1000 cas (iv) tiree aussi avec mc_final.py d'origine (CHK1000_orig.jsonl) ; comparaison champ par champ
+ (hors cpu, t_replan_med_s) avec VERT_iv graine 1000 ; doit etre identique. Si difference : arret, cas non interpretes.
+Appariement : flux rng (etat initial), rn (navigation), rm (carte) identiques par graine (mc_final.py l. 139, 144, 145) ; aloss tire
+ le bruit altimetre meme sans mesure ; les autres options ne changent aucun tirage => appariement exact.
+
+Valeurs et justification :
+ (v) biais d'altimetre : asc=0.01 ET abias=5 (h_mes = 1,01 h + 5 m). Justification : le modele de bruit du code est 1 m + 1 % de h
+     (palt=0.01) ; un biais de facteur d'echelle egal au sigma proportionnel (1 %) et un biais fixe de 5 x le plancher de 1 m sont
+     plausibles pour un altimetre radar/laser non etalonne en vol [SUPPOSE : pas de fiche capteur ENCORE]. Signe + = le vehicule se
+     croit plus haut (cote dangereux).
+ (vi) perte de l'altimetre : aloss=2000 m (aucune mesure altimetre sous 2 km vrais jusqu'a la porte ; ensuite la phase verticale
+     tient l'erreur de la porte comme dans le code). Sous 500 m il ne reste que ~3 mesures (noeuds 37-39, trace graine 960 du 18 :
+     664 m au noeud 36, 260 m au noeud 38) : test trop faible ; 2 km = ~8 derniers noeuds (~6 min), contient le trou de 60 s.
+ (vii) deficit de poussee : dthr=0.02 (delta = 2 %).
+Cas, dans cet ordre (run_vert.sh, un seul processus, nice -n 10), graines 1000..1029 (30) chacun :
+ 0. CHK1000_orig (mc_final.py d'origine, graine 1000, cas iv)
+ 1. (iv) reference      : aucune option
+ 2. (vii) dthr=0.02
+ 3. (v)  asc=0.01 abias=5
+ 4. (vi) aloss=2000
+ 5. (vii') dthr=0.03                         [si le temps le permet]
+ 6. (viii) aberrant aout=38 aoutk=10 (+10 sigma altimetre au noeud 38, ~260 m, sigma ~3,6 m)   [si le temps le permet]
+Arret dur : le processus est tue a 03:10 CET quoi qu'il arrive ; le cas en cours est tronque et son n effectif declare (paires
+ completes seulement). Aucun cas n'est relance ni prolonge apres lecture des resultats.
+
+Metriques par cas (stats_k.py du 17, definitions inchangees, + stats_vert.py) :
+ - critere principal k/n (contact reussi ET h_min > 10 m ET rh_map < 100 m), borne inf. Clopper-Pearson unilaterale 90 % ;
+ - CO-PRINCIPAL (Q67) : site vrai k/n (contact ET td.rh < 100 m ET h_min > 10 m) ;
+ - crash (pas pose, h_min <= 0, |vz| > 1,5 ou vh > 0,5 ; exceptions comptees crash) et cause (why, fb38, trace nu) ;
+ - h_min (hmin_cont_m) min et mediane ; vitesse verticale au contact td.vz (mediane, min) ;
+ - erreur verticale d'estimation a la porte e_z = gate_ez_m (m) et e_vz = gate_evz (m/s), signe du code : ESTIME - VRAI
+   (eb = xh - xt, mc_final.py l. 240, 258 ; e_z > 0 = le vehicule se croit plus haut) : mediane, min, max ;
+ - NEES a la porte : moyenne et mediane de nees12[-1] (attendu 12) et nees6[-1] (attendu 6) ;
+ - ergols : mediane, max ; ecart apparie (cas - iv) : moyenne, IC t 90 % sur les paires posees ; idem h_min et e_z ;
+ - succes discordants vs (iv) (McNemar exact), principal et site vrai ; filet fb38 declenche : nombre et graines ; nu_max median.
+Previsions (ecrites avant) :
+ (iv) principal 29-30/30 ; site vrai ~28/30 ; crash 0 ; h_min min ~36-40 m ; e_z porte |med| < 2 m ; NEES12 ~12 ; vz ~ -1,0 m/s.
+ (vii) delta=2 % : principal 28-30/30 ; crash 0-1 ; ergols +3 a +6 kg apparies (Isp effectif -2 % sur ~225 kg = +4,5 kg, plus une
+     petite perte par re-planification) ; nu_max et filet en hausse (filet 0 -> 0-4) ; h_min mediane -0 a -5 m ; e_z inchange.
+     (beta* = 3 % > delta : la reserve couvre le deficit au premier ordre.)
+ (v) biais altimetre : e_z porte decale de ~ +6 a +8 m (1 % x ~100-300 m + 5 m ; le biais vertical de carte absorbe l'ecart
+     altimetre/TRN) ; h_min (vraie) en baisse appariee de ~ -6 m (reste > 25 m) ; vz au contact inchange (consigne de vitesse) ;
+     ergols -0,3 a -0,8 kg (descente terminale plus courte) ; principal 29-30/30 ; NEES12 porte > 12 (biais non modelise) ; crash 0.
+ (vi) perte altimetre sous 2 km : sigma_z porte de ~1-3 m a ~5-10 m ; |e_z| median x2-5 ; NEES ~ coherent (le filtre sait qu'il n'a
+     plus de mesure) ; h_min dispersion accrue (min > 20 m) ; principal 29-30/30 ; ergols +-0,5 kg ; crash 0.
+ (vii') delta=3 % : ergols +5 a +9 kg ; filet en hausse ; principal 27-30/30.
+ (viii) aberrant +10 sigma au noeud 38 : e_z porte ~ +5 a +15 m sur TOUTES les graines (gain ~0,4, corrige en partie au noeud 39) ;
+     h_min en baisse appariee du meme ordre ; NEES12 porte >> 12 ; crash 0 (marge porte 50 m) ; fb38 possible.

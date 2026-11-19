@@ -1,0 +1,7 @@
+== APRES (work/, code final apres amendement 1) mode run
+ok=True why=[] fuel=223.699 vz=-1.016
+commandes executees : 40 ; max varsigma = 1.048e-06 ; noeuds > 0.0001 : []
+phase terminale/filet : 94 pas ; min ||T||/T_max = 0.6292 ; pas < chi : 0
+garde-fou : {'n_check': 11, 'n_bad': 1, 'a': 1, 'b': 0, 'c': 0, 'c_nodes': 0} [{'j': 0, 'g': 0.4, 'act': 'a', 'g_after': 1.992460835457939e-07}]
+OK
+exit=0

@@ -1,0 +1,2 @@
+work/G0_T00_1072.jsonl guard=0 : gap_exe_max 0.274 n_exe_gap 1 fuel 226.381 ok False rh_map 40.47 vz -1.027 | guard=1 : gap_exe_max 9.9e-06 fuel 222.486 ok False rh_map 41.33 vz -1.027
+work/G0_T06_1070.jsonl guard=0 : gap_exe_max 0.14 n_exe_gap 1 fuel 229.396 ok True rh_map 60.15 vz -0.99 | guard=1 : gap_exe_max 7.91e-07 fuel 228.491 ok True rh_map 58.07 vz -0.99

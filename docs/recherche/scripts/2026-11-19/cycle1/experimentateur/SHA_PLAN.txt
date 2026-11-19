@@ -1,0 +1,6 @@
+079964858c64bf551229beb277eafb7b21beb53f582f218ee3902b3fb0fd3c50  PLAN.txt
+a331a91d53276fef227d7ee6f0180b61be300fbe7e7792b9bb1cb131dee30708  run_vert.sh
+70064c81c181437c63c0d98044a63928149b6bbebcca448ba64d411dd3a965a2  final/mc_final_vert.py
+a7ec109b95db963aba16a6b5504abee5450a7f112c9c5a5ae07572ecfe4b32f2  final/mc_final.py
+acee546ac73fd420ae76c84b2dc39310eca9e0f8da833b9c60ff0d4aaa430e7c  vert.diff
+hache le 2026-11-19 02:21:21 CET avant tout tirage

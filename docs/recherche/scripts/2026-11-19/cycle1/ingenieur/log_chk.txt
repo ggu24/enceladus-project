@@ -1,0 +1,10 @@
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+{"nav": "ekf", "i": 1060, "ok": true, "why": [], "gate_err_m": 29.6, "gate_err_v": 0.058, "fuel": 220.534, "fuel_brk": 216.353, "td": {"landed": true, "t_term": 47.8, "vz": -1.012, "vh": 0.015, "rh": 29.76, "hmin_before": 0.00025598698420026267}, "hmin_cont_m": 48.44, "d0_r_m": 1476.1, "d0_v_ms": 2.103, "e_ign_r_m": 536.2, "e_ign_v": 0.376, "it0": 12, "fuel_plan0": 216.365, "n_rti_fail": 0, "n_rti
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+{"nav": "ekf", "i": 1060, "ok": true, "why": [], "gate_err_m": 29.6, "gate_err_v": 0.058, "fuel": 220.534, "fuel_brk": 216.353, "td": {"landed": true, "t_term": 47.8, "vz": -1.012, "vh": 0.015, "rh": 29.76, "hmin_before": 0.00025598698420026267}, "hmin_cont_m": 48.44, "d0_r_m": 1476.1, "d0_v_ms": 2.103, "e_ign_r_m": 536.2, "e_ign_v": 0.376, "it0": 12, "fuel_plan0": 216.365, "n_rti_fail": 0, "n_rti
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+{"nav": "ekf", "i": 1060, "ok": true, "why": [], "gate_err_m": 23.39, "gate_err_v": 0.032, "fuel": 223.699, "fuel_brk": 219.63, "td": {"landed": true, "t_term": 46.8, "vz": -1.016, "vh": 0.023, "rh": 23.36, "hmin_before": 0.0003274315459691479}, "hmin_cont_m": 47.6, "d0_r_m": 1476.1, "d0_v_ms": 2.103, "e_ign_r_m": 536.2, "e_ign_v": 0.376, "it0": 12, "fuel_plan0": 219.521, "n_rti_fail": 0, "n_rti":
+FIN

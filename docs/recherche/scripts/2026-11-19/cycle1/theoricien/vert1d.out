@@ -1,0 +1,14 @@
+sigma porte (z m, vz m/s, bz carte m): [2.723 0.024 6.188]
+sigma z aux noeuds 36,38,39: [(36, np.float64(5.28)), (38, np.float64(2.88)), (39, np.float64(2.07))]
+b_a=1 m : e_z porte=1.0015 m, e_vz=0.00002 m/s, e_bcz=-0.9885 m
+   trajet e_z(j): [(1, np.float64(0.0)), (5, np.float64(0.0)), (9, np.float64(0.366)), (13, np.float64(0.655)), (17, np.float64(0.825)), (21, np.float64(0.911)), (25, np.float64(0.954)), (29, np.float64(0.978)), (33, np.float64(0.993)), (37, np.float64(1.0))]
+s=1% : e_z porte=-0.701 m, e_vz=-0.0539 m/s, e_bcz=-18.535
+   trajet: [(1, np.float64(0.0), np.float64(0.0)), (5, np.float64(0.0), np.float64(0.0)), (9, np.float64(60.94), np.float64(0.0466)), (13, np.float64(79.16), np.float64(0.0136)), (17, np.float64(71.6), np.float64(-0.0185)), (21, np.float64(59.25), np.float64(-0.0245)), (25, np.float64(48.18), np.float64(-0.0207)), (29, np.float64(36.92), np.float64(-0.0214)), (33, np.float64(23.34), np.float64(-0.0306)), (37, np.float64(7.07), np.float64(-0.0502))]
+sans TRN-z, b_a=1 : e_z porte=1.0008
+perte altimetre sous 5000 m : sigma z porte=25.14 m, sigma vz=0.0419
+perte altimetre sous 1000 m : sigma z porte=12.48 m, sigma vz=0.0403
+perte altimetre sous 300 m : sigma z porte=6.80 m, sigma vz=0.0336
+a_u=2.26e-03 (dernieres 400 s) : e_z porte=-26.85 m, e_vz=-0.4169 m/s ; noeud 38 : e_z=-11.10 e_vz=-0.3680
+a_u=2.26e-03 (tout le freinage) : e_z porte=-1.64 m, e_vz=-0.0206 m/s ; noeud 38 : e_z=-1.19 e_vz=-0.0252
+a_u=3.40e-03 (dernieres 400 s) : e_z porte=-40.40 m, e_vz=-0.6273 m/s ; noeud 38 : e_z=-16.70 e_vz=-0.5537
+a_u=3.40e-03 (tout le freinage) : e_z porte=-2.47 m, e_vz=-0.0309 m/s ; noeud 38 : e_z=-1.79 e_vz=-0.0379

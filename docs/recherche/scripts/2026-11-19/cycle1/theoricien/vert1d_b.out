@@ -1,0 +1,13 @@
+dimu=0 delta=0.02 : porte e_z=+21.18 m, e_vz=+0.3261 m/s ; n36 e_z=+16.08 ; n38 e_z=+9.72 e_vz=+0.2859
+   e_bacc_z porte=1.48e-03 (vrai 2.87e-03 en fin)
+aberrant +10 sigma au noeud 20 (h=5079 m, sigma=51.8 m) : porte e_z=-1.08 m, e_vz=-0.0160 m/s
+aberrant +10 sigma au noeud 30 (h=2288 m, sigma=23.9 m) : porte e_z=-2.50 m, e_vz=-0.0421 m/s
+aberrant +10 sigma au noeud 36 (h=664 m, sigma=7.6 m) : porte e_z=+0.10 m, e_vz=-0.0466 m/s
+aberrant +10 sigma au noeud 38 (h=260 m, sigma=3.6 m) : porte e_z=+9.41 m, e_vz=+0.0051 m/s
+aberrant +10 sigma au noeud 39 (h=155 m, sigma=2.5 m) : porte e_z=+20.83 m, e_vz=+0.0943 m/s
+b_a=10 + perte sous 1000 m : e_z porte=9.91
+b_a=10 + perte sous 300 m : e_z porte=10.02
+b_a=20 + perte sous 1000 m : e_z porte=19.83
+b_a=20 + perte sous 300 m : e_z porte=20.04
+b_a=30 + perte sous 1000 m : e_z porte=29.74
+b_a=30 + perte sous 300 m : e_z porte=30.06

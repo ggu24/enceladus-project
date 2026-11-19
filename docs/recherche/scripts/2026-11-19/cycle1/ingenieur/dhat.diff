@@ -1,0 +1,56 @@
+diff --git a/mc_final_vert2.py b/mc_final_vert2.py
+--- a/mc_final_vert2.py
++++ b/mc_final_vert2.py
+@@ -41,7 +41,28 @@
+ THF = np.r_[(1.0 - DTHR) * np.ones(3), (1.0 - DTHR) if DMF else 1.0]; CURJ = [0]
+ 
+ 
++DHAT = int(kw.get('dhat', 0)); DHG = float(kw.get('dhg', 0.5)); DH = [0.0]; DHT = []   # [Ingenieur 19 nov. critique] estimateur de delta par accelerometre, gain DHG
++SIGA = np.sqrt(float(kw.get('qa', 2.5e-7)) / 45.0)   # m/s^2 : bruit accelerometre moyenne sur un noeud (meme QA que l'EKF)
++
++
++def wcmd(w, x):
++    """[dhat=1] commande moteur u/(1 - delta_hat) (sigma aussi : debit = commande), plafonnee a T_max."""
++    if not DHAT: return np.asarray(w, float)
++    wc = np.asarray(w, float) / (1.0 - DH[0]); umax = ld.T_max / L * np.exp(-x[6]); nn = np.linalg.norm(wc[:3])
++    if nn > umax: wc = wc * umax / nn
++    return wc
++
++
++def dh_update(wc, x, b, bh, rn_):
++    """[dhat=1] observation de delta : 1 - <a_mes - b_hat, u_cmd>/|u_cmd|^2, a_mes = poussee reelle + biais + bruit (flux separe) ; filtre du 1er ordre, borne [0 ; 0,2]."""
++    a = np.linalg.norm(wc[:3]); umax = ld.T_max / L * np.exp(-x[6])
++    if a < 0.05 * umax: return
++    am = wc[:3] * THF[:3] + Ci @ ((b - bh) + SIGA * rn_.standard_normal(3)) / L
++    d = 1.0 - float(am @ wc[:3]) / a ** 2; DH[0] = float(np.clip(DH[0] + DHG * (d - DH[0]), 0.0, 0.2)); DHT.append(round(DH[0], 5))
++
++
+ def wtrue(w, x):
++    if DHAT: return wcmd(w, x) * THF
+     if not DCOMP: return w * THF
+     c = 1.0 / (1.0 - DTHR); wc = np.asarray(w, float) * c; umax = ld.T_max / L * np.exp(-x[6]); nn = np.linalg.norm(wc[:3])
+     if nn > umax: wc = wc * umax / nn
+@@ -185,6 +206,7 @@
+     XT0 = xt.copy()
+     d0 = (float(np.linalg.norm(xt[:3] - nom['xi'][:3]) * L), float(np.linalg.norm(xt[3:6] - nom['xi'][3:6]) * L))
+     rn = np.random.default_rng(7000000 + 1000 * seed + i)   # flux separe pour la navigation
++    RD = np.random.default_rng(11000000 + 1000 * seed + i); DH[0] = 0.0; del DHT[:]   # [dhat] flux separe (n'altere pas les autres)
+     rm = np.random.default_rng(9000000 + 1000 * seed + i)   # flux separe pour la carte (ne perturbe pas les autres flux : appariement exact smap=0 / smap>0)
+     zz = rm.standard_normal(4); BMAP[0] = SMAP * (PHs @ zz[:3]) + SMAPZ * zz[3] * UHs
+     TRC = []
+@@ -264,6 +286,7 @@
+                 xh, P, bh = MEAS(xs_, xh, P, bh, rn)
+             xt = xs_; X, W = X[1:], W[1:]; continue
+         xt_new, hseg = M.step_dense(xt, wtrue(wj, xt), t[j], t[j + 1]); hmin = min(hmin, hseg)
++        if DHAT and NAV == 'ekf': dh_update(wcmd(wj, xt), xt, b, bh, RD)
+         if NAV == 'ekf':
+             dt = t[j + 1] - t[j]
+             Phi, Qd = Phi_Q(xh, dt); P = Phi @ P @ Phi.T + Qd
+@@ -308,6 +331,7 @@
+     if FB38: out['fb38'] = fbinfo if TRIG[0] is not None else None
+     if TRACE: out['trace'] = TRC
+     if VERT is not None: out['vert'] = VERT
++    if DHAT: out.update(dhat=1, dh_final=DH[0], dh_trace=DHT[::4])
+     return out
+ 
+ 

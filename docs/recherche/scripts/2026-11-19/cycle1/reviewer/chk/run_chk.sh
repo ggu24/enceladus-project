@@ -1,0 +1,5 @@
+#!/bin/sh
+# Reviewer 19 nov. c1 : controle de defaut identique mc_final.py (a7ec109b) vs mc_final_vert.py (70064c81), graine 1000, cas reference
+cd /home/claude/enceladus-project
+nice -n 15 timeout 170 python /tmp/claude-0/-home-claude-enceladus-project/12a8cc9d-7485-5b7b-9aa5-974b55b97991/scratchpad/cycle1/reviewer/chk/mc_final.py scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60 orb="NRHO L2" beta=0.02995 bprof=/tmp/claude-0/-home-claude-enceladus-project/12a8cc9d-7485-5b7b-9aa5-974b55b97991/scratchpad/cycle1/reviewer/chk/bstar.json ebias=1 fb38=5 i0=1000 n=1 out=orig_1000.jsonl
+nice -n 15 timeout 170 python /tmp/claude-0/-home-claude-enceladus-project/12a8cc9d-7485-5b7b-9aa5-974b55b97991/scratchpad/cycle1/reviewer/chk/mc_final_vert.py scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60 orb="NRHO L2" beta=0.02995 bprof=/tmp/claude-0/-home-claude-enceladus-project/12a8cc9d-7485-5b7b-9aa5-974b55b97991/scratchpad/cycle1/reviewer/chk/bstar.json ebias=1 fb38=5 i0=1000 n=1 out=vert_1000.jsonl

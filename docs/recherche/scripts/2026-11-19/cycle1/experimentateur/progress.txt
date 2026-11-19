@@ -1,0 +1,10 @@
+CHK1000 debut 02:21:21
+VERT_iv debut 02:22:08 
+VERT_vii debut 02:33:48 dthr=0.02
+VERT_v debut 02:46:46 asc=0.01 abias=5
+VERT_vi debut 02:55:39 aloss=2000
+VERT_vii3 debut 03:02:54 dthr=0.03
+ARRET DUR (manuel, le minuteur s'etait tue lui-meme) 03:10:33
+CTRL_a debut 03:13:53 dthr=0.02 dmf=1
+CTRL_b debut 03:15:33 dthr=0.02 dcomp=1
+CTRL FIN 03:16:55

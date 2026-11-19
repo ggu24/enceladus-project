@@ -1,0 +1,3 @@
+e porte [z,vz,bacc,bcz] [ 4.30670e+00 -5.38000e-02  1.00000e-04 -2.34777e+01]
+NEES biais seul (4 etats) 34.3  + attendu 4 -> ~ 38.3
+erreur z+bcz = -19.17 sigma(z+bcz)= 7.25  sigma bcz 6.19
