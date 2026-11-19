@@ -59,7 +59,7 @@ def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None,
                 cons += [hb + n @ (X[k, :3] - Xb[k, :3]) >= h_plancher]
     cons += [X[:, 6] >= np.log(m.lander.m_dry),
              X[N, :6] == x_but,
-             cp.norm(Xs - Xb / SX, 'inf') <= Delta]
+            cp.max(cp.abs(Xs - Xb / SX)) <= Delta]    # vrai max élément par élément
 
     cout = -POIDS_ERGOLS * (X[N, 6] - x_init[6]) + lam * cp.sum(cp.abs(nu))
     pb = cp.Problem(cp.Minimize(cout), cons)
