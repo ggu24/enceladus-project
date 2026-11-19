@@ -1,0 +1,86 @@
+REVIEW_PLANS_C3 -- Reviewer, cycle 3, nuit du 19 nov. 2026 (ecrit 04:43-04:50 Paris ; hache a la fin, voir SHA_REVIEW_PLANS_C3.txt)
+Notations : delta = deficit de poussee non modelise (option dthr ; delta_T dans les notes), dh = delta_hat (estimee), beta_j = reserve au noeud j,
+A'' = dhat=3 : borne de planification min(1-beta_j, 1-dh) T_max + commande compensee u/(1-dh). Heures = Europe/Paris (mtimes du disque en UTC + 1 h).
+
+=== 0. Chronologie verifiee (stat, sha256sum ; recalcul par moi) ===
+- Theoricien PREVISIONS_C3.md : sha 8f62c51e... = SHA_PREVISIONS_C3.txt, mtime 04:37:56. AVANT tout tirage MC de la nuit (Exp. 1er lancement 04:38:14,
+  Ing. tests 04:38:48, Ing. MC apres les tests). CONFORME.
+- Experimentateur PLAN.txt : plan d'origine hache 04:38:14 (80f4c326...), et je retrouve ce hachage sur les 29 premieres lignes du fichier actuel
+  (head -n 29 | sha256sum = 80f4c326...) => le plan d'origine n'a pas ete retouche ; amendement A1 (04:39:13) ajoute en fin, rehache (c711a5e6... = fichier actuel).
+  1er lancement 04:38:14 : echec d'ecriture (FileNotFoundError, chemin out= absolu prefixe ; log_env_A1_echec.txt, log_rejeu_A1_echec.txt) => aucune ligne
+  ecrite, rien lu. Relance 04:39:13. CONFORME (amendement declare, avant toute donnee).
+  Reserve mineure : l'en-tete dit "Ecrit vers 04:46 CET" alors que le hachage est de 04:38:14 (heure ecrite POSTERIEURE au hachage : sans consequence, a corriger).
+- Ingenieur PLAN.txt : sha b136efe1... = SHA_PLAN.txt, mtime 04:39:44 ; run_mc.sh 04:39:55, attend la fin des tests (pgrep run_tests.sh) avant P1.
+  Previsions dans le plan, donc hachees. CONFORME. Meme reserve : en-tete "ecrit 04:42" pour un fichier hache a 04:39:44.
+- Patch adoublep.diff : applique (patch -p2) sur cycle2/ingenieur/work (73a0bcdb / b75c2faa), reproduit work/ du cycle 3 OCTET POUR OCTET
+  (5998f57e / 37eaae5e). ATTENTION : work/orig/ du cycle 3 contient les scripts du cycle 1 (b06b13a9 / 2b00f715), PAS la base du diff ; la base
+  est dg/a = cycle2/work. A dire dans le rapport de l'Ingenieur (sinon un lecteur appliquera le diff sur orig/ et echouera).
+- Defaut du script modifie (dhat=0 guard=0, graine 1000, mon rejeu 04:41:59-04:43:02) : 517 feuilles communes avec cycle2/reviewer/chk/w/D0.jsonl,
+  0 difference, 0 champ ajoute. Or D0 = VERT_iv (configuration A) sur 464 feuilles (CHECKS_C2 K1). => DEFAUT IDENTIQUE [VERIFIE : cmp.py].
+
+=== 1. Plan de l'Ingenieur (A'' + RLS + repli (b) conditionne + plancher aux sous-noeuds ; 2000-2029) ===
+I1 [APPARIEMENT, important] P1 (A'') - P2 (dhat=1) change QUATRE choses a la fois : la borne (A''), le filtre (rls contre ema), le repli (b)
+   (gb=1 contre (b) non conditionne) et le plancher (hsub=1 contre noeuds seuls). Ce n'est donc PAS "A'' contre dhat=1" mais "configuration
+   candidate contre remede du cycle 2". En particulier P2 garde le repli (b) qui a fait crasher 1021 : un echec de P2 par (b) ne dira rien
+   sur la borne. A ecrire ainsi dans le rapport. Si une graine discorde, regarder gplan.act et dh_trace avant d'attribuer.
+   Pour le 20 : P2' = dhat=1 dhf=rls gb=1 hsub=1 (10 graines) pour isoler la borne.
+I2 [REFERENCE] P4 = "A" mais avec guard=1 (defaut du script) : ce n'est PAS la configuration A des 350 confirmatoires (guard=0). Declarer
+   "A + garde-fou" ; la difference est nulle sauf si le garde-fou se declenche (1/30 attendu, cf. 1072 au cycle 1).
+I3 [CRITERE] P3 - P4 <= +1 kg mesure le cout de TOUTE la configuration candidate a delta = 0 (borne + rls + hsub + gb) : c'est la bonne question
+   pour le papier. OK. Mais hsub peut couter des ergols sans deficit (contrainte supplementaire) : si P3 - P4 > 0,3 kg, separer par 5 graines hsub=0.
+I4 [HSUB, defaut de conception] mc_term_TR.py, contrainte aux sous-noeuds : `if np.linalg.norm(p_) - model.R / L < 0: continue` -- la contrainte est
+   SAUTEE quand la reference du sous-noeud est sous la surface, c'est-a-dire precisement dans le cas qui a tue 1021 (plongee a -19 / -54 m).
+   Le gradient g_ reste defini (p_ != 0) : rien n'oblige a sauter. Meme defaut herite dans le code des noeuds (meme ligne d'origine).
+   La linearisation tangente de ||p|| - R >= h est une approximation INTERIEURE de l'exterieur d'une boule (conservatrice) : bien.
+   L'interpolation d'Hermite cubique n'est pas la trajectoire vraie (gravite + poussee) : hmin_cont_m (integration dense) reste le seul controle.
+   Demande : compter dans P1/P3 les tirages ou hmin_cont < hmin_nodes - 5 m, et les plans ou un sous-noeud de reference est sous la surface.
+I5 [RLS] bornes [-0,05 ; 0,10] : OK pour une enveloppe bilaterale (l'ancien filtre etait borne a [0 ; 0,2], donc biaise vers le haut a delta = 0 :
+   moyenne 1,5e-4 au cycle 2). Premiere mise a jour : g = w/sum w = 1 => dh = une seule mesure bruitee (erreur ~ e_u/a ~ 0,2 % avec le biais
+   a priori) ; acceptable. Le biais d'accelerometre reste la limite (AVOCAT_DIABLE (a)) : rien dans ce MC ne le teste au-dela de 3e-4 m/s^2.
+I6 [REPLI (b)] Code relu : (b) seulement si PNU < 1e-6 ET |dh - dh_plan_prec| < 1e-3, sinon (a) prolonge (GEXTRA iterations depuis Xa) puis (c).
+   Conforme a la demande du cycle 2. Remarque : apres un (c) PNU = inf (plan projete jamais reutilise) : bien. Apres un filet, GPL[-1] est perime
+   (sans effet, le plan n'est plus execute).
+I7 [TESTS avant/apres] 1021 (R4', oracle dh0=0,02) : "avant" = APRIME_R4p du cycle 2 (crash, h_min -53,6 m) ; "apres" gb=1 = T_R4p_gb.jsonl.
+   1015 : "avant" = R4' (plongee 28 m aux noeuds). 1072 : "avant" = TMIN06_T00 du cycle 1 (garde-fou declenche au noeud 4, varsigma 0,274).
+   Il manque un test qui ISOLE hsub : 1021/1015 avec gb=0 hsub=1 (sinon on ne sait pas lequel des deux correctifs sauve 1021). Je le verifierai
+   sur les champs (gplan.act) a defaut.
+I8 [CALENDRIER] 4 cas x 30 x ~25 s ~ 50 min (2 coeurs partages) : debut ~04:46 => fin ~05:35. P5 (0,8 %) ne tournera pas ; le bloc 2020-2029
+   sera peut-etre incomplet a 05:25. L'entrelacement par blocs de 10 protege l'appariement : n = 20 probable. A declarer, pas a "completer".
+I9 [PREVISION] P1-P2 +0,5 kg [-0,5 ; +2] (Ing.) contre +0,1 [-0,8 ; +1,0] (Theo.). Coherent. Le critere de l'ANGLE "A'' >= 29/30 a 2 % sans crash"
+   ne dit rien de h_min : je demande que h_min min et le nombre de tirages a h_min < 20 m soient rapportes comme co-critere (R3 : 10,2 m).
+
+=== 2. Plan de l'Experimentateur (A sans remede, delta = -1 %, 0, +0,8 % ; 2060-2089 ; rejeu 730-789) ===
+E1 [MODELE de la sur-poussee] vert/mc_final_vert.py l. 39 : THF = [(1-delta) x3, 1] => debit = commande. A delta = -1 % la poussee reelle vaut
+   1,01 x commande pour le MEME debit : Isp effectif +1 % (gratuit) et poussee jusqu'a 1,01 T_max. Le plan le dit (bien). Consequence :
+   l'ecart d'ergols M10 - R0 (prevu -2 kg) est en grande partie un ARTEFACT de modele (1 % de 220 kg = 2,2 kg). Une sur-poussee reelle
+   (Apollo 14 : pression chambre plus haute) augmente le debit a Isp quasi constant. => l'ecart d'ergols de M10 n'est PAS publiable tel quel ;
+   seuls la reussite, le filet, h_min et nu sont interpretables. (Le script du cycle 2 a l'option dmf=1 ; celui du cycle 1 ne l'a pas.)
+E2 [SIGNE] P08 (+0,8 % de deficit) n'est pas le cas Apollo 14 (+0,8 % de SUR-poussee). P08 est une REPLICATION du seuil (50 % vers 0,8 % au
+   cycle 2, graines 1030-1059) sur des graines neuves : utile, mais a presenter ainsi. Le cas "de vol" est M10.
+E3 [CALENDRIER, important] R0 a commence a 04:39:41 ; ~25 s par tirage => R0 ~04:52, M10 ~05:05, P08 ~05:18 (plus lent si filets) ;
+   le rejeu 731-789 n'aura que ~05:18-05:28 => ~15-25 graines, pas >= 30. La prevision "n atteint >= 30" et le critere (b) de l'ANGLE
+   ("rejeu >= 30 graines") seront probablement manques par construction (ordre des parties). A declarer ; ne pas prolonger apres 05:28.
+E4 [REJEU] Controle de defaut 730 : 40 champs de premier niveau compares (== sur dict compare aussi les sous-champs), 1 difference :
+   t_replan_med_s (temps de calcul, pas un resultat) => CONFORME. Le rejeu utilise cycle1/ingenieur/work/mc_final.py (guard=0) + rejeu_exe.diff
+   (n'ajoute que exe et m_end_kg) : relu, ne touche pas la dynamique. Bien.
+E5 [CRITERE de reference] R0 est la configuration A a poussee nominale sur 30 graines neuves : tout echec de R0 est un fait nouveau pour le
+   350/350 (a rapporter, pas a expliquer a posteriori). Voir 4. (j'ai vu les 5 premieres lignes de R0 avant d'ecrire mes previsions).
+E6 [STATISTIQUE] M10 et P08 apparies a R0 : McNemar exact sur les discordances ; a n = 30 seule une perte >= 6 discordances est significative a 5 %.
+   P08 a 15/30 attendu : significatif. M10 : on ne pourra dire que "pas de degradation detectable a n = 30" (CP 90 % inf 92,6 % si 30/30).
+
+=== 3. Previsions du Theoricien ===
+T1 Chiffrees, avec fourchettes, hachees avant. Bien. Deux remarques :
+   - A'' 2 % : h_min min 14 m [8-25] : la fourchette inclut l'echec (< 10 m) ; coherent avec son p ~ 0,75 pour le critere.
+   - b, +0,8 % : 15/30, 12 crashs : prevision du meme ordre que l'Experimentateur (15/30) ; elle n'est pas independante (meme base STATS_SEUIL).
+T2 (c) certificat P25 pour A'' : fraction certifiee 24 % a 2 % (contre 39 % a 0) : c'est le prix de A'' a ecrire dans le papier
+   ("le deficit consomme la reserve une pour une").
+
+=== 4. Mes previsions (Reviewer, ecrites ici avant de lire tout resultat MC autre que les 5 premieres lignes de ENV_R0) ===
+P1 A'' 2 % : 29/30 [27-30] ; crash 0 [0-1] ; h_min min 12 m [7-20] ; filet 1 [0-3] ; P1-P2 +0,3 kg [-1 ; +1,5].
+P2 dhat=1 2 % : 29/30 [27-30] (un echec possible par le repli (b) non conditionne) ; h_min min 11 m.
+P3-P4 : +0,1 kg, IC 90 % dans [-0,4 ; +0,6] => critere <= +1 kg atteint (p ~ 0,9). hmin_cont - hmin_nodes : < 5 m sur >= 28/30.
+R0 : 28/30 [27-30] (j'ai vu 2061 rate le critere carte : rh 123,9 m ; c'est un echec de A a poussee nominale) ; site vrai 26-29/30.
+M10 : meme reussite que R0 a +/- 1 ; 0 filet ; M10 - R0 ergols -2,2 kg [-3 ; -1,5] (artefact Isp, E1).
+P08 : 14/30 [8-22] ; filet >= 20/30.
+Rejeu : 15-25 graines atteintes ; critere identique 100 % ; plans executes avec varsigma > 1e-4 : 0 ou 1 sur ce n.
+Critere de l'ANGLE (a) : atteint p ~ 0,6 (le risque est h_min < 10 m ou n < 30 a 05:25) ; (b) : manque probable sur "rejeu >= 30".

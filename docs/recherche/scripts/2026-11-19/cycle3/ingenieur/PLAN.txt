@@ -1,0 +1,25 @@
+PLAN MC exploratoire — Ingenieur, cycle 3, nuit du 19 nov. 2026 (ecrit 04:42 Paris, AVANT tout tirage)
+Script : cycle3/ingenieur/work/mc_final_vert2.py (+ mc_term_TR.py), patch adoublep.diff (cycle2/ingenieur/work -> cycle3/ingenieur/work).
+Base commune C+F (configuration A, NRHO L2) : scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60
+  beta=0.02995 bprof=bstar.json ebias=1 fb38=5 (garde-fou guard=1 par defaut, tmin=0).
+Graines : 2000-2029 (plage Ingenieur 2000-2059, Q80). Un seul processus sequentiel nice -n 10.
+Configurations :
+  P1 = A''   : dhat=3 dhf=rls gb=1 hsub=1 dthr=0.02   (dh0=0)
+  P2 = dhat=1 : dhat=1 dthr=0.02                       (reference du remede qui marche, filtre d'origine)
+  P3 = A''   : dhat=3 dhf=rls gb=1 hsub=1 dthr=0
+  P4 = A     : (aucune option nouvelle) dthr=0         (reference d'ergols a delta=0 pour le critere <= +1 kg ; AJOUT necessaire : pas de reference A sur 2000-2029)
+  P5 = A''   : dhat=3 dhf=rls gb=1 hsub=1 dthr=0.008   (seulement si le temps le permet)
+Ordre : blocs de 10 graines entrelaces (2000-2009 : P1,P2,P3,P4 ; 2010-2019 : idem ; 2020-2029 : idem ; puis P5 2000-2029). Si l'heure limite tombe,
+  on analyse les blocs complets (appariement conserve) et on le declare.
+Metriques (stats_a2p.py) : critere principal (ok ET hmin_cont > 10 m ET rh_map < 100 m), site vrai (td.rh < 100), crash (hmin_cont <= 0 ou non pose),
+  filet (fb38 non nul), h_min continu (hmin_cont_m) et aux noeuds (hmin_nodes_m, P1/P3/P5), nu_max, ergols apparies P1-P2 et P3-P4 (moyenne, IC t 90 %),
+  dh_final et convergence (premier rang de noeud ou |dh-delta| < 0,003 durablement), plans refuses (gd.n_bad), replis a/a2/b/b_ref/c.
+Previsions (avant tirage) :
+  P1 : >= 29/30 principal, 0 crash, filets <= 3, h_min continu min >= 10 m ; P1-P2 ergols +0,5 kg [-0,5 ; +2] (borne plus serree seulement aux noeuds ou beta_j < dh)
+  P2 : 30/30 (comme 1000-1029), filets <= 2, h_min min ~10-20 m
+  P3 : 30/30, 0 filet ; P3-P4 ergols +0,1 kg, IC 90 % inclus dans [-0,3 ; +0,6] (critere <= +1 kg)
+  dh_final P1 : 0,020 +/- 0,002 sur >= 28/30 ; P3 : |dh_final| <= 0,002
+  Repli b : 0 utilisation non conditionnee ; b_ref >= 0 ; plans refuses ~ 1/300 replanifications.
+  hsub : h_min aux noeuds >= h_min continu - 0 (par construction) ; l'ecart continu/noeuds < 5 m sauf phase de plongee.
+Critere de l'angle : P1 >= 29/30 sans crash ET P3-P4 <= +1 kg.
+Aucun ecart a ce plan sans declaration.

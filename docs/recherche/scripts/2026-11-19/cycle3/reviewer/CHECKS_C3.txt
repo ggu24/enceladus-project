@@ -1,0 +1,76 @@
+CHECKS_C3 -- Reviewer, cycle 3, nuit du 19 nov. 2026 (Paris). Recalculs INDEPENDANTS : reviewer/chk2.py + chk2_lib.py (definitions de
+cycle1/reviewer/chk_stats.py : contact = pose ET |vz|<=1,5 ET vh<=0,5 ET ergols<=274 ; principal = contact ET h_min>10 m ET rh carte<100 m ;
+site vrai = contact ET rh vrai<100 m ET h_min>10 m ; crash = non pose ou h_min<=0 ou vz/vh hors bornes), reviewer/chk3.py (h_min<20 m, replis,
+dh_final, nu tardif), reviewer/cmp.py (feuille par feuille), reviewer/show_t.py (graines de test). Aucun import des stats des agents.
+
+K1 DEFAUT du script modifie de l'Ingenieur (cycle3/ingenieur/work, dhat=0 guard=0, graine 1000, mes rejeux nice -n 15) :
+   - version 1 (mc_term_TR 37eaae5e, 04:41:59-04:43:02) : 517 feuilles communes avec cycle2/reviewer/chk/w/D0.jsonl, 0 difference, 0 ajout ;
+   - version finale (mc_term_TR 0363b354, hsub vectorise + hsubh, ~04:52-04:53) : 517 feuilles, 0 difference, 0 ajout.
+   D0.jsonl = VERT_iv = configuration A sur 464 feuilles (CHECKS_C2 K1). => DEFAUT IDENTIQUE A L'ORIGINAL [VERIFIE].
+   adoublep.diff applique (patch -p2) sur cycle2/ingenieur/work reproduit la version 1 octet pour octet [VERIFIE : cmp]. Le diff a ete regenere
+   a 04:42:03 pour la version finale (non reapplique par moi ; le rejeu de defaut porte sur le fichier execute, c'est ce qui compte).
+   Experimentateur : partie 1 = vert/mc_final_vert.py sha 70064c81 = script du cycle 1 dont le defaut a ete verifie (CHECKS cycle 1) [VERIFIE : sha] ;
+   partie 2 : CHK730 de l'Experimentateur (40 champs de 1er niveau, 1 difference t_replan_med_s = temps de calcul) [VERIFIE : lecture de cmp730.py
+   et CHK730_cmp.txt ; pas de rejeu par moi].
+
+K2 CHRONOLOGIE : voir REVIEW_PLANS_C3.txt sect. 0 et ADDENDUM I10/I11 (code de l'Ingenieur modifie apres le hachage du plan, avant tout tirage MC,
+   NON declare dans PLAN.txt a 04:52).
+
+K3 TESTS AVANT/APRES de l'Ingenieur (relus dans les jsonl par show_t.py ; pas rejoues par moi, faute de temps : ~30 s chacun x 6) :
+   1021 (R4' oracle, dthr=0,02, dh0=0,02) : AVANT (cycle2 APRIME_R4p) crash, h_min -53,6 m, 273,3 kg, repli (b) aux noeuds 16 et 20, filet 38, h aux
+        noeuds -18,8 m (j=24) ; APRES gb=1 : succes, h_min 55,37 m, 236,17 kg, (b) REFUSE au noeud 16 (b_ref, ddh = -1,28e-3 > 1e-3) puis (c) ;
+        APRES gb=1 hsub=1 : 55,43 m, 236,18 kg (meme branche). Mon rejeu guard=0 du cycle 2 (G0_1021) : 55,4 m, 236,40 kg.
+        => le correctif (b) suffit ; hsub ne change rien sur 1021 (+0,06 m). LA PLONGEE DE 1021 ETAIT CAUSEE PAR LE PLAN PERIME (b), pas par le
+        plancher entre les noeuds. [VERIFIE : jsonl]
+        Reserve : le refus de (b) a ete decide par |ddh| = 1,28e-3, a peine au-dessus du seuil 1e-3 ; le seuil est arbitraire (pas de balayage).
+   1015 : AVANT h_min 26,2 m (h aux noeuds 28,3 m a j=28), (b) au noeud 16 ; APRES gb+hsub : 40,1 m (49,4 m a j=28), (b) refuse puis (c).
+        gb et hsub NON separes sur 1015 (pas de tirage gb seul) : l'attribution a hsub n'est pas etablie.
+   1072 (T_min=0, guard) : AVANT (cycle 1 T00) garde-fou au noeud 4, repli (a), varsigma 0,274 -> 4,9e-7 ; APRES gb=1 hsub=1 dhat=0 : idem (a) au
+        noeud 4 [VERIFIE] => le correctif ne casse pas le repli (a). Sous A'' complet a dthr=0, le cas ne se presente plus (0 declenchement :
+        la trajectoire differe par la compensation de dh ~ 3e-4) : ce n'est PAS un test du garde-fou.
+   A'' oracle (dh0 = 0,02) : 1021 226,5 kg / h_min 46,9 m ; 1015 225,5 kg / 53,8 m ; h aux noeuds 12-28 >= 1,36 km (contre 28 m et -19 m pour A'
+        oracle) => A'' ne plonge pas ; ~10 kg de moins que A' oracle sur ces deux graines. [VERIFIE : TESTS_SORTIES.txt, jsonl]
+   Test jouet noeud 32 (beta 1,6 %, dh = 2 %) : A'' borne 0,98, commande au plus T_max (max_ratio 1,000), PASS ; A' 0,964 [VERIFIE : lecture].
+   hmin_nodes_m vs hmin_cont_m : egaux a 0,01 m pres sur TOUS les tirages (le minimum est atteint en fin de freinage, a un noeud) : ce champ ne
+        peut pas detecter une plongee entre les noeuds. Metrique a remplacer par min_h sur les noeuds 4-30 en dense.
+
+K4 ENVELOPPE BILATERALE, configuration A SANS remede (Experimentateur, 2060-2089, complet ; recalcul chk2.py a ~05:07) :
+   R0  (delta = 0)     : principal 30/30 (CP90 inf 92,6 %), site vrai 28/30 (2061 : 123,9 m ; 2072 : 110,4 m), 0 crash, 0 filet, h_min med 49,9 / min 34,6 m,
+                         ergols med 221,3 kg, nu_max med ~0.
+   M10 (delta = -1 %)  : principal 30/30, site vrai 26/30 (2061, 2066, 2072, 2075 ; 100,4-119,7 m), 0 crash, 0 filet, nu > 1e-4 : 0 tirage ;
+                         apparie a R0 : ergols -1,34 kg IC90 [-1,45 ; -1,23] (ARTEFACT en partie : Isp effectif +1 %, REVIEW E1) ; h_min +6,2 m
+                         [+5,4 ; +7,0] ; t_term +6,2 s ; site vrai : R0 seul 2, M10 seul 0 (McNemar p = 0,50).
+                         => la sur-poussee de 1 % est BENIGNE pour la reussite. Le site vrai baisse de 2/30, non significatif.
+   P08 (delta = +0,8 %): principal 9/30 (CP90 inf 19,0 %), site vrai 8/30, FILET 30/30, crash (vz ou vh hors bornes ou sous la surface) 19/30 ;
+                         nu > 1e-4 des le noeud 16-24 (med 20-24) ; apparie : R0 seul 21, P08 seul 0, McNemar exact p < 1e-3 ;
+                         contact vz -0,88 m/s [-1,22 ; -0,54] plus dur ; rh vrai +136 m.
+   Comparaison au cycle 2 (1030-1059) : 26/30 a 0,5 %, 9/30 a 1 %. Ici 9/30 a 0,8 % => sur des graines neuves le seuil a 50 % est PLUS BAS
+   que 0,8 % : ~0,7 % par interpolation entre 0,5 % (26/30, cycle 2) et 0,8 % (9/30, ici) [SUPPOSE : lineaire, graines differentes].
+   Previsions : Exp. 15/30 [8-24], Theo. 15/30 [8-22], moi 14/30 [8-22] : toutes trop optimistes, le resultat est dans le bas des fourchettes ;
+   filet prevu 24-25/30 (Theo., Exp.), observe 30/30. M10 : prevu -2,0 kg (Exp.), -1,5 (Theo.), -2,2 (moi) ; observe -1,34 kg.
+
+K5 A'' (Ingenieur, 2000-2029, blocs entrelaces ; recalcul chk2.py/chk3.py a 05:18 ; P4 a 29/30 a ce moment, P5 non lu) :
+   P1 A'' 2 %      : principal 30/30 (CP90 inf 92,6 %), site vrai 28/30 (2002 : 137 m ; 2026 : 106 m ; memes graines ratees par A a delta=0),
+                     crash 0, filet 1 (2000, aussi dans P2), h_min med 44,6 / MIN 24,4 m, 0 tirage < 20 m, garde-fou 0 declenchement sur 30,
+                     dh_final - delta : |.| < 1e-3 sur 30/30, nu > 1e-4 a j >= 28 : 6/30 (borne honnete en fin de vol, comme prevu par le Theoricien).
+   P2 dhat=1 2 %   : principal 28/30, site vrai 26/30, crash 0, filet 1 (2000), h_min min 7,9 m ; ECHECS 2010 (h_min 7,9 m) et 2019 (8,85 m) ;
+                     6 tirages < 20 m. => le "30/30, h_min 10,2 m" de R3 (cycle 2) ne se reproduit pas sur des graines neuves : dhat=1 [NON PUBLIABLE].
+   P1 - P2 (30 paires) : principal P1 seul 2, P2 seul 0 (McNemar p = 0,50) ; ergols +0,46 kg IC90 [+0,06 ; +0,86] ; h_min +10,4 m [+8,1 ; +12,8].
+                     ATTENTION (REVIEW I1) : P1 et P2 different aussi par le filtre (rls / ema), le repli (b) (gb) et hsub ; le garde-fou ne s'est
+                     declenche dans AUCUN tirage des deux bras, donc gb n'explique rien ici ; hsub et rls restent confondus avec la borne.
+   P3 A'' 0 %      : 30/30, site vrai 28/30, 0 filet, h_min min 25,9 m ; P3 - P4 (29 paires) ergols -0,015 kg IC90 [-0,100 ; +0,069] :
+                     critere <= +1 kg ATTEINT (IC entierement sous +0,07 kg) ; h_min -0,3 m [-1,3 ; +0,6].
+   P4 A (+garde-fou) 0 % : 29/29, site vrai 27/29.
+   Cout du deficit : P1 (2 %) - P4 (0 %) = +3,78 kg IC90 [+2,88 ; +4,68] (29 paires).
+   Previsions : P1 Ing. >= 29/30, Theo. 30/30 [28-30], moi 29/30 => justes ; h_min min Theo. 14 m [8-25], moi 12 m [7-20] => A'' fait MIEUX (24 m) ;
+   P2 Ing. 30/30, Theo. 30/30 => FAUX (28/30) ; moi 29/30 [27-30] (j'attribuais l'echec au repli (b) : FAUX, le garde-fou ne s'est pas declenche ;
+   c'est h_min) ; P3-P4 : Ing. +0,1, Theo. +0,02, moi +0,1 => justes.
+   CRITERE DE L'ANGLE (a) : A'' >= 29/30 a 2 % sans crash ET <= +1 kg a delta=0 : ATTEINT (exploratoire, n = 30 et 29).
+
+K6 REJEU varsigma des graines confirmatoires 730-789 sans garde-fou (Experimentateur ; recalcul chk_rejeu.py a 05:17, 28 graines 730-757) :
+   critere principal identique a l'original 28/28 ; 1 commande executee a varsigma > 1e-4 : graine 752, varsigma = 0,313 (1 plan execute) ;
+   ergols "brules sans poussee" (1er ordre) med 6e-4 kg, max 1,94 kg (752) ; 28/28 tirages ont >= 1 sous-probleme > 1e-4 (1er itere SCvx).
+   => dans la configuration A du 350/350, ~1/30 tirage a execute une commande inexacte (coherent avec 1072 au cycle 1 : 2 sur ~88 graines) ;
+   sans effet sur le critere. [VERIFIE : recalcul ; n final : voir le rapport de l'Experimentateur, arret dur 05:28]
+   MAJ 05:20 : 35 graines (730-764) ; critere identique 35/35 ; 2 commandes executees a varsigma > 1e-4 (2 graines, max 0,313 graine 752) ;
+   le critere (b) de l'ANGLE "rejeu >= 30 graines" est ATTEINT (ma prevision 15-25 etait fausse : ~14 s par tirage).

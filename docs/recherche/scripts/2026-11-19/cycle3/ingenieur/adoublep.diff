@@ -1,0 +1,164 @@
+diff --git a/a/mc_final_vert2.py b/b/mc_final_vert2.py
+index 0594885..7de462c 100644
+--- a/a/mc_final_vert2.py
++++ b/b/mc_final_vert2.py
+@@ -44,13 +44,16 @@ THF = np.r_[(1.0 - DTHR) * np.ones(3), (1.0 - DTHR) if DMF else 1.0]; CURJ = [0]
+ DHAT = int(kw.get('dhat', 0)); DHG = float(kw.get('dhg', 0.5)); DH = [0.0]; DHT = []
+ DH0 = float(kw.get('dh0', 0.0)); DHM = float(kw.get('dhm', 0.0)); DHS = float(kw.get('dhs', 0.005))   # [Ingenieur 19 nov. c2, A'] init., marge ajoutee a delta_hat dans la borne, seuil de replanification SCvx
+ DHP = [0.0]; DHLOG = []   # [c2] delta_hat utilise par le dernier plan ; journal (j, delta_hat, borne, mode)   # [Ingenieur 19 nov. critique] estimateur de delta par accelerometre, gain DHG
++DHFM = kw.get('dhf', 'ema'); DHK = [0.0]; GB = int(kw.get('gb', 0))   # [Ingenieur 19 nov. c3] filtre de delta_hat : 'ema' (1er ordre, code d'origine) ou 'rls' (moindres carres ponderes ||u||^2, gain >= 0,3) ; gb=1 : repli (b) conditionne
+ SIGA = np.sqrt(float(kw.get('qa', 2.5e-7)) / 45.0)   # m/s^2 : bruit accelerometre moyenne sur un noeud (meme QA que l'EKF)
+ 
+ 
+ def plan_bound(tf):
+     """[Ingenieur 19 nov. c2, A'] borne de planification : dhat=2 -> (tf (1-d), 1-d, d), d = min(delta_hat + dhm, 0,2) ; sinon (tf, 1, 0)."""
+-    if DHAT != 2: return tf, 1.0, 0.0
+-    d = float(min(DH[0] + DHM, 0.2)); return tf * (1.0 - d), 1.0 - d, d
++    if DHAT not in (2, 3): return tf, 1.0, 0.0
++    d = float(min(DH[0] + DHM, 0.2))
++    if DHAT == 3: return min(tf, 1.0 - d), 1.0 - d, d   # [c3, A''] borne min(1-beta_j, 1-delta_hat) T_max
++    return tf * (1.0 - d), 1.0 - d, d
+ 
+ 
+ def wcmd(w, x):
+@@ -64,9 +67,13 @@ def wcmd(w, x):
+ def dh_update(wc, x, b, bh, rn_):
+     """[dhat=1] observation de delta : 1 - <a_mes - b_hat, u_cmd>/|u_cmd|^2, a_mes = poussee reelle + biais + bruit (flux separe) ; filtre du 1er ordre, borne [0 ; 0,2]."""
+     a = np.linalg.norm(wc[:3]); umax = ld.T_max / L * np.exp(-x[6])
+-    if a < 0.05 * umax: return
++    if a < (0.01 if DHFM == 'rls' else 0.05) * umax: return
+     am = wc[:3] * THF[:3] + Ci @ ((b - bh) + SIGA * rn_.standard_normal(3)) / L
+-    d = 1.0 - float(am @ wc[:3]) / a ** 2; DH[0] = float(np.clip(DH[0] + DHG * (d - DH[0]), 0.0, 0.2)); DHT.append(round(DH[0], 5))
++    d = 1.0 - float(am @ wc[:3]) / a ** 2
++    if DHFM == 'rls':   # [c3] RLS pondere w = (||u||/umax)^2 : g = max(w / sum w, 0,3) ; bornes [-0,05 ; 0,10] (DIM_DHAT.md) ; gel apres la porte (phase terminale et filet : pas d'appel)
++        w_ = (a / umax) ** 2; DHK[0] += w_; g_ = max(w_ / DHK[0], 0.3 * min(1.0, w_ / 0.25))   # plancher 0,3 aux noeuds >= 50 % de poussee, reduit en proportion de w sinon
++        DH[0] = float(np.clip(DH[0] + g_ * (d - DH[0]), -0.05, 0.10)); DHT.append(round(DH[0], 5)); return
++    DH[0] = float(np.clip(DH[0] + DHG * (d - DH[0]), 0.0, 0.2)); DHT.append(round(DH[0], 5))
+ 
+ 
+ def wtrue(w, x):
+@@ -216,7 +223,7 @@ def run(i, nom):
+     XT0 = xt.copy()
+     d0 = (float(np.linalg.norm(xt[:3] - nom['xi'][:3]) * L), float(np.linalg.norm(xt[3:6] - nom['xi'][3:6]) * L))
+     rn = np.random.default_rng(7000000 + 1000 * seed + i)   # flux separe pour la navigation
+-    RD = np.random.default_rng(11000000 + 1000 * seed + i); DH[0] = 0.0; del DHT[:]   # [dhat] flux separe (n'altere pas les autres)
++    RD = np.random.default_rng(11000000 + 1000 * seed + i); DH[0] = 0.0; DHK[0] = 0.0; del DHT[:]   # [dhat] flux separe (n'altere pas les autres)
+     rm = np.random.default_rng(9000000 + 1000 * seed + i)   # flux separe pour la carte (ne perturbe pas les autres flux : appariement exact smap=0 / smap>0)
+     zz = rm.standard_normal(4); BMAP[0] = SMAP * (PHs @ zz[:3]) + SMAPZ * zz[3] * UHs
+     TRC = []
+@@ -242,7 +249,7 @@ def run(i, nom):
+     TF = M.TF; BETA = M.BETA; TF[0] = 1.0 - BETA
+     EXE = []; del M.GAPS[:]
+     del M.GTR[:]; del M.TTR[:]; GD = dict(n_check=0, n_bad=0, a=0, b=0, c=0, c_nodes=0); GPL = []   # [19 c1] garde-fou : compteurs, max varsigma par plan
+-    DH[0] = DH0; DHP[0] = DH0 if DHAT == 2 else 0.0; del DHLOG[:]; NSCV = [0]   # [c2] delta_hat initial (dh0) ; borne d'allumage (1-beta)(1-dh0)
++    DH[0] = DH0; DHP[0] = DH0 if DHAT in (2, 3) else 0.0; del DHLOG[:]; NSCV = [0]   # [c2] delta_hat initial (dh0) ; borne d'allumage (1-beta)(1-dh0)
+     TF[0], M.DHF[0], _ = plan_bound(1.0 - BETA)   # [c2] dhat=2 : (1-beta)(1-dh0) a l'allumage ; sinon inchange
+     tic = time.time()
+     M.CTX[0] = 0
+@@ -256,6 +263,7 @@ def run(i, nom):
+         nw = nxt(j); g0 = M.gap_win(X, W, nw); GD['n_check'] += 1; rec = dict(j=j, g=g0, act=None)
+         if g0 > M.GTHR and M.GUARD:
+             GD['n_bad'] += 1
++            nu_ = np.nan
+             if Dj is None: Xa, Wa, _, _ = M.scvx(t, x0, X, W, iters=M.GEXTRA)
+             else:
+                 Xa, Wa = X, W
+@@ -264,11 +272,26 @@ def run(i, nom):
+                     if Xn_ is None: break
+                     Xa, Wa = Xn_, Wn_
+                     if M.gap_win(Xa, Wa, nw) <= M.GTHR and nu_ < 1e-6: break
+-            if M.gap_win(Xa, Wa, nw) <= M.GTHR: X, W = Xa, Wa; GD['a'] += 1; rec['act'] = 'a'
+-            elif prev is not None and M.gap_win(prev[0], prev[1], nw) <= M.GTHR: X, W = prev; GD['b'] += 1; rec['act'] = 'b'
+-            else: W, nm = M.project(X, W, nw); GD['c'] += 1; GD['c_nodes'] += nm; rec['act'] = 'c'
++            if M.gap_win(Xa, Wa, nw) <= M.GTHR:
++                X, W = Xa, Wa; GD['a'] += 1; rec['act'] = 'a'
++                if GB and Dj is not None: rec['nu_a2'] = float(nu_)   # [c3] nu du plan (a) retenu (pour le repli b conditionne)
++            elif prev is not None and M.gap_win(prev[0], prev[1], nw) <= M.GTHR and (not GB or (PNU[0] < 1e-6 and abs(DH[0] - PDH[0]) < 1e-3)):
++                X, W = prev; GD['b'] += 1; rec['act'] = 'b'
++                if GB: rec['dnu'] = PNU[0]; rec['ddh'] = round(DH[0] - PDH[0], 5)
++            else:
++                if GB and prev is not None:   # [c3] (b) refuse (nu ou delta_hat) : (a) prolonge (GEXTRA iterations de plus) puis (c)
++                    GD['b_ref'] = GD.get('b_ref', 0) + 1; rec['b_ref'] = dict(nu=PNU[0], ddh=round(DH[0] - PDH[0], 5))
++                    nu_ = np.nan
++                    for _ in range(M.GEXTRA):
++                        st_, Xn_, Wn_, nu_, _ = M.sub(t[j:], x0, Xa, Wa, Dj)
++                        if Xn_ is None: break
++                        Xa, Wa = Xn_, Wn_
++                        if M.gap_win(Xa, Wa, nw) <= M.GTHR and nu_ < 1e-6: break
++                    if M.gap_win(Xa, Wa, nw) <= M.GTHR: X, W = Xa, Wa; GD['a2'] = GD.get('a2', 0) + 1; rec['act'] = 'a2'; rec['nu_a2'] = float(nu_); GPL.append(rec); rec['g_after'] = M.gap_win(X, W, nw); return X, W
++                W, nm = M.project(X, W, nw); GD['c'] += 1; GD['c_nodes'] += nm; rec['act'] = 'c'
+             rec['g_after'] = M.gap_win(X, W, nw)
+         GPL.append(rec); return X, W
++    PNU = [float(nu0)]; PDH = [DH[0]]; HN = []   # [c3] nu et delta_hat du plan en cours (repli b conditionne) ; altitudes vraies aux noeuds
+     X0G = (X.copy(), W.copy()); X, W = guard(0, X, W, xh0)
+     fuel_plan0 = float(ld.m0 - np.exp(X[-1, 6]))
+     NFB = [0]; TRIG = [None]; nfail = 0; nrti = 0; hmin = 1e9; nus = [nu0]; INNOV = []; TREP = []
+@@ -288,7 +311,7 @@ def run(i, nom):
+             TF[0] = (1.0 - BETA if j <= BREL else 1.0) if BREL > 0 else 1.0 - BETA * (1.0 if M.BCONST else (1 - j / N))
+             if BPROF is not None: TF[0] = 1.0 - BPROF[j]
+             MODE = 'rti'
+-            if DHAT == 2:   # [c2, A'] borne (1-beta_j)(1-delta_hat)T_max (et T_min (1-delta_hat)) : plan en poussee REELLE, commande u/(1-delta_hat)
++            if DHAT in (2, 3):   # [c2, A'] ; [c3] dhat=3 : A'' (borne min) borne (1-beta_j)(1-delta_hat)T_max (et T_min (1-delta_hat)) : plan en poussee REELLE, commande u/(1-delta_hat)
+                 TF[0], M.DHF[0], dpl = plan_bound(TF[0])
+                 if abs(dpl - DHP[0]) > DHS: MODE = 'scvx'   # saut de borne > DHS : nominal replanifie (SCvx complet) au lieu de l'iteration RTI
+                 DHP[0] = dpl; DHLOG.append((j, round(dpl, 5), round(TF[0], 5), MODE))
+@@ -311,7 +334,10 @@ def run(i, nom):
+             nus.append(nuv); TREP.append(time.time() - tic_r)
+             fbn = ({N - 2} if FB38 in (1, 3, 4, 5) else {N - 4, N - 2}) if FB38 else set()
+             if j in fbn and (Xn is None or not (nuv <= FBTH)): TRIG[0] = j
+-            if TRIG[0] is None: X, W = guard(j, X, W, xhj, Dj, (Xo, Wo))   # [19 c1] (si le filet se declenche, le plan n'est pas execute)
++            if TRIG[0] is None: X, W = guard(j, X, W, xhj, Dj, (Xo, Wo))
++            if GPL and GPL[-1]['act'] in ('b',): pass   # plan precedent conserve : (PNU, PDH) inchanges
++            elif GPL and GPL[-1]['act'] == 'c': PNU[0] = np.inf; PDH[0] = DH[0]   # plan projete : non reutilisable en (b)
++            else: PNU[0] = float(GPL[-1].get('nu_a2', nuv)) if GPL else float(nuv); PDH[0] = DH[0]   # [19 c1] (si le filet se declenche, le plan n'est pas execute)
+             if TRACE:
+                 er = (xhj - xt)[:6]
+                 TRC.append(dict(j=j, h_m=round(M.hgt(xt) * L, 1), innov=round(innov, 3), Dj=round(Dj, 3), k=kk, nu=float(nuv) if nuv == nuv else None,
+@@ -333,7 +359,7 @@ def run(i, nom):
+                 b = b + np.sqrt(QB * dt) * rn.standard_normal(3); xh[6] = xn_[6]; xs_ = xn_
+                 xh, P, bh = MEAS(xs_, xh, P, bh, rn)
+             xt = xs_; X, W = X[1:], W[1:]; continue
+-        xt_new, hseg = M.step_dense(xt, wtrue(wj, xt), t[j], t[j + 1]); hmin = min(hmin, hseg)
++        xt_new, hseg = M.step_dense(xt, wtrue(wj, xt), t[j], t[j + 1]); hmin = min(hmin, hseg); HN.append(M.hgt(xt_new))
+         if DHAT and NAV == 'ekf': dh_update(wcmd(wj, xt), xt, b, bh, RD)
+         if NAV == 'ekf':
+             dt = t[j + 1] - t[j]
+@@ -379,6 +405,7 @@ def run(i, nom):
+     if FB38: out['fb38'] = fbinfo if TRIG[0] is not None else None
+     if TRACE: out['trace'] = TRC
+     if VERT is not None: out['vert'] = VERT
++    if GB or M.HSUB or DHFM != 'ema' or DHAT == 3: out.update(gb=GB, hsub=M.HSUB, dhf=DHFM, hmin_nodes_m=round(min(HN) * L, 2) if HN else None)   # [c3] (champs ajoutes seulement si option active)
+     if DHAT: out.update(dhat=DHAT, dh_final=DH[0], dh_trace=DHT[::4], dh_all=DHT, dh_plan=DHLOG, n_scvx_replan=NSCV[0], dhg=DHG, dh0=DH0, dhm=DHM)
+     # [19 c1, Q69/Q70] champs du garde-fou (les champs d'origine sont inchanges)
+     gt = M.GTR
+diff --git a/a/mc_term_TR.py b/b/mc_term_TR.py
+index bdbcc3c..f119284 100644
+--- a/a/mc_term_TR.py
++++ b/b/mc_term_TR.py
+@@ -76,6 +76,7 @@ TMIN = float(kw.get('tmin', 0.0)); TMINLIN = int(kw.get('tminlin', 0))   # [Inge
+ GAPS = []   # [c3] par sous-probleme resolu : max_k (sigma_k - ||u_k||) / (T_max e^{-z_k}) (exactitude de la relaxation), rempli seulement si tmin > 0
+ # [Ingenieur 19 nov. c1, Q69] mesure de varsigma a CHAQUE sous-probleme resolu, y compris tmin = 0 : GTR = [(contexte, iteration, max_k varsigma_k)]
+ GTR = []; CTX = ['?']; LASTG = [None]
++HSUB = int(kw.get('hsub', 0)); HSUBH = float(kw.get('hsubh', 1.5))   # km : seuil d'altitude de reference des sous-noeuds   # [Ingenieur 19 nov. c3] 1 : plancher HFLOOR aussi en 3 sous-noeuds par intervalle (0 : code inchange)
+ DHF = [1.0]   # [Ingenieur 19 nov. c2, A'] facteur (1 - delta_hat) de la borne basse T_min (fixe par mc_final_vert2.py, dhat=2)
+ TTERM = float(kw.get('tterm', TMIN))   # [19 c1, Q70] poussee minimale chi en phase terminale (< 50 m) et dans le filet ; defaut = tmin (0 : code inchange)
+ TTR = []   # [19 c1] fraction ||T||/T_max commandee a chaque pas de la phase terminale / du filet (enregistree aussi a tmin = 0)
+@@ -99,6 +100,18 @@ def sub(t, x0, X, W, Delta, lam=1e3):
+         p_ = model.r_site / L + model.C @ X[k, :3]; g_ = model.C.T @ p_ / np.linalg.norm(p_)
+         if np.linalg.norm(p_) - model.R / L < 0: continue
+         cons += [np.linalg.norm(p_) - model.R / L + g_ @ (xx[k, :3] - X[k, :3]) >= HFLOOR]
++    if HSUB and HFLOOR > 0:   # [Ingenieur 19 nov. c3] plancher HFLOOR aux SOUS-NOEUDS s = 1/4, 1/2, 3/4 de chaque [t_k, t_k+1] : position d'Hermite cubique
++        # (lineaire en x_k, x_k+1), linearisee autour de la reference ; seulement sur les intervalles dont la reference passe sous HSUBH (vectorise)
++        dts = np.diff(np.asarray(t, float)); low = np.array([min(hgt(X[k]), hgt(X[k + 1])) < HSUBH for k in range(N)])
++        for s_ in (0.25, 0.5, 0.75):
++            c0, c2 = 2 * s_ ** 3 - 3 * s_ ** 2 + 1, -2 * s_ ** 3 + 3 * s_ ** 2; c1, c3 = (s_ ** 3 - 2 * s_ ** 2 + s_) * dts, (s_ ** 3 - s_ ** 2) * dts
++            RR = c0 * X[:N, :3] + c1[:, None] * X[:N, 3:6] + c2 * X[1:N + 1, :3] + c3[:, None] * X[1:N + 1, 3:6]
++            Pp = model.r_site / L + RR @ model.C.T; nr = np.linalg.norm(Pp, axis=1); hh = nr - model.R / L; G = (Pp / nr[:, None]) @ model.C
++            m_ = low & (hh >= 0)
++            if not m_.any(): continue
++            G = G * m_[:, None]; rhs = np.where(m_, HFLOOR - hh + np.sum(G * RR, axis=1), -1e3)
++            RX = c0 * xx[:N, :3] + cp.multiply(np.tile(c1[:, None], (1, 3)), xx[:N, 3:6]) + c2 * xx[1:N + 1, :3] + cp.multiply(np.tile(c3[:, None], (1, 3)), xx[1:N + 1, 3:6])
++            cons += [cp.sum(cp.multiply(G, RX), axis=1) >= rhs]
+     if GATE > 0:   # porte terminale : cone d'approche (sommet au site) sur les GK derniers noeuds hors noeud final
+         uh = model.r_site / np.linalg.norm(model.r_site); P = np.eye(3) - np.outer(uh, uh)
+         for k in range(max(1, N - GK), N):

@@ -1,0 +1,33 @@
+== Tests jouets A' / A'' (noeud 32, beta_32=1,6 %, delta_hat=delta=2 %) : tests/toy_dhat2.txt, toy_dhat3.txt
+{"dhat": 2, "J": 32, "beta_J": 0.016, "TF": 0.96432, "status": "optimal", "nu": 0.018697504290650004, "max_ratio": 0.983999992227028, "max_thrust_loss_frac": 1.0835991596869207e-16, "n_clip": 0, "n": 8}
+PASS
+{"dhat": 3, "J": 32, "beta_J": 0.016, "TF": 0.98, "status": "optimal", "nu": 0.010812822128423428, "max_ratio": 0.9999999770304016, "max_thrust_loss_frac": 7.628996335552664e-17, "n_clip": 0, "n": 8}
+PASS
+== AVANT (cycle2/ingenieur/work/APRIME_R4p.jsonl, R4' : dhat=2 dh0=0.02 dthr=0.02, repli b non conditionne, plancher aux noeuds seulement)
+APRIME_R4p.jsonl 1015 ok True [] hmin_cont 26.24 hmin_nodes None rh_map 27.38 fuel 238.226 fb None nu_max 2.1e-09 dh_f 0.019809250934909876 gd {'n_check': 11, 'n_bad': 1, 'a': 0, 'b': 1, 'c': 0, 'c_nodes': 0} acts [(16, 'b', None)] cpu 17.2
+APRIME_R4p.jsonl 1021 ok False ['surface_freinage'] hmin_cont -53.64 hmin_nodes None rh_map 38.9 fuel 273.263 fb 38 nu_max 0.15 dh_f 0.019628756982773058 gd {'n_check': 10, 'n_bad': 2, 'a': 0, 'b': 2, 'c': 0, 'c_nodes': 0} acts [(16, 'b', None), (20, 'b', None)] cpu 25.4
+== APRES gb=1 (R4' + repli b conditionne)
+T_R4p_gb.jsonl 1021 ok True [] hmin_cont 55.37 hmin_nodes 55.37 rh_map 19.22 fuel 236.171 fb None nu_max 0.0017 dh_f 0.019999995279978273 gd {'n_check': 11, 'n_bad': 1, 'a': 0, 'b': 0, 'c': 1, 'c_nodes': 1, 'b_ref': 1} acts [(16, 'c', {'nu': 8.738925853678458e-12, 'ddh': -0.00128})] cpu 27.2
+== APRES gb=1 hsub=1 (version vectorisee finale ; v1 boucle et v0 sans seuil : memes valeurs, cpu 58/52 s)
+T_R4p_gb_hsub.jsonl 1021 ok True [] hmin_cont 55.43 hmin_nodes 55.43 rh_map 19.21 fuel 236.177 fb None nu_max 0.0018 dh_f 0.01999993235040714 gd {'n_check': 11, 'n_bad': 1, 'a': 0, 'b': 0, 'c': 1, 'c_nodes': 1, 'b_ref': 1} acts [(16, 'c', {'nu': 1.3963417259274384e-11, 'ddh': -0.00128})] cpu 32.2
+T_R4p_gb_hsub.jsonl 1015 ok True [] hmin_cont 40.06 hmin_nodes 40.07 rh_map 27.56 fuel 238.427 fb None nu_max 1.9e-10 dh_f 0.019815281612785368 gd {'n_check': 11, 'n_bad': 1, 'a': 0, 'b': 0, 'c': 1, 'c_nodes': 1, 'b_ref': 1} acts [(16, 'c', {'nu': 3.5710931105320965e-11, 'ddh': -0.00171})] cpu 33.5
+T_R4p_gb_hsub_v1_boucle.jsonl 1021 ok True [] hmin_cont 55.43 hmin_nodes 55.43 rh_map 19.21 fuel 236.177 fb None nu_max 0.0018 dh_f 0.019999951211877438 gd {'n_check': 11, 'n_bad': 1, 'a': 0, 'b': 0, 'c': 1, 'c_nodes': 1, 'b_ref': 1} acts [(16, 'c', {'nu': 3.674663700696375e-12, 'ddh': -0.00128})] cpu 57.9
+T_R4p_gb_hsub_v1_boucle.jsonl 1015 ok True [] hmin_cont 40.06 hmin_nodes 40.07 rh_map 27.56 fuel 238.427 fb None nu_max 1.9e-10 dh_f 0.019815285445788967 gd {'n_check': 11, 'n_bad': 1, 'a': 0, 'b': 0, 'c': 1, 'c_nodes': 1, 'b_ref': 1} acts [(16, 'c', {'nu': 2.3458030813212966e-12, 'ddh': -0.00171})] cpu 42.0
+T_R4p_gb_hsub_v0_sans_seuil.jsonl 1021 ok True [] hmin_cont 55.43 hmin_nodes 55.43 rh_map 19.21 fuel 236.177 fb None nu_max 0.0018 dh_f 0.019999945331567952 gd {'n_check': 11, 'n_bad': 1, 'a': 0, 'b': 0, 'c': 1, 'c_nodes': 1, 'b_ref': 1} acts [(16, 'c', {'nu': 7.376961613516085e-12, 'ddh': -0.00128})] cpu 52.4
+== A'' oracle (dhat=3 dhf=rls gb=1 hsub=1 dh0=0.02 dthr=0.02)
+T_A2P_oracle.jsonl 1021 ok True [] hmin_cont 46.91 hmin_nodes 46.91 rh_map 45.49 fuel 226.483 fb None nu_max 0.0025 dh_f 0.019296082317070123 gd {'n_check': 11, 'n_bad': 0, 'a': 0, 'b': 0, 'c': 0, 'c_nodes': 0} acts [] cpu 15.8
+T_A2P_oracle.jsonl 1015 ok True [] hmin_cont 53.75 hmin_nodes 53.75 rh_map 26.05 fuel 225.459 fb None nu_max 7.4e-09 dh_f 0.019566919020888557 gd {'n_check': 11, 'n_bad': 1, 'a': 1, 'b': 0, 'c': 0, 'c_nodes': 0} acts [(4, 'a', None)] cpu 20.0
+== 1072 T_min=0 AVANT (cycle1/ingenieur/work/TMIN06_T00_1060_1089.jsonl)
+TMIN06_T00_1060_1089.jsonl 1072 ok False ['rh'] hmin_cont 51.23 hmin_nodes None rh_map 41.33 fuel 222.486 fb None nu_max 7.3e-09 dh_f None gd {'n_check': 11, 'n_bad': 1, 'a': 1, 'b': 0, 'c': 0, 'c_nodes': 0} acts [(4, 'a', None)] cpu 16.3
+== 1072 T_min=0 APRES gb=1 hsub=1 (dhat=0)
+T_1072_gb_hsub_dhat0.jsonl 1072 ok False ['rh'] hmin_cont 47.14 hmin_nodes 47.14 rh_map 41.09 fuel 222.151 fb None nu_max 7.7e-10 dh_f None gd {'n_check': 11, 'n_bad': 1, 'a': 1, 'b': 0, 'c': 0, 'c_nodes': 0} acts [(4, 'a', None)] cpu 18.2
+== 1072 T_min=0 A'' complet dthr=0
+T_1072_A2P_d0.jsonl 1072 ok False ['rh'] hmin_cont 50.06 hmin_nodes 50.06 rh_map 41.15 fuel 222.358 fb None nu_max 1.2e-10 dh_f 0.00028137805343686825 gd {'n_check': 11, 'n_bad': 0, 'a': 0, 'b': 0, 'c': 0, 'c_nodes': 0} acts [] cpu 21.4
+== Altitude vraie aux noeuds de replanification 12-28 (trace h_m)
+APRIME_R4p.jsonl 1015 h min aux noeuds de replanification 12-28 : 28.3 m (j=28) h_m j=24 : [142.0]
+APRIME_R4p.jsonl 1021 h min aux noeuds de replanification 12-28 : -18.8 m (j=24) h_m j=24 : [-18.8]
+T_R4p_gb.jsonl 1021 h min aux noeuds de replanification 12-28 : 224.1 m (j=24) h_m j=24 : [224.1]
+T_R4p_gb_hsub.jsonl 1021 h min aux noeuds de replanification 12-28 : 217.0 m (j=24) h_m j=24 : [217.0]
+T_R4p_gb_hsub.jsonl 1015 h min aux noeuds de replanification 12-28 : 49.4 m (j=28) h_m j=24 : [120.1]
+T_A2P_oracle.jsonl 1021 h min aux noeuds de replanification 12-28 : 1895.7 m (j=28) h_m j=24 : [2929.6]
+T_A2P_oracle.jsonl 1015 h min aux noeuds de replanification 12-28 : 1364.6 m (j=28) h_m j=24 : [2326.2]

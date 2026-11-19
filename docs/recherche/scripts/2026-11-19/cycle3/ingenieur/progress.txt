@@ -1,0 +1,14 @@
+P1 2000 debut 04:47:38 dhat=3 dhf=rls gb=1 hsub=1 dthr=0.02
+P2 2000 debut 04:50:56 dhat=1 dthr=0.02
+P3 2000 debut 04:53:37 dhat=3 dhf=rls gb=1 hsub=1 dthr=0
+P4 2000 debut 04:55:56 dthr=0
+P1 2010 debut 04:58:19 dhat=3 dhf=rls gb=1 hsub=1 dthr=0.02
+P2 2010 debut 05:01:20 dhat=1 dthr=0.02
+P3 2010 debut 05:03:47 dhat=3 dhf=rls gb=1 hsub=1 dthr=0
+P4 2010 debut 05:06:00 dthr=0
+P1 2020 debut 05:08:29 dhat=3 dhf=rls gb=1 hsub=1 dthr=0.02
+P2 2020 debut 05:11:30 dhat=1 dthr=0.02
+P3 2020 debut 05:13:53 dhat=3 dhf=rls gb=1 hsub=1 dthr=0
+P4 2020 debut 05:16:12 dthr=0
+P5 debut 05:18:32
+FIN 05:27:22

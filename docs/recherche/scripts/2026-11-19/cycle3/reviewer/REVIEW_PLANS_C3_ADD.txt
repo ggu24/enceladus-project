@@ -1,0 +1,17 @@
+REVIEW_PLANS_C3 -- ADDENDUM (Reviewer, 04:46-04:48 Paris, apres le hachage de REVIEW_PLANS_C3.txt a 04:44:27 ; hache separement)
+
+I10 [ECART AU PLAN DE L'INGENIEUR, a declarer] mc_term_TR.py a ete MODIFIE APRES le hachage du plan (plan 04:39:44 ; script 04:44:28 ;
+    adoublep.diff 04:42:03) : sha 37eaae5e... -> 0363b354... Le changement (diff relu) : hsub vectorise et RESTREINT aux intervalles dont la reference
+    passe sous HSUBH = 1,5 km (nouvelle option hsubh), au lieu de tous les intervalles. Aucun tirage MC (P1-P4) n'avait commence (progress.txt absent
+    a 04:46:20) ; les tests 1021/1015/1072 ont ete relances (tests/progress.txt : debut 04:44:40). Donc pas de biais par les donnees, MAIS :
+    (i) le PLAN.txt hache ne decrit plus le code qui tournera : un amendement date et hache est OBLIGATOIRE (regle du CONTEXTE) avec le sha du script ;
+    (ii) la condition `hh >= 0` est conservee (m_ = low & (hh >= 0)) : mon objection I4 tient toujours (contrainte sautee quand la reference est
+         sous la surface) ;
+    (iii) le seuil 1,5 km n'est pas justifie : a quelle altitude la plongee de 1021/1015 commence-t-elle ? (HMID du cycle 2 : h median 1197 m aux noeuds
+         12-28 pour R4' => 1,5 km couvre la plongee observee ; a ecrire).
+    Le defaut (hsub=0) n'est pas touche par construction (bloc sous `if HSUB`), je le reverifierai sur le script final.
+I11 [ORDRE] defaut/ORIG_2000.jsonl : la graine 2000 a ete tiree avec le script d'origine (configuration A) avant le MC : c'est la graine 2000 de P4.
+    Sans consequence pour la comparaison (controle de defaut), mais P4/2000 n'est plus "a l'aveugle" ; a mentionner.
+R0 (correction de ma lecture) : 2061 rate le critere SITE VRAI (rh vrai 123,9 m ; rh carte 33,3 m), pas le critere principal (carte). Ma prevision
+    "R0 28/30 au principal" (REVIEW_PLANS_C3 sect. 4) reposait sur une mauvaise lecture du champ why=['rh'] ; je la laisse telle quelle (hachee) et
+    je le declare ici.

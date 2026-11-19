@@ -1,0 +1,12 @@
+CHK730 debut 04:38:14
+R0 debut 04:38:26 
+M10 debut 04:38:39 dthr=-0.01
+P08 debut 04:38:52 dthr=0.008
+REJEU debut 04:39:04
+--- A1 relance
+CHK730 debut 04:39:13
+R0 debut 04:39:41 
+M10 debut 04:49:44 dthr=-0.01
+P08 debut 04:56:57 dthr=0.008
+REJEU debut 05:05:01
+FIN 05:30:26

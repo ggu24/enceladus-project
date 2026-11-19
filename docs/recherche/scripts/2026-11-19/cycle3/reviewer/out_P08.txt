@@ -1,0 +1,12 @@
+            fuel_brk n=30 med 217.00 min 214.65 max 221.99
+ENV_P08.jsonl n=30 principal 9/30 (CP90 inf 19.0 %) site vrai 8/30 crash 19 filet [2060, 2061, 2062, 2063, 2064, 2065, 2066, 2067, 2068, 2069, 2070, 2071, 2072, 2073, 2074, 2075, 2076, 2077, 2078, 2079, 2080, 2081, 2082, 2083, 2084, 2085, 2086, 2087, 2088, 2089]
+            h_min n=30 med 353.27 min 266.27 max 405.62 ; ergols n=30 med 221.05 min 215.07 max 258.95 ; vz n=30 med -1.63 min -4.61 max -0.13
+            nu_max n=30 med 0.04 min 0.01 max 0.08 ; 1er j nu>1e-4 : [24, 24, 16, 20, 16, 20, 24, 24, 20, 24, 20, 24, 24, 24, 16, 24, 16, 20, 36, 20, 20, 24, 20, 20, 16, 24, 16, 24, 20, 20]
+            fuel_brk n=30 med 205.85 min 203.48 max 213.26
+   ENV_P08.jsonl - REF (30 paires) principal : REF seul 21, ENV_P08.jsonl seul 0, McNemar exact p = 0.000
+   ENV_P08.jsonl - REF (30 paires) site vrai : REF seul 20, ENV_P08.jsonl seul 0, McNemar exact p = 0.000
+      d ergols kg    moy +4.637 IC90 [+0.752 ; +8.521] IC95 [-0.039 ; +9.313] min -6.88 max +34.62
+      d h_min m      moy +301.746 IC90 [+292.142 ; +311.351] IC95 [+290.185 ; +313.308] min +211.19 max +349.99
+      d vz contact   moy -0.882 IC90 [-1.222 ; -0.541] IC95 [-1.292 ; -0.472] min -3.58 max +0.84
+      d rh vrai m    moy +136.479 IC90 [+94.870 ; +178.088] IC95 [+86.394 ; +186.564] min -23.37 max +398.62
+      d t_term s     moy +123.590 IC90 [+81.794 ; +165.386] IC95 [+73.280 ; +173.900] min +9.60 max +414.10

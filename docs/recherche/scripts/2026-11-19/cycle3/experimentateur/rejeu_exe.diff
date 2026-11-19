@@ -1,0 +1,28 @@
+--- mc_final.orig.py	2026-11-19 03:37:32.431028342 +0000
++++ mc_final.py	2026-11-19 03:37:32.453429371 +0000
+@@ -164,7 +164,7 @@
+         xh = xt.copy(); xh[:3] -= Ci @ e0[:3] / L; xh[3:6] -= Ci @ e0[3:6] / L
+         xh0 = xh.copy(); NEES9 = []; NEES6 = []
+     TF = M.TF; BETA = M.BETA; TF[0] = 1.0 - BETA
+-    EXE = []; del M.GAPS[:]
++    EXE = []; EXM = []; del M.GAPS[:]
+     del M.GTR[:]; del M.TTR[:]; GD = dict(n_check=0, n_bad=0, a=0, b=0, c=0, c_nodes=0); GPL = []   # [19 c1] garde-fou : compteurs, max varsigma par plan
+     tic = time.time()
+     M.CTX[0] = 0
+@@ -234,7 +234,7 @@
+         if TRIG[0] is not None: break
+         wj = W[0].copy()
+         if True:   # [c3 ; 19 c1 : toujours] commande executee : fraction de poussee ||T||/T_max et ecart de relaxation
+-            EXE.append((float(np.linalg.norm(wj[:3]) / (ld.T_max / L * np.exp(-xt[6]))), float((wj[3] - np.linalg.norm(wj[:3])) / (ld.T_max / L * np.exp(-xt[6])))))
++            EXE.append((float(np.linalg.norm(wj[:3]) / (ld.T_max / L * np.exp(-xt[6]))), float((wj[3] - np.linalg.norm(wj[:3])) / (ld.T_max / L * np.exp(-xt[6]))))); EXM.append(float(np.exp(xt[6])))   # [19 c3 Exp] masse vraie au debut de chaque commande executee
+         if NAV == 'ekf' and SUB > 1:   # cadence fine : propagation + mesures toutes les dt/SUB secondes
+             ts_ = np.linspace(t[j], t[j + 1], SUB + 1); xs_ = xt
+             for q in range(SUB):
+@@ -298,6 +298,7 @@
+                gap_scvx0_final=float(M.relax_gap(*X0G).max()),
+                gap_exe_max=float(max(e[1] for e in EXE)), thr_exe_min=float(min(e[0] for e in EXE)), n_exe_gap=int(sum(e[1] > M.GTHR for e in EXE)),
+                gtr=[[g[0], g[1], float('%.3g' % g[2])] for g in gt],
++               exe=[[round(e[0], 5), float('%.4g' % e[1]), round(mk, 4)] for e, mk in zip(EXE, EXM)], m_end_kg=round(float(np.exp(xt[6])), 4),   # [19 c3 Exp] champs ajoutes
+                thr_term=dict(n=len(M.TTR), min=round(min(M.TTR), 4), max=round(max(M.TTR), 4), n_floor=int(sum(abs(v - M.TTERM) < 1e-9 for v in M.TTR)) if M.TTERM > 0 else 0,
+                              serie2s=[round(v, 3) for v in M.TTR[::4]]) if M.TTR else None)
+     if M.TMIN > 0:

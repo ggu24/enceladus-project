@@ -1,0 +1,30 @@
+P1 (delta=0.02) n=30 ids 2000-2029 : principal 30/30 CP90 bilat [0.905 ; 1.000] ; site vrai 28/30 ; crash 0 [] ; filet 1 [2000]
+   h_min continu : min 24.4 m, mediane 44.6 m ; aux noeuds : min 24.4, mediane 44.6 m ; ecart noeuds-continu max 0.0 m
+   nu_max : mediane 4.2e-10, max 0.0033 ; ergols moyenne 225.80 kg ; garde-fou {'n_check': 329, 'n_bad': 0, 'a': 0, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0}
+   dh_final : moyenne 0.02005, min 0.01913, max 0.02076 ; |dh_f-delta|<0,002 : 30/30 ; convergence (rang du noeud pousse, |dh-delta|<0,003 durablement) mediane 1.0, jamais 0
+P2 (delta=0.02) n=30 ids 2000-2029 : principal 28/30 CP90 bilat [0.805 ; 0.988] ; site vrai 26/30 ; crash 0 [] ; filet 1 [2000]
+   h_min continu : min 7.9 m, mediane 34.0 m ; aux noeuds : n/a
+   nu_max : mediane 4.2e-09, max 0.0021 ; ergols moyenne 225.34 kg ; garde-fou {'n_check': 329, 'n_bad': 0, 'a': 0, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0}
+   dh_final : moyenne 0.02006, min 0.01915, max 0.02082 ; |dh_f-delta|<0,002 : 30/30 ; convergence (rang du noeud pousse, |dh-delta|<0,003 durablement) mediane 3.5, jamais 0
+P3 (delta=0.0) n=30 ids 2000-2029 : principal 30/30 CP90 bilat [0.905 ; 1.000] ; site vrai 28/30 ; crash 0 [] ; filet 0 []
+   h_min continu : min 25.9 m, mediane 47.7 m ; aux noeuds : min 25.9, mediane 47.7 m ; ecart noeuds-continu max 0.0 m
+   nu_max : mediane 3.8e-10, max 0.00064 ; ergols moyenne 221.99 kg ; garde-fou {'n_check': 330, 'n_bad': 0, 'a': 0, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0}
+   dh_final : moyenne 0.00007, min -0.00092, max 0.00071 ; |dh_f-delta|<0,002 : 30/30 ; convergence (rang du noeud pousse, |dh-delta|<0,003 durablement) mediane 1.0, jamais 0
+P4 (delta=0.0) n=30 ids 2000-2029 : principal 30/30 CP90 bilat [0.905 ; 1.000] ; site vrai 28/30 ; crash 0 [] ; filet 0 []
+   h_min continu : min 28.9 m, mediane 48.0 m ; aux noeuds : n/a
+   nu_max : mediane 3.7e-09, max 0.0008 ; ergols moyenne 222.00 kg ; garde-fou {'n_check': 330, 'n_bad': 0, 'a': 0, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0}
+P5 (delta=0.008) n=28 ids 2000-2027 : principal 28/28 CP90 bilat [0.899 ; 1.000] ; site vrai 26/28 ; crash 0 [] ; filet 0 []
+   h_min continu : min 24.7 m, mediane 45.9 m ; aux noeuds : min 24.7, mediane 45.9 m ; ecart noeuds-continu max 0.0 m
+   nu_max : mediane 5.9e-10, max 0.00028 ; ergols moyenne 223.01 kg ; garde-fou {'n_check': 308, 'n_bad': 0, 'a': 0, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0}
+   dh_final : moyenne 0.00804, min 0.00711, max 0.00873 ; |dh_f-delta|<0,002 : 28/28 ; convergence (rang du noeud pousse, |dh-delta|<0,003 durablement) mediane 1.0, jamais 0
+P1 (A'' 2 %) - P2 (dhat=1 2 %) : n=30 ergols +0.46 kg IC t 90 % [+0.06 ; +0.86] ; hors filet (n=29) +0.58 kg
+P3 (A'' 0) - P4 (A 0) : n=30 ergols -0.01 kg IC t 90 % [-0.10 ; +0.07] ; hors filet (n=30) -0.01 kg
+P5 (A'' 0,8 %) - P4 (A 0) : n=28 ergols +1.06 kg IC t 90 % [+0.67 ; +1.45] ; hors filet (n=28) +1.06 kg
+[post hoc] P1 : h vraie min aux noeuds 12-28 : mediane 2690 m, min 569 m, n<200 m : 0/30
+[post hoc] P2 : h vraie min aux noeuds 12-28 : mediane 2630 m, min 898 m, n<200 m : 0/30
+[post hoc] P3 : h vraie min aux noeuds 12-28 : mediane 2585 m, min 871 m, n<200 m : 0/30
+[post hoc] P4 : h vraie min aux noeuds 12-28 : mediane 2598 m, min 769 m, n<200 m : 0/30
+[post hoc] P5 : h vraie min aux noeuds 12-28 : mediane 2650 m, min 531 m, n<200 m : 0/28
+[post hoc] P1 : noeuds de replanification ou la borne 1-dh est active (beta_j < dh) : [32, 36, 38] ; noeuds ou un SCvx de replanification a ete declenche (saut de dh > dhs) : [4, 8] ; n_scvx_replan total 30
+[post hoc] P3 : noeuds de replanification ou la borne 1-dh est active (beta_j < dh) : [38] ; noeuds ou un SCvx de replanification a ete declenche (saut de dh > dhs) : [4] ; n_scvx_replan total 1
+[post hoc] P5 : noeuds de replanification ou la borne 1-dh est active (beta_j < dh) : [36, 38] ; noeuds ou un SCvx de replanification a ete declenche (saut de dh > dhs) : [4, 8] ; n_scvx_replan total 27

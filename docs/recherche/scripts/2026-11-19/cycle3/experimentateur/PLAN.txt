@@ -1,0 +1,37 @@
+PLAN PRE-ENREGISTRE -- Experimentateur, nuit du 19 nov. 2026, cycle 3. Ecrit vers 04:46 CET AVANT tout tirage. Statut : EXPLORATOIRE (partie 1) ;
+REJEU (partie 2, pas un tirage neuf). Commande exacte : run_c3.sh (sha256 ci-dessous), un seul processus sequentiel nice -n 10.
+PARTIE 1 -- enveloppe bilaterale du defaut de poussee, configuration A SANS remede.
+ Script : vert/mc_final_vert.py = copie octet pour octet de cycle1/experimentateur/final/mc_final_vert.py (sha256 70064c81...a965a2,
+ controle de defaut du cycle 1 valable) ; bstar.json 2aaabc61... ; commande du cycle 2 (run_seuil.sh), graines 2060..2089 (30 par cas).
+ dthr negatif : THF = (1-dthr) = 1,01 multiplie l'acceleration de poussee reelle (l. 39, 131, 157, 248, 257) ; AUCUN plafonnement a T_max
+ (poussee reelle jusqu'a 1,01 T_max) ; debit massique = commande (Isp effectif x 1,01) ; accelerometre voit la poussee reelle (dimu=1).
+ Cas dans l'ordre : R0 (reference, pas de dthr), M10 (dthr=-0.01, sur-poussee 1 %, Apollo 14), P08 (dthr=0.008).
+ Metriques (stats_seuil.py / stats_vert.py, definitions inchangees) : principal k/n + CP inf 90 % unilaterale ; site vrai ; crash ;
+ filet fb38 ; nu_max (med, max) ; 1er noeud nu>1e-4 ; h_min ; ergols apparies (cas - R0) IC t 90 % sur paires posees ; McNemar exact vs R0.
+PARTIE 2 -- Q73 : rejeu SANS garde-fou des graines confirmatoires 730..789 (configuration A du MC apparie du 18,
+ docs/recherche/scripts/2026-11-18/cycle1/experimentateur/run_mc.sh : memes options) avec le code mesure du cycle 1
+ (cycle1/ingenieur/work/mc_final.py, guard=0) + patch rejeu_exe.diff (AJOUTE seulement les champs exe=[thr, varsigma, m_kg] par commande
+ executee et m_end_kg). Controle de defaut : graine 730 executee en premier ; comparee champ par champ a
+ final/FINAL_L2_730_789.jsonl (champs d'origine, hors cpu/t_replan). Si difference sur un champ de resultat : le rejeu est declare
+ NON valide (les lignes sont gardees mais pas presentees comme rejeu) et l'ecart est rapporte.
+ Graines dans l'ordre 730, 731, ... ; n = graines contigues terminees a l'arret dur. Metriques : par graine max varsigma sur tous les
+ sous-problemes (gtr), sur les plans executes (gplan.g, fenetre executee) et sur les commandes executees (exe) ; nombre de plans executes avec
+ max varsigma > 1e-4 ; ergols brules sans poussee estimes = somme_j (m_j - m_{j+1}) * varsigma_j / (thr_j + varsigma_j) (1er ordre, commandes
+ executees du guidage convexe ; phase terminale/filet exclus) ; critere principal compare a l'original (doit etre identique).
+Arret dur : processus tue a 05:28 CET quoi qu'il arrive ; rien n'est relance ni prolonge apres lecture des resultats.
+PREVISIONS (ecrites avant) :
+ R0  : 30/30 principal ; site vrai 27-30/30 ; 0 crash ; 0 filet ; nu_max med ~1e-8 ; ergols med ~221 kg.
+ M10 : 30/30 principal (fourchette 28-30) ; 0 filet (0-2) ; nu > 1e-4 dans <= 3/30 tirages ; h_min inchange ;
+       ergols apparies -2,0 kg (fourchette -3 a -0,5 ; Isp effectif +1 %).
+ P08 : principal 15/30 (fourchette 8-24) ; filet 25/30 ; crashs ~12/30 ; 1er noeud nu>1e-4 med j~22 ; ergols apparies +15 kg sur paires posees.
+ REJEU : critere principal identique a l'original sur 100 % des graines rejouees (et 100 % de succes) ; >= 1 sous-probleme avec
+       varsigma > 1e-4 dans >= 50 % des graines (1er itere SCvx) ; plans EXECUTES avec max varsigma > 1e-4 : 2 sur 60 graines (0-5),
+       i.e. ~1/30 comme au cycle 1 ; ergols brules sans poussee : mediane < 0,1 kg, max ~4 kg ; n atteint >= 30.
+AMENDEMENT A1 2026-11-19 04:39:13 : 1er lancement (04:38:14) arrete apres ~50 s : erreur systematique d'ecriture (le script
+ prefixe out= par son propre dossier ; chemin absolu refuse : FileNotFoundError, log_rejeu.txt / log_env.txt), AUCUNE ligne de resultat ecrite
+ ni lue. Correction : out= relatif (fichiers dans rejeu/ et vert/). Plan, cas, graines, previsions inchanges. Relance immediate. Arret dur 05:28 inchange.
+AMENDEMENT A2 2026-11-19 04:42:47 (aucun resultat lu : seul le NOMBRE de lignes de ENV_R0 a ete compte) : cadence mesuree ~30 s/tirage
+ (machine partagee avec l'Ingenieur), donc partie 1 finie vers 05:25 et partie 2 quasi vide a 05:28. Changement : l'arret dur de 05:28 est SUPPRIME
+ pour la partie 2 (rejeu, pas un tirage neuf) ; le processus continue apres le rapport jusqu'a 789 ; le rapport de 05:35 donne n atteint a 05:3x
+ et les stats du rejeu sont completees ensuite (script stats_rejeu.py fige avant). Partie 1 : inchangee (si non finie a 05:28, cas en cours tronque
+ dans le rapport, mais le processus n'est pas tue). Ordre, graines, previsions inchanges.
