@@ -1,0 +1,18 @@
+PLAN EXPERIMENTATEUR cycle 2 (nuit du 20 nov.), ecrit 03:59:19 Paris, AVANT tout tirage.
+Code : work/mc_final_vert2.py = code final du cycle 1 (sha e283861984b4..., defaut verifie : cycle1 CHK_DEFAUT.txt et CHK_DEFAUT_T.txt). Aucun patch.
+Option IMU classe 100 ug : sb=9.80665e-4 (m/s^2). Lecture du code : SB n'apparait qu'a la l. 260 (P0 du filtre), et le biais vrai
+ b = e0[6:9] est tire avec sqrt(diag P0) (l. 264-265) => sb change le biais VRAI ET le prior du FILTRE (coherent). Pas de patch.
+ (sbf_ug change le filtre seul ; eu_ug ajoute un biais fixe le long de la poussee.)
+Base C, F = run_mc.sh du 19 nov. ; A'' = dhat=3 dhf=rls gb=1 hsub=1. Ordre (run.sh) : S1 2010, S2 2060, S3 2060, S1 2020, S2 2070, S3 2070, S2 2080, S3 2080, puis S4 2000, 2010 si le temps reste.
+ S1 : A'' dthr=0.02 eu_ug=100 sbf_ug=100, 2010-2029 ; S1 = ces 20 + cycle1 Tiii (2000-2009, meme code, memes options) ; apparie a P1 et E4.
+ S2 : A'' dthr=0 sb=9.80665e-4, 2060-2089 ; apparie a R0 (A, d=0, sb defaut) et a S3.
+ S3 : A (sans dhat) sb=9.80665e-4, 2060-2089 ; apparie a R0 et S2.
+ S4 : A'' d=0.02 eu_ug=300 sbf_ug=300, 2000-2019 (si temps).
+ Le changement de sb change l'amplitude du biais vrai sur le MEME flux aleatoire (appariement des autres flux conserve).
+Mesures : principal (CP unilat. 90 %), crash, filet, h_min min/med, ergols apparies (IC t 90 %), NEES9 median, err_v au noeud 8 (trace), dh_final.
+Si retard (limite 04:38) : S4 saute d'abord, puis le dernier bloc S3 puis S2 ; declare.
+PREVISIONS :
+ S1 (30) : 29/30 [27 ; 30] ; crash <= 1 ; h_min min ~10-15 m (risque d'un tirage < 10 m) ; dh_final ~0,0195 ; NEES9 med ~50 ; ergols vs P1 +0 a +2 kg.
+ S2 : 30/30 [28 ; 30] ; NEES9 med 6-10 (coherent) ; err_v noeud 8 med +30 a +100 % vs R0 ; dh_final |.| < 0,003 ; ergols vs R0 dans [-1 ; +1,5] kg.
+ S3 : 30/30 [28 ; 30] ; NEES9 med 6-10 ; h_min med dans +-15 % de R0 ; ergols vs R0 dans [-1 ; +1] kg. => la config A ne depend pas de la classe d'IMU a 100 ug (prevision).
+ S4 : 7/10 [3 ; 10].

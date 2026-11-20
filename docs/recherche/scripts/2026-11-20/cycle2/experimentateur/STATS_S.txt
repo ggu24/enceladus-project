@@ -1,0 +1,32 @@
+S1 n=30 ids 2000-2029 principal 29/30 (CP90u 0.876) crash [] filet [2000, 2019]
+    h_min min 8.8 med 31.5 | NEES9 med 52.6 | err_v j8 med 0.550 m/s | dh_final med 0.0195 [0.0185 ; 0.0203] | ergols moy 224.90 | echecs [(2015, [], 8.79, 59.35)]
+S2 n=30 ids 2060-2089 principal 30/30 (CP90u 0.926) crash [] filet []
+    h_min min 31.1 med 49.2 | NEES9 med 8.0 | err_v j8 med 0.635 m/s | dh_final med -0.0000 [-0.0005 ; 0.0011] | ergols moy 221.75 | echecs []
+S3 n=30 ids 2060-2089 principal 30/30 (CP90u 0.926) crash [] filet []
+    h_min min 32.3 med 49.8 | NEES9 med 7.7 | err_v j8 med 0.621 m/s | dh_final n/a | ergols moy 222.06 | echecs []
+S4 n=19 ids 2000-2018 principal 4/19 (CP90u 0.095) crash [2000, 2002, 2003, 2004, 2006, 2008, 2009, 2010, 2011, 2012, 2014, 2015, 2016, 2017, 2018] filet [2000, 2001, 2002, 2003, 2004, 2006, 2007, 2008, 2010, 2012, 2013, 2014, 2015, 2016, 2018]
+    h_min min -7.8 med 215.4 | NEES9 med 318.8 | err_v j8 med 0.952 m/s | dh_final med 0.0181 [0.0167 ; 0.0197] | ergols moy 227.39 | echecs [(2000, ['vz', 'vh'], 161.53, 38.13), (2002, ['vz', 'vh', 'rh'], 262.55, 18.58), (2003, ['vh', 'rh'], 215.43, 124.72), (2004, ['vz', 'vh'], 318.19, 174.52), (2006, ['vz', 'vh'], 291.96, 24.41), (2008, ['vz', 'vh'], 193.88, 83.34), (2009, ['surface_freinage', 'pas_pose'], -7.79, 62.74), (2010, ['vz', 'vh'], 303.98, 86.0), (2011, ['surface_freinage', 'pas_pose'], -4.1, 92.43), (2012, ['vz', 'vh', 'rh'], 294.9, 314.99), (2014, ['vz', 'vh', 'rh'], 350.84, 573.93), (2015, ['vh', 'rh'], 212.47, 153.34), (2016, ['vh', 'rh'], 348.86, 332.6), (2017, ['surface_freinage', 'pas_pose'], -0.81, 107.3), (2018, ['vz', 'vh'], 258.64, 29.32)]
+    S1 - P1 [fuel] n=30 -0.89 IC t 90 % [-1.51 ; -0.27]
+    S1 - P1 [hmin_cont_m] n=30 -7.11 IC t 90 % [-18.12 ; +3.90]
+    S1 - P1 principal discordances 0/1 McNemar exact p=1
+    S1 - E4 [fuel] n=30 -1.22 IC t 90 % [-3.83 ; +1.39]
+    S1 - E4 [hmin_cont_m] n=30 -163.22 IC t 90 % [-210.59 ; -115.85]
+    S1 - E4 principal discordances 11/1 McNemar exact p=0.00635
+    S2 - R0 [fuel] n=30 -0.21 IC t 90 % [-0.47 ; +0.05]
+    S2 - R0 [hmin_cont_m] n=30 -0.84 IC t 90 % [-1.82 ; +0.14]
+    S2 - R0 principal discordances 0/0 McNemar exact p=1
+    S3 - R0 [fuel] n=30 +0.10 IC t 90 % [+0.04 ; +0.16]
+    S3 - R0 [hmin_cont_m] n=30 -0.25 IC t 90 % [-0.50 ; -0.00]
+    S3 - R0 principal discordances 0/0 McNemar exact p=1
+    S4 - P1 [fuel] n=19 +1.35 IC t 90 % [-3.48 ; +6.17]
+    S4 - P1 [hmin_cont_m] n=19 +151.72 IC t 90 % [+98.86 ; +204.58]
+    S4 - P1 principal discordances 0/15 McNemar exact p=6.1e-05
+    S2 - S3 [fuel] n=30 -0.31 IC t 90 % [-0.59 ; -0.04]
+    S2 - S3 [hmin_cont_m] n=30 -0.59 IC t 90 % [-1.55 ; +0.37]
+    S2 - S3 principal discordances 0/0 McNemar exact p=1
+ref R0 :
+R0 n=30 ids 2060-2089 principal 30/30 (CP90u 0.926) crash [] filet []
+    h_min min 34.6 med 49.9 | NEES9 med 7.7 | err_v j8 med 0.328 m/s | dh_final n/a | ergols moy 221.96 | echecs []
+ref P1 :
+P1 n=30 ids 2000-2029 principal 30/30 (CP90u 0.926) crash [] filet [2000]
+    h_min min 24.4 med 44.6 | NEES9 med 8.0 | err_v j8 med 0.396 m/s | dh_final med 0.0200 [0.0191 ; 0.0208] | ergols moy 225.80 | echecs []

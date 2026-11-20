@@ -1,0 +1,12 @@
+PLAN DIAGNOSTIC S4 (critique c2), ecrit 04:46:26 Paris AVANT tirage.
+Hypothese testee (Theoricien NOTE_C2, mon rapport c2 Q2) : l'echec de S4 vient d'un biais lie a l'axe de poussee (eu_ug, injecte le long de la poussee reelle) mal represente par l'etat de biais de l'EKF, constant dans le repere du site.
+Code : diag/mc_final_vert2.py = work/ (code S1-S4) + diag.diff (option diag=1 : journal par noeud de freinage de la direction de poussee reelle u (repere site),
+ de l'erreur d'acceleration de l'accelerometre non compensee e = b + e_u u - b_hat (site, SI) projetee sur u (epar) et en travers (eperp), de sigma du filtre le long de u, de b_hat.u, de delta_hat ; journal seulement, aucune RNG).
+Controle du defaut : les 4 lignes DIAG doivent etre identiques champ par champ aux lignes S4 correspondantes (sauf le champ ajoute 'diag', cpu, t_replan_med_s).
+Tirages : options S4 (A'' d=0,02 eu_ug=300 sbf_ug=300), graines 2009, 2011, 2017 (echecs : impact en freinage) + 2001 (succes, temoin). Un processus, nice -n 10.
+Mesures : angle(u_4, u_j) pour j = 20, 32, 38 ; epar et eperp aux noeuds 4, 8, 20, 32, 38 ; sigma_par.
+PREVISIONS (avant tirage) :
+ rotation u4->u20 < 15 deg ; u4->u32 20-40 deg ; u4->u38 40-60 deg.
+ epar : ~ +300 ug au noeud 4 (biais non appris), < 100 ug au noeud 20 ; si l'hypothese est vraie : |epar| remonte >= 100 ug aux noeuds 32-38
+ et eperp >= 150 ug aux noeuds 32-38 dans les 3 echecs ; temoin 2001 : remontee plus faible.
+ Si |epar| reste > 150 ug des le noeud 20 SANS rotation notable (< 15 deg), l'hypothese est refutee : l'apprentissage est trop lent (et non mal represente).

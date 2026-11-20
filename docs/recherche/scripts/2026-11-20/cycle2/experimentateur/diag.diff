@@ -1,0 +1,30 @@
+--- ../work/mc_final_vert2.py	2026-11-20 02:59:03.942573453 +0000
++++ mc_final_vert2.py	2026-11-20 03:46:08.184049223 +0000
+@@ -42,6 +42,7 @@
+ # [Experimentateur 20 nov. c1] eu_ug : biais d'accelerometre VRAI le long de la poussee reelle (micro-g, signe + = l'accelerometre surestime la poussee),
+ #   NON modelise dans l'EKF (P0, Q inchanges) ; entre dans la mesure de poussee (mecanisation) et dans l'observation de delta_hat. Pas dans la verite.
+ # tov=1 : compte les noeuds/pas ou la poussee VRAIE depasse T_max (le modele ne plafonne pas la poussee vraie). Defauts : code d'origine.
++DIAG = int(kw.get('diag', 0)); DGL = []   # [c2 diag S4] journal par noeud : direction de poussee (site), erreur de biais accelerometre le long / en travers de la poussee
+ EU = float(kw.get('eu_ug', 0.0)) * 9.80665e-6; EUM = kw.get('eum', 'both'); SBF = float(kw['sbf_ug']) * 9.80665e-6 if 'sbf_ug' in kw else None   # [c1 critique] eum : both | mech (mecanisation seule) | obs (observation de delta_hat seule) ; sbf_ug : prior de biais du FILTRE seul (le biais vrai reste tire avec sb)
+ TOV = int(kw.get('tov', 0)); TOVR = dict(nb=0, nt=0, rb=0.0, rt=0.0, nb_unc=0, rb_unc=0.0)
+ 
+@@ -381,6 +382,11 @@
+                 xh, P, bh = MEAS(xs_, xh, P, bh, rn)
+             xt = xs_; X, W = X[1:], W[1:]; continue
+         tov_rec(wj, xt, 'b')
++        if DIAG and NAV == 'ekf':
++            us_ = C @ wtrue(wj, xt)[:3]; nu_ = float(np.linalg.norm(us_)); uh_ = us_ / nu_ if nu_ > 0 else np.zeros(3)
++            ea_ = b + (EU * uh_ if (EU and EUM in ('both', 'mech')) else 0.0) - bh; ep_ = float(ea_ @ uh_)
++            DGL.append(dict(j=j, u=[round(float(q), 5) for q in uh_], a=round(nu_ * L, 5), epar_ug=round(ep_ / 9.80665e-6, 2), eperp_ug=round(float(np.linalg.norm(ea_ - ep_ * uh_)) / 9.80665e-6, 2),
++                            sig_par_ug=round(float(np.sqrt(uh_ @ P[6:9, 6:9] @ uh_)) / 9.80665e-6, 2), bh_par_ug=round(float(bh @ uh_) / 9.80665e-6, 2), dh=round(DH[0], 5)))
+         xt_new, hseg = M.step_dense(xt, wtrue(wj, xt), t[j], t[j + 1]); hmin = min(hmin, hseg); HN.append(M.hgt(xt_new))
+         if DHAT and NAV == 'ekf': dh_update(wcmd(wj, xt), xt, b, bh, RD)
+         if NAV == 'ekf':
+@@ -430,6 +436,7 @@
+     if VERT is not None: out['vert'] = VERT
+     if EU or DMF: out.update(eu_ug=EU / 9.80665e-6, dmf=DMF)
+     if EUM != 'both' or SBF is not None: out.update(eum=EUM, sbf_ug=None if SBF is None else SBF / 9.80665e-6)
++    if DIAG: out['diag'] = list(DGL); del DGL[:]
+     if TOV: out['tov'] = {k_: (round(v_, 5) if isinstance(v_, float) else v_) for k_, v_ in TOVR.items()}
+     if GB or M.HSUB or DHFM != 'ema' or DHAT == 3: out.update(gb=GB, hsub=M.HSUB, dhf=DHFM, hmin_nodes_m=round(min(HN) * L, 2) if HN else None)   # [c3] (champs ajoutes seulement si option active)
+     if DHAT: out.update(dhat=DHAT, dh_final=DH[0], dh_trace=DHT[::4], dh_all=DHT, dh_plan=DHLOG, n_scvx_replan=NSCV[0], dhg=DHG, dh0=DH0, dhm=DHM)

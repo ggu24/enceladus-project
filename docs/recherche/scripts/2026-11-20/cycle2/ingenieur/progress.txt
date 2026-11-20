@@ -1,0 +1,23 @@
+chk debut 03:43:23
+chk fin 03:44:52
+CERT d0 bloc 2005 debut 03:44:54 (npz : /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/run/cert_CERT_d0_<graine>.npz)
+CERT d0 bloc 2005 fin 03:46:04
+CERT d2 bloc 2005 debut 03:46:04 (npz : /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/run/cert_CERT_d2_<graine>.npz)
+CERT d2 bloc 2005 fin 03:47:33
+CERT d0 bloc 2010 debut 03:47:33 (npz : /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/run/cert_CERT_d0_<graine>.npz)
+CERT d0 bloc 2010 fin 03:48:35
+CERT d2 bloc 2010 debut 03:48:35 (npz : /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/run/cert_CERT_d2_<graine>.npz)
+CERT d2 bloc 2010 fin 03:50:00
+CERT d0 bloc 2015 debut 03:50:00 (npz : /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/run/cert_CERT_d0_<graine>.npz)
+CERT d0 bloc 2015 fin 03:51:03
+CERT d2 bloc 2015 debut 03:51:03 (npz : /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/run/cert_CERT_d2_<graine>.npz)
+CERT d2 bloc 2015 fin 03:52:24
+CERT d0 bloc 2020 debut 03:52:24 (npz : /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/run/cert_CERT_d0_<graine>.npz)
+CERT d0 bloc 2020 fin 03:53:36
+CERT d2 bloc 2020 debut 03:53:36 (npz : /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/run/cert_CERT_d2_<graine>.npz)
+CERT d2 bloc 2020 fin 03:55:03
+CERT d0 bloc 2025 debut 03:55:03 (npz : /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/run/cert_CERT_d0_<graine>.npz)
+CERT d0 bloc 2025 fin 03:56:06
+CERT d2 bloc 2025 debut 03:56:06 (npz : /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/run/cert_CERT_d2_<graine>.npz)
+CERT d2 bloc 2025 fin 03:57:27
+CERT FIN 03:57:27

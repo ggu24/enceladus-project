@@ -1,0 +1,12 @@
+== defaut A (dthr=0) 2000 vs A2P_P4
+seed 2000 champs communs 53 (hors cpu, t_replan_med_s) ; differents : [] ; ajoutes : [] ; manquants : []
+feuilles 516 communes 516 differentes [] manquantes [] ajoutees []
+== A'' 2 % 2000 vs A2P_P1
+seed 2000 champs communs 67 (hors cpu, t_replan_med_s) ; differents : [] ; ajoutes : [] ; manquants : []
+feuilles 611 communes 611 differentes [] manquantes [] ajoutees []
+== dtab, MEME processus, graine 2000 (delta 0,02 ; eu_ug 100 ; sbf_ug 100 par CSV) vs Tiii.jsonl de l'Experimentateur (A'' dthr=0.02 tov=1 eu_ug=100 sbf_ug=100 en ligne de commande)
+seed 2000 champs communs 72 (hors cpu, t_replan_med_s) ; differents : [] ; ajoutes : [] ; manquants : []
+feuilles 621 communes 621 differentes [] manquantes [] ajoutees []
+== dtab, graine 2001 (delta 0, eu/sbf vides -> defauts) vs A2P_P3 (A'' dthr=0)
+seed 2001 champs communs 66 (hors cpu, t_replan_med_s) ; differents : [] ; ajoutes : ['tov', 'vert'] ; manquants : []
+feuilles 613 communes 613 differentes [] manquantes [] ajoutees ['/tov/nb', '/tov/nb_unc', '/tov/nt', '/tov/rb', '/tov/rb_unc', '/tov/rt', '/vert/abias', '/vert/aloss', '/vert/aout', '/vert/asc']

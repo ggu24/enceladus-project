@@ -1,0 +1,4 @@
+d0 : 25/25 identiques a A2P_P3
+d2 : 25/25 identiques a A2P_P1
+50
+replanifications enregistrees 500 dont mode scvx 26

@@ -1,0 +1,8 @@
+PLAN pilote elargi du certificat (pour le Theoricien) -- Ingenieur, cycle 2, 20 nov. 2026, ecrit avant tout tirage (heure : voir mtime).
+Code : cycle2/ingenieur/run/ = copie octet pour octet de CODE_CONFIRMATOIRE/ (sha256 dans SHA_CODE.txt), lance seulement si les controles CHK_* (defaut A, A'' 2 %) sont identiques.
+Configuration : C, F du 19 nov. (PLAN_Q1 cycle 1), A'' = dhat=3 dhf=rls gb=1 hsub=1, dumpcert=1 ; strates dthr=0 (sortie CERT_d0.jsonl) et dthr=0.02 (CERT_d2.jsonl).
+Graines 2005-2029 (rejeu apparie autorise), blocs de 5 entrelaces : 2005 d0, 2005 d2, 2010 d0, 2010 d2, ... 2025 d2 (50 tirages, ~14 min).
+Sorties : run/cert_CERT_d0_<graine>.npz, run/cert_CERT_d2_<graine>.npz (cles <champ>_<j> : mode, t, xhj, Xs, W, Dj, TF, DHP, DHF, DH) ; avancement dans cycle2/ingenieur/progress.txt.
+Pas de statistique de succes (rejeu) : controle = jsonl identiques champ par champ a A2P_P3 (d0) et A2P_P1 (d2) du 19 nov. sur les memes graines.
+PREVISION : 25/25 identiques dans chaque strate (hors cpu, t_replan_med_s) ; 10 npz... non : 25 npz par strate, 10 noeuds de replanification chacun (4..36, 38).
+L'analyse m_j est faite par le Theoricien.

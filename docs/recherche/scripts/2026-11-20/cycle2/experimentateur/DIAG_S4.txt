@@ -1,0 +1,54 @@
+graine 2009 ok=False why=['surface_freinage', 'pas_pose'] hmin=-7.79 : rotation u4->u20 64.7 deg, ->u32 86.2, ->u38 105.4
+   j= 1 angle/u4  37.4 deg | epar    311.1 ug  eperp    68.2 ug  sig_par  300.0 ug  bh.u     0.0  dh 0.0000  a 0.0000
+   j= 4 angle/u4   0.0 deg | epar    258.4 ug  eperp    92.0 ug  sig_par  298.7 ug  bh.u    17.1  dh 0.0000  a 0.0176
+   j= 8 angle/u4  56.7 deg | epar     71.3 ug  eperp   119.4 ug  sig_par  210.7 ug  bh.u   264.3  dh 0.0035  a 0.1602
+   j=12 angle/u4  58.3 deg | epar   -107.9 ug  eperp   212.8 ug  sig_par   87.6 ug  bh.u   445.6  dh 0.0196  a 0.1642
+   j=16 angle/u4  62.1 deg | epar    -43.1 ug  eperp   185.9 ug  sig_par   49.9 ug  bh.u   386.7  dh 0.0225  a 0.1661
+   j=20 angle/u4  64.7 deg | epar    -22.1 ug  eperp   176.4 ug  sig_par   34.1 ug  bh.u   369.6  dh 0.0219  a 0.1674
+   j=24 angle/u4  70.2 deg | epar      2.5 ug  eperp   141.5 ug  sig_par   23.8 ug  bh.u   350.1  dh 0.0203  a 0.1685
+   j=28 angle/u4  78.1 deg | epar      5.3 ug  eperp   105.8 ug  sig_par   16.3 ug  bh.u   352.4  dh 0.0200  a 0.1711
+   j=32 angle/u4  86.2 deg | epar     14.3 ug  eperp   124.6 ug  sig_par   11.5 ug  bh.u   348.1  dh 0.0194  a 0.1732
+   j=36 angle/u4 101.2 deg | epar     46.2 ug  eperp   172.9 ug  sig_par    8.0 ug  bh.u   318.6  dh 0.0189  a 0.1747
+   j=38 angle/u4 105.4 deg | epar     48.7 ug  eperp   175.1 ug  sig_par    6.6 ug  bh.u   316.9  dh 0.0183  a 0.1755
+   dernier noeud journalise 39
+graine 2011 ok=False why=['surface_freinage', 'pas_pose'] hmin=-4.1 : rotation u4->u20 18.8 deg, ->u32 39.8, ->u38 65.9
+   j= 1 angle/u4   5.0 deg | epar    288.6 ug  eperp    45.3 ug  sig_par  300.0 ug  bh.u     0.0  dh -0.0500  a 0.0000
+   j= 4 angle/u4   0.0 deg | epar    237.0 ug  eperp    41.7 ug  sig_par  297.5 ug  bh.u    55.5  dh -0.0500  a 0.1512
+   j= 8 angle/u4   5.8 deg | epar    104.3 ug  eperp    90.1 ug  sig_par  189.4 ug  bh.u   194.8  dh 0.0090  a 0.1611
+   j=12 angle/u4  12.9 deg | epar    -60.9 ug  eperp    53.0 ug  sig_par   82.4 ug  bh.u   364.7  dh 0.0170  a 0.1638
+   j=16 angle/u4  17.8 deg | epar   -132.7 ug  eperp    84.3 ug  sig_par   48.7 ug  bh.u   437.8  dh 0.0242  a 0.1664
+   j=20 angle/u4  18.8 deg | epar    -92.4 ug  eperp   108.5 ug  sig_par   33.1 ug  bh.u   398.0  dh 0.0255  a 0.1680
+   j=24 angle/u4  22.1 deg | epar    -51.2 ug  eperp    79.7 ug  sig_par   23.1 ug  bh.u   357.0  dh 0.0247  a 0.1693
+   j=28 angle/u4  28.4 deg | epar     -8.7 ug  eperp    73.5 ug  sig_par   15.7 ug  bh.u   314.8  dh 0.0218  a 0.1715
+   j=32 angle/u4  39.8 deg | epar     12.4 ug  eperp   108.4 ug  sig_par   11.1 ug  bh.u   301.4  dh 0.0203  a 0.1732
+   j=36 angle/u4  61.0 deg | epar     67.6 ug  eperp   180.6 ug  sig_par    7.8 ug  bh.u   257.1  dh 0.0181  a 0.1712
+   j=38 angle/u4  65.9 deg | epar     66.3 ug  eperp   178.6 ug  sig_par    6.3 ug  bh.u   260.6  dh 0.0173  a 0.1755
+   dernier noeud journalise 39
+graine 2017 ok=False why=['surface_freinage', 'pas_pose'] hmin=-0.81 : rotation u4->u20 23.7 deg, ->u32 43.1, ->u38 65.2
+   j= 1 angle/u4   8.3 deg | epar    289.6 ug  eperp    20.1 ug  sig_par  300.0 ug  bh.u     0.0  dh 0.0000  a 0.0000
+   j= 4 angle/u4   0.2 deg | epar    307.4 ug  eperp    28.1 ug  sig_par  297.5 ug  bh.u   -13.7  dh 0.0000  a 0.0199
+   j= 8 angle/u4  11.7 deg | epar     16.9 ug  eperp   286.2 ug  sig_par  189.2 ug  bh.u   279.5  dh 0.0078  a 0.1610
+   j=12 angle/u4  15.1 deg | epar    -56.7 ug  eperp   105.7 ug  sig_par   82.1 ug  bh.u   354.0  dh 0.0197  a 0.1643
+   j=16 angle/u4  20.6 deg | epar    -56.7 ug  eperp   122.4 ug  sig_par   48.4 ug  bh.u   358.8  dh 0.0222  a 0.1661
+   j=20 angle/u4  23.7 deg | epar    -59.7 ug  eperp   139.6 ug  sig_par   32.8 ug  bh.u   364.8  dh 0.0224  a 0.1675
+   j=24 angle/u4  28.1 deg | epar    -38.8 ug  eperp   115.2 ug  sig_par   22.6 ug  bh.u   344.3  dh 0.0226  a 0.1690
+   j=28 angle/u4  32.8 deg | epar    -11.3 ug  eperp    92.2 ug  sig_par   15.4 ug  bh.u   319.4  dh 0.0213  a 0.1714
+   j=32 angle/u4  43.1 deg | epar      7.3 ug  eperp   124.4 ug  sig_par   10.9 ug  bh.u   303.6  dh 0.0201  a 0.1732
+   j=36 angle/u4  65.1 deg | epar     60.0 ug  eperp   181.8 ug  sig_par    7.5 ug  bh.u   255.4  dh 0.0188  a 0.1748
+   j=38 angle/u4  65.2 deg | epar     49.7 ug  eperp   173.7 ug  sig_par    6.3 ug  bh.u   264.3  dh 0.0180  a 0.1755
+   dernier noeud journalise 39
+graine 2001 ok=True why=[] hmin=213.29 : rotation u4->u20 32.4 deg, ->u32 57.0, ->u38 None
+   j= 1 angle/u4   1.4 deg | epar    282.1 ug  eperp    35.7 ug  sig_par  300.0 ug  bh.u     0.0  dh -0.0164  a 0.0000
+   j= 4 angle/u4   0.0 deg | epar    303.8 ug  eperp    52.3 ug  sig_par  298.7 ug  bh.u   -23.2  dh -0.0164  a 0.0000
+   j= 8 angle/u4  15.1 deg | epar     90.8 ug  eperp    91.5 ug  sig_par  210.6 ug  bh.u   198.7  dh -0.0005  a 0.1598
+   j=12 angle/u4  22.6 deg | epar    -51.5 ug  eperp    61.9 ug  sig_par   87.7 ug  bh.u   346.3  dh 0.0173  a 0.1640
+   j=16 angle/u4  28.2 deg | epar    -66.1 ug  eperp    97.5 ug  sig_par   50.0 ug  bh.u   364.0  dh 0.0203  a 0.1659
+   j=20 angle/u4  32.4 deg | epar    -76.8 ug  eperp   100.7 ug  sig_par   34.1 ug  bh.u   376.9  dh 0.0228  a 0.1677
+   j=24 angle/u4  32.5 deg | epar    -25.1 ug  eperp   103.2 ug  sig_par   24.0 ug  bh.u   328.4  dh 0.0228  a 0.1692
+   j=28 angle/u4  36.5 deg | epar     -1.7 ug  eperp    73.0 ug  sig_par   16.5 ug  bh.u   305.9  dh 0.0212  a 0.1716
+   j=32 angle/u4  57.0 deg | epar     30.9 ug  eperp   152.8 ug  sig_par   11.5 ug  bh.u   284.6  dh 0.0192  a 0.1734
+   j=36 angle/u4  69.0 deg | epar     67.1 ug  eperp   176.9 ug  sig_par    8.0 ug  bh.u   254.7  dh 0.0177  a 0.1726
+   dernier noeud journalise 37
+CHK 2009 : champs differents vs S4 (hors cpu, t_replan_med_s, diag) : [] | rotation u8->u20/32/38 : 12.0, 34.0, 52.1 deg | |epar|/sig_par aux noeuds 20/32/36/38 : [0.6, 1.2, 5.8, 7.4]
+CHK 2011 : champs differents vs S4 (hors cpu, t_replan_med_s, diag) : [] | rotation u8->u20/32/38 : 13.0, 34.0, 60.1 deg | |epar|/sig_par aux noeuds 20/32/36/38 : [2.8, 1.1, 8.7, 10.5]
+CHK 2017 : champs differents vs S4 (hors cpu, t_replan_med_s, diag) : [] | rotation u8->u20/32/38 : 12.1, 31.5, 53.7 deg | |epar|/sig_par aux noeuds 20/32/36/38 : [1.8, 0.7, 7.9, 7.9]

@@ -1,0 +1,17 @@
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+{"nav": "ekf", "i": 2241, "ok": true, "why": [], "gate_err_m": 23.76, "gate_err_v": 0.378, "fuel": 227.498, "fuel_brk": 222.802, "td": {"landed": true, "t_term": 51.2, "vz": -1.021, "vh": 0.092, "rh": 26.41, "hmin_before": 0.00020326404055026615}, "hmin_cont_m": 53.42, "d0_r_m": 2697.4, "d0_v_ms": 2.254, "e_ign_r_m": 617.0, "e_ign_v": 0.268, "it0": 12, "fuel_plan0": 218.519, "n_rti_fail": 0, "n_rt
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+Traceback (most recent call last):
+  File "/tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/dry/mc_final_vert2.py", line 474, in <module>
+    nom = M.nominal()
+  File "/tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/dry/mc_term_TR.py", line 53, in nominal
+    x0 = A.start_state(ORB, 'apo'); tp, _ = A.time_to_periapsis(x0, 9 * 3600)
+  File "/home/claude/enceladus-project/autonomy/apoapsis_scvx.py", line 36, in start_state
+    o = boone_orbits(cr, [name])[name]
+        ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/claude/enceladus-project/simulation/boone.py", line 21, in boone_orbits
+    x0, z0, vy0, tau, lp = BOONE_TABLE5[name]
+                           ~~~~~~~~~~~~^^^^^^
+KeyError: 'halo P3'

@@ -1,0 +1,20 @@
+P1   n=30 [2000-2029] principal 30/30 (CP90u 92.6 %) site 28 crash 0 filet 1 h_min min 24.4 med 44.6 <20m 0 ergols med 225.45
+      dh_final med 0.0200 min 0.0191 max 0.0208 ; gd n_bad>0 : 0 ; tov []
+R0   n=30 [2060-2089] principal 30/30 (CP90u 92.6 %) site 28 crash 0 filet 0 h_min min 34.6 med 49.9 <20m 0 ergols med 221.31
+S1   n=30 [2000-2029] principal 29/30 (CP90u 87.6 %) site 28 crash 0 filet 2 h_min min 8.8 med 31.5 <20m 8 ergols med 224.07
+      echecs : [(2015, 8.8, [])]
+      dh_final med 0.0195 min 0.0185 max 0.0203 ; gd n_bad>0 : 0 ; tov []
+S2   n=30 [2060-2089] principal 30/30 (CP90u 92.6 %) site 28 crash 0 filet 0 h_min min 31.1 med 49.2 <20m 0 ergols med 221.51
+      dh_final med -0.0000 min -0.0005 max 0.0011 ; gd n_bad>0 : 2 ; tov []
+S3   n=30 [2060-2089] principal 30/30 (CP90u 92.6 %) site 28 crash 0 filet 0 h_min min 32.3 med 49.8 <20m 0 ergols med 221.47
+S4   n=20 [2000-2019] principal 4/20 (CP90u 9.0 %) site 4 crash 16 filet 16 h_min min -7.8 med 214.4 <20m 3 ergols med 222.01
+      echecs : [(2000, 161.5, ['vz', 'vh']), (2002, 262.6, ['vz', 'vh', 'rh']), (2003, 215.4, ['vh', 'rh']), (2004, 318.2, ['vz', 'vh']), (2006, 292.0, ['vz', 'vh']), (2008, 193.9, ['vz', 'vh']), (2009, -7.8, ['surface_freinage', 'pas_pose']), (2010, 304.0, ['vz', 'vh']), (2011, -4.1, ['surface_freinage', 'pas_pose']), (2012, 294.9, ['vz', 'vh', 'rh']), (2014, 350.8, ['vz', 'vh', 'rh']), (2015, 212.5, ['vh', 'rh']), (2016, 348.9, ['vh', 'rh']), (2017, -0.8, ['surface_freinage', 'pas_pose']), (2018, 258.6, ['vz', 'vh']), (2019, 152.6, ['vh'])]
+      dh_final med 0.0180 min 0.0167 max 0.0197 ; gd n_bad>0 : 0 ; tov []
+  S1 h_min<20 : [(2001, 12.87), (2002, 19.93), (2006, 14.9), (2008, 14.35), (2010, 13.97), (2012, 10.02), (2015, 8.79), (2018, 11.04)]
+  S4 h_min<20 : [(2009, -7.79), (2011, -4.1), (2017, -0.81)]
+  S1-P1 : 30 paires ; principal S1 seul 0, P1 seul 1 (McNemar bil. p=1.00) ; h_min -7.11 [-18.12 ; +3.90] (n=30) ; ergols -0.89 [-1.51 ; -0.27] (n=30)
+  S1-E4 : 30 paires ; principal S1 seul 11, E4 seul 1 (McNemar bil. p=0.01) ; h_min -163.22 [-210.59 ; -115.85] (n=30) ; ergols -1.22 [-3.83 ; +1.39] (n=30)
+  S2-R0 : 30 paires ; principal S2 seul 0, R0 seul 0 (McNemar bil. p=1.00) ; h_min -0.84 [-1.82 ; +0.14] (n=30) ; ergols -0.21 [-0.47 ; +0.05] (n=30)
+  S3-R0 : 30 paires ; principal S3 seul 0, R0 seul 0 (McNemar bil. p=1.00) ; h_min -0.25 [-0.50 ; -0.00] (n=30) ; ergols +0.10 [+0.04 ; +0.16] (n=30)
+  S2-S3 : 30 paires ; principal S2 seul 0, S3 seul 0 (McNemar bil. p=1.00) ; h_min -0.59 [-1.55 ; +0.37] (n=30) ; ergols -0.31 [-0.59 ; -0.04] (n=30)
+  S4-P1 : 20 paires ; principal S4 seul 0, P1 seul 16 (McNemar bil. p=0.00) ; h_min +150.48 [+100.43 ; +200.53] (n=20) ; ergols +1.01 [-3.60 ; +5.61] (n=20)
