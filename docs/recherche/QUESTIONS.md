@@ -475,5 +475,10 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - **Avis des agents** : l'Expérimentateur le veut avant le confirmatoire ; le Théoricien et le Reviewer après (le plan v2 déclare la limite, 100 µg est déjà conservateur).
 - **Mon avis** : après. On lance le confirmatoire v2 le 21 tel qu'il est haché, on déclare « biais fixe dans le repère du site, 100 µg à 1σ, conservateur par rapport à Apollo 11 », on tire la strate de stress (biais lié à la poussée) comme série exploratoire, et l'état de biais lié au véhicule devient une amélioration du filtre, testée ensuite contre S4.
 
+### Q89. Classe d'IMU et loi du biais pour le papier (20 nov., cycle 3)
+
+- **Constat** : IM-1 volait avec des IMU tactiques à 3 mg (3σ) (karlgaard2025ndlaas, Table 1) ; une calibration en vol qui divise par 10 (hypothèse de lugo2022) donne 100 µg à 1σ ; Apollo 11 : 10–41 µg après calibration. A″ : biais 100 µg lié à la poussée 29/30 (S1) et 30/30 (strate de stress) ; 300 µg lié à la poussée 4/20, mais 18/20 s'il est fixe dans le site (le modèle de biais de l'EKF est en cause).
+- **Mon avis** : pour l'IAC, écrire « IMU tactique calibrée en vol avant l'allumage, biais 100 µg à 1σ ; un biais lié au véhicule au-delà demande un modèle de biais dans le repère corps », et tirer la loi de la strate de stress juste après le confirmatoire du 21, déclarée ici à l'avance (mêmes graines que la strate de déficit L2, colonne `eu_ug` ~ N(0, (100 µg)²), prior 100 µg). **Question à Tomohiro / TUM : la classe d'IMU d'ENCORE, et une calibration du biais moteur éteint est-elle prévue dans le concept d'opérations ?**
+
 ## Tranchées
 

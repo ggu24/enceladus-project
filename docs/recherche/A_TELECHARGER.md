@@ -151,6 +151,8 @@ Types d'accès :
 | echigo2024dare | Echigo et al. 2024, reconnaissance autonome d'astéroïde par optimisation stochastique (arXiv) | `05 Petits corps et lunes - dynamique, 3 corps, NRHO` | `2024_Echigo_asteroid-reconnaissance-stochastic.pdf` | ouvert | https://arxiv.org/pdf/2412.06816 | 2026-11-20 |
 | carson2008thesis | J. M. Carson III, thèse Caltech 2008, MPC robuste avec mode de sûreté (petits corps) — voir PAPIERS_A_TROUVER | `04 Incertitude - robuste, covariance, chance constraints` | `2008_Carson_robust-MPC-safety-mode-thesis.pdf` | ouvert | https://thesis.library.caltech.edu/1664/2/Carson_Thesis_2sided.pdf | 2026-11-20 |
 | msc1969a11mr | Apollo 11 Mission Report (NASA MSC, 1969), §9.6 biais d'accéléromètre du LM | `07 GNC systeme - hardware, autonomie, missions` | `1969_NASA_Apollo11-mission-report.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/19700008096/downloads/19700008096.pdf | 2026-11-20 |
+| karlgaard2025ndlaas | Karlgaard et al. 2025, NDL et reconstruction de la descente d'IM-1 (préprint AAS, NTRS) | `07 GNC systeme - hardware, autonomie, missions` | `2025_Karlgaard_IM1-NDL-trajectory-reconstruction.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20250007036/downloads/aasimndl.pdf | 2026-11-20 |
+| teamindus2019gnc | Hans et al. 2019, GNC de l'atterrisseur TeamIndus (arXiv) | `07 GNC systeme - hardware, autonomie, missions` | `2019_Hans_TeamIndus-lander-GNC.pdf` | ouvert | https://arxiv.org/pdf/1907.10955 | 2026-11-20 |
 
 ## Téléchargés
 
