@@ -446,6 +446,27 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 - **Constat** : C2 avec $\delta_{\text{prior}}$ = 0,8 % rétablit 97,5 % de couverture du certificat pour +0,9 kg au nominal (majorant) ; sans C2, A″ couvre 94,5 % à 0,8 % et 72,7 % à 2 % ; rien avant le nœud 28 dans tous les cas.
 - **Mon avis** : MC le 20 (30 graines, $\delta$ ∈ {0 ; 0,8 ; 2 %}) ; adopter si coût ≤ 1 kg sans déficit et $h_{\min}$ non dégradé ; écrire de toute façon « no replan before node 28 is certified ».
+- **Mise à jour (20 nov., cycle 1)** : MC fait (14 et 13 paires) : +2,55 kg [+1,70 ; +3,40] à 0,8 %, règle de `PROP_C.md` fautive ($\hat\delta^{\text{pl}}$ négatif). **Abandonné** pour le confirmatoire (unanime).
+
+### Q84. Quel prior de biais d'accéléromètre $s_b$ pour le confirmatoire de A″ ? (20 nov., cycle 1)
+
+- **Constat** : l'IMU seule ne sépare pas $\delta$ d'un biais le long de la poussée ; avec un biais vrai de 100 µg non couvert par le prior de l'EKF ($s_b$ ≈ 31 µg), A″ tombe à 19/30 (300 µg : 0/30) ; avec un prior cohérent de 100 µg, 10/10 ($h_{\min}$ min 12,9 m) (`journal/2026-11-20.md`, cycle 1, §3). Répétabilité constructeur d'un LN-200 : 300 µg avant calibration (preuve faible).
+- **Mon avis** : un $s_b$ explicite et sourcé, identique dans la vérité et dans le filtre (Reviewer) ; tester 100 µg cohérent sur 30 graines au cycle 2 ; si ≥ 29/30, tirer le confirmatoire à 100 µg, sinon rester à 31 µg et déclarer la limite. **Question à Tomohiro / TUM : la classe d'IMU d'ENCORE (biais résiduel après calibration en croisière, en µg, 1σ) ?** Cela touche aussi le 350/350 de la configuration A.
+
+### Q85. Règle du confirmatoire : « 0 échec sur 230–350 » ou « au plus 1 échec sur 390 » ? (20 nov., cycle 1)
+
+- **Constat** : les deux donnent ≥ 99,0 % (CP unilatérale 90 %) ; probabilité de réussir le test si le vrai taux vaut 99,8 % : 0,58 (0 sur 270) contre 0,82 (≤ 1 sur 388) (Théoricien, vérifié par Reviewer et Ingénieur avec scipy).
+- **Mon avis** : « au plus 1 échec sur 390 » sur L2, 0 sur 230 sur P3, futilité à ≥ 3 échecs sur les 100 premières graines. Loi de $\delta$ et modèle de débit encore à trancher (uniforme stratifié [−2 ; +2] % et `dmf=1` pour l'instant).
+
+### Q86. Le garde-fou doit-il surveiller $\nu$ ? (20 nov., cycle 1)
+
+- **Constat** : sous biais d'accéléromètre, $\nu$ atteint 3e-3 dès le nœud 16 sans aucun refus de plan : le garde-fou ne contrôle que l'écart de relaxation $\varsigma$ ; seul le filet du nœud 38 rattrape (Expérimentateur).
+- **Mon avis** : utile comme détecteur de mode de panne (refus ou replanification si $\nu$ > 1e-3 avant le nœud 38), mais pas avant le confirmatoire du 21 : à tester ensuite, hors configuration figée.
+
+### Q87. Comment écrire la contribution face à Carson & Açıkmeşe, Arenas-Uribe et Nakka ? (20 nov., cycle 1)
+
+- **Constat** : Carson & Açıkmeşe (2006–2011) donnent une re-résolvabilité **déterministe** pour une incertitude bornée (Tech Brief NPO-42754) ; Arenas-Uribe 2026 met un estimé et une borne d'erreur dans une CBF (gravité, additif, faisabilité par variable d'écart) ; Nakka 2026 rapporte une couverture conforme **marginale**.
+- **Mon avis** : ni « guarantee » ni « first » ; écrire « a multiplicative engine-efficiency estimate inside the thrust-authority bound of a re-solved convex guidance problem, with re-solvability measured (marginal coverage) on a pre-registered closed-loop MC with the EKF in the loop ». Lire la thèse de Carson 2008 (lien ouvert, à télécharger depuis le Mac) avant d'écrire P25.
 
 ## Tranchées
 

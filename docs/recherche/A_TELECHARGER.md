@@ -145,6 +145,11 @@ Types d'accès :
 | frenkel2026pyramid | Frenkel & Shaferman 2026, guidage de descente optimal sous contrainte d'angle d'approche en pyramide (arXiv:2606.17280) | `01 LCvx - atterrissage propulse` | `2026_Frenkel_pyramid-approach-angle-PDG.pdf` | ouvert | https://arxiv.org/pdf/2606.17280 | 2026-11-18 |
 | kiami2025pwl | Kiami 2025, LCvx avec commandes affines par morceaux (arXiv:2411.18004) | `01 LCvx - atterrissage propulse` | `2025_Kiami_lcvx-piecewise-linear-controls.pdf` | ouvert | https://arxiv.org/pdf/2411.18004v2 | 2026-11-18 |
 | fritz2022splicenav | Fritz et al. 2022, navigation et guidage SPLICE après vol sur New Shepard (AIAA SciTech 2022) | `07 GNC systeme - hardware, autonomie, missions` | `2022_Fritz_splice-new-shepard-nav-dqg.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20210023718/downloads/AIAA_SciTech2022_TP2_NAVDQG.pdf | 2026-11-18 |
+| shen2026pfrep | Shen et al. 2026, replanification stochastique d'un lanceur après panne (arXiv) | `04 Incertitude - robuste, covariance, chance constraints` | `2026_Shen_post-fault-stochastic-replanning.pdf` | ouvert | https://arxiv.org/pdf/2610.02989 | 2026-11-20 |
+| nakka2026csmpc | Nakka 2026, CS-MPC à contraction certifiée (arXiv) | `04 Incertitude - robuste, covariance, chance constraints` | `2026_Nakka_CS-MPC-contraction-certified.pdf` | ouvert | https://arxiv.org/pdf/2611.18390 | 2026-11-20 |
+| arenasuribe2026pose | Arenas-Uribe, Seigler, Hoagg 2026, atterrissage sûr sur petit corps sous incertitude de gravité (arXiv) | `04 Incertitude - robuste, covariance, chance constraints` | `2026_ArenasUribe_safe-landing-small-bodies-pose.pdf` | ouvert | https://arxiv.org/pdf/2610.04816 | 2026-11-20 |
+| echigo2024dare | Echigo et al. 2024, reconnaissance autonome d'astéroïde par optimisation stochastique (arXiv) | `05 Petits corps et lunes - dynamique, 3 corps, NRHO` | `2024_Echigo_asteroid-reconnaissance-stochastic.pdf` | ouvert | https://arxiv.org/pdf/2412.06816 | 2026-11-20 |
+| carson2008thesis | J. M. Carson III, thèse Caltech 2008, MPC robuste avec mode de sûreté (petits corps) — voir PAPIERS_A_TROUVER | `04 Incertitude - robuste, covariance, chance constraints` | `2008_Carson_robust-MPC-safety-mode-thesis.pdf` | ouvert | https://thesis.library.caltech.edu/1664/2/Carson_Thesis_2sided.pdf | 2026-11-20 |
 
 ## Téléchargés
 

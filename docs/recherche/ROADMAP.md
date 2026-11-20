@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Réécrite le 19 nov. 2026, cycles 1–3 (journal : `journal/2026-11-19.md`). L'historique est dans les journaux des 17, 18 et 19.*
+*Mise à jour le 20 nov. 2026, cycle 1 (journal : `journal/2026-11-20.md`). L'historique est dans les journaux des 17 au 20.*
 
 Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), MC (Monte Carlo), EKF (filtre de Kalman étendu), NEES (test de cohérence d'un filtre), CP (borne de Clopper-Pearson), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids), IAC (International Astronautical Congress), JGCD (Journal of Guidance, Control, and Dynamics).
 
@@ -8,14 +8,17 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 
 **Exécution** (depuis le 17 nov., jusqu'au run du 25 ; bilan le 26). « Problème choisi » étant vide dans `CONSIGNES.md`, la nuit a pris **le n° 1 de `DECISION.md`** : papier d'application, chaîne convexe séquentielle des orbites de Boone au sol du pôle Sud, MC avec filtre, sous-section P25. Aug peut changer de choix à tout moment dans `CONSIGNES.md`.
 
-## Où on en est (19 nov., cycle 3)
+## Où on en est (20 nov., cycle 1)
 
 | Brique | État | Verdict |
 |---|---|---|
 | Cumul confirmatoire, configuration A | L2 350/350 (≥ 99,34 % à 90 %, CP), P3 230/230, critère carte ; **à poussée nominale** (voir ligne suivante) | [PUBLIABLE] avec cette réserve |
 | **Déficit de poussée non modélisé** (19 nov.) | sans remède : seuil ≈ 0,6–0,75 % (9/30 à 0,8 %, 0/30 à 1,5 %), sur-poussée de 1 % bénigne ; écarts réels : Apollo 14 +0,8 % (vol), SLIM 1σ ≈ 1,67 % (conception) | mécanisme [PUBLIABLE] |
+| **Ablation de A″** (20 nov.) | la borne $\min(1-\beta_j,1-\hat\delta)T_{\max}$ seule donne **+9,6 m** de $h_{\min}$ [+7,4 ; +11,7] à 2 % ; RLS + gb + hsub : +1,0 m [−0,8 ; +2,8] ; SCvx déclenché : −0,46 kg ; taux inchangé (30/30 avec et sans borne) | [À CONSOLIDER] |
+| **Sur-poussée sous A″** (20 nov.) | débit honnête `dmf=1` : 30/30 à −1 % et −2 %, −0,4 kg ; le −1,34 kg du 19 (A, −1 %) était un Isp gratuit | [À CONSOLIDER] |
+| **Biais d'accéléromètre** (20 nov.) | indiscernable de $\delta$ par l'IMU seule ; 100 µg non couverts par le prior ($s_b$ ≈ 31 µg) : 19/30 ; 300 µg : 0/30 ; prior cohérent 100 µg : 10/10 ($h_{\min}$ 12,9 m) ⇒ **lemme 0′ : le prior de l'EKF doit couvrir le biais réel** ; $s_b$ à fixer (Q84) | mécanisme [À CONSOLIDER] |
 | **Remède A″** (19 nov., cycle 3) | borne $\min(1-\beta_j,1-\hat\delta)T_{\max}$ + commande compensée + filtre RLS + repli (b) conditionné : **30/30 à 2 %** ($h_{\min} \ge$ 24 m, +3,8 kg), **30/30 à 0,8 %** (+1,1 kg), −0,01 kg sans déficit (graines neuves 2000–2029) ; `dhat=1` seul : 28/30 ; A′ : 25/30 | [À CONSOLIDER] ; **confirmatoire à faire** |
-| Certificat P25 de A″ | 97,5 / 94,5 / 72,7 % des sauts des nœuds 28–38 à $\delta$ = 0 / 0,8 / 2 % ; **rien de certifié avant le nœud 28** ; C2 (+0,9 kg) rétablit 97,5 % jusqu'à 0,8 % (pas de MC) | [À CONSOLIDER] |
+| Certificat P25 de A″ (recalculé sous A″ le 20 : $m_j$ indépendant de $\delta$, couverture 100 / 95 / 70 % sur 5 graines) | 97,5 / 94,5 / 72,7 % des sauts des nœuds 28–38 à $\delta$ = 0 / 0,8 / 2 % ; **rien de certifié avant le nœud 28** ; C2 (+0,9 kg) rétablit 97,5 % jusqu'à 0,8 % (pas de MC) | [À CONSOLIDER] |
 | Loi classique de Klumpp (MC apparié pré-enregistré, 60 paires) | 60/60 contre 60/60, Klumpp +23,6 kg [22,8 ; 24,4] ; à la porte (Q65) : K − convexe 21,8 kg au nominal, entièrement dû au calage ; marge d'allumage ≥ 54 s (sans cône) | [PUBLIABLE] / [À CONSOLIDER] |
 | Garde-fou sur la relaxation | $\varsigma$ mesuré partout ; 2 plans refusés sur 660, dont 1 à $T_{\min}$ = 0 (3,9 kg sinon brûlés sans poussée) ; le repli (b), qui avait causé un crash sous déficit, est conditionné (corrigé sur 1021) ; rejeu des 60 graines confirmatoires sans garde-fou : 2 plans inexacts sur 660, critère inchangé | [À CONSOLIDER] |
 | Voie verticale | biais d'altimètre : $e_z \approx b_a$ (inobservable avec $b_{c,z}$), NEES 53, +20 m au site vrai ; perte sous 2 km : 30/30, $h_{\min}$ min 15,7 m | [À CONSOLIDER] |
@@ -26,7 +29,7 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 
 ## Ce qu'il faut pour un papier IAC 2027 (Reviewer, `scripts/2026-11-19/cycle1/reviewer/MANQUES_PAPIER_v1_4.md`)
 
-0. **Déficit de poussée** : remède A″ trouvé (exploratoire) ; reste le 20 : A″ à $\delta$ < 0, biais d'accéléromètre, ablation de la borne, MC de C2, `hsub` corrigé ; puis le **confirmatoire** du 21 (Q81).
+0. **Déficit de poussée** : remède A″ trouvé et disséqué (20 nov. : ablation, sur-poussée, biais d'IMU ; C2 abandonné, `hsub=2` exclu, `gbt` = 1e-3) ; reste : fixer $s_b$ (test 100 µg cohérent, Q84), fusionner les patchs (`dtab`, `dumpcert`, `eu_ug`, `sbf_ug`), hacher le plan v1 (`scripts/2026-11-20/cycle1/reviewer/PLAN_CONFIRMATOIRE_A2P_v1.md`), puis le **confirmatoire** du 21 (Q81, Q85).
 1. Énoncé de nouveauté (Açıkmeşe et al. 2011).
 2. Relief du terrain ($h_{\min}$ au-dessus d'une sphère), altimètre sur ce relief.
 3. Voie verticale : état d'échelle d'altimètre (Q74), aberrant +10σ.
@@ -40,7 +43,8 @@ Retirés par le Reviewer : 1000 tirages, référence IPOPT.
 | 19 (fait, cycle 1) | voie verticale, déficit de poussée (0/30), garde-fou, $\chi$ = 0,6, Q65 à la porte, Ridderhof lu |
 | 19 (fait, cycle 2) | seuil sans remède, remèdes `dhat=1` / A′ / oracle, P25 avec $\hat\delta$, abstract v1.4 |
 | 19 (fait, cycle 3) | A″ 30/30 à 2 % et 0,8 %, défauts corrigés, enveloppe bilatérale, rejeu $\varsigma$ des confirmatoires, certificat P25 de A″, abstract v1.5 |
-| 20 | A″ à $\delta$ = −1 / −2 %, $e_u$ = 100 / 300 µg, ablation (`dhat=1 dhf=rls`), MC de C2, `hsub` corrigé, mesure des $m_j$ sous A″ ; **plan du confirmatoire haché** (graines 2000+ pour l'exploration) |
+| 20 (fait, cycle 1) | ablation (la borne donne la marge), sur-poussée 30/30, biais d'IMU (0/30 à 300 µg, expliqué par le prior du filtre), $m_j$ sous A″, C2 abandonné, plan v1, 4 papiers |
+| 20 (cycle 2) | $s_b$ cohérent sur 30 graines, code fusionné et vérifié, plan v1 tranché et haché, pilote certificat élargi (`dumpcert`) |
 | 21 | confirmatoire pré-enregistré de A″ (≥ 230, idéalement 350 graines dans 1100–1999, $\delta$ dans [−2 ; +2] % avec strate de déficit, bras A apparié ~100 graines), et rien d'autre |
 | 22 | T/W, temps de calcul, butterfly |
 | 23 | réserve, ou relief simplifié + état d'échelle d'altimètre (Q74) |
@@ -188,6 +192,13 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $m_{\text{term}}$ | ergols de la phase terminale sous la porte (4,34 kg au nominal) | 2026-11-19 |
 | $\delta_R(t)$, $\varepsilon_{\text{sat}}$ | marge de manette et probabilité de saturation de Ridderhof (leurs $\delta$ et $\beta$), en citation seulement | 2026-11-19 |
 | A′, A″ | configurations avec $\hat\delta$ : borne $(1-\beta_j)(1-\hat\delta)T_{\max}$ ; borne $\min(1-\beta_j, 1-\hat\delta)T_{\max}$, avec commande compensée $u/(1-\hat\delta)$ | 2026-11-19 |
+| $e_u$ | biais vrai d'accéléromètre le long de la poussée réelle, en µg (option `eu_ug`) | 2026-11-20 |
+| $s_b$ | écart-type a priori du biais d'accéléromètre dans l'EKF (et du biais vrai tiré par graine) ; 3e-4 m/s² ≈ 31 µg par défaut (option `sbf_ug` pour le filtre seul) | 2026-11-20 |
+| $e_\parallel$, $\hat e_\parallel$ | composante du biais d'accéléromètre le long de la poussée, son estimé par l'EKF | 2026-11-20 |
+| $c'$, $c''$ | autorité planifiée sous A′ et A″ (proposition M) — **collision** avec $c$ (contrainte de chance, 14 nov. ; facteur de sécurité, 17 nov.) : locaux | 2026-11-20 |
+| $\mu_T$, $\eta_c$ | marge relative de durée de vol ; sensibilité de la durée minimale à l'autorité (écrit $\eta$ par le Théoricien — **collision** avec $\eta$ de Klumpp, renommé) | 2026-11-20 |
+| $T^\star(c)$ | durée de vol minimale à autorité $c$ — **collision** avec la poussée $T$ : local au journal du 20 | 2026-11-20 |
+| `dmf`, `dtab`, `dumpcert`, `hsub=2`, `gbt`, `dhs`, `dhat=4` | débit ∝ poussée réelle ; $\delta$ par graine lu dans un CSV ; export des données du certificat ; plancher aux sous-nœuds même sous la surface ; seuil du repli (b) ; seuil de saut de $\hat\delta$ qui déclenche le SCvx ; C2 | 2026-11-20 |
 | $\beta_{\text{eff}}$, $\tilde r_j$ | réserve effective $\max(\beta_j,\hat\delta_j)$ ; libération effective certifiée par P25 | 2026-11-19 |
 | $\hat\delta_0$, $\hat\delta^{\text{pl}}_j$, $\Delta\hat\delta_j$, $\delta_{\text{prior}}$ | initialisation de l'estimé ; valeur gelée dans le plan $j$ ; saut de l'estimé entre deux plans ; borne a priori (proposition C) | 2026-11-19 |
 | $\sigma_\varepsilon$, $e_u$, $g_k$ | écart-type de $\delta-\hat\delta$ ; biais d'accéléromètre résiduel projeté sur la poussée ; gain du filtre de $\hat\delta$ | 2026-11-19 |
