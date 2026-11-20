@@ -1,0 +1,8 @@
+# Addendum aux prévisions (Théoricien, 20 nov. c1) — écrit APRÈS lecture du diff de l'Expérimentateur (eu_ug), AVANT toute lecture de E1–E4 (aucun jsonl ouvert)
+
+Implémentation lue (`experimentateur/work/mc_final_vert2.py`, diff l. 42-58, 89, 374, 388) : biais VRAI le long de la poussée réelle, dans la mécanisation EKF ET dans l'observation de δ̂, non modélisé dans l'EKF (P0 sb = 3e-4 m/s² ≈ 31 µg, QB = 1e-12). C'est mon cas (II), mais avec un biais qui TOURNE avec la poussée et n'existe que poussée allumée (facteur d'échelle additif), ce que les états de biais constants de l'EKF représentent mal.
+Révision (les prévisions hachées restent la référence ; ceci est une 2e prévision déclarée) :
+- Lemme 0 : l'estimé suit le plan le long de u ; le vrai véhicule sous-pousse de e_u (≈ 0,98e-3 / 2,94e-3 m/s²) ; l'erreur apparaît seulement via TRN/altimètre. Retard d'un filtre à mesure de position soumis à une accélération non modélisée e : τ ~ (σ_r²/q)^{1/4} ≈ (40²/2,5e-7)^{1/4} ≈ 280 s, δv ~ e τ ≈ 0,28 / 0,8 m/s, δr ~ e τ²/2 ≈ 40 / 120 m [SUPPOSÉ : ordre de grandeur, filtre à 2 états].
+- Erreur de δ̂ : initialement −0,58 / −1,73 % ; réduite seulement en partie par l'apprentissage de b̂ (P_b petit) : δ̂ − δ final ≈ −0,4 / −1,3 % (signe : e_u > 0 ⇒ δ̂ sous-estimé).
+- E3 (100 µg) : 27–30/30 (point 29), h_min médian −5 m vs P1, rh_map +20–40 m ; E4 (300 µg) : 15–27/30 (point 22), échecs par rh_map > 100 m ou h_min < 10 m plutôt que crash ; NEES12 médian > 3× P1.
+- Certificat : sauts de navigation accrus aux nœuds 28–38 (m_j ~ δv/(ā T_j) ≈ 0,28/(0,17·180) ≈ 0,9 % à 100 µg > r̃_j ≈ 0,3–0,7 %) ⇒ couverture 28–38 nettement < 72,7 % à 300 µg.

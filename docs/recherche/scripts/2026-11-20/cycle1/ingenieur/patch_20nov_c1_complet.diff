@@ -1,0 +1,126 @@
+--- a/mc_final_vert2.py
++++ b/mc_final_vert2.py
+@@ -39,18 +39,34 @@
+ DMF = int(kw.get('dmf', 0))   # [critique 19 nov.] 1 : debit massique suit la poussee REELLE (Isp inchange)
+ DCOMP = int(kw.get('dcomp', 0))   # [critique 19 nov.] 1 : estimateur ideal de delta : moteur commande u/(1-delta), plafonne a T_max (poussee reelle = u tant que possible)
+ THF = np.r_[(1.0 - DTHR) * np.ones(3), (1.0 - DTHR) if DMF else 1.0]; CURJ = [0]
++DUMPC = int(kw.get('dumpcert', 0)); CERTD = []   # [Ingenieur 20 nov. c1] dumpcert=1 : entrees du 1er appel RTI de chaque replanification -> cert_<out>_<graine>.npz (THEORIE_C1.md (b))
++DTAB = None   # [Ingenieur 20 nov. c1] dtab=<csv> : delta PAR GRAINE (colonnes graine,delta) ; THF modifie EN PLACE avant chaque tirage (THF/VERT figes a l'import sinon)
++if 'dtab' in kw:
++    import csv
++    DTAB = {int(r_['graine']): float(r_['delta']) for r_ in csv.DictReader(open(kw['dtab']))}
++
++
++def set_delta(d):
++    """[20 c1] fixe delta pour le tirage courant (dtab) : DTHR global, THF en place, VERT['dthr']."""
++    global DTHR
++    DTHR = float(d); THF[:] = np.r_[(1.0 - DTHR) * np.ones(3), (1.0 - DTHR) if DMF else 1.0]
++    if VERT is not None: VERT['dthr'] = DTHR
+ 
+ 
+ DHAT = int(kw.get('dhat', 0)); DHG = float(kw.get('dhg', 0.5)); DH = [0.0]; DHT = []
+ DH0 = float(kw.get('dh0', 0.0)); DHM = float(kw.get('dhm', 0.0)); DHS = float(kw.get('dhs', 0.005))   # [Ingenieur 19 nov. c2, A'] init., marge ajoutee a delta_hat dans la borne, seuil de replanification SCvx
+ DHP = [0.0]; DHLOG = []   # [c2] delta_hat utilise par le dernier plan ; journal (j, delta_hat, borne, mode)   # [Ingenieur 19 nov. critique] estimateur de delta par accelerometre, gain DHG
+-DHFM = kw.get('dhf', 'ema'); DHK = [0.0]; GB = int(kw.get('gb', 0))   # [Ingenieur 19 nov. c3] filtre de delta_hat : 'ema' (1er ordre, code d'origine) ou 'rls' (moindres carres ponderes ||u||^2, gain >= 0,3) ; gb=1 : repli (b) conditionne
++DHFM = kw.get('dhf', 'ema'); DHK = [0.0]; GB = int(kw.get('gb', 0)); GBT = float(kw.get('gbt', 1e-3))   # [Ingenieur 20 nov. c1] seuil |delta_hat - delta_hat du plan| du repli (b) conditionne (1e-3 : code du 19)
++DPRI = float(kw.get('dpri', 0.0)); DPK = float(kw.get('dpk', 0.0024)); DPL = [0.0]; PLJ = [0]   # [Ingenieur 20 nov. c1, C2 = PROP_C.md] dhat=4 : reserve actionneur delta_pl (init. dpri, puis min(delta_pl, delta_hat + dpk))   # [Ingenieur 19 nov. c3] filtre de delta_hat : 'ema' (1er ordre, code d'origine) ou 'rls' (moindres carres ponderes ||u||^2, gain >= 0,3) ; gb=1 : repli (b) conditionne
+ SIGA = np.sqrt(float(kw.get('qa', 2.5e-7)) / 45.0)   # m/s^2 : bruit accelerometre moyenne sur un noeud (meme QA que l'EKF)
+ 
+ 
+ def plan_bound(tf):
+     """[Ingenieur 19 nov. c2, A'] borne de planification : dhat=2 -> (tf (1-d), 1-d, d), d = min(delta_hat + dhm, 0,2) ; sinon (tf, 1, 0)."""
+-    if DHAT not in (2, 3): return tf, 1.0, 0.0
++    if DHAT not in (2, 3, 4): return tf, 1.0, 0.0
++    if DHAT == 4:   # [20 c1, C2] borne (1-beta_j)(1-delta_pl) T_max sur la poussee REELLE (commande u/(1-delta_hat)) ; delta_pl_0 = dpri a l'allumage
++        if PLJ[0] > 0 and len(DHT) > 0: DPL[0] = float(min(DPL[0], DH[0] + DPK))   # [20 c1, corr. 02:53] pas de mise a jour avant la 1re mesure de delta_hat
++        d = DPL[0]; return tf * (1.0 - d), 1.0 - d, d
+     d = float(min(DH[0] + DHM, 0.2))
+     if DHAT == 3: return min(tf, 1.0 - d), 1.0 - d, d   # [c3, A''] borne min(1-beta_j, 1-delta_hat) T_max
+     return tf * (1.0 - d), 1.0 - d, d
+@@ -82,7 +98,7 @@
+     c = 1.0 / (1.0 - DTHR); wc = np.asarray(w, float) * c; umax = ld.T_max / L * np.exp(-x[6]); nn = np.linalg.norm(wc[:3])
+     if nn > umax: wc = wc * umax / nn
+     return wc * THF
+-VERT = dict(asc=ASC, abias=ABIAS, aloss=ALOSS, aout=AOUT, dthr=DTHR, dimu=DIMU) if (ASC or ABIAS or ALOSS is not None or AOUT >= 0 or DTHR) else None
++VERT = dict(asc=ASC, abias=ABIAS, aloss=ALOSS, aout=AOUT, dthr=DTHR, dimu=DIMU) if (ASC or ABIAS or ALOSS is not None or AOUT >= 0 or DTHR or DTAB is not None) else None
+ MU = float(kw.get('mu', 7.211e9))   # m^3/s^2, GM d'Encelade
+ C = model.C; Ci = np.linalg.inv(C)
+ # [cycle1 16 nov., Reviewer] BIAIS DE CARTE : erreur constante (par graine) du repere de la carte, vue par la mesure TRN seule.
+@@ -216,6 +232,7 @@
+ 
+ 
+ def run(i, nom):
++    if DTAB is not None: set_delta(DTAB[i])   # [20 c1] KeyError si la graine manque au CSV (voulu)
+     seed, scen = M.seed, M.scen; SC = M.SC; kwm = kw
+     rng = np.random.default_rng(1000 * seed + i + (0 if scen == 'A' else 500000))
+     t = nom['t']; N = len(t) - 1
+@@ -249,7 +266,7 @@
+     TF = M.TF; BETA = M.BETA; TF[0] = 1.0 - BETA
+     EXE = []; del M.GAPS[:]
+     del M.GTR[:]; del M.TTR[:]; GD = dict(n_check=0, n_bad=0, a=0, b=0, c=0, c_nodes=0); GPL = []   # [19 c1] garde-fou : compteurs, max varsigma par plan
+-    DH[0] = DH0; DHP[0] = DH0 if DHAT in (2, 3) else 0.0; del DHLOG[:]; NSCV = [0]   # [c2] delta_hat initial (dh0) ; borne d'allumage (1-beta)(1-dh0)
++    DH[0] = DH0; DPL[0] = DPRI; PLJ[0] = 0; DHP[0] = DPRI if DHAT == 4 else (DH0 if DHAT in (2, 3) else 0.0); del DHLOG[:]; NSCV = [0]   # [c2] delta_hat initial (dh0) ; borne d'allumage (1-beta)(1-dh0)
+     TF[0], M.DHF[0], _ = plan_bound(1.0 - BETA)   # [c2] dhat=2 : (1-beta)(1-dh0) a l'allumage ; sinon inchange
+     tic = time.time()
+     M.CTX[0] = 0
+@@ -275,7 +292,7 @@
+             if M.gap_win(Xa, Wa, nw) <= M.GTHR:
+                 X, W = Xa, Wa; GD['a'] += 1; rec['act'] = 'a'
+                 if GB and Dj is not None: rec['nu_a2'] = float(nu_)   # [c3] nu du plan (a) retenu (pour le repli b conditionne)
+-            elif prev is not None and M.gap_win(prev[0], prev[1], nw) <= M.GTHR and (not GB or (PNU[0] < 1e-6 and abs(DH[0] - PDH[0]) < 1e-3)):
++            elif prev is not None and M.gap_win(prev[0], prev[1], nw) <= M.GTHR and (not GB or (PNU[0] < 1e-6 and abs(DH[0] - PDH[0]) < GBT)):
+                 X, W = prev; GD['b'] += 1; rec['act'] = 'b'
+                 if GB: rec['dnu'] = PNU[0]; rec['ddh'] = round(DH[0] - PDH[0], 5)
+             else:
+@@ -311,8 +328,8 @@
+             TF[0] = (1.0 - BETA if j <= BREL else 1.0) if BREL > 0 else 1.0 - BETA * (1.0 if M.BCONST else (1 - j / N))
+             if BPROF is not None: TF[0] = 1.0 - BPROF[j]
+             MODE = 'rti'
+-            if DHAT in (2, 3):   # [c2, A'] ; [c3] dhat=3 : A'' (borne min) borne (1-beta_j)(1-delta_hat)T_max (et T_min (1-delta_hat)) : plan en poussee REELLE, commande u/(1-delta_hat)
+-                TF[0], M.DHF[0], dpl = plan_bound(TF[0])
++            if DHAT in (2, 3, 4):   # [c2, A'] ; [20 c1] dhat=4 : C2 ; [c3] dhat=3 : A'' (borne min) borne (1-beta_j)(1-delta_hat)T_max (et T_min (1-delta_hat)) : plan en poussee REELLE, commande u/(1-delta_hat)
++                PLJ[0] = j; TF[0], M.DHF[0], dpl = plan_bound(TF[0])
+                 if abs(dpl - DHP[0]) > DHS: MODE = 'scvx'   # saut de borne > DHS : nominal replanifie (SCvx complet) au lieu de l'iteration RTI
+                 DHP[0] = dpl; DHLOG.append((j, round(dpl, 5), round(TF[0], 5), MODE))
+             xhj = est(xt, j) if NAV == 'gm' else xh.copy()
+@@ -324,6 +341,7 @@
+             KM = int(kwm.get('kmaxl', kwm.get('kmax', 3))) if j >= N - 4 else int(kwm.get('kmax', 3))   # R3 : SCvx (kmaxl iterations) aux 2 dernieres replanifications (36, 38)
+             if MODE == 'scvx':   # [c2] nominal replanifie : SCvx converge sur t[j:] depuis le plan courant (meme logique que l'allumage)
+                 Xn, Wn, kk, nuv = M.scvx(t[j:], xhj, Xs, W, iters=int(kwm.get('it0', 12))); X, W = Xn, Wn; nrti += kk; NSCV[0] += 1; KM = 0
++            if DUMPC: CERTD.append(dict(j=j, mode=MODE, t=np.asarray(t[j:], float), xhj=xhj.copy(), Xs=Xs.copy(), W=W.copy(), Dj=float(Dj), TF=float(TF[0]), DHP=float(DHP[0]), DHF=float(M.DHF[0]), DH=float(DH[0])))   # [20 c1]
+             for k_ in range(KM):
+                 st, Xn, Wn, nuv, _ = M.sub(t[j:], xhj, Xs, W, Dj)
+                 if Xn is None: nfail += 1; break
+@@ -404,7 +422,9 @@
+                                          bh_err_m=round(float(np.linalg.norm(PHs @ (BMAP[0] - BMH[0]))), 2))
+     if FB38: out['fb38'] = fbinfo if TRIG[0] is not None else None
+     if TRACE: out['trace'] = TRC
+-    if VERT is not None: out['vert'] = VERT
++    if VERT is not None: out['vert'] = dict(VERT)   # [20 c1] copie (VERT peut changer par graine avec dtab ; contenu identique sinon)
++    if DHAT == 4: out.update(dpri=DPRI, dpk=DPK, dpl_final=DPL[0])   # [20 c1]
++    if GBT != 1e-3: out.update(gbt=GBT)   # [20 c1]
+     if GB or M.HSUB or DHFM != 'ema' or DHAT == 3: out.update(gb=GB, hsub=M.HSUB, dhf=DHFM, hmin_nodes_m=round(min(HN) * L, 2) if HN else None)   # [c3] (champs ajoutes seulement si option active)
+     if DHAT: out.update(dhat=DHAT, dh_final=DH[0], dh_trace=DHT[::4], dh_all=DHT, dh_plan=DHLOG, n_scvx_replan=NSCV[0], dhg=DHG, dh0=DH0, dhm=DHM)
+     # [19 c1, Q69/Q70] champs du garde-fou (les champs d'origine sont inchanges)
+@@ -415,6 +435,10 @@
+                gap_exe_max=float(max(e[1] for e in EXE)), thr_exe_min=float(min(e[0] for e in EXE)), n_exe_gap=int(sum(e[1] > M.GTHR for e in EXE)),
+                thr_exe_max=float(max(e[0] for e in EXE)),
+                thr_term=dict(n=len(M.TTR), min=round(min(M.TTR), 4), max=round(max(M.TTR), 4)) if M.TTR else None)
++    if DUMPC:   # [20 c1] un .npz par graine, cles <champ>_<j> ; n'ecrit rien dans le jsonl
++        np.savez_compressed(os.path.dirname(os.path.abspath(__file__)) + '/cert_%s_%d.npz' % (kw.get('out', 'E.jsonl').replace('.jsonl', ''), i),
++                            **{'%s_%d' % (k_, d_['j']): np.asarray(v_) for d_ in CERTD for k_, v_ in d_.items() if k_ != 'j'})
++        del CERTD[:]
+     return out
+ 
+ 
+--- a/mc_term_TR.py
++++ b/mc_term_TR.py
+@@ -107,7 +107,7 @@
+             c0, c2 = 2 * s_ ** 3 - 3 * s_ ** 2 + 1, -2 * s_ ** 3 + 3 * s_ ** 2; c1, c3 = (s_ ** 3 - 2 * s_ ** 2 + s_) * dts, (s_ ** 3 - s_ ** 2) * dts
+             RR = c0 * X[:N, :3] + c1[:, None] * X[:N, 3:6] + c2 * X[1:N + 1, :3] + c3[:, None] * X[1:N + 1, 3:6]
+             Pp = model.r_site / L + RR @ model.C.T; nr = np.linalg.norm(Pp, axis=1); hh = nr - model.R / L; G = (Pp / nr[:, None]) @ model.C
+-            m_ = low & (hh >= 0)
++            m_ = low & ((hh >= 0) | (HSUB >= 2))   # [Ingenieur 20 nov. c1] hsub=2 : sous-noeuds dont la reference passe sous la surface AUSSI contraints (hsub=1 : code du 19 inchange)
+             if not m_.any(): continue
+             G = G * m_[:, None]; rhs = np.where(m_, HFLOOR - hh + np.sum(G * RR, axis=1), -1e3)
+             RX = c0 * xx[:N, :3] + cp.multiply(np.tile(c1[:, None], (1, 3)), xx[:N, 3:6]) + c2 * xx[1:N + 1, :3] + cp.multiply(np.tile(c3[:, None], (1, 3)), xx[1:N + 1, 3:6])

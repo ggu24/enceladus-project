@@ -1,0 +1,92 @@
+--- orig/mc_final_vert2.py	2026-11-20 01:17:47.393143711 +0000
++++ work/mc_final_vert2.py	2026-11-20 01:19:11.218204837 +0000
+@@ -39,6 +39,23 @@
+ DMF = int(kw.get('dmf', 0))   # [critique 19 nov.] 1 : debit massique suit la poussee REELLE (Isp inchange)
+ DCOMP = int(kw.get('dcomp', 0))   # [critique 19 nov.] 1 : estimateur ideal de delta : moteur commande u/(1-delta), plafonne a T_max (poussee reelle = u tant que possible)
+ THF = np.r_[(1.0 - DTHR) * np.ones(3), (1.0 - DTHR) if DMF else 1.0]; CURJ = [0]
++# [Experimentateur 20 nov. c1] eu_ug : biais d'accelerometre VRAI le long de la poussee reelle (micro-g, signe + = l'accelerometre surestime la poussee),
++#   NON modelise dans l'EKF (P0, Q inchanges) ; entre dans la mesure de poussee (mecanisation) et dans l'observation de delta_hat. Pas dans la verite.
++# tov=1 : compte les noeuds/pas ou la poussee VRAIE depasse T_max (le modele ne plafonne pas la poussee vraie). Defauts : code d'origine.
++EU = float(kw.get('eu_ug', 0.0)) * 9.80665e-6; TOV = int(kw.get('tov', 0)); TOVR = dict(nb=0, nt=0, rb=0.0, rt=0.0, nb_unc=0, rb_unc=0.0)
++
++
++def eu_vec(w):
++    nn = np.linalg.norm(w[:3])
++    return EU / L * np.asarray(w[:3], float) / nn if (EU and nn > 0) else np.zeros(3)
++
++
++def tov_rec(w, x, k):
++    if not TOV: return
++    um = ld.T_max / L * np.exp(-x[6]); r = float(np.linalg.norm(wtrue(w, x)[:3]) / um)
++    TOVR['r' + k] = max(TOVR['r' + k], r); TOVR['n' + k] += int(r > 1.0 + 1e-9)
++    if k == 'b' and DHAT:
++        ru = float(np.linalg.norm(np.asarray(w[:3], float)) / (1.0 - DH[0]) * (1.0 - DTHR) / um); TOVR['rb_unc'] = max(TOVR['rb_unc'], ru); TOVR['nb_unc'] += int(ru > 1.0 + 1e-9)
+ 
+ 
+ DHAT = int(kw.get('dhat', 0)); DHG = float(kw.get('dhg', 0.5)); DH = [0.0]; DHT = []
+@@ -69,6 +86,7 @@
+     a = np.linalg.norm(wc[:3]); umax = ld.T_max / L * np.exp(-x[6])
+     if a < (0.01 if DHFM == 'rls' else 0.05) * umax: return
+     am = wc[:3] * THF[:3] + Ci @ ((b - bh) + SIGA * rn_.standard_normal(3)) / L
++    if EU: am = am + eu_vec(wc[:3] * THF[:3])
+     d = 1.0 - float(am @ wc[:3]) / a ** 2
+     if DHFM == 'rls':   # [c3] RLS pondere w = (||u||/umax)^2 : g = max(w / sum w, 0,3) ; bornes [-0,05 ; 0,10] (DIM_DHAT.md) ; gel apres la porte (phase terminale et filet : pas d'appel)
+         w_ = (a / umax) ** 2; DHK[0] += w_; g_ = max(w_ / DHK[0], 0.3 * min(1.0, w_ / 0.25))   # plancher 0,3 aux noeuds >= 50 % de poussee, reduit en proportion de w sinon
+@@ -174,7 +192,7 @@
+         if np.linalg.norm(uhv) > hmax: uhv = uhv * hmax / np.linalg.norm(uhv)
+         u = Ci @ (uz * UH + uhv); nu_ = np.linalg.norm(u)
+         u, nu_ = M.tfloor(u, umax)   # [19 c1, Q70] T_min dans le filet
+-        w = np.r_[u, nu_]; p = np.exp(x[6]) * wtrue(w, x)
++        w = np.r_[u, nu_]; tov_rec(w, x, 't'); p = np.exp(x[6]) * wtrue(w, x)
+         ev = lambda s_, y: M.hgt(y); ev.terminal = True; ev.direction = -1
+         sol = solve_ivp(lambda s_, y: model.f(y, p / np.exp(y[6])), (tt, tt + dt), x, method='DOP853', rtol=1e-10, atol=1e-12, events=ev)
+         x = sol.y[:, -1]; tt = sol.t[-1]
+@@ -201,7 +219,7 @@
+         u = Ci @ a_s - fn; umax = ld.T_max / L * np.exp(-x[6]); nu_ = np.linalg.norm(u)
+         if nu_ > umax: u = u * umax / nu_; nu_ = umax
+         u, nu_ = M.tfloor(u, umax)   # [19 c1]
+-        w = np.r_[u, nu_]; p = np.exp(x[6]) * wtrue(w, x)
++        w = np.r_[u, nu_]; tov_rec(w, x, 't'); p = np.exp(x[6]) * wtrue(w, x)
+         ev = lambda s_, y: hgt(y); ev.terminal = True; ev.direction = -1
+         sol = solve_ivp(lambda s_, y: model.f(y, p / np.exp(y[6])), (tt, tt + dt), x, method='DOP853', rtol=1e-10, atol=1e-12, events=ev)
+         x = sol.y[:, -1]; tt = sol.t[-1]
+@@ -223,7 +241,7 @@
+     XT0 = xt.copy()
+     d0 = (float(np.linalg.norm(xt[:3] - nom['xi'][:3]) * L), float(np.linalg.norm(xt[3:6] - nom['xi'][3:6]) * L))
+     rn = np.random.default_rng(7000000 + 1000 * seed + i)   # flux separe pour la navigation
+-    RD = np.random.default_rng(11000000 + 1000 * seed + i); DH[0] = 0.0; DHK[0] = 0.0; del DHT[:]   # [dhat] flux separe (n'altere pas les autres)
++    RD = np.random.default_rng(11000000 + 1000 * seed + i); DH[0] = 0.0; DHK[0] = 0.0; del DHT[:]; TOVR.update(nb=0, nt=0, rb=0.0, rt=0.0, nb_unc=0, rb_unc=0.0)   # [dhat] flux separe (n'altere pas les autres)
+     rm = np.random.default_rng(9000000 + 1000 * seed + i)   # flux separe pour la carte (ne perturbe pas les autres flux : appariement exact smap=0 / smap>0)
+     zz = rm.standard_normal(4); BMAP[0] = SMAP * (PHs @ zz[:3]) + SMAPZ * zz[3] * UHs
+     TRC = []
+@@ -353,18 +371,21 @@
+                 xn_, hs_ = M.step_dense(xs_, wtrue(wj, xs_), ts_[q], ts_[q + 1], ns=12); hmin = min(hmin, hs_)
+                 dt = ts_[q + 1] - ts_[q]; Phi, Qd = Phi_Q(xh, dt); P = Phi @ P @ Phi.T + Qd
+                 wm = wj.copy(); wm[:3] = (wtrue(wj, xh)[:3] if DIMU else wj[:3]) + Ci @ (b - bh) / L
++                if EU: wm[:3] = wm[:3] + eu_vec(wtrue(wj, xs_))
+                 xh = prop_est(xh, wm, ts_[q], ts_[q + 1])
+                 nz = np.linalg.cholesky(Qd[:6, :6] + 1e-18 * np.eye(6)) @ rn.standard_normal(6)
+                 xh[:3] += Ci @ nz[:3] / L; xh[3:6] += Ci @ nz[3:6] / L
+                 b = b + np.sqrt(QB * dt) * rn.standard_normal(3); xh[6] = xn_[6]; xs_ = xn_
+                 xh, P, bh = MEAS(xs_, xh, P, bh, rn)
+             xt = xs_; X, W = X[1:], W[1:]; continue
++        tov_rec(wj, xt, 'b')
+         xt_new, hseg = M.step_dense(xt, wtrue(wj, xt), t[j], t[j + 1]); hmin = min(hmin, hseg); HN.append(M.hgt(xt_new))
+         if DHAT and NAV == 'ekf': dh_update(wcmd(wj, xt), xt, b, bh, RD)
+         if NAV == 'ekf':
+             dt = t[j + 1] - t[j]
+             Phi, Qd = Phi_Q(xh, dt); P = Phi @ P @ Phi.T + Qd
+             wm = wj.copy(); wm[:3] = (wtrue(wj, xh)[:3] if DIMU else wj[:3]) + Ci @ (b - bh) / L        # acceleration de poussee mesuree moins biais estime (km/s^2, modele)
++            if EU: wm[:3] = wm[:3] + eu_vec(wtrue(wj, xt))
+             xh = prop_est(xh, wm, t[j], t[j + 1])
+             nz = np.linalg.cholesky(Qd[:6, :6] + 1e-18 * np.eye(6)) @ rn.standard_normal(6)   # bruit accelerometre integre
+             xh[:3] += Ci @ nz[:3] / L; xh[3:6] += Ci @ nz[3:6] / L
+@@ -405,6 +426,8 @@
+     if FB38: out['fb38'] = fbinfo if TRIG[0] is not None else None
+     if TRACE: out['trace'] = TRC
+     if VERT is not None: out['vert'] = VERT
++    if EU or DMF: out.update(eu_ug=EU / 9.80665e-6, dmf=DMF)
++    if TOV: out['tov'] = {k_: (round(v_, 5) if isinstance(v_, float) else v_) for k_, v_ in TOVR.items()}
+     if GB or M.HSUB or DHFM != 'ema' or DHAT == 3: out.update(gb=GB, hsub=M.HSUB, dhf=DHFM, hmin_nodes_m=round(min(HN) * L, 2) if HN else None)   # [c3] (champs ajoutes seulement si option active)
+     if DHAT: out.update(dhat=DHAT, dh_final=DH[0], dh_trace=DHT[::4], dh_all=DHT, dh_plan=DHLOG, n_scvx_replan=NSCV[0], dhg=DHG, dh0=DH0, dhm=DHM)
+     # [19 c1, Q69/Q70] champs du garde-fou (les champs d'origine sont inchanges)

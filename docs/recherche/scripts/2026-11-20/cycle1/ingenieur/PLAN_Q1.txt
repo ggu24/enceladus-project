@@ -1,0 +1,22 @@
+PLAN MC Q1 (ablation de la borne) -- Ingenieur, nuit du 20 nov. 2026, cycle 1. Ecrit a 02:22 Paris AVANT tout tirage Q1.
+Code : copie non modifiee de docs/recherche/scripts/2026-11-19/cycle3/ingenieur/work/ (mc_final_vert2.py, mc_term_TR.py, seq.py, bstar.json)
+dans scratchpad/cycle1/ingenieur/work/ ; seuls les chemins des arguments (bprof) changent. Verification prealable : defaut (dthr=0) graine 2000
+identique champ par champ a A2P_P4.jsonl, et P1 graine 2000 identique a A2P_P1.jsonl (hors cpu, t_replan_med_s).
+Configuration Q1 : C="scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60"
+  F="beta=0.02995 bprof=<work>/bstar.json ebias=1 fb38=5" orb="NRHO L2" ; X = "dhat=1 dhf=rls gb=1 hsub=1 dthr=0.02" ; graines 2000-2029 (i0=2000 n=30).
+Compatibilite (lecture du code, mc_final_vert2.py l. 51-83) : dhat=1 -> plan_bound renvoie (tf,1,0) (borne (1-beta_j)T_max, pas de min(.,1-dh)),
+  wcmd compense u/(1-dh) plafonne a T_max ; dh_update applique le RLS des que DHAT!=0 et dhf=rls ; gb et hsub independants de dhat. Aucun patch.
+  ATTENTION (declare) : dhat=3 differe de dhat=1 par (i) la borne min(1-beta_j,1-dh) T_max, (ii) T_min x (1-dh) (M.DHF), (iii) le declenchement
+  d'un SCvx complet de replanification quand dh saute de > dhs=0,005 (l. 314-316). L'ablation P1-Q1 mesure donc (i)+(ii)+(iii) ensemble ("la borne au sens du code dhat=3").
+Comparaisons appariees (memes graines) : P1 = A'' (dhat=3 dhf=rls gb=1 hsub=1 dthr=0.02), P2 = dhat=1 dthr=0.02 (filtre ema, sans gb ni hsub), A2P_P1/P2.jsonl d'hier.
+  P1 - Q1 : effet de la borne (i-iii). Q1 - P2 : effet du filtre RLS + gb + hsub sous dhat=1.
+Statistiques (definitions = stats_a2p.py d'hier : contact, crash, principal = contact ET h_min>10 m ET rh_map<100 m) :
+  principal k/30 + Clopper-Pearson bilaterale 90 % ; crash ; filet (fb38) ; h_min continu min et mediane ; h_min apparie (P1-Q1, Q1-P2) moyenne + IC t 90 % ;
+  ergols apparies (P1-Q1, Q1-P2) moyenne + IC t 90 % (et hors filet) ; McNemar exact (binomial bilateral sur discordances) pour le critere principal si discordances.
+Regle de conclusion (fixee avant) : "effet propre de la borne isolable sur h_min" si l'IC t 90 % de h_min(P1)-h_min(Q1) exclut 0 ; sur le critere principal
+  seulement si McNemar p<0,10 (improbable a n=30, declare). Idem pour Q1-P2 (filtre+gb+hsub). Si les deux IC excluent 0 : effets partages, chiffres donnes.
+PREVISIONS (avant tirage) : Q1 principal 29/30 (P2 avait 28/30 a cause de h_min 7,9 et 8,9 m sur 2010 et 2019 ; je prevois que le RLS en rattrape au moins un) ;
+  crash 0 ; filet 1 (2000) ; h_min continu median Q1 ~ 39 m (entre P2 34,0 et P1 44,6) ; min ~ 15 m ;
+  h_min apparie P1-Q1 ~ +5 m (IC excluant 0, probabilite subjective 0,6) ; Q1-P2 ~ +5 m (probabilite que l'IC exclue 0 : 0,6) ;
+  ergols P1-Q1 ~ +0,3 kg ; Q1-P2 ~ +0,2 kg. Garde-fou : n_bad ~0 (comme P1/P2).
+Execution : un seul processus, nice -n 10, ~25 s/tirage -> ~13 min. Sortie : work/Q1.jsonl. Tout ecart sera declare et date.

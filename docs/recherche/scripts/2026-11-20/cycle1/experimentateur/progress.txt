@@ -1,0 +1,28 @@
+CHK debut 02:20:07
+E1 2060 debut 02:20:37 dthr=-0.02 dmf=1 tov=1
+E3 2000 debut 02:25:58 dthr=0.02 eu_ug=300 tov=1
+E2 2060 debut 02:31:02 dthr=-0.01 dmf=1 tov=1
+E1 2070 debut 02:35:13 dthr=-0.02 dmf=1 tov=1
+E3 2010 debut 02:39:15 dthr=0.02 eu_ug=300 tov=1
+E2 2070 debut 02:42:15 dthr=-0.01 dmf=1 tov=1
+E1 2080 debut 02:45:08 dthr=-0.02 dmf=1 tov=1
+E3 2020 debut 02:48:08 dthr=0.02 eu_ug=300 tov=1
+E2 2080 debut 02:51:33 dthr=-0.01 dmf=1 tov=1
+ECART1 : E2 2080 coupe, E4 2000 debut 02:51:35
+FIN 02:55:02
+E2 2080 debut (run3) 02:55:03
+E4 2010 debut (run3) 02:58:07
+E4 2020 debut (run3) 03:01:24
+FIN3 03:04:43
+T CHK debut 03:07:48
+Ti debut 03:07:48 eu_ug=100 eum=mech
+Tii debut 03:07:48 eu_ug=100 eum=obs
+Tiii debut 03:07:48 eu_ug=100 sbf_ug=100
+Tiv debut 03:07:48 eu_ug=30
+FINT 03:07:48
+T CHK debut 03:08:23
+Ti debut 03:08:53 eu_ug=100 eum=mech
+Tii debut 03:11:36 eu_ug=100 eum=obs
+Tiii debut 03:15:03 eu_ug=100 sbf_ug=100
+Tiv debut 03:18:09 eu_ug=30
+FINT 03:20:58

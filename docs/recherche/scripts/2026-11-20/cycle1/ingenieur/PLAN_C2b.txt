@@ -1,0 +1,11 @@
+ADDENDUM PLAN_C2 (ecrit 02:53 Paris, AVANT tout tirage C2b) -- ECART DECLARE.
+Constat (02:52, lecture de work2/C2_P08.jsonl et C2_P00.jsonl, bloc 2120-2129) : sur 2122, 2126, 2129, delta_pl est passe a 0,24 % au noeud 4 dans les DEUX strates
+  alors que delta_hat n'avait encore recu aucune mesure (delta_hat = 0 au noeud 4 ; dh_trace[0] = 1,3e-2 / 7e-3 / 1,5e-2 a delta = 0,8 %) : le min() verrouille
+  irreversiblement delta_pl sur l'a priori nul de delta_hat. C'est un defaut de MON implementation (PROP_C suppose delta_hat informatif), pas de C2.
+Correctif (work3/, patch_C2_correctif.diff) : delta_pl n'est mis a jour que si delta_hat a recu au moins une mesure (len(DHT) > 0).
+Le bloc 2130 de C2 (bugge) est arrete ; les tirages bugges du bloc 2120 sont conserves (work2/C2_P*.jsonl) et rapportes a part, non utilises pour la conclusion.
+Nouveau tirage C2b (code work3, meme configuration C2) : 2120-2129 a delta = 0,8 % puis a delta = 0, apparie a A2_P08 / A2_P00 (work2, deja tires, code A'' identique) ;
+  puis, si l'heure le permet, 2130-2134 dans l'ordre C2b@0,8 %, A''@0,8 %, C2b@0, A''@0 (paires completes seulement a 03:06).
+Verification : sur une graine non verrouillee (2120), C2b doit etre identique champ par champ a C2 (work2).
+PREVISIONS C2b (mises a jour apres lecture du bloc bugge, declare) : principal 10/10 par strate ; ergols C2b - A'' a 0,8 % : +2 kg (IC excluant 0) ;
+  a delta = 0 : +0,5 kg (IC contenant 0, probabilite 0,6) ; h_min apparie : IC contenant 0 dans les deux strates.

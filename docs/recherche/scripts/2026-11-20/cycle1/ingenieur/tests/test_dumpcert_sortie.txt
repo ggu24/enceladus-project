@@ -1,0 +1,10 @@
+== defaut work4 (dtab+dumpcert, options coupees) graine 2000 vs A2P_P4
+seed 2000 champs communs 53 (hors cpu, t_replan_med_s) ; differents : [] ; ajoutes : [] ; manquants : []
+feuilles 516 communes 516 differentes [] manquantes [] ajoutees []
+== dumpcert=1 A'' 2 % graine 2000 vs A2P_P1 (jsonl inchange)
+seed 2000 champs communs 67 (hors cpu, t_replan_med_s) ; differents : [] ; ajoutes : [] ; manquants : []
+feuilles 611 communes 611 differentes [] manquantes [] ajoutees []
+-rw-r--r-- 1 root root 37081 Nov 20 02:28 work4/cert_T_dumpcert_2000.npz
+100 cles ; noeuds [4, 8, 12, 16, 20, 24, 28, 32, 36, 38]
+{'DHF_32': (), 'DHP_32': (), 'DH_32': (), 'Dj_32': (), 'TF_32': (), 'W_32': (8, 4), 'Xs_32': (9, 7), 'mode_32': (), 't_32': (9,), 'xhj_32': (7,)}
+TF_32 0.9801385089851332 DHP_32 0.019861491014866756 mode_4 rti

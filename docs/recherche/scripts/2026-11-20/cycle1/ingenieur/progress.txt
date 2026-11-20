@@ -1,0 +1,25 @@
+chk debut 02:18:01
+chk fin 02:19:10
+Q1 debut 02:19:12
+Q1 fin 02:28:43
+tests debut 02:28:45
+tests fin 02:32:13
+Q2 debut 02:32:13
+Q2 fin 02:40:05
+C2_P08 2120 debut 02:40:05
+A2_P08 2120 debut 02:42:51
+C2_P00 2120 debut 02:45:44
+A2_P00 2120 debut 02:48:46
+C2_P08 2130 debut 02:50:56
+ARRET C2 bloc 2130 (C2 bugge : verrou delta_pl avant toute mesure) 02:51:28
+C2b 2120 debut 02:51:28
+C2b 2130 debut 02:56:30
+graine 2130 fin 02:58:15
+graine 2131 fin 02:59:55
+graine 2132 fin 03:01:45
+graine 2133 fin 03:03:29
+graine 2134 fin 03:05:20
+FIN C2b 03:05:20
+dtab debut 03:26:09
+dtab fin 03:27:11
+dc fin 03:28:01

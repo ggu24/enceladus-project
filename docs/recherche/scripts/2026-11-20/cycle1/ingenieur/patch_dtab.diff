@@ -1,0 +1,46 @@
+--- a/mc_final_vert2.py
++++ b/mc_final_vert2.py
+@@ -39,6 +39,17 @@
+ DMF = int(kw.get('dmf', 0))   # [critique 19 nov.] 1 : debit massique suit la poussee REELLE (Isp inchange)
+ DCOMP = int(kw.get('dcomp', 0))   # [critique 19 nov.] 1 : estimateur ideal de delta : moteur commande u/(1-delta), plafonne a T_max (poussee reelle = u tant que possible)
+ THF = np.r_[(1.0 - DTHR) * np.ones(3), (1.0 - DTHR) if DMF else 1.0]; CURJ = [0]
++DTAB = None   # [Ingenieur 20 nov. c1] dtab=<csv> : delta PAR GRAINE (colonnes graine,delta) ; THF modifie EN PLACE avant chaque tirage (THF/VERT figes a l'import sinon)
++if 'dtab' in kw:
++    import csv
++    DTAB = {int(r_['graine']): float(r_['delta']) for r_ in csv.DictReader(open(kw['dtab']))}
++
++
++def set_delta(d):
++    """[20 c1] fixe delta pour le tirage courant (dtab) : DTHR global, THF en place, VERT['dthr']."""
++    global DTHR
++    DTHR = float(d); THF[:] = np.r_[(1.0 - DTHR) * np.ones(3), (1.0 - DTHR) if DMF else 1.0]
++    if VERT is not None: VERT['dthr'] = DTHR
+ 
+ 
+ DHAT = int(kw.get('dhat', 0)); DHG = float(kw.get('dhg', 0.5)); DH = [0.0]; DHT = []
+@@ -86,7 +97,7 @@
+     c = 1.0 / (1.0 - DTHR); wc = np.asarray(w, float) * c; umax = ld.T_max / L * np.exp(-x[6]); nn = np.linalg.norm(wc[:3])
+     if nn > umax: wc = wc * umax / nn
+     return wc * THF
+-VERT = dict(asc=ASC, abias=ABIAS, aloss=ALOSS, aout=AOUT, dthr=DTHR, dimu=DIMU) if (ASC or ABIAS or ALOSS is not None or AOUT >= 0 or DTHR) else None
++VERT = dict(asc=ASC, abias=ABIAS, aloss=ALOSS, aout=AOUT, dthr=DTHR, dimu=DIMU) if (ASC or ABIAS or ALOSS is not None or AOUT >= 0 or DTHR or DTAB is not None) else None
+ MU = float(kw.get('mu', 7.211e9))   # m^3/s^2, GM d'Encelade
+ C = model.C; Ci = np.linalg.inv(C)
+ # [cycle1 16 nov., Reviewer] BIAIS DE CARTE : erreur constante (par graine) du repere de la carte, vue par la mesure TRN seule.
+@@ -220,6 +231,7 @@
+ 
+ 
+ def run(i, nom):
++    if DTAB is not None: set_delta(DTAB[i])   # [20 c1] KeyError si la graine manque au CSV (voulu)
+     seed, scen = M.seed, M.scen; SC = M.SC; kwm = kw
+     rng = np.random.default_rng(1000 * seed + i + (0 if scen == 'A' else 500000))
+     t = nom['t']; N = len(t) - 1
+@@ -408,7 +420,7 @@
+                                          bh_err_m=round(float(np.linalg.norm(PHs @ (BMAP[0] - BMH[0]))), 2))
+     if FB38: out['fb38'] = fbinfo if TRIG[0] is not None else None
+     if TRACE: out['trace'] = TRC
+-    if VERT is not None: out['vert'] = VERT
++    if VERT is not None: out['vert'] = dict(VERT)   # [20 c1] copie (VERT peut changer par graine avec dtab ; contenu identique sinon)
+     if DHAT == 4: out.update(dpri=DPRI, dpk=DPK, dpl_final=DPL[0])   # [20 c1]
+     if GBT != 1e-3: out.update(gbt=GBT)   # [20 c1]
+     if GB or M.HSUB or DHFM != 'ema' or DHAT == 3: out.update(gb=GB, hsub=M.HSUB, dhf=DHFM, hmin_nodes_m=round(min(HN) * L, 2) if HN else None)   # [c3] (champs ajoutes seulement si option active)

@@ -1,0 +1,12 @@
+== AVANT : code du 19 nov. (work/, hsub=1 ; hsub=2 n'y existe pas : HSUB>=2 se comporte comme 1)
+{"hsub": 2, "J": 32, "dz_m": 100.0, "status": "optimal", "nu": 0.008027602576972652, "n_subnodes_ref_below": 3, "min_h_lin_m": 25.617592560437487, "min_h_true_m": 25.61759350683701, "hfloor_m": 40.0}
+FAIL
+exit=0
+== work2 hsub=1 (code du 19 conserve)
+{"hsub": 1, "J": 32, "dz_m": 100.0, "status": "optimal", "nu": 0.008027602576972652, "n_subnodes_ref_below": 3, "min_h_lin_m": 25.617592560437487, "min_h_true_m": 25.61759350683701, "hfloor_m": 40.0}
+FAIL
+== APRES : work2 hsub=2
+{"hsub": 2, "J": 32, "dz_m": 100.0, "status": "optimal", "nu": 0.00830776794405173, "n_subnodes_ref_below": 3, "min_h_lin_m": 39.99999888194033, "min_h_true_m": 39.99999888199568, "hfloor_m": 40.0}
+PASS
+== limite : DZ=0.15 (bosse 150 m), work2 hsub=2
+AssertionError: infeasible

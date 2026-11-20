@@ -1,0 +1,11 @@
+--- a/mc_final_vert2.py
++++ b/mc_final_vert2.py
+@@ -53,7 +53,7 @@
+     """[Ingenieur 19 nov. c2, A'] borne de planification : dhat=2 -> (tf (1-d), 1-d, d), d = min(delta_hat + dhm, 0,2) ; sinon (tf, 1, 0)."""
+     if DHAT not in (2, 3, 4): return tf, 1.0, 0.0
+     if DHAT == 4:   # [20 c1, C2] borne (1-beta_j)(1-delta_pl) T_max sur la poussee REELLE (commande u/(1-delta_hat)) ; delta_pl_0 = dpri a l'allumage
+-        if PLJ[0] > 0: DPL[0] = float(min(DPL[0], DH[0] + DPK))
++        if PLJ[0] > 0 and len(DHT) > 0: DPL[0] = float(min(DPL[0], DH[0] + DPK))   # [20 c1, corr. 02:53] pas de mise a jour avant la 1re mesure de delta_hat
+         d = DPL[0]; return tf * (1.0 - d), 1.0 - d, d
+     d = float(min(DH[0] + DHM, 0.2))
+     if DHAT == 3: return min(tf, 1.0 - d), 1.0 - d, d   # [c3, A''] borne min(1-beta_j, 1-delta_hat) T_max

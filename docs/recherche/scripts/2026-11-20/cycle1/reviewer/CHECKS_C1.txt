@@ -1,0 +1,47 @@
+CHECKS_C1 -- Reviewer, 20 nov. 2026 c1. Recalcul independant chk/chk_c1.py (python3 -I), arrete a 03:03:03 Paris. CP UNILATERALE 90 %. Paires : IC t 90 % bilateral. Audit : voir rapport.
+P1   n=30 [2000-2029] principal 30/30 (CP90u 92.6 %) site 28 crash 0 filet 1 h_min min 24.4 med 44.6 <20m 0 ergols med 225.45
+      dh_final med 0.0200 min 0.0191 max 0.0208 ; gd n_bad>0 : 0 ; tov []
+P2   n=30 [2000-2029] principal 28/30 (CP90u 83.2 %) site 26 crash 0 filet 1 h_min min 7.9 med 34.0 <20m 6 ergols med 224.75
+      echecs : [(2010, 7.9, []), (2019, 8.8, [])]
+      dh_final med 0.0201 min 0.0192 max 0.0208 ; gd n_bad>0 : 0 ; tov []
+P3   n=30 [2000-2029] principal 30/30 (CP90u 92.6 %) site 28 crash 0 filet 0 h_min min 25.9 med 47.7 <20m 0 ergols med 222.03
+      dh_final med 0.0001 min -0.0009 max 0.0007 ; gd n_bad>0 : 0 ; tov []
+P4   n=30 [2000-2029] principal 30/30 (CP90u 92.6 %) site 28 crash 0 filet 0 h_min min 28.9 med 48.0 <20m 0 ergols med 221.88
+R0   n=30 [2060-2089] principal 30/30 (CP90u 92.6 %) site 28 crash 0 filet 0 h_min min 34.6 med 49.9 <20m 0 ergols med 221.31
+M10  n=30 [2060-2089] principal 30/30 (CP90u 92.6 %) site 26 crash 0 filet 0 h_min min 46.6 med 56.8 <20m 0 ergols med 219.94
+Q1   n=30 [2000-2029] principal 30/30 (CP90u 92.6 %) site 28 crash 0 filet 1 h_min min 11.8 med 36.9 <20m 5 ergols med 224.69
+      dh_final med 0.0201 min 0.0191 max 0.0208 ; gd n_bad>0 : 0 ; tov []
+E1   n=30 [2060-2089] principal 30/30 (CP90u 92.6 %) site 28 crash 0 filet 0 h_min min 33.5 med 48.7 <20m 0 ergols med 221.18
+      dh_final med -0.0201 min -0.0205 max -0.0193 ; gd n_bad>0 : 0 ; tov [(2068, {'nb': 2, 'nt': 0, 'rb': 1.00073, 'rt': 0.63058, 'nb_unc': 2, 'rb_unc': 1.00073}), (2070, {'nb': 2, 'nt': 0, 'rb': 1.00021, 'rt': 0.63027, 'nb_unc': 2, 'rb_unc': 1.00021}), (2073, {'nb': 1, 'nt': 0, 'rb': 1.00019, 'rt': 0.65389, 'nb_unc': 1, 'rb_unc': 1.00019}), (2077, {'nb': 1, 'nt': 0, 'rb': 1.00001, 'rt': 0.83225, 'nb_unc': 1, 'rb_unc': 1.00001}), (2078, {'nb': 1, 'nt': 0, 'rb': 1.00054, 'rt': 0.97481, 'nb_unc': 1, 'rb_unc': 1.00054})]
+E2   n=30 [2060-2089] principal 30/30 (CP90u 92.6 %) site 28 crash 0 filet 0 h_min min 33.3 med 48.8 <20m 0 ergols med 221.19
+      dh_final med -0.0101 min -0.0105 max -0.0093 ; gd n_bad>0 : 0 ; tov [(2063, {'nb': 1, 'nt': 0, 'rb': 1.00002, 'rt': 0.62957, 'nb_unc': 1, 'rb_unc': 1.00002}), (2068, {'nb': 2, 'nt': 0, 'rb': 1.00076, 'rt': 0.63058, 'nb_unc': 2, 'rb_unc': 1.00076}), (2070, {'nb': 2, 'nt': 0, 'rb': 1.00023, 'rt': 0.63027, 'nb_unc': 2, 'rb_unc': 1.00023}), (2073, {'nb': 1, 'nt': 0, 'rb': 1.00022, 'rt': 0.659, 'nb_unc': 1, 'rb_unc': 1.00022}), (2074, {'nb': 1, 'nt': 0, 'rb': 1.00056, 'rt': 0.62983, 'nb_unc': 1, 'rb_unc': 1.00056})]
+E3   n=30 [2000-2029] principal 0/30 (CP90u 0.0 %) site 0 crash 30 filet 30 h_min min 243.2 med 284.5 <20m 0 ergols med 215.12
+      echecs : [(2000, 254.8, ['vz', 'vh', 'rh']), (2001, 302.6, ['vz', 'vh', 'rh']), (2002, 298.1, ['vz', 'vh', 'rh']), (2003, 284.2, ['vz', 'vh', 'rh']), (2004, 317.2, ['vz', 'vh', 'rh']), (2005, 309.0, ['vz', 'vh', 'rh']), (2006, 276.5, ['vz', 'vh', 'rh']), (2007, 299.7, ['vz', 'vh', 'rh']), (2008, 261.6, ['vz', 'vh', 'rh']), (2009, 292.9, ['vz', 'vh', 'rh']), (2010, 324.5, ['vz', 'vh', 'rh']), (2011, 284.8, ['vz', 'vh', 'rh']), (2012, 269.1, ['vz', 'vh', 'rh']), (2013, 321.7, ['vz', 'vh', 'rh']), (2014, 299.9, ['vz', 'vh', 'rh']), (2015, 282.1, ['vz', 'vh', 'rh']), (2016, 311.6, ['vz', 'vh', 'rh']), (2017, 283.6, ['vz', 'vh', 'rh']), (2018, 281.9, ['vz', 'vh', 'rh']), (2019, 272.4, ['vz', 'vh', 'rh']), (2020, 258.4, ['vz', 'vh', 'rh']), (2021, 315.8, ['vz', 'vh', 'rh']), (2022, 243.2, ['vz', 'vh', 'rh']), (2023, 277.7, ['vz', 'vh', 'rh']), (2024, 268.2, ['vz', 'vh', 'rh']), (2025, 276.0, ['vz', 'vh', 'rh']), (2026, 296.0, ['vz', 'vh', 'rh']), (2027, 325.9, ['vz', 'vh', 'rh']), (2028, 341.6, ['vz', 'rh']), (2029, 276.1, ['vz', 'vh', 'rh'])]
+      dh_final med 0.0175 min 0.0161 max 0.0187 ; gd n_bad>0 : 0 ; tov []
+E4   n=24 [2000-2023] principal 15/24 (CP90u 47.4 %) site 14 crash 9 filet 17 h_min min 10.2 med 290.9 <20m 3 ergols med 223.11
+      echecs : [(2000, 341.3, ['vh', 'rh']), (2003, 355.6, ['vh', 'rh']), (2006, 326.4, ['vz']), (2008, 330.2, ['vz', 'rh']), (2009, 391.2, ['vz', 'vh', 'rh']), (2011, 354.1, ['vz']), (2018, 363.4, ['vz', 'vh', 'rh']), (2019, 303.7, ['vz', 'vh']), (2020, 343.6, ['vz'])]
+      dh_final med 0.0191 min 0.0181 max 0.0202 ; gd n_bad>0 : 0 ; tov []
+Q2   n=30 [2000-2029] principal 30/30 (CP90u 92.6 %) site 28 crash 0 filet 1 h_min min 22.6 med 44.6 <20m 0 ergols med 225.73
+      dh_final med 0.0201 min 0.0191 max 0.0208 ; gd n_bad>0 : 0 ; tov []
+C2_P08 n=11 [2120-2130] principal 11/11 (CP90u 81.1 %) site 11 crash 0 filet 0 h_min min 20.1 med 50.0 <20m 0 ergols med 224.35
+      dh_final med 0.0079 min 0.0074 max 0.0084 ; gd n_bad>0 : 1 ; tov []
+A2_P08 n=10 [2120-2129] principal 10/10 (CP90u 79.4 %) site 10 crash 0 filet 0 h_min min 21.8 med 46.1 <20m 0 ergols med 221.92
+      dh_final med 0.0079 min 0.0077 max 0.0084 ; gd n_bad>0 : 0 ; tov []
+C2_P00 n=10 [2120-2129] principal 10/10 (CP90u 79.4 %) site 10 crash 0 filet 0 h_min min 23.0 med 46.9 <20m 0 ergols med 221.71
+      dh_final med -0.0001 min -0.0003 max 0.0005 ; gd n_bad>0 : 0 ; tov []
+A2_P00 n=10 [2120-2129] principal 10/10 (CP90u 79.4 %) site 10 crash 0 filet 0 h_min min 23.2 med 47.3 <20m 0 ergols med 221.51
+      dh_final med -0.0001 min -0.0003 max 0.0004 ; gd n_bad>0 : 1 ; tov []
+  P1-Q1 : 30 paires ; principal P1 seul 0, Q1 seul 0 (McNemar bil. p=1.00) ; h_min +9.45 [+7.39 ; +11.50] (n=30) ; ergols +0.25 [-0.22 ; +0.72] (n=30)
+  Q1-P2 : 30 paires ; principal Q1 seul 2, P2 seul 0 (McNemar bil. p=0.50) ; h_min +1.00 [-0.76 ; +2.76] (n=30) ; ergols +0.21 [+0.03 ; +0.38] (n=30)
+  P1-P2 : 30 paires ; principal P1 seul 2, P2 seul 0 (McNemar bil. p=0.50) ; h_min +10.45 [+8.09 ; +12.81] (n=30) ; ergols +0.46 [+0.06 ; +0.86] (n=30)
+  E3-P1 : 30 paires ; principal E3 seul 0, P1 seul 30 (McNemar bil. p=0.00) ; h_min +242.01 [+227.82 ; +256.21] (n=30) ; ergols -10.43 [-11.52 ; -9.34] (n=30)
+  E4-P1 : 24 paires ; principal E4 seul 0, P1 seul 9 (McNemar bil. p=0.00) ; h_min +187.67 [+137.79 ; +237.55] (n=24) ; ergols +1.07 [-1.94 ; +4.07] (n=24)
+  E1-R0 : 30 paires ; principal E1 seul 0, R0 seul 0 (McNemar bil. p=1.00) ; h_min -0.31 [-0.83 ; +0.20] (n=30) ; ergols -0.42 [-0.72 ; -0.12] (n=30)
+  E2-R0 : 30 paires ; principal E2 seul 0, R0 seul 0 (McNemar bil. p=1.00) ; h_min -0.30 [-0.66 ; +0.05] (n=30) ; ergols -0.43 [-0.72 ; -0.14] (n=30)
+  E1-M10 : 30 paires ; principal E1 seul 0, M10 seul 0 (McNemar bil. p=1.00) ; h_min -6.53 [-7.34 ; -5.71] (n=30) ; ergols +0.92 [+0.63 ; +1.22] (n=30)
+  E2-M10 : 30 paires ; principal E2 seul 0, M10 seul 0 (McNemar bil. p=1.00) ; h_min -6.51 [-7.39 ; -5.64] (n=30) ; ergols +0.91 [+0.63 ; +1.20] (n=30)
+  P1-Q2 : 30 paires ; principal P1 seul 0, Q2 seul 0 (McNemar bil. p=1.00) ; h_min -0.11 [-0.51 ; +0.29] (n=30) ; ergols -0.46 [-0.77 ; -0.14] (n=30)
+  Q2-Q1 : 30 paires ; principal Q2 seul 0, Q1 seul 0 (McNemar bil. p=1.00) ; h_min +9.56 [+7.42 ; +11.69] (n=30) ; ergols +0.71 [+0.34 ; +1.08] (n=30)
+  C2_P08-A2_P08 : 10 paires ; principal C2_P08 seul 0, A2_P08 seul 0 (McNemar bil. p=1.00) ; h_min +1.89 [-0.67 ; +4.46] (n=10) ; ergols +2.14 [+1.02 ; +3.26] (n=10)
+  C2_P00-A2_P00 : 10 paires ; principal C2_P00 seul 0, A2_P00 seul 0 (McNemar bil. p=1.00) ; h_min -0.23 [-0.41 ; -0.05] (n=10) ; ergols -0.05 [-1.68 ; +1.57] (n=10)
+  P1 : plans ou la borne = 1-dh (active) 90/300 ; noeuds [32, 36, 38]

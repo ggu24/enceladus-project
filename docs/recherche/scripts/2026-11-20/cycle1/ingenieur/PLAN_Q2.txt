@@ -1,0 +1,10 @@
+PLAN MC Q2 (ablation complementaire, ajoutee a 02:31 Paris APRES lecture des 27 premiers tirages Q1 -- ecart au PLAN_Q1 declare : analyse non prevue).
+Motif : P1-Q1 melange (i) la borne min(1-beta_j,1-dh) T_max (active aux noeuds 32, 36, 38 a delta=2 %), (ii) T_min x (1-dh) (sans effet : tmin=0),
+  (iii) le SCvx complet de replanification declenche par un saut de dh > dhs (noeuds 4 et 8 ; n_scvx_replan 30 sur P1, 0 sur Q1).
+Q2 = dhat=3 dhf=rls gb=1 hsub=1 dhs=1 dthr=0.02 (dhs=1 : jamais de SCvx de replanification ; la borne (i) reste), graines 2000-2029, code work/ (non modifie, celui de Q1).
+Comparaisons : P1 - Q2 = effet de (iii) ; Q2 - Q1 = effet de (i) seule. Memes statistiques que PLAN_Q1 (stats_pair.py).
+Regle : effet isole si l'IC t 90 % de h_min apparie exclut 0.
+PREVISION : je pense que l'essentiel des +10 m de h_min vient de (iii) (replanification complete apres la 1re poussee, quand dh passe de 0 a 2 %)
+  et non de la borne aux noeuds 32-38 : Q2 - Q1 h_min ~ +2 m (IC contenant 0, probabilite 0,55), P1 - Q2 ~ +8 m (IC excluant 0, probabilite 0,6).
+  Principal Q2 30/30, crash 0.
+Ordre : Q2 tire apres les tests 1021 et AVANT C2 (C2 tronque par blocs si besoin, comme prevu dans PLAN_C2).

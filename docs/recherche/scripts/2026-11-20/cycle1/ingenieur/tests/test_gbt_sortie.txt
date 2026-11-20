@@ -1,0 +1,9 @@
+== AVANT (code du 19, work/, gbt=2e-3 ignore)
+{"i": 1021, "gbt": null, "acts": [[16, "c", null, {"nu": 1.3963417259274384e-11, "ddh": -0.00128}]], "gd": {"n_check": 11, "n_bad": 1, "a": 0, "b": 0, "c": 1, "c_nodes": 1, "b_ref": 1}, "ok": true, "hmin_cont_m": 55.43, "fuel": 236.177}
+FAIL
+== APRES (work2, gbt=2e-3)
+{"i": 1021, "gbt": 0.002, "acts": [[16, "b", -0.00128, null], [20, "b", -0.00043, null]], "gd": {"n_check": 10, "n_bad": 2, "a": 0, "b": 2, "c": 0, "c_nodes": 0}, "ok": false, "hmin_cont_m": -59.41, "fuel": 255.779}
+PASS
+== reference 19 nov. T_R4p_gb_hsub (seuil 1e-3)
+{"i": 1021, "gbt": null, "acts": [[16, "c", null, {"nu": 1.3963417259274384e-11, "ddh": -0.00128}]], "gd": {"n_check": 11, "n_bad": 1, "a": 0, "b": 0, "c": 1, "c_nodes": 1, "b_ref": 1}, "ok": true, "hmin_cont_m": 55.43, "fuel": 236.177}
+FAIL

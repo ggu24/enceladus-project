@@ -1,0 +1,12 @@
+C2b_P08 n=14 ids 2120-2133 : principal 14/14 CP90 bilat [0.807 ; 1.000] ; echecs [] ; site vrai 14/14 ; crash 0 [] ; filet 0 []
+   h_min continu : min 28.0 m (graine 2122), mediane 51.1 m ; ergols moyenne 225.86 kg ; nu_max max 0.003 ; garde-fou {'n_check': 154, 'n_bad': 2, 'a': 2, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0} ; dh_final moy 0.00802 ; dpl_final moy 0.00761 min 0.00558 max 0.00800 ; n_scvx_replan total 0
+A2_P08 n=14 ids 2120-2133 : principal 14/14 CP90 bilat [0.807 ; 1.000] ; echecs [] ; site vrai 14/14 ; crash 0 [] ; filet 0 []
+   h_min continu : min 21.8 m (graine 2122), mediane 49.6 m ; ergols moyenne 223.31 kg ; nu_max max 0.0042 ; garde-fou {'n_check': 154, 'n_bad': 0, 'a': 0, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0} ; dh_final moy 0.00798 ; n_scvx_replan total 14
+C2b_P00 n=13 ids 2120-2132 : principal 13/13 CP90 bilat [0.794 ; 1.000] ; echecs [] ; site vrai 13/13 ; crash 0 [] ; filet 0 []
+   h_min continu : min 25.6 m (graine 2122), mediane 49.9 m ; ergols moyenne 223.39 kg ; nu_max max 0.0026 ; garde-fou {'n_check': 143, 'n_bad': 1, 'a': 1, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0} ; dh_final moy -0.00004 ; dpl_final moy 0.00087 min -0.00225 max 0.00271 ; n_scvx_replan total 6
+A2_P00 n=13 ids 2120-2132 : principal 13/13 CP90 bilat [0.794 ; 1.000] ; echecs [] ; site vrai 13/13 ; crash 0 [] ; filet 0 []
+   h_min continu : min 23.2 m (graine 2122), mediane 49.4 m ; ergols moyenne 222.71 kg ; nu_max max 0.0023 ; garde-fou {'n_check': 143, 'n_bad': 1, 'a': 1, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0} ; dh_final moy -0.00008 ; n_scvx_replan total 0
+C2b_P08 - A2_P08 : n=14 ergols +2.55 kg IC t 90 % [+1.70 ; +3.40] (hors filet n=14 +2.55) ; h_min +1.9 m IC t 90 % [-0.0 ; +3.8], mediane +0.3, >0 : 8/14 ; principal discordances A seul 0, B seul 0, McNemar exact p=1
+C2b_P00 - A2_P00 : n=13 ergols +0.68 kg IC t 90 % [-0.70 ; +2.06] (hors filet n=13 +0.68) ; h_min +0.2 m IC t 90 % [-0.3 ; +0.7], mediane -0.0, >0 : 5/13 ; principal discordances A seul 0, B seul 0, McNemar exact p=1
+C2b_P08 - C2b_P00 : n=13 ergols +2.61 kg IC t 90 % [+2.02 ; +3.21] (hors filet n=13 +2.61) ; h_min +0.7 m IC t 90 % [-0.1 ; +1.4], mediane +0.1, >0 : 7/13 ; principal discordances A seul 0, B seul 0, McNemar exact p=1
+A2_P08 - A2_P00 : n=13 ergols +0.64 kg IC t 90 % [-0.30 ; +1.58] (hors filet n=13 +0.64) ; h_min -1.3 m IC t 90 % [-2.7 ; +0.2], mediane -0.0, >0 : 4/13 ; principal discordances A seul 0, B seul 0, McNemar exact p=1

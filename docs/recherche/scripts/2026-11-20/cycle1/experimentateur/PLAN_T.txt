@@ -1,0 +1,10 @@
+PLAN TEST COURT (critique croisee c1), ecrit 03:07:48 Paris AVANT tirage. Question : E3/E4 condamnent-ils A'' ou un EKF mal regle ?
+Script : work/mc_final_vert2.py = version E1-E4 + eum_sbf.diff (eum = both|mech|obs ; sbf_ug = prior du biais du FILTRE seul, le biais vrai reste tire avec sb = 3e-4 m/s^2, meme flux rn).
+CHK : graine 2000, A'' d=0,02 eu_ug=100 (defauts eum=both, sans sbf) doit reproduire la ligne 2000 de work/E4.jsonl champ par champ (hors cpu, t_replan_med_s).
+Series, graines 2000-2009, A'' dthr=0.02 tov=1, ordre Ti, Tii, Tiii, Tiv (un processus, nice -n 10, ~15 min) ; reference appariee E4 2000-2009 = 5/10 (crash 5, filet 7) et P1 = 10/10.
+ Ti  : eu 100 ug mecanisation seule (delta_hat observe sans biais).   Prevision 7/10 [4 ; 10] ; dh_final ~0,020.
+ Tii : eu 100 ug observation de delta_hat seule (EKF exact).            Prevision 5/10 [2 ; 9] ; dh_final ~0,014 (biais -e_u/|a| non absorbe par l'EKF).
+ Tiii: eu 100 ug partout, prior filtre s_b = 100 ug (coherent).        Prevision 8/10 [5 ; 10].
+ Tiv : eu 30 ug partout (~1 sigma du filtre).                          Prevision 9/10 [7 ; 10].
+Lecture pre-enregistree : si Tiii >= 9/10 et Tiv >= 9/10 -> E3/E4 = surtout reglage de l'EKF (prior incoherent) ; si Tiii <= 6/10 -> A'' fragile au biais meme avec un filtre coherent.
+Ti vs Tii dit quelle voie (navigation ou delta_hat) porte l'echec. n = 10 : exploratoire, pas d'inference forte (CP 90 % de 10/10 = 0,794).

@@ -1,0 +1,22 @@
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+{"i": 2003, "ok": true, "fuel": 223.886, "hmin": 37.57, "ncert": 9, "cpu": 38.1}
+  j= 4 tf=0.9700 E=optimal C=optimal m=0.0130 rho=0.0000
+  j=12 tf=0.9700 E=optimal C=infeasible m=0.0022 rho=0.0000
+  j=16 tf=0.9700 E=optimal C=infeasible m=0.0020 rho=0.0000
+  j=20 tf=0.9700 E=optimal C=infeasible m=0.0030 rho=0.0000
+  j=24 tf=0.9700 E=optimal C=infeasible m=0.0032 rho=0.0000
+  j=28 tf=0.9769 E=optimal C=optimal m=0.0001 rho=0.0069
+  j=32 tf=0.9803 E=optimal C=optimal m=0.0001 rho=0.0034
+  j=36 tf=0.9799 E=optimal C=infeasible m=-0.0000 rho=-0.0004
+  j=38 tf=0.9798 E=optimal C=infeasible m=-0.0000 rho=-0.0001
+{"i": 2004, "ok": true, "fuel": 225.158, "hmin": 42.7, "ncert": 9, "cpu": 29.1}
+  j= 8 tf=0.9700 E=optimal C=infeasible m=0.0034 rho=0.0000
+  j=12 tf=0.9700 E=optimal C=infeasible m=0.0062 rho=0.0000
+  j=16 tf=0.9700 E=optimal C=infeasible m=0.0033 rho=0.0000
+  j=20 tf=0.9700 E=optimal C=infeasible m=0.0026 rho=0.0000
+  j=24 tf=0.9700 E=optimal C=infeasible m=0.0035 rho=0.0000
+  j=28 tf=0.9769 E=optimal C=optimal m=0.0013 rho=0.0069
+  j=32 tf=0.9796 E=optimal C=optimal m=0.0005 rho=0.0027
+  j=36 tf=0.9796 E=optimal C=infeasible m=0.0017 rho=0.0000
+  j=38 tf=0.9801 E=optimal C=optimal m=-0.0000 rho=0.0005

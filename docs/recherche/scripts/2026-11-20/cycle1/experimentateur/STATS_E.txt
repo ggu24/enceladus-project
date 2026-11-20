@@ -1,0 +1,44 @@
+E1 n=30 ids 2060-2089 : principal 30/30 CP90 unilat inf 0.926 ; site vrai 28/30 ; crash 0 [] ; filet 0 []
+    echecs {}
+    h_min continu : min 33.5 m, mediane 48.7 m ; ergols moy 221.54 kg ; nu_max med 4.1e-10 max 0.00098
+    dh_final moy -0.01999 min -0.02054 max -0.01929 ; garde-fou {'n_check': 330, 'n_bad': 0, 'a': 0, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0} ; tirages avec plan refuse (n_bad>0) 0
+    poussee vraie > T_max : freinage nb total 13 (tirages 9), max ratio 1.0008 ; formule non plafonnee nb_unc 13 max 1.0008 ; terminale nt 0 max 0.9846
+    ref R0 sur les memes graines : principal 30/30
+    E1 - R0 [fuel] : n=30 -0.42 IC t 90 % [-0.72 ; -0.12]
+    E1 - R0 [hmin_cont_m] : n=30 -0.31 IC t 90 % [-0.83 ; +0.20]
+    ref M10 sur les memes graines : principal 30/30
+    E1 - M10 [fuel] : n=30 +0.92 IC t 90 % [+0.63 ; +1.22]
+    E1 - M10 [hmin_cont_m] : n=30 -6.53 IC t 90 % [-7.34 ; -5.71]
+E2 n=30 ids 2060-2089 : principal 30/30 CP90 unilat inf 0.926 ; site vrai 28/30 ; crash 0 [] ; filet 0 []
+    echecs {}
+    h_min continu : min 33.3 m, mediane 48.8 m ; ergols moy 221.53 kg ; nu_max med 3.9e-10 max 0.00084
+    dh_final moy -0.00998 min -0.01053 max -0.00927 ; garde-fou {'n_check': 330, 'n_bad': 0, 'a': 0, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0} ; tirages avec plan refuse (n_bad>0) 0
+    poussee vraie > T_max : freinage nb total 15 (tirages 11), max ratio 1.0008 ; formule non plafonnee nb_unc 15 max 1.0008 ; terminale nt 0 max 0.9973
+    ref R0 sur les memes graines : principal 30/30
+    E2 - R0 [fuel] : n=30 -0.43 IC t 90 % [-0.72 ; -0.14]
+    E2 - R0 [hmin_cont_m] : n=30 -0.30 IC t 90 % [-0.66 ; +0.05]
+    ref M10 sur les memes graines : principal 30/30
+    E2 - M10 [fuel] : n=30 +0.91 IC t 90 % [+0.63 ; +1.20]
+    E2 - M10 [hmin_cont_m] : n=30 -6.51 IC t 90 % [-7.39 ; -5.64]
+E3 n=30 ids 2000-2029 : principal 0/30 CP90 unilat inf 0.000 ; site vrai 0/30 ; crash 30 [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029] ; filet 30 [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029]
+    echecs {2000: (['vz', 'vh', 'rh'], 254.8, 1539.13, -4.843, 4.263), 2001: (['vz', 'vh', 'rh'], 302.6, 1608.63, -4.661, 3.198), 2002: (['vz', 'vh', 'rh'], 298.1, 1273.85, -4.006, 2.982), 2003: (['vz', 'vh', 'rh'], 284.2, 1564.08, -3.774, 3.368), 2004: (['vz', 'vh', 'rh'], 317.2, 1453.78, -4.092, 2.424), 2005: (['vz', 'vh', 'rh'], 309.0, 1636.6, -3.173, 2.722), 2006: (['vz', 'vh', 'rh'], 276.5, 1678.04, -5.209, 3.742), 2007: (['vz', 'vh', 'rh'], 299.7, 934.63, -3.488, 2.259), 2008: (['vz', 'vh', 'rh'], 261.6, 1719.1, -5.238, 4.241), 2009: (['vz', 'vh', 'rh'], 292.9, 2144.28, -4.887, 3.615), 2010: (['vz', 'vh', 'rh'], 324.5, 1634.89, -6.368, 2.123), 2011: (['vz', 'vh', 'rh'], 284.8, 1791.65, -6.09, 3.134), 2012: (['vz', 'vh', 'rh'], 269.1, 1302.07, -4.459, 3.727), 2013: (['vz', 'vh', 'rh'], 321.7, 1157.04, -4.39, 2.346), 2014: (['vz', 'vh', 'rh'], 299.9, 1600.93, -3.021, 2.922), 2015: (['vz', 'vh', 'rh'], 282.1, 1230.38, -4.891, 3.227), 2016: (['vz', 'vh', 'rh'], 311.6, 1466.89, -2.684, 2.376), 2017: (['vz', 'vh', 'rh'], 283.6, 1602.86, -5.573, 3.408), 2018: (['vz', 'vh', 'rh'], 281.9, 1902.85, -4.475, 4.211), 2019: (['vz', 'vh', 'rh'], 272.4, 1540.1, -5.084, 3.94), 2020: (['vz', 'vh', 'rh'], 258.4, 1546.16, -6.71, 3.236), 2021: (['vz', 'vh', 'rh'], 315.8, 1622.98, -3.811, 2.938), 2022: (['vz', 'vh', 'rh'], 243.2, 1441.75, -5.015, 4.359), 2023: (['vz', 'vh', 'rh'], 277.7, 1257.15, -4.936, 3.252), 2024: (['vz', 'vh', 'rh'], 268.2, 1909.78, -4.716, 4.024), 2025: (['vz', 'vh', 'rh'], 276.0, 1217.76, -5.579, 3.233), 2026: (['vz', 'vh', 'rh'], 296.0, 1332.99, -3.876, 2.928), 2027: (['vz', 'vh', 'rh'], 325.9, 1110.7, -3.387, 1.929), 2028: (['vz', 'rh'], 341.6, 1139.57, -1.946, 0.116), 2029: (['vz', 'vh', 'rh'], 276.1, 1332.88, -5.499, 2.998)}
+    h_min continu : min 243.2 m, mediane 284.5 m ; ergols moy 215.36 kg ; nu_max med 0.35 max 0.48
+    dh_final moy 0.01749 min 0.01610 max 0.01869 ; garde-fou {'n_check': 300, 'n_bad': 0, 'a': 0, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0} ; tirages avec plan refuse (n_bad>0) 0
+    poussee vraie > T_max : freinage nb total 0 (tirages 0), max ratio 0.9800 ; formule non plafonnee nb_unc 0 max 0.9814 ; terminale nt 0 max 0.9800
+    ref P1 sur les memes graines : principal 30/30
+    E3 - P1 [fuel] : n=30 -10.43 IC t 90 % [-11.52 ; -9.34]
+    E3 - P1 [hmin_cont_m] : n=30 +242.01 IC t 90 % [+227.82 ; +256.21]
+    ref P4 sur les memes graines : principal 30/30
+    E3 - P4 [fuel] : n=30 -6.64 IC t 90 % [-7.38 ; -5.90]
+    E3 - P4 [hmin_cont_m] : n=30 +243.78 IC t 90 % [+235.90 ; +251.67]
+E4 n=30 ids 2000-2029 : principal 19/30 CP90 unilat inf 0.500 ; site vrai 17/30 ; crash 10 [2000, 2003, 2006, 2008, 2009, 2011, 2018, 2019, 2020, 2024] ; filet 18 [2000, 2002, 2003, 2005, 2006, 2008, 2009, 2011, 2012, 2015, 2016, 2018, 2019, 2020, 2021, 2022, 2023, 2024]
+    echecs {2000: (['vh', 'rh'], 341.3, 184.72, -0.838, 1.732), 2003: (['vh', 'rh'], 355.6, 114.01, -1.307, 1.0), 2006: (['vz'], 326.4, 93.59, -3.454, 0.452), 2008: (['vz', 'rh'], 330.2, 143.84, -3.168, 0.414), 2009: (['vz', 'vh', 'rh'], 391.2, 369.06, -1.798, 2.462), 2011: (['vz'], 354.1, 25.15, -3.416, 0.368), 2018: (['vz', 'vh', 'rh'], 363.4, 379.06, -1.888, 1.338), 2019: (['vz', 'vh'], 303.7, 22.44, -4.551, 1.205), 2020: (['vz'], 343.6, 16.67, -4.095, 0.123), 2024: (['vz', 'rh'], 325.4, 235.81, -2.805, 0.324), 2025: ([], 5.3, 25.02, -1.132, 0.094)}
+    h_min continu : min 5.3 m, mediane 266.4 m ; ergols moy 226.12 kg ; nu_max med 0.0042 max 0.068
+    dh_final moy 0.01919 min 0.01814 max 0.02015 ; garde-fou {'n_check': 312, 'n_bad': 0, 'a': 0, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0} ; tirages avec plan refuse (n_bad>0) 0
+    poussee vraie > T_max : freinage nb total 0 (tirages 0), max ratio 0.9800 ; formule non plafonnee nb_unc 0 max 0.9809 ; terminale nt 0 max 0.9800
+    ref P1 sur les memes graines : principal 30/30
+    E4 - P1 [fuel] : n=30 +0.33 IC t 90 % [-2.11 ; +2.76]
+    E4 - P1 [hmin_cont_m] : n=30 +156.11 IC t 90 % [+109.23 ; +202.98]
+    ref P4 sur les memes graines : principal 30/30
+    E4 - P4 [fuel] : n=30 +4.12 IC t 90 % [+1.71 ; +6.53]
+    E4 - P4 [hmin_cont_m] : n=30 +157.88 IC t 90 % [+111.04 ; +204.72]

@@ -1,0 +1,8 @@
+== dtab : graine 2000 (delta=0,02 via CSV) vs A2P_P1 du 19 (dthr=0.02)
+seed 2000 champs communs 67 (hors cpu, t_replan_med_s) ; differents : [] ; ajoutes : [] ; manquants : []
+feuilles 611 communes 611 differentes [] manquantes [] ajoutees []
+== dtab : graine 2001 (delta=0 via CSV, 2e tirage du MEME processus) vs A2P_P3 du 19 (dthr=0)
+seed 2001 champs communs 66 (hors cpu, t_replan_med_s) ; differents : [] ; ajoutes : ['vert'] ; manquants : []
+feuilles 613 communes 613 differentes [] manquantes [] ajoutees ['/vert/abias', '/vert/aloss', '/vert/aout', '/vert/asc', '/vert/dimu', '/vert/dthr']
+== AVANT (sans dtab, THF fige) : la graine 2001 du meme processus serait tiree a delta=0,02 : comparaison A2P_P1 2001 vs A2P_P3 2001
+seed 2001 champs communs 66 (hors cpu, t_replan_med_s) ; differents : ['gate_err_m', 'fuel_brk', 'gate_err_v', 'bh_hat_m', 'trace', 'nees6', 'thr_exe_min', 'nees9', 'gplan', 'gate_evz', 'nav_gate', 'n

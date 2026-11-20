@@ -1,0 +1,27 @@
+PLAN EXPERIMENTATEUR -- nuit du 20 nov. 2026, cycle 1 (ecrit 02:22 Paris, AVANT tout tirage)
+Script : work/mc_final_vert2.py = cycle3/ingenieur/work/mc_final_vert2.py (A'') + patch eu_tov.diff (options eu_ug, tov ; dmf existait deja, l. 39-41).
+Lancement : run.sh (un processus, nice -n 10). Base : C, F de run_mc.sh d'hier ; A'' = dhat=3 dhf=rls gb=1 hsub=1.
+
+0. CHK defaut : graine 2000, A'' dthr=0.02 sans dmf/eu/tov -> CHK_NEW_2000.jsonl compare champ par champ (hors cpu, t_replan_med_s,
+   + feuilles) a la ligne 2000 de cycle3/ingenieur/work/A2P_P1.jsonl (produite par le script original inchange). Si difference :
+   relancer orig/ (copie non patchee) sur 2000 et comparer orig vs new ; ecart declare.
+Series (ordre : CHK, puis blocs de 10 entrelaces E1,E3,E2 x3, puis E4 x3) :
+ E1 : A'' dthr=-0.02 dmf=1 tov=1, graines 2060-2089 ; apparie a ENV_R0 (A, d=0) et ENV_M10 (A, d=-1 %, dmf=0).
+ E2 : A'' dthr=-0.01 dmf=1 tov=1, 2060-2089 ; idem.
+ E3 : A'' dthr=0.02 eu_ug=300 tov=1 (dmf=0 comme P1, pour que la SEULE difference avec P1 soit e_u), 2000-2029 ; apparie a A2P_P1.
+ E4 : idem eu_ug=100, 2000-2029.
+Injection de e_u (choix declare) : biais VRAI de l'accelerometre, de norme e_u, porte par la direction de la poussee reelle
+ (axe du moteur en 3-DoF), signe + = l'accelerometre surestime la poussee (pire cas a d>0 : masque le deficit). NON modelise
+ par l'EKF (P0 = sb^2 = (3e-4 m/s^2)^2 et Q inchanges) ; entre dans la mecanisation et dans l'observation RLS de delta_hat ;
+ pas dans la dynamique vraie. Non applique en phase terminale (la terminale n'utilise pas l'accelerometre : erreur tenue eb).
+Reduction si retard : E4 d'abord, puis E2 (declare). Heure limite rapport 03:15 : je rends ce qui est fini.
+Mesures : critere principal = ok ET hmin_cont_m > 10 ET rh_map_m < 100 (CP unilateral 90 %) ; site vrai (td.rh < 100) ; crash
+ (why contient surface_freinage ou vz) ; filet (fb38 non nul) ; h_min min/median (hmin_cont_m) ; ergols apparies (IC t 90 %) ;
+ dh_final ; plans refuses par le garde-fou (gd.n_bad, gd.b_ref, gd.c) ; tov : noeuds ou poussee vraie > T_max (nb, nb_unc, rb).
+PREVISIONS (avant tirage) :
+ E1 : 30/30 (P(>=29/30) ~ 0,85) ; 0 crash ; h_min median dans +-20 % de ENV_R0 ; ergols E1 - R0 dans [-1 ; +1] kg ;
+      dh_final ~ -0,02 (+-0,003) ; noeuds poussee vraie > T_max : 0 (car borne 1-beta_j <= 1 et commande u/(1-dh) <= u) ; filet 0-1.
+ E2 : 30/30 ; ergols E2 - R0 dans [-0,5 ; +0,5] kg ; dh_final ~ -0,01 ; 0 noeud > T_max.
+ E3 (300 ug ~ 1,7 % de la poussee max ~0,17 m/s^2) : dh biaise d'environ -e_u/|a| -> dh_final ~ 0,002 (au lieu de 0,02) ;
+      A'' se rapproche de A a d=2 % (0/30) mais garde beta* : prevision 8/30 [0 ; 20], crashs possibles (>= 5/30), filet frequent.
+ E4 (100 ug ~ 0,6 %) : dh_final ~ 0,014 ; prevision 24/30 [15 ; 30].

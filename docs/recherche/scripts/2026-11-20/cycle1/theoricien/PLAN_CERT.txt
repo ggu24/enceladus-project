@@ -1,0 +1,6 @@
+PLAN (Theoricien, 20 nov. 2026 c1) -- certificat m_j sous A'' instrumente (cert_vert2.py), AVANT tout tirage.
+Pas de nouvelle graine : REJEU des graines 2000.. de A2P_P1 (delta=2 %) avec la config exacte de run_mc.sh d'hier (C, F, X=P1), bprof=work/bstar.json.
+Verification : fuel, hmin_cont_m, ok de chaque graine identiques a A2P_P1.jsonl (le hook appelle M.sub d'origine ; les SOCP du certificat ne touchent aucun etat).
+Budget : < 3 min par appel (regle Theoricien) ; 1 graine d'abord pour le temps, puis autant de graines que le budget le permet (2001, 2002...), puis delta=0 (P3) si temps.
+Sortie : work/CERT_A2P_d2.jsonl (, CERT_A2P_d0.jsonl). Test : m_j <= rho_j (rho_j = marge reelle sous TF[0]=min(1-beta_j,1-dhat)) ; facteur (1+alpha abar T) omis comme au 17.
+Prevision (avant) : a delta=2 %, noeuds 28-38 certifies ~70 % (proche des 72,7 % d'hier) ; noeuds 4-24 : 0 % (r_j=0) ; m_j au noeud 36 sous A'' plus petits que ceux de A (plan non plonge).

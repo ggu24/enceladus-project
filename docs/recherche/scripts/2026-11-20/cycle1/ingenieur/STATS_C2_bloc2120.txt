@@ -1,0 +1,20 @@
+C2b_P08 n=11 ids 2120-2130 : principal 11/11 CP90 bilat [0.762 ; 1.000] ; echecs [] ; site vrai 11/11 ; crash 0 [] ; filet 0 []
+   h_min continu : min 28.0 m (graine 2122), mediane 50.0 m ; ergols moyenne 225.64 kg ; nu_max max 0.003 ; garde-fou {'n_check': 121, 'n_bad': 2, 'a': 2, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0} ; dh_final moy 0.00795 ; dpl_final moy 0.00793 min 0.00732 max 0.00800 ; n_scvx_replan total 0
+A2_P08 n=10 ids 2120-2129 : principal 10/10 CP90 bilat [0.741 ; 1.000] ; echecs [] ; site vrai 10/10 ; crash 0 [] ; filet 0 []
+   h_min continu : min 21.8 m (graine 2122), mediane 46.1 m ; ergols moyenne 223.13 kg ; nu_max max 0.0042 ; garde-fou {'n_check': 110, 'n_bad': 0, 'a': 0, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0} ; dh_final moy 0.00792 ; n_scvx_replan total 10
+C2b_P00 n=10 ids 2120-2129 : principal 10/10 CP90 bilat [0.741 ; 1.000] ; echecs [] ; site vrai 10/10 ; crash 0 [] ; filet 0 []
+   h_min continu : min 25.6 m (graine 2122), mediane 46.9 m ; ergols moyenne 222.84 kg ; nu_max max 0.0026 ; garde-fou {'n_check': 110, 'n_bad': 1, 'a': 1, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0} ; dh_final moy -0.00002 ; dpl_final moy 0.00105 min -0.00069 max 0.00239 ; n_scvx_replan total 5
+A2_P00 n=10 ids 2120-2129 : principal 10/10 CP90 bilat [0.741 ; 1.000] ; echecs [] ; site vrai 10/10 ; crash 0 [] ; filet 0 []
+   h_min continu : min 23.2 m (graine 2122), mediane 47.3 m ; ergols moyenne 222.78 kg ; nu_max max 0.0023 ; garde-fou {'n_check': 110, 'n_bad': 1, 'a': 1, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0} ; dh_final moy -0.00005 ; n_scvx_replan total 0
+C2bug_P08 n=11 ids 2120-2130 : principal 11/11 CP90 bilat [0.762 ; 1.000] ; echecs [] ; site vrai 11/11 ; crash 0 [] ; filet 0 []
+   h_min continu : min 20.1 m (graine 2122), mediane 50.0 m ; ergols moyenne 225.44 kg ; nu_max max 0.003 ; garde-fou {'n_check': 121, 'n_bad': 1, 'a': 1, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0} ; dh_final moy 0.00794 ; dpl_final moy 0.00640 min 0.00240 max 0.00800 ; n_scvx_replan total 3
+C2bug_P00 n=10 ids 2120-2129 : principal 10/10 CP90 bilat [0.741 ; 1.000] ; echecs [] ; site vrai 10/10 ; crash 0 [] ; filet 0 []
+   h_min continu : min 23.0 m (graine 2122), mediane 46.9 m ; ergols moyenne 222.73 kg ; nu_max max 0.0026 ; garde-fou {'n_check': 110, 'n_bad': 0, 'a': 0, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0} ; dh_final moy -0.00003 ; dpl_final moy 0.00104 min -0.00069 max 0.00232 ; n_scvx_replan total 6
+C2b_P08 - A2_P08 : n=10 ergols +2.36 kg IC t 90 % [+1.39 ; +3.34] (hors filet n=10 +2.36) ; h_min +2.8 m IC t 90 % [+0.2 ; +5.3], mediane +0.6, >0 : 7/10 ; principal discordances A seul 0, B seul 0, McNemar exact p=1
+C2b_P00 - A2_P00 : n=10 ergols +0.07 kg IC t 90 % [-1.55 ; +1.68] (hors filet n=10 +0.07) ; h_min +0.0 m IC t 90 % [-0.5 ; +0.6], mediane -0.1, >0 : 4/10 ; principal discordances A seul 0, B seul 0, McNemar exact p=1
+C2bug_P08 - A2_P08 : n=10 ergols +2.14 kg IC t 90 % [+1.02 ; +3.26] (hors filet n=10 +2.14) ; h_min +1.9 m IC t 90 % [-0.7 ; +4.5], mediane -0.0, >0 : 5/10 ; principal discordances A seul 0, B seul 0, McNemar exact p=1
+C2bug_P00 - A2_P00 : n=10 ergols -0.05 kg IC t 90 % [-1.68 ; +1.57] (hors filet n=10 -0.05) ; h_min -0.2 m IC t 90 % [-0.4 ; -0.0], mediane -0.1, >0 : 2/10 ; principal discordances A seul 0, B seul 0, McNemar exact p=1
+A2_P08 - A2_P00 : n=10 ergols +0.35 kg IC t 90 % [-0.86 ; +1.57] (hors filet n=10 +0.35) ; h_min -1.6 m IC t 90 % [-3.6 ; +0.3], mediane -0.0, >0 : 3/10 ; principal discordances A seul 0, B seul 0, McNemar exact p=1
+C2b_P08 - C2b_P00 : n=10 ergols +2.65 kg IC t 90 % [+1.87 ; +3.43] (hors filet n=10 +2.65) ; h_min +1.1 m IC t 90 % [+0.2 ; +2.0], mediane +0.7, >0 : 7/10 ; principal discordances A seul 0, B seul 0, McNemar exact p=1
+work3/C2b_P08.jsonl [(2120, 0.0079), (2121, 0.0073), (2122, 0.008), (2123, 0.008), (2124, 0.008), (2125, 0.008), (2126, 0.008), (2127, 0.008), (2128, 0.008), (2129, 0.008), (2130, 0.008)]
+work3/C2b_P00.jsonl [(2120, 0.0001), (2121, -0.0007), (2122, 0.0019), (2123, -0.0002), (2124, 0.0015), (2125, 0.001), (2126, 0.0015), (2127, 0.0018), (2128, 0.0012), (2129, 0.0024)]

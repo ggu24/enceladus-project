@@ -1,0 +1,14 @@
+PLAN MC C2 (reserve actionneur, PROP_C.md du 19 nov.) -- Ingenieur, nuit du 20 nov. 2026, cycle 1. Ecrit AVANT tout tirage C2.
+Code : scratchpad/cycle1/ingenieur/work2/ = work du 19 nov. + patch_20nov_c1.diff (hsub=2, gbt, dhat=4). Defaut (dthr=0) graine 2000 et P1 graine 2000
+  verifies identiques champ par champ aux sorties du 19 nov. AVANT le premier tirage C2 (CHK2_*.txt) ; si non identiques, MC non lance.
+C2 = dhat=4 dpri=0.008 dpk=0.0024 dhf=rls gb=1 hsub=1 : borne (1-beta*_j)(1-delta_pl_j) T_max sur la poussee reelle, commande u/(1-delta_hat),
+  delta_pl_0 = 0,8 % a l'allumage, delta_pl_j = min(delta_pl_{j'}, delta_hat_j + 0,24 %) aux replanifications ; SCvx de replanification si saut > dhs (comme dhat=2/3).
+Reference appariee : A'' = dhat=3 dhf=rls gb=1 hsub=1 (meme code work2). C, F identiques a PLAN_Q1.txt.
+Graines 2120-2149 (30), deux strates : dthr=0.008 et dthr=0. Ordre : blocs de 10 graines (2120, 2130, 2140) ; dans chaque bloc C2@0,8 %, A''@0,8 %, C2@0, A''@0.
+  Si l'heure presse (rapport 03:15), l'analyse porte sur les blocs complets a 03:05 (troncature declaree, paires completes seulement).
+Sorties : work2/C2_P08.jsonl, A2_P08.jsonl, C2_P00.jsonl, A2_P00.jsonl.
+Statistiques (memes definitions que stats_a2p.py) : principal k/n + CP 90 % ; crash ; filet ; h_min min/mediane ; ergols et h_min apparies C2 - A'' (IC t 90 %)
+  par strate ; McNemar exact si discordances ; dpl_final ; noeuds ou la borne C2 est plus serree que A''.
+PREVISIONS : principal 30/30 pour les 4 cas ; crash 0 ; ergols apparies C2 - A'' : +0,7 kg a delta=0 (majorant deterministe PROP_C +0,92 kg), +0,8 kg a 0,8 %
+  (IC excluant 0 dans les deux strates, probabilite 0,8) ; h_min apparie C2 - A'' : ~+1 m, IC contenant 0 (probabilite 0,7) ;
+  delta_pl_final ~ 0,24 % a delta=0 et ~0,8 % a delta=0,8 %.

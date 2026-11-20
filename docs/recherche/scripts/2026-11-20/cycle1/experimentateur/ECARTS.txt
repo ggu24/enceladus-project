@@ -1,0 +1,9 @@
+ECART 1 (02:32:08 Paris, avant tout resultat de E2, apres E1 2060-2069 et E3 2000-2009) :
+ Duree mesuree ~32 s/tirage (prevu 20-30) : 120 tirages ne tiennent pas avant 03:15. Regle du plan : reduire E4 puis E2.
+ Je retire le bloc E2 2080-2089 et le remplace par E4 2000-2009 (au lieu de couper tout E4) : E3 a 300 ug donne 0/10
+ (10 crashs, filet au noeud 38), donc le point a 100 ug est plus informatif pour un seuil que 10 graines de plus a delta=-1 %.
+ Mise en oeuvre : run2.sh attend la ligne 'E2 2080 debut' de progress.txt, tue run.sh et son python, puis lance E4 2000 n=10.
+ E4 2010-2029 et E2 2080-2089 : non tires (si le temps le permet apres le rapport, non). Toute ligne 2080+ eventuelle de E2.jsonl est exclue.
+ (02:32:16) run2.sh corrige : kill du PID 1315 (run.sh lance en ./run.sh, le motif pkill ne correspondait pas).
+ECART 2 (02:40:38) : les blocs vont plus vite que mesure au debut (~25 s/tirage). run3.sh reprend APRES E4 2000-2009 : E2 2080-2089 (non exclu s'il est tire ; il sera alors tire apres E4 2000-2009 au lieu d'avant), puis E4 2010-2029. Ce qui n'est pas fini a 03:15 continue en tache de fond et est signale dans le rapport.
+ECART T1 (03:08:23) : 1er lancement de run_t.sh mort a l'import (IndentationError l. 46 introduite par le patch eum/sbf ; espace en tete) ; AUCUN tirage produit. Espace retire, diff et script rehaches, relance. Plan PLAN_T.txt inchange.

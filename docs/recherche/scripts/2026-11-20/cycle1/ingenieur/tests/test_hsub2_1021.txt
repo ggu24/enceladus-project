@@ -1,0 +1,5 @@
+== 1021 R4' hsub=2 (work2) vs hsub=1 (19 nov. T_R4p_gb_hsub)
+T_1021_hsub2.jsonl 1021 ok True [] hmin_cont 55.43 hmin_nodes 55.43 rh_map 19.21 fuel 236.177 fb None nu_max 0.0018 dh_f 0.01999993235040714 gd {'n_check': 11, 'n_bad': 1, 'a': 0, 'b': 0, 'c': 1, 'c_nodes': 1, 'b_ref': 1} acts [(16, 'c', {'nu': 1.3963417259274384e-11, 'ddh': -0.00128})] cpu 34.0
+T_R4p_gb_hsub.jsonl 1021 ok True [] hmin_cont 55.43 hmin_nodes 55.43 rh_map 19.21 fuel 236.177 fb None nu_max 0.0018 dh_f 0.01999993235040714 gd {'n_check': 11, 'n_bad': 1, 'a': 0, 'b': 0, 'c': 1, 'c_nodes': 1, 'b_ref': 1} acts [(16, 'c', {'nu': 1.3963417259274384e-11, 'ddh': -0.00128})] cpu 32.2
+seed 1021 champs communs 67 (hors cpu, t_replan_med_s) ; differents : ['hsub'] ; ajoutes : [] ; manquants : []
+feuilles 624 communes 624 differentes ['/hsub'] manquantes [] ajoutees []

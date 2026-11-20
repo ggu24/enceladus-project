@@ -1,0 +1,4 @@
+P2 thr_exe_max med 1.0000 max 1.0000 gate_ez med 0.7 m gate_evz med 0.004 m/s
+Q1 thr_exe_max med 1.0000 max 1.0000 gate_ez med 0.7 m gate_evz med 0.004 m/s
+Q2 thr_exe_max med 0.9799 max 0.9810 gate_ez med 0.7 m gate_evz med 0.003 m/s
+P1 thr_exe_max med 0.9799 max 0.9810 gate_ez med 0.6 m gate_evz med 0.003 m/s

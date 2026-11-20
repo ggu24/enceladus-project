@@ -1,0 +1,2 @@
+ECART declare 02:30:27 : extension du pilote (plan : 'autant de graines que le budget le permet') -> d=0.8% 2000-2002, d=2% 2003-2004, d=0 2002 ; chaque appel < 3 min
+ECART 2 declare 02:36:03 : ajout d=0 2003-2004 et d=0.8% 2003-2004 (rejeu, appels < 3 min) pour equilibrer 5 graines par delta

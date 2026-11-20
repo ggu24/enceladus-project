@@ -1,0 +1,61 @@
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+{"i": 2000, "ok": true, "fuel": 222.576, "hmin": 47.69, "ncert": 10, "cpu": 48.6}
+  j= 4 tf=0.9700 E=infeasible C=infeasible m=1.0291 rho=0.0000
+  j= 8 tf=0.9700 E=optimal C=infeasible m=0.0003 rho=-0.0000
+  j=12 tf=0.9700 E=optimal C=infeasible m=0.0004 rho=-0.0000
+  j=16 tf=0.9700 E=optimal C=infeasible m=0.0040 rho=-0.0000
+  j=20 tf=0.9700 E=optimal C=infeasible m=0.0035 rho=-0.0000
+  j=24 tf=0.9700 E=optimal C=infeasible m=0.0034 rho=-0.0000
+  j=28 tf=0.9769 E=optimal C=optimal m=0.0004 rho=0.0068
+  j=32 tf=0.9840 E=optimal C=optimal m=0.0004 rho=0.0071
+  j=36 tf=0.9919 E=optimal C=optimal m=0.0025 rho=0.0082
+  j=38 tf=0.9998 E=optimal C=optimal m=-0.0000 rho=0.0079
+{"i": 2001, "ok": true, "fuel": 223.9, "hmin": 25.92, "ncert": 10, "cpu": 44.4}
+  j= 4 tf=0.9700 E=optimal C=infeasible m=0.3598 rho=0.0000
+  j= 8 tf=0.9700 E=optimal C=infeasible m=0.0002 rho=0.0000
+  j=12 tf=0.9700 E=optimal C=infeasible m=0.0006 rho=0.0000
+  j=16 tf=0.9700 E=optimal C=infeasible m=0.0021 rho=0.0000
+  j=20 tf=0.9700 E=optimal C=infeasible m=0.0011 rho=0.0000
+  j=24 tf=0.9700 E=optimal C=infeasible m=0.0048 rho=0.0000
+  j=28 tf=0.9769 E=optimal C=optimal m=0.0021 rho=0.0069
+  j=32 tf=0.9840 E=optimal C=optimal m=0.0006 rho=0.0071
+  j=36 tf=0.9919 E=optimal C=optimal m=-0.0000 rho=0.0089
+  j=38 tf=1.0000 E=optimal C=optimal m=-0.0000 rho=0.0090
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+{"i": 2002, "ok": false, "fuel": 221.768, "hmin": 43.46, "ncert": 10, "cpu": 27.3}
+  j= 4 tf=0.9700 E=optimal C=infeasible m=0.0046 rho=0.0000
+  j= 8 tf=0.9700 E=optimal C=infeasible m=0.0002 rho=0.0000
+  j=12 tf=0.9700 E=optimal C=infeasible m=0.0067 rho=0.0000
+  j=16 tf=0.9700 E=optimal C=infeasible m=0.0020 rho=0.0000
+  j=20 tf=0.9700 E=optimal C=infeasible m=0.0029 rho=0.0000
+  j=24 tf=0.9700 E=optimal C=infeasible m=0.0016 rho=0.0000
+  j=28 tf=0.9769 E=optimal C=optimal m=0.0016 rho=0.0069
+  j=32 tf=0.9840 E=optimal C=optimal m=0.0006 rho=0.0071
+  j=36 tf=0.9919 E=optimal C=optimal m=0.0002 rho=0.0079
+  j=38 tf=0.9999 E=optimal C=optimal m=-0.0000 rho=0.0079
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+{"i": 2003, "ok": true, "fuel": 221.074, "hmin": 53.64, "ncert": 10, "cpu": 26.4}
+  j= 4 tf=0.9700 E=optimal C=optimal m=0.0130 rho=0.0000
+  j= 8 tf=0.9700 E=optimal C=infeasible m=0.0021 rho=0.0000
+  j=12 tf=0.9700 E=optimal C=infeasible m=0.0022 rho=0.0000
+  j=16 tf=0.9700 E=optimal C=infeasible m=0.0020 rho=-0.0000
+  j=20 tf=0.9700 E=optimal C=infeasible m=0.0030 rho=-0.0000
+  j=24 tf=0.9700 E=optimal C=infeasible m=0.0032 rho=-0.0000
+  j=28 tf=0.9769 E=optimal C=optimal m=0.0001 rho=0.0068
+  j=32 tf=0.9840 E=optimal C=optimal m=0.0001 rho=0.0071
+  j=36 tf=0.9919 E=optimal C=optimal m=-0.0000 rho=0.0080
+  j=38 tf=0.9998 E=optimal C=optimal m=-0.0000 rho=0.0079
+{"i": 2004, "ok": true, "fuel": 221.61, "hmin": 49.03, "ncert": 10, "cpu": 26.2}
+  j= 4 tf=0.9700 E=optimal C=optimal m=0.0031 rho=0.0000
+  j= 8 tf=0.9700 E=optimal C=infeasible m=0.0033 rho=0.0000
+  j=12 tf=0.9700 E=optimal C=infeasible m=0.0064 rho=-0.0000
+  j=16 tf=0.9700 E=optimal C=infeasible m=0.0035 rho=-0.0000
+  j=20 tf=0.9700 E=optimal C=infeasible m=0.0025 rho=-0.0000
+  j=24 tf=0.9700 E=optimal C=infeasible m=0.0034 rho=-0.0000
+  j=28 tf=0.9769 E=optimal C=optimal m=0.0012 rho=0.0068
+  j=32 tf=0.9840 E=optimal C=optimal m=0.0005 rho=0.0071
+  j=36 tf=0.9919 E=optimal C=optimal m=0.0005 rho=0.0079
+  j=38 tf=1.0000 E=optimal C=optimal m=-0.0000 rho=0.0081
