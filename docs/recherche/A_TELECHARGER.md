@@ -150,6 +150,7 @@ Types d'accès :
 | arenasuribe2026pose | Arenas-Uribe, Seigler, Hoagg 2026, atterrissage sûr sur petit corps sous incertitude de gravité (arXiv) | `04 Incertitude - robuste, covariance, chance constraints` | `2026_ArenasUribe_safe-landing-small-bodies-pose.pdf` | ouvert | https://arxiv.org/pdf/2610.04816 | 2026-11-20 |
 | echigo2024dare | Echigo et al. 2024, reconnaissance autonome d'astéroïde par optimisation stochastique (arXiv) | `05 Petits corps et lunes - dynamique, 3 corps, NRHO` | `2024_Echigo_asteroid-reconnaissance-stochastic.pdf` | ouvert | https://arxiv.org/pdf/2412.06816 | 2026-11-20 |
 | carson2008thesis | J. M. Carson III, thèse Caltech 2008, MPC robuste avec mode de sûreté (petits corps) — voir PAPIERS_A_TROUVER | `04 Incertitude - robuste, covariance, chance constraints` | `2008_Carson_robust-MPC-safety-mode-thesis.pdf` | ouvert | https://thesis.library.caltech.edu/1664/2/Carson_Thesis_2sided.pdf | 2026-11-20 |
+| msc1969a11mr | Apollo 11 Mission Report (NASA MSC, 1969), §9.6 biais d'accéléromètre du LM | `07 GNC systeme - hardware, autonomie, missions` | `1969_NASA_Apollo11-mission-report.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/19700008096/downloads/19700008096.pdf | 2026-11-20 |
 
 ## Téléchargés
 

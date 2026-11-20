@@ -452,6 +452,7 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 - **Constat** : l'IMU seule ne sépare pas $\delta$ d'un biais le long de la poussée ; avec un biais vrai de 100 µg non couvert par le prior de l'EKF ($s_b$ ≈ 31 µg), A″ tombe à 19/30 (300 µg : 0/30) ; avec un prior cohérent de 100 µg, 10/10 ($h_{\min}$ min 12,9 m) (`journal/2026-11-20.md`, cycle 1, §3). Répétabilité constructeur d'un LN-200 : 300 µg avant calibration (preuve faible).
 - **Mon avis** : un $s_b$ explicite et sourcé, identique dans la vérité et dans le filtre (Reviewer) ; tester 100 µg cohérent sur 30 graines au cycle 2 ; si ≥ 29/30, tirer le confirmatoire à 100 µg, sinon rester à 31 µg et déclarer la limite. **Question à Tomohiro / TUM : la classe d'IMU d'ENCORE (biais résiduel après calibration en croisière, en µg, 1σ) ?** Cela touche aussi le 350/350 de la configuration A.
+- **Mise à jour (20 nov., cycle 2)** : IMU 100 µg cohérente : A et A″ 30/30 à $\delta$ = 0 ; biais 100 µg lié à la poussée : A″ 29/30 ; Apollo 11 : 10–41 µg après calibration. Plan v2 haché avec $s_b$ = 100 µg (reste à confirmer par la classe d'IMU réelle d'ENCORE).
 
 ### Q85. Règle du confirmatoire : « 0 échec sur 230–350 » ou « au plus 1 échec sur 390 » ? (20 nov., cycle 1)
 
@@ -467,6 +468,12 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 - **Constat** : Carson & Açıkmeşe (2006–2011) donnent une re-résolvabilité **déterministe** pour une incertitude bornée (Tech Brief NPO-42754) ; Arenas-Uribe 2026 met un estimé et une borne d'erreur dans une CBF (gravité, additif, faisabilité par variable d'écart) ; Nakka 2026 rapporte une couverture conforme **marginale**.
 - **Mon avis** : ni « guarantee » ni « first » ; écrire « a multiplicative engine-efficiency estimate inside the thrust-authority bound of a re-solved convex guidance problem, with re-solvability measured (marginal coverage) on a pre-registered closed-loop MC with the EKF in the loop ». Lire la thèse de Carson 2008 (lien ouvert, à télécharger depuis le Mac) avant d'écrire P25.
+
+### Q88. Un état de biais d'accéléromètre lié au véhicule dans l'EKF : avant ou après le confirmatoire ? (20 nov., cycle 2)
+
+- **Constat** : l'EKF modélise le biais comme un vecteur fixe dans le repère du site ; la poussée tourne de 50–60° pendant le freinage ; avec un biais de 300 µg lié à la poussée, la composante le long de la poussée sort de 6–10σ aux nœuds 36–38 et A″ fait 4/20 même avec un prior cohérent ; à 100 µg, 29/30. Apollo 11 : résidu de 10–41 µg après calibration en vol (`journal/2026-11-20.md`, cycle 2).
+- **Avis des agents** : l'Expérimentateur le veut avant le confirmatoire ; le Théoricien et le Reviewer après (le plan v2 déclare la limite, 100 µg est déjà conservateur).
+- **Mon avis** : après. On lance le confirmatoire v2 le 21 tel qu'il est haché, on déclare « biais fixe dans le repère du site, 100 µg à 1σ, conservateur par rapport à Apollo 11 », on tire la strate de stress (biais lié à la poussée) comme série exploratoire, et l'état de biais lié au véhicule devient une amélioration du filtre, testée ensuite contre S4.
 
 ## Tranchées
 
