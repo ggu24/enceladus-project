@@ -1,0 +1,6 @@
+== bframe=0 (defaut), A dthr=0, graine 2000 vs A2P_P4
+seed 2000 champs communs 53 (hors cpu, t_replan_med_s) ; differents : [] ; ajoutes : [] ; manquants : []
+feuilles 516 communes 516 differentes [] manquantes [] ajoutees []
+== bframe absent, A'' 2 %, graine 2000 vs A2P_P1
+seed 2000 champs communs 67 (hors cpu, t_replan_med_s) ; differents : [] ; ajoutes : [] ; manquants : []
+feuilles 611 communes 611 differentes [] manquantes [] ajoutees []

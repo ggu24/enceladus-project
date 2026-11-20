@@ -1,0 +1,42 @@
+S4 (ref) n=20 ids 2000-2019 principal 4/20 (CP90u 0.090) crash 16 [2000, 2002, 2003, 2004, 2006, 2008, 2009, 2010, 2011, 2012, 2014, 2015, 2016, 2017, 2018, 2019] filet 16
+    h_min min -7.8 med 214.4 ; < 20 m : 3/20 ; NEES9 med 320.7 ; err_v j8 med 0.956 ; dh_final med 0.0180
+    echecs [(2000, ['vz', 'vh'], 161.53, 38.13), (2002, ['vz', 'vh', 'rh'], 262.55, 18.58), (2003, ['vh', 'rh'], 215.43, 124.72), (2004, ['vz', 'vh'], 318.19, 174.52), (2006, ['vz', 'vh'], 291.96, 24.41), (2008, ['vz', 'vh'], 193.88, 83.34), (2009, ['surface_freinage', 'pas_pose'], -7.79, 62.74), (2010, ['vz', 'vh'], 303.98, 86.0), (2011, ['surface_freinage', 'pas_pose'], -4.1, 92.43), (2012, ['vz', 'vh', 'rh'], 294.9, 314.99), (2014, ['vz', 'vh', 'rh'], 350.84, 573.93), (2015, ['vh', 'rh'], 212.47, 153.34), (2016, ['vh', 'rh'], 348.86, 332.6), (2017, ['surface_freinage', 'pas_pose'], -0.81, 107.3), (2018, ['vz', 'vh'], 258.64, 29.32), (2019, ['vh'], 152.56, 57.51)]
+TSITE n=20 ids 2000-2019 principal 18/20 (CP90u 0.755) crash 2 [2004, 2012] filet 3
+    h_min min 19.5 med 46.2 ; < 20 m : 1/20 ; NEES9 med 356.3 ; err_v j8 med 0.950 ; dh_final med 0.0202
+    echecs [(2004, ['vz', 'vh'], 366.24, 134.06), (2012, ['vz', 'rh'], 338.52, 84.98)]
+    TSITE - S4 [fuel] n=20 -0.63 IC t 90 % [-5.35 ; +4.10]
+    TSITE - S4 [hmin_cont_m] n=20 -110.19 IC t 90 % [-159.46 ; -60.92]
+    TSITE - S4 principal discordances 14/0 McNemar exact bilat p=0.000122
+STRESS n=30 ids 2300-2329 principal 30/30 (CP90u 0.926) crash 0 [] filet 2
+    h_min min 14.4 med 50.2 ; < 20 m : 3/30 ; NEES9 med 27.2 ; err_v j8 med 0.383 ; dh_final med 0.0124
+    echecs []
+      2300 delta 0.0057 eu   +98.6 ug : principal 1 h_min 23.6 dh_f 0.0049 filet False vert.dthr 0.005662 eu_out 98.62
+      2301 delta 0.0086 eu   -56.2 ug : principal 1 h_min 58.3 dh_f 0.0088 filet False vert.dthr 0.008551 eu_out -56.17
+      2302 delta 0.0060 eu   +14.6 ug : principal 1 h_min 32.3 dh_f 0.0054 filet False vert.dthr 0.005989 eu_out 14.64
+      2303 delta 0.0115 eu   -97.1 ug : principal 1 h_min 60.9 dh_f 0.0120 filet False vert.dthr 0.011494 eu_out -97.08
+      2304 delta 0.0160 eu  +145.8 ug : principal 1 h_min 16.5 dh_f 0.0147 filet False vert.dthr 0.015975 eu_out 145.82
+      2305 delta 0.0127 eu   +87.0 ug : principal 1 h_min 50.5 dh_f 0.0132 filet False vert.dthr 0.012743 eu_out 87.02
+      2306 delta 0.0130 eu  +100.6 ug : principal 1 h_min 46.5 dh_f 0.0135 filet False vert.dthr 0.012986 eu_out 100.58
+      2307 delta 0.0062 eu  +127.5 ug : principal 1 h_min 218.6 dh_f 0.0054 filet True vert.dthr 0.006173 eu_out 127.53
+      2308 delta 0.0177 eu  -237.6 ug : principal 1 h_min 72.7 dh_f 0.0186 filet False vert.dthr 0.01769 eu_out -237.6
+      2309 delta 0.0052 eu   +63.7 ug : principal 1 h_min 19.0 dh_f 0.0047 filet False vert.dthr 0.005187 eu_out 63.73
+      2310 delta 0.0193 eu   -14.5 ug : principal 1 h_min 52.6 dh_f 0.0199 filet False vert.dthr 0.019344 eu_out -14.459999999999999
+      2311 delta 0.0127 eu   +63.9 ug : principal 1 h_min 254.0 dh_f 0.0126 filet True vert.dthr 0.012714 eu_out 63.91
+      2312 delta 0.0146 eu  -228.1 ug : principal 1 h_min 67.9 dh_f 0.0162 filet False vert.dthr 0.014569 eu_out -228.11000000000004
+      2313 delta 0.0190 eu   +74.9 ug : principal 1 h_min 42.4 dh_f 0.0196 filet False vert.dthr 0.01901 eu_out 74.92
+      2314 delta 0.0169 eu   -37.2 ug : principal 1 h_min 49.6 dh_f 0.0169 filet False vert.dthr 0.016888 eu_out -37.19
+      2315 delta 0.0120 eu   +25.7 ug : principal 1 h_min 50.0 dh_f 0.0122 filet False vert.dthr 0.012046 eu_out 25.740000000000002
+      2316 delta 0.0198 eu   +13.7 ug : principal 1 h_min 50.4 dh_f 0.0197 filet False vert.dthr 0.019763 eu_out 13.690000000000001
+      2317 delta 0.0062 eu    -3.1 ug : principal 1 h_min 50.9 dh_f 0.0058 filet False vert.dthr 0.006151 eu_out -3.06
+      2318 delta 0.0188 eu  +163.4 ug : principal 1 h_min 14.4 dh_f 0.0177 filet False vert.dthr 0.018793 eu_out 163.44
+      2319 delta 0.0070 eu   +20.3 ug : principal 1 h_min 23.0 dh_f 0.0063 filet False vert.dthr 0.007011 eu_out 20.29
+      2320 delta 0.0063 eu   -12.6 ug : principal 1 h_min 56.8 dh_f 0.0069 filet False vert.dthr 0.006282 eu_out -12.64
+      2321 delta 0.0110 eu  +145.8 ug : principal 1 h_min 20.3 dh_f 0.0095 filet False vert.dthr 0.011022 eu_out 145.76
+      2322 delta 0.0150 eu   -56.9 ug : principal 1 h_min 47.9 dh_f 0.0150 filet False vert.dthr 0.015025 eu_out -56.94
+      2323 delta 0.0196 eu   -91.2 ug : principal 1 h_min 36.1 dh_f 0.0196 filet False vert.dthr 0.019595 eu_out -91.17
+      2324 delta 0.0188 eu   -76.8 ug : principal 1 h_min 43.7 dh_f 0.0192 filet False vert.dthr 0.018767 eu_out -76.84
+      2325 delta 0.0066 eu   -71.6 ug : principal 1 h_min 57.5 dh_f 0.0070 filet False vert.dthr 0.00658 eu_out -71.6
+      2326 delta 0.0199 eu  -143.1 ug : principal 1 h_min 63.6 dh_f 0.0202 filet False vert.dthr 0.019897 eu_out -143.11
+      2327 delta 0.0112 eu   -58.6 ug : principal 1 h_min 57.5 dh_f 0.0115 filet False vert.dthr 0.011158 eu_out -58.57
+      2328 delta 0.0089 eu   +80.1 ug : principal 1 h_min 49.3 dh_f 0.0083 filet False vert.dthr 0.008943 eu_out 80.14
+      2329 delta 0.0080 eu  -146.0 ug : principal 1 h_min 64.8 dh_f 0.0084 filet False vert.dthr 0.008019 eu_out -145.99

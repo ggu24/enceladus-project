@@ -1,0 +1,15 @@
+PLAN EXPERIMENTATEUR cycle 3 (nuit du 20 nov.), ecrit 04:56:30 Paris AVANT tout tirage.
+1. TEST CAUSAL T-site. Code ts/mc_final_vert2.py = code de S4 (cycle2/experimentateur/work, sha e2838619...) + euf_site.diff :
+   option euf=site : le biais e_u (300 ug) est FIXE dans le repere du site, de direction = poussee du NOMINAL au noeud 8 (connue avant le vol ;
+   choix declare : pas la poussee reelle du tirage, pour qu'il soit fixe des le 1er noeud), present a tous les noeuds de freinage, dans la mecanisation
+   ET l'observation de delta_hat (eum=both), comme S4. Defaut euf=thrust = code d'origine.
+   CHK : graine 2000 options S4 sans euf -> doit egaler S4 2000 champ par champ (hors cpu, t_replan_med_s).
+   Tirages : A'' d=0,02 eu_ug=300 sbf_ug=300 euf=site, graines 2000-2019 ; apparie a S4 (meme code, meme options sauf euf ; S4 2019 inclus, termine a 04:31).
+   REGLE (de l'angle) : >= 15/20 au critere principal -> H10 (modele de biais lie au vehicule mal represente) est la cause principale ; sinon H9 (transitoire).
+   PREVISION : 15/20 [9 ; 20] ; crash <= 4 ; NEES9 median < 30 (contre 319 en S4) ; McNemar T-site vs S4 p < 0,01.
+2. STRATE DE STRESS (exploratoire). Code fus/ = cycle2/ingenieur/CODE_CONFIRMATOIRE (sha 48a7df2b... = SHA_CODE.txt ; defaut verifie par l'Ingenieur, chk/CHK_FUSION.txt ; non patche).
+   A'' dmf=1 tov=1 dtab=STRESS.csv (gen_stress.py, SeedSequence(20261123)) : delta ~ U[0,5 ; 2] %, eu_ug ~ N(0, 100^2) LE LONG DE LA POUSSEE (signe aleatoire),
+   sbf_ug=100 (prior du filtre 100 ug) ; biais fixe du site tire avec sb par defaut (31 ug) -- choix declare. Graines 2300-2329.
+   PREVISION : 28/30 [25 ; 30] ; crash <= 1 ; part h_min < 20 m : 15 % [5 ; 30] ; echecs eventuels sur eu > 0 et delta > 1,5 %.
+Mesures : principal (CP unilat 90 %), crash, filet, h_min min/med, part < 20 m, NEES9 med, err_v noeud 8, dh_final ; T-site : ergols/h_min apparies a S4 et McNemar.
+Si retard (05:50) : stress reduit a 20 graines (dernier bloc saute), declare.

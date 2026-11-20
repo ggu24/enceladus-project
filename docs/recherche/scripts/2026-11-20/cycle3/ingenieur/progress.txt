@@ -1,0 +1,6 @@
+chk debut 05:18:31
+chk fin 05:19:22
+B4 debut 05:19:59
+B1 debut 05:24:41
+B2 debut 05:27:49
+FIN 05:30:38

@@ -1,0 +1,30 @@
+--- ../mc_final_vert2_orig_c2.py	2026-11-20 03:55:57.694307626 +0000
++++ mc_final_vert2.py	2026-11-20 03:55:57.721000076 +0000
+@@ -46,7 +46,11 @@
+ TOV = int(kw.get('tov', 0)); TOVR = dict(nb=0, nt=0, rb=0.0, rt=0.0, nb_unc=0, rb_unc=0.0)
+ 
+ 
++EUF = kw.get('euf', 'thrust'); EUD = [None]   # [c3 test causal] euf=site : biais e_u FIXE dans le repere du site (direction = poussee du NOMINAL au noeud 8, connue avant le vol), toujours present ; defaut 'thrust' : code d'origine
++
++
+ def eu_vec(w):
++    if EU and EUF == 'site': return EU / L * EUD[0]
+     nn = np.linalg.norm(w[:3])
+     return EU / L * np.asarray(w[:3], float) / nn if (EU and nn > 0) else np.zeros(3)
+ 
+@@ -429,6 +433,7 @@
+     if TRACE: out['trace'] = TRC
+     if VERT is not None: out['vert'] = VERT
+     if EU or DMF: out.update(eu_ug=EU / 9.80665e-6, dmf=DMF)
++    if EUF != 'thrust': out['euf'] = EUF
+     if EUM != 'both' or SBF is not None: out.update(eum=EUM, sbf_ug=None if SBF is None else SBF / 9.80665e-6)
+     if TOV: out['tov'] = {k_: (round(v_, 5) if isinstance(v_, float) else v_) for k_, v_ in TOVR.items()}
+     if GB or M.HSUB or DHFM != 'ema' or DHAT == 3: out.update(gb=GB, hsub=M.HSUB, dhf=DHFM, hmin_nodes_m=round(min(HN) * L, 2) if HN else None)   # [c3] (champs ajoutes seulement si option active)
+@@ -446,6 +451,7 @@
+ 
+ if __name__ == '__main__':
+     nom = M.nominal()
++    if EUF == 'site': w8_ = np.asarray(nom['W'][8][:3], float); EUD[0] = w8_ / np.linalg.norm(w8_)
+     f = open(os.path.dirname(os.path.abspath(__file__)) + '/' + kw.get('out', 'E.jsonl'), 'a')
+     i0 = int(kw.get('i0', 0)); ids = [int(s) for s in kw['ids'].split(',')] if 'ids' in kw else range(i0, i0 + int(kw.get('n', 1)))
+     for i in ids:

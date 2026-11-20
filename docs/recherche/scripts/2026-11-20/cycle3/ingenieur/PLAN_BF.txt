@@ -1,0 +1,12 @@
+PLAN MC bframe (Ingenieur, cycle 3, 20 nov. 2026) -- ecrit et hache AVANT tout tirage bframe=1 (heure : mtime).
+Code : cycle3/ingenieur/work/ = CODE_CONFIRMATOIRE (cycle 2, sha SHA_CODE.txt) + option bframe (patch_bframe.diff). Defaut verifie identique (CHK_DEFAUT.txt, 2 graines/configs).
+bframe=1 : etat de biais accelerometre de l'EKF dans le repere de la poussee COMMANDEE (e3 = direction de C w ; e1 = x du site projete ; gel si poussee < 1 % T_max), F[3:6,6:9] = -RB.
+Le biais VRAI du simulateur reste : b_site ~ N(0, sb^2) constant dans le SITE + e_u (eu_ug) le long de la poussee reelle. bframe=1 est donc mal specifie pour la partie b_site (declare).
+C, F du 19 nov. ; A'' = dhat=3 dhf=rls gb=1 hsub=1 ; tov=1.
+ B4 : A'' dthr=0.02 eu_ug=300 sbf_ug=300 bframe=1, graines 2000-2009, apparie a cycle2/experimentateur/work/S4.jsonl (memes options sans bframe).
+ B1 : A'' dthr=0.02 eu_ug=100 sbf_ug=100 bframe=1, graines 2010-2019, apparie a S1.jsonl.
+ B2 : A'' dthr=0 sb=9.80665e-4 bframe=1 (sans e_u), graines 2060-2069, apparie a S2.jsonl (meme config sans bframe) ; R0 (A, 31 ug) cite pour reference.
+Ordre : B4, B1, B2 (un processus, nice -n 10, ~15 s/tirage, ~8 min). Si l'heure presse (rapport 05:50) : B2 tronque, declare.
+Statistiques : stats_pair.py (principal, crash, filet, h_min, ergols apparies IC t 90 %, McNemar exact) ; NEES9 median.
+PREVISIONS : B4 >= 8/10 (S4 sur 2000-2009 : voir S4.jsonl) ; NEES9 median B4 < 30 ; B1 10/10 et h_min apparie B1 - S1 > 0 (IC excluant 0, proba 0,6) ;
+ B2 10/10, ergols B2 - S2 dans [-0,5 ; +0,5] kg, h_min apparie IC contenant 0.

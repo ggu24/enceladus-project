@@ -1,0 +1,15 @@
+B4 n=10 ids 2000-2009 : principal 9/10 CP90 bilat [0.606 ; 0.995] ; echecs [(2004, 369.0, 119.8)] ; site vrai 8/10 ; crash 1 [2004] ; filet 3 [2002, 2004, 2009]
+   h_min continu : min 26.6 m (graine 2001), mediane 54.5 m ; ergols moyenne 227.51 kg ; nu_max max 0.023 ; garde-fou {'n_check': 107, 'n_bad': 2, 'a': 0, 'a2': 0, 'b': 2, 'b_ref': 0, 'c': 0} ; dh_final moy 0.02065 ; n_scvx_replan total 24
+S4 n=10 ids 2000-2009 : principal 3/10 CP90 bilat [0.087 ; 0.607] ; echecs [(2000, 161.5, 38.1), (2002, 262.6, 18.6), (2003, 215.4, 124.7), (2004, 318.2, 174.5), (2006, 292.0, 24.4), (2008, 193.9, 83.3), (2009, -7.8, 62.7)] ; site vrai 3/10 ; crash 7 [2000, 2002, 2003, 2004, 2006, 2008, 2009] ; filet 8 [2000, 2001, 2002, 2003, 2004, 2006, 2007, 2008]
+   h_min continu : min -7.8 m (graine 2009), mediane 214.4 m ; ergols moyenne 225.01 kg ; nu_max max 0.039 ; garde-fou {'n_check': 102, 'n_bad': 0, 'a': 0, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0} ; dh_final moy 0.01825 ; n_scvx_replan total 23
+B1 n=10 ids 2010-2019 : principal 10/10 CP90 bilat [0.741 ; 1.000] ; echecs [] ; site vrai 10/10 ; crash 0 [] ; filet 0 []
+   h_min continu : min 29.8 m (graine 2012), mediane 38.3 m ; ergols moyenne 225.92 kg ; nu_max max 0.0036 ; garde-fou {'n_check': 110, 'n_bad': 0, 'a': 0, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0} ; dh_final moy 0.02007 ; n_scvx_replan total 11
+S1 n=10 ids 2010-2019 : principal 9/10 CP90 bilat [0.606 ; 0.995] ; echecs [(2015, 8.8, 59.4)] ; site vrai 9/10 ; crash 0 [] ; filet 1 [2019]
+   h_min continu : min 8.8 m (graine 2015), mediane 30.4 m ; ergols moyenne 225.37 kg ; nu_max max 0.0036 ; garde-fou {'n_check': 109, 'n_bad': 0, 'a': 0, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0} ; dh_final moy 0.01916 ; n_scvx_replan total 12
+B2 n=10 ids 2060-2069 : principal 9/10 CP90 bilat [0.606 ; 0.995] ; echecs [(2068, 411.1, 203.1)] ; site vrai 7/10 ; crash 1 [2068] ; filet 1 [2068]
+   h_min continu : min 34.5 m (graine 2066), mediane 49.1 m ; ergols moyenne 223.03 kg ; nu_max max 0.038 ; garde-fou {'n_check': 109, 'n_bad': 0, 'a': 0, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0} ; dh_final moy 0.00020 ; n_scvx_replan total 9
+S2 n=10 ids 2060-2069 : principal 10/10 CP90 bilat [0.741 ; 1.000] ; echecs [] ; site vrai 9/10 ; crash 0 [] ; filet 0 []
+   h_min continu : min 38.6 m (graine 2066), mediane 51.4 m ; ergols moyenne 222.29 kg ; nu_max max 0.0048 ; garde-fou {'n_check': 110, 'n_bad': 0, 'a': 0, 'a2': 0, 'b': 0, 'b_ref': 0, 'c': 0} ; dh_final moy -0.00006 ; n_scvx_replan total 9
+B4 - S4 : n=10 ergols +2.50 kg IC t 90 % [-3.60 ; +8.60] (hors filet n=1 +3.38) ; h_min -48.4 m IC t 90 % [-160.4 ; +63.7], mediane -123.2, >0 : 4/10 ; principal discordances A seul 6, B seul 0, McNemar exact p=0.0312
+B1 - S1 : n=10 ergols +0.55 kg IC t 90 % [-1.18 ; +2.27] (hors filet n=9 +1.46) ; h_min -3.8 m IC t 90 % [-38.0 ; +30.4], mediane +11.0, >0 : 9/10 ; principal discordances A seul 1, B seul 0, McNemar exact p=1
+B2 - S2 : n=10 ergols +0.75 kg IC t 90 % [-1.10 ; +2.59] (hors filet n=9 +1.06) ; h_min +41.4 m IC t 90 % [-23.8 ; +106.5], mediane -1.4, >0 : 5/10 ; principal discordances A seul 0, B seul 1, McNemar exact p=1

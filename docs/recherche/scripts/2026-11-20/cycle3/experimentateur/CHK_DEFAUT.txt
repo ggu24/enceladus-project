@@ -1,0 +1,2 @@
+seed 2000 champs communs 72 (hors cpu, t_replan_med_s) ; differents : [] ; ajoutes : [] ; manquants : []
+feuilles 623 communes 623 differentes [] manquantes [] ajoutees []

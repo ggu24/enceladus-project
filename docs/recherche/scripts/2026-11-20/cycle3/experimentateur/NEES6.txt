@@ -1,0 +1,11 @@
+serie : NEES9 med | NEES6 med (pos+vit seuls, sans le biais ; attendu ~6 si consistant)
+P1      n=30 NEES9     8.0 | NEES6     5.2
+E3      n=30 NEES9   270.0 | NEES6    32.1
+E4      n=30 NEES9    41.3 | NEES6     8.8
+Ti      n=10 NEES9    40.5 | NEES6     9.0
+Tii     n=10 NEES9     7.5 | NEES6     5.0
+S1      n=20 NEES9    53.5 | NEES6     5.8
+S2      n=30 NEES9     8.0 | NEES6     5.6
+S4      n=20 NEES9   320.7 | NEES6     8.7
+TSITE   n=20 NEES9   356.3 | NEES6     5.5
+STRESS  n=30 NEES9    27.2 | NEES6     6.0

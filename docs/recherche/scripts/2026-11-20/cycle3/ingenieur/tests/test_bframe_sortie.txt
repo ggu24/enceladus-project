@@ -1,0 +1,4 @@
+{"bframe": 0, "err_rel_noeuds_5_9": 0.242, "err_rel_max_30_39": 0.663, "err_rel_final": 0.377}
+FAIL
+{"bframe": 1, "err_rel_noeuds_5_9": 0.242, "err_rel_max_30_39": 0.014, "err_rel_final": 0.013}
+PASS

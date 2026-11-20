@@ -1,0 +1,25 @@
+S4   n=10 [2000-2009] principal 3/10 (CP90u 11.6 %) site 3 crash 7 filet 8 h_min min -7.8 med 214.4 <20m 1 ergols med 219.89
+      echecs : [(2000, 161.5, ['vz', 'vh']), (2002, 262.6, ['vz', 'vh', 'rh']), (2003, 215.4, ['vh', 'rh']), (2004, 318.2, ['vz', 'vh']), (2006, 292.0, ['vz', 'vh']), (2008, 193.9, ['vz', 'vh']), (2009, -7.8, ['surface_freinage', 'pas_pose'])]
+      dh_final med 0.0183 min 0.0171 max 0.0192 ; gd n_bad>0 : 0 ; tov []
+TSITE n=20 [2000-2019] principal 18/20 (CP90u 75.5 %) site 17 crash 2 filet 3 h_min min 19.5 med 46.2 <20m 1 ergols med 225.21
+      echecs : [(2004, 366.2, ['vz', 'vh']), (2012, 338.5, ['vz', 'rh'])]
+      dh_final med 0.0202 min 0.0193 max 0.0210 ; gd n_bad>0 : 0 ; tov []
+STRESS n=30 [2300-2329] principal 30/30 (CP90u 92.6 %) site 30 crash 0 filet 2 h_min min 14.4 med 50.2 <20m 3 ergols med 222.01
+      dh_final med 0.0124 min 0.0047 max 0.0202 ; gd n_bad>0 : 2 ; tov []
+B4   n=10 [2000-2009] principal 9/10 (CP90u 66.3 %) site 8 crash 1 filet 3 h_min min 26.6 med 54.5 <20m 0 ergols med 226.36
+      echecs : [(2004, 369.0, ['vz', 'vh'])]
+      dh_final med 0.0208 min 0.0188 max 0.0216 ; gd n_bad>0 : 2 ; tov []
+B1   n=10 [2010-2019] principal 10/10 (CP90u 79.4 %) site 10 crash 0 filet 0 h_min min 29.8 med 38.3 <20m 0 ergols med 225.81
+      dh_final med 0.0203 min 0.0186 max 0.0219 ; gd n_bad>0 : 0 ; tov []
+B2   n=10 [2060-2069] principal 9/10 (CP90u 66.3 %) site 7 crash 1 filet 1 h_min min 34.5 med 49.1 <20m 0 ergols med 222.61
+      echecs : [(2068, 411.1, ['vh', 'rh'])]
+      dh_final med -0.0003 min -0.0040 max 0.0062 ; gd n_bad>0 : 0 ; tov []
+S1r  n=10 [2010-2019] principal 9/10 (CP90u 66.3 %) site 9 crash 0 filet 1 h_min min 8.8 med 30.4 <20m 4 ergols med 224.95
+      echecs : [(2015, 8.8, [])]
+      dh_final med 0.0192 min 0.0185 max 0.0201 ; gd n_bad>0 : 0 ; tov []
+S2r  n=10 [2060-2069] principal 10/10 (CP90u 79.4 %) site 9 crash 0 filet 0 h_min min 38.6 med 51.4 <20m 0 ergols med 222.40
+      dh_final med -0.0001 min -0.0004 max 0.0011 ; gd n_bad>0 : 0 ; tov []
+  B4-S4 : 10 paires ; principal B4 seul 6, S4 seul 0 (McNemar bil. p=0.03) ; h_min -48.35 [-160.37 ; +63.66] (n=10) ; ergols +2.50 [-3.60 ; +8.60] (n=10)
+  B1-S1r : 10 paires ; principal B1 seul 1, S1r seul 0 (McNemar bil. p=1.00) ; h_min -3.80 [-37.96 ; +30.36] (n=10) ; ergols +0.55 [-1.18 ; +2.27] (n=10)
+  B2-S2r : 10 paires ; principal B2 seul 0, S2r seul 1 (McNemar bil. p=1.00) ; h_min +41.36 [-23.83 ; +106.55] (n=10) ; ergols +0.75 [-1.10 ; +2.59] (n=10)
+  TSITE-S4 : 20 paires ; principal TSITE seul 14, S4 seul 0 (McNemar bil. p=0.00) ; h_min -110.19 [-159.46 ; -60.92] (n=20) ; ergols -0.63 [-5.35 ; +4.10] (n=20)
