@@ -1,0 +1,27 @@
+--- a/mc_final_vert2.py	2026-11-21 03:19:53.174706149 +0100
++++ b/mc_final_vert2.py	2026-11-21 03:19:53.200654381 +0100
+@@ -74,6 +74,7 @@
+ 
+ 
+ DHAT = int(kw.get('dhat', 0)); DHG = float(kw.get('dhg', 0.5)); DH = [0.0]; DHT = []
++KSIG = float(kw.get('ksig', 0.0)); SIGD = [0.0]   # [Exp. 21 c2, T-k] borne A'' min(1-beta_j, 1-dhat-KSIG*sigma_dhat) ; sigma_dhat = sigma(b le long de u)/|u| (EKF) ; defaut 0 : identique
+ DH0 = float(kw.get('dh0', 0.0)); DHM = float(kw.get('dhm', 0.0)); DHS = float(kw.get('dhs', 0.005))   # [Ingenieur 19 nov. c2, A'] init., marge ajoutee a delta_hat dans la borne, seuil de replanification SCvx
+ DHP = [0.0]; DHLOG = []   # [c2] delta_hat utilise par le dernier plan ; journal (j, delta_hat, borne, mode)   # [Ingenieur 19 nov. critique] estimateur de delta par accelerometre, gain DHG
+ DHFM = kw.get('dhf', 'ema'); DHK = [0.0]; GB = int(kw.get('gb', 0)); GBT = float(kw.get('gbt', 1e-3))   # [Ingenieur 20 nov. c1] seuil |delta_hat - delta_hat du plan| du repli (b) conditionne (1e-3 : code du 19)
+@@ -88,7 +89,7 @@
+         if PLJ[0] > 0 and len(DHT) > 0: DPL[0] = float(min(DPL[0], DH[0] + DPK))   # [20 c1, corr. 02:53] pas de mise a jour avant la 1re mesure de delta_hat
+         d = DPL[0]; return tf * (1.0 - d), 1.0 - d, d
+     d = float(min(DH[0] + DHM, 0.2))
+-    if DHAT == 3: return min(tf, 1.0 - d), 1.0 - d, d   # [c3, A''] borne min(1-beta_j, 1-delta_hat) T_max
++    if DHAT == 3: return min(tf, 1.0 - d - KSIG * SIGD[0]), 1.0 - d, d   # [c3, A''] borne min(1-beta_j, 1-delta_hat) T_max ; [T-k] - KSIG sigma_dhat
+     return tf * (1.0 - d), 1.0 - d, d
+ 
+ 
+@@ -351,6 +352,7 @@
+             if BPROF is not None: TF[0] = 1.0 - BPROF[j]
+             MODE = 'rti'
+             if DHAT in (2, 3, 4):   # [c2, A'] ; [20 c1] dhat=4 : C2 ; [c3] dhat=3 : A'' (borne min) borne (1-beta_j)(1-delta_hat)T_max (et T_min (1-delta_hat)) : plan en poussee REELLE, commande u/(1-delta_hat)
++                if KSIG > 0 and NAV == 'ekf': uu = np.asarray(W[0][:3], float); nu_u = np.linalg.norm(uu); cu = C @ uu / max(nu_u, 1e-30); SIGD[0] = float(np.sqrt(cu @ P[6:9, 6:9] @ cu)) / (L * nu_u) if nu_u > 0 else 0.0   # [T-k]
+                 PLJ[0] = j; TF[0], M.DHF[0], dpl = plan_bound(TF[0])
+                 if abs(dpl - DHP[0]) > DHS: MODE = 'scvx'   # saut de borne > DHS : nominal replanifie (SCvx complet) au lieu de l'iteration RTI
+                 DHP[0] = dpl; DHLOG.append((j, round(dpl, 5), round(TF[0], 5), MODE))

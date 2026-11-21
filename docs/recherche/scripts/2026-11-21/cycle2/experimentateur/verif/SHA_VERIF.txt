@@ -1,0 +1,13 @@
+94780ce6e51c6c7a90ac78fdbd407511131954e93d84e98e437030e6870261e2  PREVISIONS_VERIF.md
+e735c63160a19a123e83db881aab4cbf1eb72a4f6a7279788a1ec4248660fcf5  run_verif.sh
+8f8a818e66ba4bfbe9e73151a52be8fd1c565b258e963804c68ecb370eb3e067  gen_verif.py
+6e147496cbd79a2426ab403fc76ef7bf76e50ce7455a2eb684f202293d905c75  ana_verif.py
+d977907da7bd88d052bc6cbf0c6974840ac41bde758eaa281fd2f350690259da  VERIF_DELTAS.csv
+d3724f418d18d18f818a311e41c145816e0b27c161fcce705206f9b69c76ad98  VERIF_DELTA0.csv
+9756f1b032ed0c3be1c54277c942b897f86a2b35d9a8bce23ea7ed628a12ffa0  ref_conf.json
+cbf6e19c97181bba44a8e395f643190636654c26c892a83a96f964129892994a  tk/tk.diff
+959b86c4c00c63140f7dcfce63dd4bfe91a9f441765409d31d2a5bcb029b6c72  tk/b/mc_final_vert2.py
+29fdf1b7a5a80f5b55a47d524e8925e0a122734e238fb271d61a394f7cd4f55f  ../DIAG_FILET.md
+re-hache a 03:20:24 (ajout T-k, N_L 6), avant tout tirage
+cd60b481662d12894f8b12b8f712687416a305baf0fbb50c0124e2791783b773  run_verif.sh
+run_verif.sh modifie (F2 retire) par le coordinateur, re-hache a 03:21:02, avant tout tirage

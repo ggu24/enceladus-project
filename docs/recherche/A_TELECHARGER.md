@@ -159,6 +159,8 @@ Types d'accès :
 | avvenire1974a16dps | Avvenire 1974, évaluation en vol du moteur de descente d'Apollo 16 (NTRS) | `07 GNC systeme - hardware, autonomie, missions` | `1974_Avvenire_Apollo16-DPS-flight-evaluation.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/19740024177/downloads/19740024177.pdf | 2026-11-21 |
 | seto1972a12dps | Seto & Barrows 1972, évaluation en vol du moteur de descente d'Apollo 12 (NTRS) | `07 GNC systeme - hardware, autonomie, missions` | `1972_Seto_Apollo12-DPS-flight-evaluation.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/19730078844/downloads/19730078844.pdf | 2026-11-21 |
 | devolites2013morpheus | Devolites et al. 2013, campagne d'essais de Morpheus (AIAA SPACE, NTRS) | `07 GNC systeme - hardware, autonomie, missions` | `2013_Devolites_Morpheus-testing-campaign.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20140001490/downloads/20140001490.pdf | 2026-11-21 |
+| dey2025raofmpc | Dey & Bhasin 2025, MPC adaptatif en retour de sortie à faisabilité garantie (arXiv) | `04 Incertitude - robuste, covariance, chance constraints` | `2025_Dey_adaptive-output-feedback-MPC.pdf` | ouvert | https://arxiv.org/pdf/2502.04048v1 | 2026-11-21 |
+| sostaric2007alhat | Sostaric 2007, guidage de descente propulsée pour l'atterrissage lunaire habité (AAS, NTRS) | `07 GNC systeme - hardware, autonomie, missions` | `2007_Sostaric_powered-descent-guidance-human-lunar.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20070004584/downloads/20070004584.pdf | 2026-11-21 |
 
 ## Téléchargés
 

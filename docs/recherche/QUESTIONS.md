@@ -495,5 +495,11 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - **Constat** : les données de dispersion d'Apollo (−0,15 à +0,9 %) ne valent qu'en pleine poussée ; une alimentation en blow-down ou des tirs pulsés (SLIM : 1,67 % à 1σ) changent l'échelle. Notre plage ±2 % est 4 × le 3σ Apollo mais ≈ 1σ SLIM.
 - **Mon avis** : à demander à Tomohiro / TUM (rejoint Q70, Q71, Q76) ; dans le papier, écrire les deux comparaisons.
 
+### Q93. Comment protéger A″ contre une erreur de $\hat\delta$ due au biais d'IMU ? (21 nov., cycle 2)
+
+- **Constat** *[post hoc]* : les 9 filets du confirmatoire ont $\hat\delta$ sous-estimé de 0,4–1,3 % avant la TRN et un biais vertical positif (9/55 contre 0/47) ; le certificat P25 couvre les sauts d'état, pas une marche de $\hat\delta$ ; dey2025raofmpc (éq. 20, 24) met les sauts des paramètres estimés dans le tube.
+- **Options** : (i) réserve $\min(1-\beta_j,1-\hat\delta-k\sigma_{\hat\delta}(j))$ (Théoricien ; l'Expérimentateur la juge inactive avant la TRN) ; (ii) $\delta$ comme état de l'EKF, conjoint avec le biais (corrélation +0,6–0,8) ; (iii) geler $\hat\delta$ à un prior moteur (Q91) jusqu'à la TRN avec une réserve égale à son incertitude ; (iv) exigence d'IMU ($s_b\lesssim$ 30–50 µg), interdite par les règles du Reviewer pour un A‴ (ce serait déplacer la cible).
+- **Mon avis** : attendre la vérification (F1, F3, F6) ; si la cause est confirmée, (ii) + (iii) est le plus propre pour un A‴, avec un pilote sur 2800–2859 avant tout confirmatoire.
+
 ## Tranchées
 

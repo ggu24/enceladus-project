@@ -1,0 +1,4 @@
+CONF_L2.jsonl n 102 max ecart r 0.050 m, v 0.0005 m/s
+CONF_A.jsonl n 100 max ecart r 0.050 m, v 0.0005 m/s
+S2.jsonl n 30 max ecart r 0.045 m, v 0.0005 m/s
+A2P_P1.jsonl n 30 max ecart r 0.049 m, v 0.0005 m/s

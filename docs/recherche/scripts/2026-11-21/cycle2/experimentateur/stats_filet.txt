@@ -1,0 +1,42 @@
+== Regressions logistiques (variables standardisees ; coef/se ; LR = 2(ll-ll0)) ; 9 evenements : a lire comme descriptif
+                   bz_ug : bz_ug=+1.59(0.51)  LR=13.4
+                    b_ug : b_ug=+0.89(0.35)  LR=6.8
+                absdelta : absdelta=+0.20(0.34)  LR=0.3
+                   delta : delta=+0.12(0.35)  LR=0.1
+              dhp_err_16 : dhp_err_16=-5.17(1.81)  LR=48.7
+              dhp_err_20 : dhp_err_20=-4.13(1.34)  LR=42.4
+          bz_ug+absdelta : bz_ug=+1.58(0.49) absdelta=+0.04(0.37)  LR=13.4
+        bz_ug+dhp_err_20 : bz_ug=+1.39(0.98) dhp_err_20=-4.51(1.80)  LR=44.6
+     dhp_err_20+absdelta : dhp_err_20=-4.15(1.36) absdelta=-0.09(0.80)  LR=42.4
+             bh_ug+bz_ug : bh_ug=+0.97(0.38) bz_ug=+1.73(0.57)  LR=19.8
+                 e_ign_v : e_ign_v=+0.22(0.34)  LR=0.4
+                 d0_v_ms : d0_v_ms=+0.30(0.33)  LR=0.8
+== MW |delta| (L2) : MannwhitneyuResult(statistic=np.float64(478.0), pvalue=np.float64(0.4863753528646255))
+filets par strate |delta| : <0.5% 1/30 ; >=0.5% 8/72
+filets par signe : delta>0 6/58 ; delta<0 3/44
+bz>0 : 9/55 ; bz<=0 : 0/47 SignificanceResult(statistic=inf, pvalue=np.float64(0.003371026937499077))
+bz>50 : 9/37 ; bz<=50 : 0/65 SignificanceResult(statistic=inf, pvalue=np.float64(5.431487805882874e-05))
+bz>100 : 7/25 ; bz<=100 : 2/77 SignificanceResult(statistic=np.float64(14.583333333333334), pvalue=np.float64(0.0006513458684201866))
+== Fisher entre series (filets / n)
+{'L2': (9, 102), 'S2': (0, 30), 'P1': (1, 30), 'P5': (0, 30), 'E1': (0, 30), 'E2': (0, 30), 'STRESS': (2, 30)}
+L2 9/102 vs S2 (100 ug, delta=0, dmf=0) 0/30 : SignificanceResult(statistic=inf, pvalue=np.float64(0.2085743607376685))
+L2 9/102 vs sb31 A'' delta!=0 (P1+P5+E1+E2) 1/120 : SignificanceResult(statistic=np.float64(11.516129032258064), pvalue=np.float64(0.0063194172328573))
+L2 9/102 vs S2 + sb31 1/150 : SignificanceResult(statistic=np.float64(14.419354838709678), pvalue=np.float64(0.001536149466297577))
+== Bras A sur les graines filet de A'' : [(1115, 'filetA', '1'), (1123, 'filetA', '0'), (1129, 'filetA', '0'), (1131, '-', '1'), (1135, '-', '1'), (1148, 'filetA', '1'), (1169, 'filetA', '0'), (1173, '-', '1'), (1195, 'filetA', '0')]
+Bras A filets a |delta|<0.5% : [(1148, '0.002379', 127, 'filetA2'), (1191, '0.003132', -30, '-')]
+table A2 filet x A filet (1100-1199): [[6, 3], [34, 57]]
+S2 filets/nu28>1e-3 : [('2067', '0', '0.00222', '-0.0059', -87), ('2068', '0', '0.00145', '-0.0058', 141)]
+STRESS filets/nu28>1e-3 : [('2307', '1', '4.86967', '-0.0047', -24), ('2311', '1', '5.12390', '-0.0052', 69)]
+P1 filets/nu28>1e-3 : [('2000', '1', '6.48094', '-0.0010', 23)]
+bz>50 sous-groupe n=37: absdelta AUC 0.50 p 0.986 medF 0.01119 medN 0.01086
+bz>50 sous-groupe n=37: delta AUC 0.57 p 0.536 medF 0.006653 medN 0.001416
+bz>50 sous-groupe n=37: bh_ug AUC 0.78 p 0.014 medF 179.7 medN 105.7
+bz>50 sous-groupe n=37: b_ug AUC 0.73 p 0.042 medF 251.2 medN 174.3
+bz>50 sous-groupe n=37: bz_ug AUC 0.56 p 0.633 medF 127.3 medN 110.5
+bz>50 sous-groupe n=37: dhp_err_16 AUC 0.00 p 0.000 medF -0.006673 medN 0.0006885
+bz>50 sous-groupe n=37: dhp_err_20 AUC 0.03 p 0.000 medF -0.004549 medN -0.000311
+bz>50 sous-groupe n=37: e_ign_v AUC 0.49 p 0.929 medF 0.306 medN 0.3315
+bz>50 sous-groupe n=37: d0_v_ms AUC 0.63 p 0.236 medF 2.762 medN 2.503
+bz>50 sous-groupe n=37: bmap_z_m AUC 0.48 p 0.901 medF 27.39 medN 10.89
+bz>50 sous-groupe n=37: h_24 AUC 0.32 p 0.107 medF 3266 medN 3649
+bz>50 sous-groupe n=37: nu_24 AUC 0.97 p 0.000 medF 0.006363 medN 1.607e-11

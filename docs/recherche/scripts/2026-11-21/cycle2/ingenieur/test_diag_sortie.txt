@@ -1,0 +1,55 @@
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+{
+ "status": "optimal",
+ "nu": 0.1266501368091743,
+ "identiques_diag0_diag1": true,
+ "lastsub_vide_si_diag0": true,
+ "lastsub": {
+  "ctx": "?",
+  "st": "optimal",
+  "Delta": 20.0,
+  "N": 10,
+  "nu": 0.1266501368091743,
+  "nu_k": 0,
+  "nu_n": 1,
+  "nu_comp": [
+   4.2171465725260995e-14,
+   2.6383332573575756e-12,
+   7.664463517822164e-12,
+   3.1706960937037206e-13,
+   6.65912529067742e-11,
+   0.1266501368091743,
+   6.089190158678237e-11
+  ],
+  "tr": 0.5638186873327673,
+  "sat_max": 0.9999999992369938,
+  "n_sat": 10,
+  "sat0": 0.9999999992369938,
+  "TF": 0.97,
+  "hmin_plan_m": -296.75117641812676,
+  "hfloor_m": 40.0,
+  "gate_dr_m": [
+   -3.0965139491602087e-09,
+   -1.8962549151647245e-07,
+   6.299938487552836e-07
+  ],
+  "gate_dv_ms": [
+   1.6801984726689936e-09,
+   5.341177327327833e-08,
+   -1.5143876213805085e-07
+  ],
+  "br_m": 30.0,
+  "bv_ms": 0.5,
+  "J": 128.82137233973884,
+  "J_nu": 126.65013933870425,
+  "J_gate": 2.888023193060898e-07,
+  "fuel_plan_kg": 60.13927159509194
+ },
+ "porte_dans_boite": true
+}
+TEST_DIAG PASS
+
+real	0m10.828s
+user	0m10.581s
+sys	0m0.144s

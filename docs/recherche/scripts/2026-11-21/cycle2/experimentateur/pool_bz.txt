@@ -1,0 +1,10 @@
+    L2 sb=100.0 ug : bz>50 : 9/37 ; bz<=50 : 0/65 ; bz>0 : 9/55 ; bz filets [177, 82, 145, 55, 224, 127, 144, 114, 110]
+    S2 sb=100.0 ug : bz>50 : 0/5 ; bz<=50 : 0/25 ; bz>0 : 0/12 ; bz filets []
+    P1 sb= 30.6 ug : bz>50 : 0/4 ; bz<=50 : 1/26 ; bz>0 : 1/14 ; bz filets [23]
+    P5 sb= 30.6 ug : bz>50 : 0/4 ; bz<=50 : 0/26 ; bz>0 : 0/14 ; bz filets []
+    E1 sb= 30.6 ug : bz>50 : 0/0 ; bz<=50 : 0/30 ; bz>0 : 0/12 ; bz filets []
+    E2 sb= 30.6 ug : bz>50 : 0/0 ; bz<=50 : 0/30 ; bz>0 : 0/12 ; bz filets []
+STRESS sb= 30.6 ug : bz>50 : 1/1 ; bz<=50 : 1/29 ; bz>0 : 1/16 ; bz filets [-24, 69] ; eu filets [128, 64]
+     A sb=100.0 ug : bz>50 : 16/37 ; bz<=50 : 24/63 ; bz>0 : 23/54 ; bz filets [124, -19, 223, 78, 187, 177, -89, 39, 82, -14, 145, -63, -40, 88, 69, -80, 8, 30, 127, -8, 26, -74, 110, -20, -297, 17, 83, -16, -3, 144, -74, 83, 31, -140, -20, 121, -30, 110, -45, 45]
+A'' toutes series : [[filet,non] bz>50 ; [filet,non] bz<=50] = [[10, 41], [2, 229]] SignificanceResult(statistic=np.float64(27.926829268292682), pvalue=np.float64(8.418094817370193e-07))
+Hors confirmatoire (20 nov.) : [[1, 13], [2, 164]] SignificanceResult(statistic=np.float64(6.3076923076923075), pvalue=np.float64(0.2167681459627979))
