@@ -5,7 +5,7 @@ La dynamique vient de simulation/descent.py (déjà validée contre SEMpy) ; le 
 
 Les valeurs sont dans autonomy/config/autonomy.yaml (guidage) et simulation/config/parametres.yaml (physique,
 section `simulation` ici). Un test change ce qu'il veut avec config.charge(__file__), qui applique par-dessus le
-.yaml du même nom à côté du test (autonomy/tests/<thème>/test_<nom>.yaml), y compris une section `simulation:` (même
+.yaml du même nom à côté du test (autonomy/tests/test_auto_<nom>/test_auto_<nom>.yaml), y compris une section `simulation:` (même
 structure que parametres.yaml). Ces changements valent pour tout ce que le test construit via config (modele(), cr3bp(), SIM),
 sans toucher aux fichiers ni aux autres scripts.
 """
@@ -63,12 +63,14 @@ def _verifie(P, fichier):
             err.append('ciblage.%s = %r doit être un entier >= 1' % (k, ci[k]))
     if len(sc['sx']) != 7 or min(sc['sx']) <= 0:
         err.append('scvx.sx doit avoir 7 valeurs > 0 (r, v, z), reçu %s' % sc['sx'])
+    if not 0 <= sc['marge_poussee'] < 1:
+        err.append('scvx.marge_poussee = %g doit être entre 0 et 1 (part de T_max réservée au suivi)' % sc['marge_poussee'])
     for k in ('su', 'lambda', 'poids_ergols'):
         if not sc[k] > 0:
             err.append('scvx.%s = %g doit être > 0' % (k, sc[k]))
     if not (isinstance(bo['itmax'], int) and bo['itmax'] >= 1):
         err.append('boucle.itmax = %r doit être un entier >= 1' % bo['itmax'])
-    for k in ('delta_0', 'delta_min', 'delta_max', 'tol_defaut_r', 'tol_defaut_v', 'tol_dx'):
+    for k in ('delta_0', 'delta_min', 'delta_max', 'tol_defaut_r', 'tol_defaut_v', 'tol_dx', 'tol_defaut_m'):
         if not bo[k] > 0:
             err.append('boucle.%s = %g doit être > 0' % (k, bo[k]))
     if not bo['delta_min'] <= bo['delta_0'] <= bo['delta_max']:
@@ -118,6 +120,12 @@ def _verifie(P, fichier):
             if not np.allclose(M, M.T) or v.min() < (1e-12 if defpos else -1e-12):
                 err.append('lqr.%s doit être symétrique %s (valeurs propres %s)'
                            % (k, 'définie positive' if defpos else 'positive', np.round(v, 6)))
+    ar = P['arrivee']
+    for k in ('position_m', 'vitesse_ms'):
+        if len(ar[k]) != 3:
+            err.append('arrivee.%s doit avoir 3 composantes (x sud, y est, z verticale), reçu %s' % (k, ar[k]))
+    if len(ar['position_m']) == 3 and ar['position_m'][2] < 0:
+        err.append('arrivee.position_m : z = %g m sous le niveau du site' % ar['position_m'][2])
     ergols = la['m0'] - la['m_dry']
     if not 0 <= sc['m_brulee'] <= ergols:
         err.append('scvx.m_brulee = %g kg doit être entre 0 et les ergols du lander, m0 - m_dry = %g kg'
@@ -146,14 +154,11 @@ def trouve_config(nom):
 
 
 def resultats(fichier_test):
-    """Dossier des résultats d'un test, à côté de lui :
-    autonomy/tests/guidage/cone/test_cone.py -> autonomy/tests/guidage/cone/resultats/ (créé s'il n'existe pas).
-    Si le test a été lancé avec une autre config (variante), sous-dossier à son nom : .../resultats/<variante>/,
-    pour ne pas écraser les résultats de la config par défaut."""
-    d = os.path.join(os.path.dirname(os.path.abspath(fichier_test)), 'resultats')
-    defaut = os.path.splitext(os.path.abspath(fichier_test))[0] + '.yaml'
-    if os.path.abspath(FICHIER) not in (os.path.abspath(DEFAUT), defaut):
-        d = os.path.join(d, os.path.splitext(os.path.basename(FICHIER))[0])
+    """Dossier des résultats d'un test : le dossier de la config de test chargée (png, npz, csv directement dedans).
+    autonomy/tests/test_auto_cone/test_auto_cone.py lancé seul -> autonomy/tests/test_auto_cone/ ;
+    lancé avec test_auto_stationnaire_50m -> autonomy/tests/test_auto_stationnaire_50m/.
+    Sans config de test (autonomy.yaml seul) : le dossier du script."""
+    d = os.path.dirname(os.path.abspath(FICHIER if os.path.abspath(FICHIER) != os.path.abspath(DEFAUT) else fichier_test))
     os.makedirs(d, exist_ok=True)
     return d
 
@@ -173,7 +178,7 @@ def _applique(P, fichier, vus=()):
 def charge(nom=None):
     """(Re)charge autonomy.yaml + simulation/config/parametres.yaml (section `simulation`), puis la config de test
     `nom` par-dessus si elle est donnée (voir trouve_config)."""
-    global P, FICHIER, SIM, ORBITE, H_P, T_LEAD, T_B, N, T_MIN, CIBLAGE, SCVX, BOUCLE, CONE, MONTE_CARLO, LQR
+    global P, FICHIER, SIM, ORBITE, H_P, T_LEAD, T_B, N, T_MIN, CIBLAGE, SCVX, BOUCLE, CONE, MONTE_CARLO, LQR, ARRIVEE
     P, fichier = _lit(DEFAUT), DEFAUT
     P['simulation'] = copy.deepcopy(P_SIM)              # copie : parametres.yaml n'est jamais modifié
     if nom:
@@ -190,12 +195,17 @@ def charge(nom=None):
     N = int(mi['n'])               # nombre d'intervalles
     T_MIN = float(SIM['lander']['t_min'])   # N : poussée minimale (simulation.lander.t_min)
     CIBLAGE, SCVX, BOUCLE, CONE = P['ciblage'], P['scvx'], P['boucle'], P['cone']
-    MONTE_CARLO, LQR = P['monte_carlo'], P['lqr']
+    MONTE_CARLO, LQR, ARRIVEE = P['monte_carlo'], P['lqr'], P['arrivee']
     descent.G0 = float(SIM['g0'])  # lu à l'appel par Lander.alpha
     return P
 
 
 charge()
+
+
+def x_but():
+    """État visé à t_N (6 composantes : position km, vitesse km/s, repère du site), depuis la section arrivee."""
+    return np.r_[np.asarray(ARRIVEE['position_m'], float), np.asarray(ARRIVEE['vitesse_ms'], float)] / 1e3
 
 
 def cr3bp():

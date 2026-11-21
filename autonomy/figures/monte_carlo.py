@@ -1,6 +1,6 @@
-"""Figures du Monte Carlo (monte_carlo.npz écrit par les tests de autonomy/tests/robustesse).
+"""Figures du Monte Carlo (monte_carlo.npz écrit par les tests Monte Carlo de autonomy/tests/).
 
-Lancer depuis la racine du repo :  python -m autonomy.figures.monte_carlo  autonomy/tests/robustesse/<test>/resultats
+Lancer depuis la racine du repo :  python -m autonomy.figures.monte_carlo  autonomy/tests/test_auto_<nom>
 Écrit dans ce dossier : monte_carlo.png (nuage des arrivées, histogrammes),
 sensibilite.png (une erreur à la fois) et tirages.csv (une ligne par vol).
 """
@@ -16,11 +16,11 @@ ENCRE, GRIS, GRILLE = '#0b0b0b', '#8a8984', '#e6e5e0'
 
 
 def fichier_resultat(nom):
-    """Argument de la ligne de commande : un dossier de résultats (autonomy/tests/<thème>/<test>/resultats) ou le .npz."""
+    """Argument de la ligne de commande : un dossier de test (autonomy/tests/test_auto_<nom>) ou le .npz."""
     import glob
     if len(sys.argv) < 2:
         dispo = sorted(os.path.relpath(os.path.dirname(p)) for p in
-                       glob.glob(os.path.join(os.path.dirname(__file__), '..', 'tests', '**', 'resultats', nom),
+                       glob.glob(os.path.join(os.path.dirname(__file__), '..', 'tests', '**', nom),
                                  recursive=True))
         sys.exit('donner un dossier de résultats, ex. python -m autonomy.figures.%s %s\ndisponibles : %s'
                  % (os.path.splitext(os.path.basename(__file__))[0], dispo[0] if dispo else '...', ', '.join(dispo)))
@@ -74,9 +74,10 @@ a.set_aspect('equal', adjustable='datalim')
 a.legend(loc='upper right', frameon=False, fontsize=8)
 habille(a, '(a) Position à t_N vue de dessus (%d vols) ; cercle : %g m'
         % (n, float(d['ecart_max_m'])), 'x : sud (m)', 'y : est (m)')
-histo(ax[0, 1], r['ecart_m'], '(b) Écart au site à t_N', 'm (échelle log)', float(d['ecart_max_m']), True,
+histo(ax[0, 1], r['ecart_m'], '(b) Écart au point visé à t_N', 'm (échelle log)', float(d['ecart_max_m']), True,
       'critère %g m' % float(d['ecart_max_m']))
-histo(ax[1, 0], r['vitesse_ms'], '(c) Vitesse à t_N', 'm/s', float(d['vitesse_max_ms']), False,
+KV = 'erreur_vitesse_ms' if 'erreur_vitesse_ms' in r else 'vitesse_ms'   # anciens fichiers : vitesse brute
+histo(ax[1, 0], r[KV], '(c) Erreur de vitesse à t_N (par rapport au point visé)', 'm/s', float(d['vitesse_max_ms']), False,
       'critère %g m/s' % float(d['vitesse_max_ms']))
 histo(ax[1, 1], r['ergols_restants_kg'], '(d) Ergols restants à t_N', 'kg', 0.0, False, 'panne sèche')
 TITRE = str(d['titre']) if 'titre' in d else 'boucle ouverte'
@@ -113,7 +114,7 @@ if len(d['seul_noms']):
     a.set_xscale('log')
     a.axvline(float(d['ecart_max_m']), color=ENCRE, lw=1, ls='--')
     a.legend(loc='lower right', frameon=False, fontsize=8)
-    habille(a, 'Écart au site à t_N avec UNE seule erreur active (les autres à 0) ; tirets : critère %g m'
+    habille(a, 'Écart au point visé à t_N avec UNE seule erreur active (les autres à 0) ; tirets : critère %g m'
             % float(d['ecart_max_m']), '', 'm (échelle log)')
     fig.tight_layout()
     fig.savefig(os.path.join(out, 'sensibilite.png'), dpi=150)
@@ -124,9 +125,9 @@ if 'ref_mesures' in d:
     rr = dict(zip(cles, d['ref_mesures']))
     RT = str(d['ref_titre'])
     fig, ax = plt.subplots(2, 2, figsize=(13, 9))
-    for a, k, titre, xlab, seuil, log in [(ax[0, 0], 'ecart_m', '(a) Écart au site à t_N', 'm (échelle log)',
+    for a, k, titre, xlab, seuil, log in [(ax[0, 0], 'ecart_m', '(a) Écart au point visé à t_N', 'm (échelle log)',
                                            float(d['ecart_max_m']), True),
-                                          (ax[0, 1], 'vitesse_ms', '(b) Vitesse à t_N', 'm/s (échelle log)',
+                                          (ax[0, 1], KV, '(b) Erreur de vitesse à t_N', 'm/s (échelle log)',
                                            float(d['vitesse_max_ms']), True),
                                           (ax[1, 0], 'ergols_restants_kg', '(c) Ergols restants à t_N', 'kg', 0.0, False)]:
         for v, col, ls, lab, sv in [(rr[k], ORANGE, '--', RT, rr['succes']), (r[k], BLEU, '-', TITRE, r['succes'])]:
@@ -167,8 +168,8 @@ if 'biais' in d:
     a.scatter(b, ec, s=12, color=BLEU, alpha=0.7, lw=0, label=TITRE)
     a.set_yscale('log'); a.axhline(float(d['ecart_max_m']), color=ENCRE, lw=1, ls=':'); a.axvline(0, color=GRIS, lw=0.8)
     a.legend(loc='lower right', frameon=False, fontsize=8)
-    habille(a, '(a) Écart au site à t_N selon le biais de poussée tiré\n(pointillés : critère %g m)'
-            % float(d['ecart_max_m']), 'écart au site (m, échelle log)', 'biais de poussée (%, < 0 : moteur trop faible)')
+    habille(a, '(a) Écart au point visé à t_N selon le biais de poussée tiré\n(pointillés : critère %g m)'
+            % float(d['ecart_max_m']), 'écart au point visé (m, échelle log)', 'biais de poussée (%, < 0 : moteur trop faible)')
     a = ax[1]
     a.scatter(b, tsat, s=12, color=BLEU, alpha=0.7, lw=0)
     a.axvline(0, color=GRIS, lw=0.8)
@@ -181,7 +182,7 @@ if 'biais' in d:
               label='biais >= 0 (moteur trop fort)')
     a.set_yscale('log'); a.axhline(float(d['ecart_max_m']), color=ENCRE, lw=1, ls=':')
     a.legend(loc='lower right', frameon=False, fontsize=8)
-    habille(a, '(c) %s : écart au site selon le temps en saturation' % TITRE, 'écart au site (m, échelle log)',
+    habille(a, '(c) %s : écart au point visé selon le temps en saturation' % TITRE, 'écart au point visé (m, échelle log)',
             'temps en saturation (s)')
     fig.suptitle('%s, %d vols : médiane de l\'écart %.3g m si biais < 0, %.3g m si biais >= 0 ; temps en saturation '
                  'médian %.0f s' % (TITRE, n, np.median(ec[faible]), np.median(ec[~faible]), np.median(tsat)),

@@ -1,0 +1,8 @@
+# Variante de test_auto_cone : même config (cône à 30°), mais le guidage finit en stationnaire à 50 m au-dessus du site
+# (vitesse nulle), au lieu de se poser. La descente finale verticale est une phase à part, non planifiée ici.
+# Lancer :  python -m autonomy.tests.test_auto_stationnaire_50m.test_auto_stationnaire_50m
+# Résultats : dans ce dossier.
+herite: test_auto_cone
+arrivee:
+  position_m: [0.0, 0.0, 50.0]    # m : x sud, y est, z verticale du site
+  vitesse_ms: [0.0, 0.0, 0.0]     # m/s : stationnaire (ex. [0.0, 0.0, -0.5] pour arriver en descendant à 0,5 m/s)

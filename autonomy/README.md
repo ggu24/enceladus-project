@@ -14,7 +14,7 @@ autonomy/
 ├── guidage/     le logiciel de guidage : ciblage, etat_initial, discretisation, reference, sous_probleme, scvx, lqr
 ├── analyse/     évaluation : monte_carlo
 ├── figures/     scripts de figures : plan, monte_carlo, balistique (sorties de balistique : figures/sorties/)
-├── tests/       un dossier par test : script, config et résultats ensemble (voir tests/LISEZMOI.md)
+├── tests/       un dossier test_auto_<nom>/ par test : script, config et résultats à plat (voir tests/LISEZMOI.md)
 └── cache/       états d'allumage déjà calculés
 ```
 
@@ -23,12 +23,12 @@ autonomy/
 | Bloc | Fichier | Statut |
 |---|---|---|
 | Désorbitation + état d'allumage | `ciblage.py`, `etat_initial.py` | fait |
-| 1. Discrétisation exacte et linéarisation | `discretisation.py` | fait, testé (`tests/briques/linearisation/test_linearisation.py`) |
-| 2. Sous-problème convexe (SOCP) | `sous_probleme.py`, `reference.py` | fait, testé (`tests/briques/sous_probleme/test_sous_probleme.py`) |
-| 3. Boucle SCvx (itérations, région de confiance) | `scvx.py` | fait, testé (`tests/guidage/scvx/test_scvx.py`) |
-| 4. Cône d'approche (glide slope) | `sous_probleme.py`, `scvx.py` | fait, testé (`tests/guidage/cone/test_cone.py`) |
-| 5. Monte Carlo en boucle ouverte | `monte_carlo.py`, `figure_monte_carlo.py` | fait (`tests/robustesse/monte_carlo_ouvert/test_monte_carlo_ouvert.py`) |
-| 6. Suivi du plan par LQR (Riccati, gains variables) | `guidage/lqr.py` | fait (`tests/robustesse/lqr/test_lqr.py`) |
+| 1. Discrétisation exacte et linéarisation | `discretisation.py` | fait, testé (`tests/test_auto_linearisation/test_auto_linearisation.py`) |
+| 2. Sous-problème convexe (SOCP) | `sous_probleme.py`, `reference.py` | fait, testé (`tests/test_auto_sous_probleme/test_auto_sous_probleme.py`) |
+| 3. Boucle SCvx (itérations, région de confiance) | `scvx.py` | fait, testé (`tests/test_auto_scvx/test_auto_scvx.py`) |
+| 4. Cône d'approche (glide slope) | `sous_probleme.py`, `scvx.py` | fait, testé (`tests/test_auto_cone/test_auto_cone.py`) |
+| 5. Monte Carlo en boucle ouverte | `monte_carlo.py`, `figure_monte_carlo.py` | fait (`tests/test_auto_monte_carlo_ouvert/test_auto_monte_carlo_ouvert.py`) |
+| 6. Suivi du plan par LQR (Riccati, gains variables) | `guidage/lqr.py` | fait (`tests/test_auto_lqr/test_auto_lqr.py`) |
 | 7. Boucle fermée par recalcul du SCvx en vol | — | **à faire** |
 
 ---
@@ -36,7 +36,7 @@ autonomy/
 ## La chaîne de calcul
 
 ```
-                       autonomy/config/autonomy.yaml  (+ tests/<thème>/test_<nom>.yaml par-dessus)
+                       autonomy/config/autonomy.yaml  (+ tests/test_auto_<nom>/test_auto_<nom>.yaml par-dessus)
                                      │
                                      ▼
                        config  ── modele() ──► EnceladusDescent (simulation/)
@@ -88,7 +88,8 @@ autonomy/
 ### `charge(nom=None)`
 Relit `autonomy.yaml`, puis applique la config de test `nom` par-dessus si elle est donnée. `trouve_config(nom)`
 accepte le `__file__` d'un test (→ le `.yaml` du même nom à côté), un chemin `.yaml`, ou un nom court cherché dans
-tous les dossiers de `tests/`. `resultats(__file__)` donne le dossier de résultats d'un test, en miroir de `tests/`. La fusion est récursive (`_fusionne`) : seules les clés présentes sont écrasées, et **une clé
+tous les dossiers de `tests/`. Une config peut commencer par `herite: <autre config>`. `resultats(__file__)` donne le
+dossier de résultats d'un test : celui de la config chargée. La fusion est récursive (`_fusionne`) : seules les clés présentes sont écrasées, et **une clé
 inconnue lève `KeyError`**, ce qui attrape les fautes de frappe. Elle est appelée une fois à l'import avec les
 défauts.
 
@@ -104,6 +105,7 @@ Variables exposées après `charge` :
 | `T_MIN` | `simulation.lander.t_min` | N : poussée minimale. |
 | `SIM` | `simulation` | Copie de `simulation/config/parametres.yaml`, avec la section `simulation:` de la config de test par-dessus. |
 | `CIBLAGE` | `ciblage` | dict, lu par `ciblage.py`. |
+| `ARRIVEE` | `arrivee` | état visé à $t_N$ : `position_m`, `vitesse_ms` (repère du site, x sud, y est, z verticale). `config.x_but()` le donne en km, km/s ; utilisé par `sous_probleme` (contrainte $x_N = x_{but}$), `reference_initiale` (ligne droite vers ce point) et le Monte Carlo (écart et erreur de vitesse mesurés par rapport à lui). Par défaut, le site au repos. |
 | `CONE` | `cone` | dict, lu par `sous_probleme.py` et `scvx.py` : `actif`, `angle_deg`, `noeuds`, `tol_m`. |
 | `MONTE_CARLO` | `monte_carlo` | dict, lu par `monte_carlo.py` : `n_tirages`, `n_par_erreur`, `graine`, `sigma` (8 erreurs), `succes` (critères). |
 | `BOUCLE` | `boucle` | dict, lu par `scvx.py` : itmax, Delta (0, min, max), seuils de rho, tolérances d'arrêt. |
@@ -205,7 +207,7 @@ $\sigma(t) = \Gamma_k/m(t)$ : $u$ grandit pendant l'intervalle à mesure que la 
 ### `pas_exact(m, x, w, t0, t1) → x(t1)`
 $p = e^{z}\,w = (T_k, \Gamma_k)$, puis intègre $\dot y = f(y,\ p\,e^{-y_z})$ avec DOP853 (`rtol = atol = 1e-11`).
 **C'est la « vraie » dynamique discrète** : celle contre laquelle on vérifie tout.
-**Appelée par** : `rejeu`, `tests/briques/test_linearisation.py`.
+**Appelée par** : `rejeu`, `tests/test_auto_linearisation/test_auto_linearisation.py`.
 
 ### `rejeu(m, t, x0, W) → X (N+1, 7)`
 Enchaîne `pas_exact` sur tous les intervalles : ce que donne réellement la suite de commandes `W`. Pas encore appelée : elle servira à la boucle SCvx (bloc 3).
@@ -323,7 +325,7 @@ désactive l'erreur correspondante.
 | `monte_carlo(m, t, xi, X, W, n, sigma, graine)` | n vols ; renvoie les mesures (tableaux), `succes` et les tirages. Même graine = mêmes tirages. |
 | `une_erreur_a_la_fois(...)` | Pour chaque erreur seule (les autres σ à 0), `n_par_erreur` vols : quelle erreur domine. |
 
-`figures/monte_carlo.py` lit `monte_carlo.npz` dans un dossier de résultats (ex. `resultats/robustesse/monte_carlo_ouvert/`) et écrit dans ce même dossier : `monte_carlo.png` (positions à
+`figures/monte_carlo.py` lit `monte_carlo.npz` dans un dossier de test (ex. `tests/test_auto_lqr/`) et écrit dans ce même dossier : `monte_carlo.png` (positions à
 $t_N$ vues de dessus, histogrammes de l'écart, de la vitesse et des ergols), `sensibilite.png` (écart médian et au
 99e percentile pour chaque erreur seule) et `tirages.csv` (une ligne par vol).
 
@@ -349,8 +351,7 @@ dans `sensibilite.png`.
 
 ## `figures/plan.py` : voir un plan du SCvx
 
-Lit `plan.npz` dans un dossier de résultats (`resultats/briques/sous_probleme/`, `resultats/guidage/scvx/`,
-`resultats/guidage/cone/`). Affiche un tableau nœud par nœud et écrit dans ce même dossier :
+Lit `plan.npz` dans un dossier de test (`tests/test_auto_sous_probleme/`, `tests/test_auto_scvx/`, `tests/test_auto_cone/`…). Affiche un tableau nœud par nœud et écrit dans ce même dossier :
 
 | Fichier | Contenu |
 |---|---|
@@ -369,25 +370,26 @@ poussées dans la vraie dynamique). Tant que ν ≠ 0, le plan et le rejeu diff�
 
 ---
 
-## `tests/` : les tests, rangés par thème
+## `tests/` : un dossier par test
 
 Ce sont des scripts (pas des tests pytest) : ils s'exécutent de haut en bas et affichent leurs résultats. Chaque test a
-son dossier, avec le script, sa config (même nom, `.yaml`) et ses résultats (`resultats/`). Index
-complet, commandes et mode d'emploi des configs : [`tests/LISEZMOI.md`](tests/LISEZMOI.md).
+son dossier `tests/test_auto_<nom>/`, avec le script, sa config (même nom, `.yaml`) et ses résultats (png, npz, csv),
+tout à plat. Commandes et mode d'emploi des configs : [`tests/LISEZMOI.md`](tests/LISEZMOI.md).
 
 | Test | Ce qu'il vérifie | Doit afficher |
 |---|---|---|
-| `briques/linearisation/` | Référence = 60 % de T_max opposée à la vitesse. (1) $A\bar x + B\bar w + c$ redonne l'état suivant ; (2) perturbation de taille ε → erreur en ε². | écart ~1e-11 m, rapport ≈ 4,00 |
-| `briques/sous_probleme/` | Depuis la ligne droite : (1) SOCP faisable grâce à ν pour Δ = 1 et 0,1 ; (2) poussée ≤ T_max, $\sigma - \lVert u\rVert$ ≈ 0, arrivée au site ; (3) une référence absurde (reste en $x_i$) → infaisable. | `optimal`, …, `infeasible` |
-| `guidage/scvx/` | Boucle SCvx complète depuis la ligne droite, puis rejeu du plan final depuis $x_i$. | `convergé`, ν ~ 1e-12, rejeu à < 1 mm du site |
-| `guidage/cone/` | Boucle SCvx avec cône à 30° sur les 8 derniers nœuds : élévation β aux nœuds et en continu sur l'arrivée, rejeu. | `convergé`, β ≥ 30° partout |
-| `robustesse/monte_carlo_ouvert/` | Plan nominal (SCvx + cône), puis Monte Carlo en boucle ouverte et une erreur à la fois. | taux de succès, statistiques à $t_N$, classement des erreurs |
-| `robustesse/lqr/` | Même Monte Carlo, plan suivi par LQR (gains de Riccati), comparé à la boucle ouverte sur les mêmes tirages ; une erreur à la fois pour les deux. | sans erreur : correction ~0 ; succès, médiane et 99e pct côte à côte |
+| `test_auto_linearisation` | Référence = 60 % de T_max opposée à la vitesse. (1) $A\bar x + B\bar w + c$ redonne l'état suivant ; (2) perturbation de taille ε → erreur en ε². | écart ~1e-11 m, rapport ≈ 4,00 |
+| `test_auto_sous_probleme` | Depuis la ligne droite : (1) SOCP faisable grâce à ν pour Δ = 1 et 0,1 ; (2) poussée ≤ T_max, $\sigma - \lVert u\rVert$ ≈ 0, arrivée au point visé ; (3) une référence absurde (reste en $x_i$) → infaisable. | `optimal`, …, `infeasible` |
+| `test_auto_scvx` | Boucle SCvx complète depuis la ligne droite, puis rejeu du plan final depuis $x_i$. | `convergé`, ν ~ 1e-12, rejeu à < 1 mm du point visé |
+| `test_auto_cone` | Boucle SCvx avec cône à 30° sur les 8 derniers nœuds : élévation β aux nœuds et en continu sur l'arrivée, rejeu. | `convergé`, β ≥ 30° partout |
+| `test_auto_stationnaire_50m` | Comme `cone` (hérite de sa config), arrivée en stationnaire à 50 m au-dessus du site. | `convergé`, rejeu au point visé |
+| `test_auto_monte_carlo_ouvert` | Plan nominal (SCvx + cône), puis Monte Carlo en boucle ouverte et une erreur à la fois. | taux de succès, statistiques à $t_N$, classement des erreurs |
+| `test_auto_lqr` | Même Monte Carlo, plan suivi par LQR (gains de Riccati), comparé à la boucle ouverte sur les mêmes tirages ; une erreur à la fois pour les deux. | sans erreur : correction ~0 ; succès, médiane et 99e pct côte à côte |
+| `test_auto_lqr_sans_mesure` | Comme `lqr` (hérite de sa config), erreurs de mesure à zéro. | idem |
 
 ```bash
-python -m autonomy.tests.guidage.cone.test_cone              # config : tests/guidage/test_cone.yaml
-python -m autonomy.tests.guidage.cone.test_cone cone_60deg   # config : tests/**/cone_60deg.yaml
-python -m autonomy.figures.plan autonomy/tests/guidage/cone/resultats
+python -m autonomy.tests.test_auto_cone.test_auto_cone
+python -m autonomy.figures.plan autonomy/tests/test_auto_cone
 ```
 
 ---

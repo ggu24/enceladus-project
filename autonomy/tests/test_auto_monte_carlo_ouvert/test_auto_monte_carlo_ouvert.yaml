@@ -1,0 +1,10 @@
+# Config de test_auto_monte_carlo_ouvert (robustesse 1, Monte Carlo, boucle ouverte) : seulement les clés qui changent par rapport à
+# autonomy/config/autonomy.yaml et à simulation/config/parametres.yaml (section simulation).
+# Le plan nominal est celui de test_auto_cone (cône d'approche à 30°).
+cone:
+  actif: true
+# Exemples :
+# monte_carlo:
+#   n_tirages: 1000
+#   sigma:
+#     poussee_biais: 0.0      # isoler les autres erreurs

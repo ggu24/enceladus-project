@@ -12,7 +12,9 @@ Boucle fermée (K donné) : à chaque nœud, état MESURÉ = état vrai + bruit 
   T_k commandée = T_k,plan - K_k (x_mesuré - X_k), saturée à [T_min, T_max] ; les erreurs moteur s'appliquent ensuite.
 
 Mesures à t_N : écart au site, hauteur, vitesse (verticale, horizontale), ergols restants, passage sous le sol aux
-nœuds. Succès : écart <= succes.ecart_m, |v| <= succes.vitesse_ms, ergols >= 0, jamais sous le sol.
+nœuds. L'écart et l'erreur de vitesse sont mesurés par rapport à l'état visé (config.x_but(), section arrivee ;
+le site au repos par défaut). Succès : écart <= succes.ecart_m, erreur de vitesse <= succes.vitesse_ms,
+ergols >= 0, jamais sous le sol.
 """
 import numpy as np
 from autonomy import config
@@ -90,14 +92,15 @@ def mesures(m, Xv, mv):
     v = Xv[-1, 3:6] * L
     v_desc = -v @ n
     return dict(x_m=Xv[-1, 0] * L, y_m=Xv[-1, 1] * L,          # position finale (sud, est), repère du site
-                ecart_m=np.linalg.norm(Xv[-1, :3]) * L, hauteur_m=h_site[-1],
+                ecart_m=np.linalg.norm(Xv[-1, :3] - config.x_but()[:3]) * L, hauteur_m=h_site[-1],
+                erreur_vitesse_ms=np.linalg.norm(Xv[-1, 3:6] - config.x_but()[3:]) * L,
                 vitesse_ms=np.linalg.norm(v), descente_ms=v_desc, horizontale_ms=np.linalg.norm(v + v_desc * n),
                 ergols_restants_kg=np.exp(Xv[-1, 6]) - mv.lander.m_dry, hauteur_min_m=h_site[1:-1].min())
 
 
 def succes(r):
     c = config.MONTE_CARLO['succes']
-    return (r['ecart_m'] <= c['ecart_m'] and r['vitesse_ms'] <= c['vitesse_ms'] and r['ergols_restants_kg'] >= 0
+    return (r['ecart_m'] <= c['ecart_m'] and r['erreur_vitesse_ms'] <= c['vitesse_ms'] and r['ergols_restants_kg'] >= 0
             and r['hauteur_min_m'] >= 0)
 
 

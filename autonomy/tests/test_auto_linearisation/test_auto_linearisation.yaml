@@ -1,0 +1,9 @@
+# Config de test_auto_linearisation (brique 1) : seulement les clés qui changent par rapport à autonomy/config/autonomy.yaml
+# (mission, ciblage, scvx) et à simulation/config/parametres.yaml (section simulation, même structure).
+# Vide = valeurs par défaut. Exemples :
+# mission:
+#   h_p: 2.0
+#   n: 60
+# simulation:
+#   lander:
+#     t_max: 272.0

@@ -9,7 +9,8 @@
          rho < rho_rejet           -> plan rejeté (la linéarisation a menti), Delta / facteur
          rho >= rho_rejet          -> plan accepté, il devient la référence
          rho > rho_bon             -> en plus, Delta x facteur
-  5. arrêt « convergé » sur un plan accepté quand  max|D_r| < tol_defaut_r,  max|D_v| < tol_defaut_v,  que le plan
+  5. arrêt « convergé » sur un plan accepté quand  max|D_r| < tol_defaut_r,  max|D_v| < tol_defaut_v,
+     max|D_m| < tol_defaut_m (masse : sinon nu « offre » des ergols),  que le plan
      n'a presque plus bougé (max |X - Xb| / sx < tol_dx) et, si cone.actif, que la violation du cône < cone.tol_m.
      Sinon arrêt sur itmax ou Delta < delta_min.
 
@@ -69,11 +70,12 @@ def scvx(m, xi, t, Xb=None, Wb=None, h_plancher=0.0, x_but=None, verbose=True):
         rho = reel / prevu if abs(prevu) > 1e-12 * max(1.0, abs(J)) else 1.0
         dX = float(np.abs((X - Xb) / sx).max())
         dr, dv = np.linalg.norm(Dn[:, :3], axis=1).max() * L, np.linalg.norm(Dn[:, 3:6], axis=1).max() * L
+        dm = float(np.abs(Dn[:, 6] * np.exp(X[1:, 6])).max())             # kg : défaut sur la masse
         accepte = rho >= bo['rho_rejet']
         cone_m = float(violation_cone(X).max(initial=0.0) * L)      # violation du cône (m)
         hist.append(dict(it=it, accepte=accepte, J=Jn, L=Lp, rho=rho, Delta=Delta, nu_max=r['nu_max'],
                          defaut_r_m=dr, defaut_v_ms=dv, dX=dX, ergols_kg=np.exp(xi[6]) - np.exp(X[-1, 6]),
-                         cone_m=cone_m, duree_s=time.time() - tic))
+                         cone_m=cone_m, defaut_m_kg=dm, duree_s=time.time() - tic))
         if verbose:
             h = hist[-1]
             print('%3d  %-5s %12.4f %12.4f %8.3f %8.3g %10.2e %10.3g %10.3g %9.2e %7.2f %8.3g'
@@ -88,11 +90,29 @@ def scvx(m, xi, t, Xb=None, Wb=None, h_plancher=0.0, x_but=None, verbose=True):
         Xb, Wb, J, D, nu, lin = X, W, Jn, Dn, r['nu'], None      # le plan devient la référence
         if rho > bo['rho_bon']:
             Delta = min(Delta * bo['facteur_delta'], bo['delta_max'])
-        if (dr < bo['tol_defaut_r'] and dv < bo['tol_defaut_v'] and dX < bo['tol_dx']
+        if (dr < bo['tol_defaut_r'] and dv < bo['tol_defaut_v'] and dm < bo['tol_defaut_m'] and dX < bo['tol_dx']
                 and cone_m < config.CONE['tol_m']):
             statut = 'convergé'
             break
     return dict(statut=statut, X=Xb, W=Wb, nu=nu, D=D, Xb0=Xb0, Wb0=Wb0, iterations=len(hist), historique=hist)
+
+
+class PlanNonConvergeError(RuntimeError):
+    """Le plan nominal n'a pas convergé : le voler (Monte Carlo, LQR) n'aurait pas de sens."""
+
+
+def exige_converge(s, m, xi):
+    """Lève PlanNonConvergeError (avec ce qui cloche) si la boucle SCvx n'a pas convergé. Renvoie s sinon."""
+    if s['statut'] == 'convergé':
+        return s
+    h = s['historique'][-1]
+    marge = np.exp(s['X'][-1, 6]) - m.lander.m_dry
+    raise PlanNonConvergeError(
+        'plan nominal non convergé (%s, %d itérations) : |nu|max %.2e, défauts %.3g m, %.3g m/s, %.3g kg, '
+        'marge d\'ergols %.2f kg. %s'
+        % (s['statut'], s['iterations'], np.abs(s['nu']).max(), h['defaut_r_m'], h['defaut_v_ms'], h['defaut_m_kg'],
+           marge, 'Ergols épuisés : réduire scvx.marge_poussee (ou allonger mission.t_b).' if marge < 0.01 else
+           'Augmenter boucle.itmax ou regarder la convergence (python -m autonomy.tests.test_auto_scvx.test_auto_scvx).'))
 
 
 def sauve(dossier, m, t, xi, s):
@@ -116,7 +136,7 @@ def sauve(dossier, m, t, xi, s):
     os.makedirs(dossier, exist_ok=True)
     np.savez(os.path.join(dossier, 'plan.npz'), t=t, X=X, W=W, nu=s['nu'], Xb=s['Xb0'], Wb=s['Wb0'], Xr=Xr, Xp=Xp,
              xi=xi, SX=np.asarray(config.SCVX['sx'], float), L=L, T_max=m.lander.T_max, m_dry=m.lander.m_dry,
-             R=m.R / L, r_site=m.r_site / L, C=m.C, statut=s['statut'],
+             R=m.R / L, r_site=m.r_site / L, C=m.C, statut=s['statut'], x_but=config.x_but(),
              td=np.concatenate(td), Xd=np.vstack(Xd), kd=np.concatenate(kd),
              cone_deg=config.CONE['angle_deg'] if len(ks) else np.nan, cone_k0=ks[0] if len(ks) else -1,
              hist_cles=np.array(list(H[0])), hist=np.array([[float(h[k]) for k in H[0]] for h in H]))

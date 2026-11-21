@@ -1,0 +1,64 @@
+# Config de test_auto_lqr (robustesse 2, Monte Carlo avec suivi LQR) : seulement les clés qui changent par rapport à
+# autonomy/config/autonomy.yaml et à simulation/config/parametres.yaml (section simulation).
+# Plan nominal : celui de test_auto_cone (cône d'approche à 30°). Les réalités tirées sont les mêmes qu'en boucle ouverte.
+cone:
+  actif: true
+# Réglage du LQR, exemples :
+# lqr:
+#   rho: 10.0                 # mode diag : suivre plus serré
+#   r: [1.0e-3, 1.0e-3, 1.0e-3]
+# ou une matrice complète :
+# lqr:
+#   mode: complet
+#   Q:  [[1.0e-2, 0, 0, 0, 0, 0, 0], [0, 1.0e-2, 0, 0, 0, 0, 0], ...]
+scvx:
+  marge_poussee: 0.03
+
+boucle:
+  itmax: 40                   # itérations max (acceptées + rejetées)
+  delta_0: 1.0                # région de confiance initiale (réduite : 1 = 1 km, 100 m/s, 1 sur ln m)
+  delta_min: 1.0e-4           # Delta plus petit que ça : on s'arrête (la boucle ne progresse plus)
+  delta_max: 50.0
+  rho_rejet: 0.1              # rho < rho_rejet : le modèle linéaire a menti, plan rejeté, Delta / facteur_delta
+  rho_bon: 0.7                # rho > rho_bon : très bon accord, Delta x facteur_delta
+  facteur_delta: 2.0
+  # arrêt « convergé » quand les trois sont vrais pour un plan accepté :
+  tol_defaut_r: 1.0           # m : défaut max de la vraie dynamique en position, sur un pas
+  tol_defaut_v: 1.0e-2        # m/s : défaut max en vitesse, sur un pas
+  tol_dx: 1.0e-3              # changement max du plan entre deux itérations acceptées (réduit : 1e-3 = 1 m, 0,1 m/s)
+  tol_defaut_m: 1.0e-3        # kg : défaut max de la vraie dynamique sur la masse, sur un pas (sinon nu « offre » des ergols)
+
+lqr:
+  mode: diag                 
+  rho: 1.0                  
+  q:  [1.0e-2, 1.0e-2, 1.0e-2, 1.0e+2, 1.0e+2, 1.0e+2, 0.0]   
+  qn: [1.0, 1.0, 1.0, 1.0e+4, 1.0e+4, 1.0e+4, 0.0]          
+  r:  [1.0e-2, 1.0e-2, 1.0e-2]                                  
+  Q:                        
+  QN:                        
+  R:                          
+
+monte_carlo:
+  n_tirages: 500
+  n_par_erreur: 100           
+  graine: 0                   
+  sigma:                      
+    position_m: 30.0          
+    vitesse_ms: 0.05         
+    masse_kg: 2.0            
+    poussee_biais: 0.01       
+    poussee_bruit: 0.005      
+    pointage_deg: 0.2        
+    isp: 0.01               
+    j2: 0.05                 
+    
+    mesure_position_m: 0.0  
+    mesure_vitesse_ms: 0.0   
+    mesure_masse_kg: 0.0
+  succes:                    
+    ecart_m: 10.0            
+    vitesse_ms: 1.0           
+
+arrivee:
+  position_m: [0.0, 0.0, 50.0]    # 50 m au-dessus du site
+  vitesse_ms: [0.0, 0.0, 0.0]    

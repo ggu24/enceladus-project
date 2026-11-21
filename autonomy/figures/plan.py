@@ -1,4 +1,4 @@
-"""Figures et tableau d'un plan du SCvx (plan.npz écrit par les tests de autonomy/tests/briques et guidage).
+"""Figures et tableau d'un plan du SCvx (plan.npz écrit par les tests de autonomy/tests/).
 
 Trois trajectoires : le plan X du SOCP (dynamique linéarisée + nu), son rejeu (les mêmes poussées dans la vraie
 dynamique) et la référence Xb autour de laquelle on a linéarisé. Tant que nu != 0, plan et rejeu diffèrent : le plan
@@ -10,7 +10,7 @@ Deux erreurs de la vraie dynamique par rapport au plan :
 
 Repère du site : x = e1 (sud ; au pôle : vers Saturne), y = e2 (est), z = e3 (verticale DU SITE, pas celle du lander).
 
-Lancer depuis la racine du repo :  python -m autonomy.figures.plan  autonomy/tests/<thème>/<test>/resultats
+Lancer depuis la racine du repo :  python -m autonomy.figures.plan  autonomy/tests/test_auto_<nom>
 Écrit dans ce dossier : trajectoire.png, erreur.png, poussee.png, direction.png, etat.png, valeurs.csv
 """
 import os
@@ -25,11 +25,11 @@ ENCRE, GRIS, GRILLE = '#0b0b0b', '#8a8984', '#e6e5e0'
 
 
 def fichier_resultat(nom):
-    """Argument de la ligne de commande : un dossier de résultats (autonomy/tests/<thème>/<test>/resultats) ou le .npz."""
+    """Argument de la ligne de commande : un dossier de test (autonomy/tests/test_auto_<nom>) ou le .npz."""
     import glob
     if len(sys.argv) < 2:
         dispo = sorted(os.path.relpath(os.path.dirname(p)) for p in
-                       glob.glob(os.path.join(os.path.dirname(__file__), '..', 'tests', '**', 'resultats', nom),
+                       glob.glob(os.path.join(os.path.dirname(__file__), '..', 'tests', '**', nom),
                                  recursive=True))
         sys.exit('donner un dossier de résultats, ex. python -m autonomy.figures.%s %s\ndisponibles : %s'
                  % (os.path.splitext(os.path.basename(__file__))[0], dispo[0] if dispo else '...', ', '.join(dispo)))
@@ -236,10 +236,12 @@ ax[1, 1].semilogy(tc, np.maximum(nu_inf, 1e-12), 'o-', color=BLEU, lw=1.8, ms=4)
 habille(ax[1, 1], '(d) Commande virtuelle |ν_k|∞, doit → 0 (réduit : 1 = 1 km ou 100 m/s)', '', TX)
 sauve(fig, 'etat.png')
 
-# ---- 6. arrivée au site, en continu (si le fichier contient le rejeu dense : tests guidage/) ---------------------------
+# ---- 6. arrivée au point visé, en continu (si le fichier contient le rejeu dense : tests guidage/) ------------------
 if 'td' in d:
     td, Xd, kd = d['td'], d['Xd'], d['kd'].astype(int)
-    dist = np.linalg.norm(Xd[:, :3], axis=1) * L                     # m, distance au site
+    rb = d['x_but'][:3] if 'x_but' in d else np.zeros(3)             # point visé (km), le site par défaut
+    hb = rb[2] * L                                                   # m, hauteur du point visé au-dessus du site
+    dist = np.linalg.norm(Xd[:, :3] - rb, axis=1) * L               # m, distance au point visé
     h_site = np.linalg.norm(r_site) - R                              # km, altitude du site au-dessus de la sphère R
     ha = (altitude(Xd) - h_site) * L                                 # m, hauteur au-dessus du niveau du site
     nv = verticale(Xd)
@@ -250,8 +252,8 @@ if 'td' in d:
     Td = Tvec[kd]                                                    # poussée tenue sur l'intervalle (N)
     Tdn = np.linalg.norm(Td, axis=1)
     ang_T = np.degrees(np.arccos(np.clip(np.einsum('ij,ij->i', Td, nv) / np.maximum(Tdn, 1e-12), -1, 1)))
-    rh0 = Xd[0, :2] / np.linalg.norm(Xd[0, :2])                      # direction horizontale d'arrivée
-    xh = -(Xd[:, :2] @ rh0) * L                                      # m, le lander arrive par la gauche vers 0
+    rh0 = (Xd[0, :2] - rb[:2]) / np.linalg.norm(Xd[0, :2] - rb[:2])  # direction horizontale d'arrivée
+    xh = -((Xd[:, :2] - rb[:2]) @ rh0) * L                           # m, le lander arrive par la gauche vers 0
     ok = dist > 1e-3
     beta = np.degrees(np.arctan2(Xd[:, 2], np.linalg.norm(Xd[:, :2], axis=1)))  # élévation vue du site (ce que contraint le cône)
     cone = float(d['cone_deg']) if 'cone_deg' in d else np.nan
@@ -273,26 +275,29 @@ if 'td' in d:
                           (ax[0, 1], 2.5, '(b) Zoom : les 2,5 derniers mètres, axes isométriques')]:
         sel = ok if lim is None else ok & (dist <= lim)
         x0, x1 = xh[sel].min(), 0.0
+        y0 = min(ha[sel].min(), 0.0) if lim is None else ha[sel].min()   # vue d'ensemble : jusqu'au sol
         y1 = ha[sel].max()
-        mx, my = 0.08 * (x1 - x0), 0.15 * max(y1, 1e-3)
+        mx, my = 0.08 * (x1 - x0), 0.15 * max(y1 - y0, 1e-3)
         a.axhspan(-1e4, 0, color=GRILLE, zorder=0)
         if np.isfinite(cone):
             xc = np.array([x0 - mx, 0.0])
             a.plot(xc, -xc * np.tan(np.radians(cone)), '-.', color=ENCRE, lw=1, label='cône à %.0f°' % cone)
         a.plot(xh[sel], ha[sel], color=ORANGE, lw=2, label='rejeu (vraie dynamique)')
         a.plot(0, 0, '^', color=ENCRE, ms=9, zorder=5)
+        if hb > 0:
+            a.plot(0, hb, '*', color=ENCRE, ms=12, zorder=6, label='point visé (%.0f m)' % hb)
         span = max(np.ptp(xh[sel]), np.ptp(ha[sel]))
         for D in ((500, 100) if lim is None else (2, 1, 0.5)):
             i = point(D)
             a.plot(xh[i], ha[i], 'o', color=BLEU, ms=6, zorder=5)
-            a.annotate('%g m du site : γ = %.0f°' % (D, gamma[i]), (xh[i], ha[i]), xytext=(10, -2),
+            a.annotate('%g m %s : γ = %.0f°' % (D, 'du point visé' if hb > 0 else 'du site', gamma[i]), (xh[i], ha[i]), xytext=(10, -2),
                        textcoords='offset points', color=ENCRE, fontsize=8, ha='left')
         idx = np.where(sel)[0][::max(1, sel.sum() // 10)]
         e = 0.12 * span
         a.quiver(xh[idx], ha[idx], -(Td[idx, :2] @ rh0) / Tdn[idx] * e, np.einsum('ij,ij->i', Td[idx], nv[idx]) / Tdn[idx] * e,
                  angles='xy', scale_units='xy', scale=1, color=BLEU, width=0.004, alpha=0.8, label='direction de la poussée')
-        a.set_xlim(x0 - mx, x1 + mx); a.set_ylim(-my, y1 + 3 * my); a.set_aspect('equal', adjustable='box')
-        habille(a, titre, 'hauteur au-dessus du site (m)', 'distance horizontale au site (m)')
+        a.set_xlim(x0 - mx, x1 + mx); a.set_ylim(y0 - my, y1 + 3 * my); a.set_aspect('equal', adjustable='box')
+        habille(a, titre, 'hauteur au-dessus du site (m)', 'distance horizontale au point visé (m)')
         a.legend(loc='upper right', frameon=False, fontsize=8)
     for a, ys, titre, ylab in [(ax[1, 0], [(gamma, '-', BLEU, 'pente de la vitesse γ (0° rasant, 90° vertical)'),
                                            (ang_T, '--', ORANGE, 'poussée / verticale locale (0° = vers le haut)'),
@@ -304,14 +309,15 @@ if 'td' in d:
             a.semilogx(dist[ok], y[ok], ls, color=col, lw=2, label=lab)
         a.invert_xaxis(); a.axvline(2, color=GRIS, lw=0.8, ls=':')
         a.legend(loc='upper left', frameon=False, fontsize=8, ncol=2 if len(ys) > 2 else 1)
-        habille(a, titre, ylab, 'distance au site (m, échelle log ; le temps va vers la droite)')
+        habille(a, titre, ylab, 'distance au point visé (m, échelle log ; le temps va vers la droite)')
     ax[1, 0].set_ylim(0, 105); ax[1, 0].set_yticks([0, 15, 30, 45, 60, 75, 90])
     if np.isfinite(cone):
         ax[1, 0].axhline(cone, color=ENCRE, lw=1, ls='-.')
         ax[1, 0].annotate('cône %.0f°' % cone, (dist[ok][0], cone), xytext=(4, 4), textcoords='offset points',
                           color=ENCRE, fontsize=8)
     i = point(2)
-    fig.suptitle('Arrivée au site : à 2 m, pente γ = %.1f°, %.2f m/s de descente, %.2f m/s horizontale, poussée %.0f N '
+    fig.suptitle(('Arrivée au point visé (%.0f m au-dessus du site)' % hb if hb > 0 else 'Arrivée au site') +
+                 ' : à 2 m, pente γ = %.1f°, %.2f m/s de descente, %.2f m/s horizontale, poussée %.0f N '
                  'à %.0f° de la verticale' % (gamma[i], v_desc[i], v_hor[i], Tdn[i], ang_T[i]),
                  fontsize=10, color=ENCRE, x=0.01, ha='left')
     sauve(fig, 'arrivee.png')

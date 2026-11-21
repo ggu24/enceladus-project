@@ -10,8 +10,9 @@ from autonomy import config
 def reference_initiale(m, xi, t, m_brulee=None):
     """Renvoie (Xb, Wb).
 
-    Position et vitesse : l'arc balistique depuis x_i, ramené linéairement vers 0 (le site, au repos) :
-        x(t_k) = (1 - s_k) x_balistique(t_k),  s_k = (t_k - t_0) / t_b.
+    Position et vitesse : l'arc balistique depuis x_i, ramené linéairement vers l'état visé x_but (config.x_but(),
+    section arrivee ; le site au repos par défaut) :
+        x(t_k) = (1 - s_k) x_balistique(t_k) + s_k x_but,  s_k = (t_k - t_0) / t_b.
     Masse : z linéaire de ln m_i à ln(m_i - m_brulee).
     Commande : la poussée qu'il faudrait pour passer d'une vitesse à la suivante (différences finies),
         u_k = (v_{k+1} - v_k) / dt - a(r_k, v_k),  sigma_k = ||u_k||.
@@ -26,7 +27,7 @@ def reference_initiale(m, xi, t, m_brulee=None):
     s = (t - t[0]) / (t[-1] - t[0])
     Xbal = m.propagate(xi, t, np.zeros((N, 4)), rtol=1e-10, atol=1e-12)
     Xb = np.empty((N + 1, 7))
-    Xb[:, :6] = (1 - s)[:, None] * Xbal[:, :6]
+    Xb[:, :6] = (1 - s)[:, None] * Xbal[:, :6] + s[:, None] * config.x_but()
     Xb[:, 6] = xi[6] + s * (np.log(np.exp(xi[6]) - m_brulee) - xi[6])
     Wb = np.zeros((N, 4))
     for k in range(N):

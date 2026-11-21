@@ -10,7 +10,7 @@ Autour d'une référence (Xb, Wb) et de sa linéarisation (A, B, c) [discretisat
           sigma_k >= T_min e^{-zb_k} (1 - d + d^2 / 2), d = z_k - zb_k (poussée min, si T_min > 0 : convexe)
           z_k >= ln m_dry
           h(rb_k) + n_k . (r_k - rb_k) >= h_plancher   (k >= 1)       (altitude linéarisée : conservative)
-          x_N[:6] = x_but                                             (site au repos par défaut)
+          x_N[:6] = x_but                                             (config.x_but() : section arrivee)
           ||(x_k - xb_k) / S_x||_inf <= Delta                         (région de confiance)
           tan(a) ||(r1, r2)_k|| - r3_k <= s_k, s_k >= 0   (k >= N - n_c) (cône d'approche, si cone.actif ;
                                                                       + lambda * sum s_k dans le coût)
@@ -53,7 +53,7 @@ def diagnostic(m, x_init, Xb, Delta, x_but=None):
     """Causes évidentes d'infaisabilité, en clair. Les contraintes « dures » (départ, arrivée, masse sèche)
     doivent rester à moins de Delta de la référence : nu ne peut rien contre la région de confiance."""
     SX = np.asarray(config.SCVX['sx'], float)
-    x_but = np.zeros(6) if x_but is None else np.asarray(x_but, float)
+    x_but = config.x_but() if x_but is None else np.asarray(x_but, float)
     L, causes = m.L, []
     e = np.abs((x_init - Xb[0]) / SX).max()
     if e > Delta:
@@ -94,7 +94,7 @@ def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None,
                          % (len(Xb), N, len(A), len(B), len(c)))
     if Delta <= 0:
         raise ValueError('Delta doit être > 0 (reçu %g)' % Delta)
-    x_but = np.zeros(6) if x_but is None else np.asarray(x_but, float)
+    x_but = config.x_but() if x_but is None else np.asarray(x_but, float)
     T_max = (1 - config.SCVX['marge_poussee']) * m.lander.T_max / m.L
     T_min = m.lander.T_min / m.L
 
