@@ -506,6 +506,12 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - **Constat** : la cause des filets est l'erreur de biais le long de la poussée qui passe dans $\hat\delta$ (F1, F6 : 0 filet ; F3 : 5/5) ; elle existe même sans déficit (F5 : 5/5). La réserve $\beta_j$ n'est jamais utilisée par les replanifications sous A″. `nurel` (libérer $\beta_j$ quand $\nu>10^{-3}$) supprime 9/9 filets sur graines vues ; le pré-pilote sur graines neuves 2860–2899 est dans le journal du 21 (cycle 3). T-k (marge sur la borne) ne marche pas (0/5).
 - **Mon avis** : pour l'IAC, `nurel` (minimal, une ligne de principe : « la réserve est faite pour les replanifications ») si le pré-pilote tient, avec un pilote haché puis un confirmatoire sous IMU 100 µg ; A‴ (estimation conjointe, prior moteur) pour le papier JGCD. L'exigence d'IMU ≤ 30 µg (F1) est un résultat à rapporter, pas un remède (ce serait déplacer la cible). À trancher avec Tomohiro.
 
+### Q95. La TRN commence à 30 km dans notre configuration : que valent le lemme 0″ et le risque P25 de `nurel` ? (21 nov., cycle 4)
+
+- **Constat** : la configuration C utilise `htrn=30` (TRN active sous 30 km, donc dès le nœud 4 ; code l. 32 et 209 ; le défaut du code est 5 km). Le jouet du Théoricien (lemme 0″, $\sigma_\delta$ « avant la TRN » de 0,5–0,85 %, risque P25 de `nurel` au nœud 28) supposait une TRN plus tardive. Pourtant, $\hat\delta$ reste faux aux nœuds 8–16 avec la TRN active : la TRN, qui mesure la position, ne sépare pas vite $\delta$ du biais axial.
+- **Conséquences** : les chiffres « avant la TRN » du lemme 0″ sont à refaire avec la bonne chronologie [À CONSOLIDER] ; le risque P25 de `nurel` (réserve consommée avant l'arrivée de la TRN) n'est **pas testé** par le pilote.
+- **Mon avis** : demander à Tomohiro / TUM l'altitude réaliste de début de TRN pour ENCORE ; si c'est ≈ 5 km, ajouter un mini-pilote `htrn=5` (et un mini-pilote P3) avant le confirmatoire v3. Garder 30 km pour le confirmatoire v3 (c'est la configuration de tout le dossier), et l'écrire dans la portée.
+
 
 ## Tranchées
 

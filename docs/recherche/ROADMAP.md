@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Mise à jour le 21 nov. 2026, cycles 1–3 (journal : `journal/2026-11-21.md`). L'historique est dans les journaux des 17 au 21.*
+*Mise à jour le 21 nov. 2026, cycles 1–4 (journal : `journal/2026-11-21.md`). L'historique est dans les journaux des 17 au 21.*
 
 Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), MC (Monte Carlo), EKF (filtre de Kalman étendu), NEES (test de cohérence d'un filtre), CP (borne de Clopper-Pearson), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids), IAC (International Astronautical Congress), JGCD (Journal of Guidance, Control, and Dynamics).
 
@@ -12,7 +12,7 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 
 - **Confirmatoire de A″ : H1 rejetée** (futilité pré-enregistrée, 3 échecs sur les 100 premiers tirages L2 ; 99/102, borne CP 93,6 %). **H2 confirmée** (A″ 30 contre A 1 sur 100 paires, p = 1,5e-8). Les 3 échecs passent par le filet du nœud 38 (9 filets sur 102). **P3 : 224/230, H1′ rejetée** (6 échecs, tous par le filet). Résultats : `scripts/2026-11-21/confirmatoire/RESULTATS_L2A.md`.
 - **Cause (vérifiée dans ces graines, cycle 3)** : l'erreur d'estimation du biais d'IMU le long de la poussée passe dans $\hat\delta$ (IMU 31 µg : 0/5 filets ; oracle : 0/4 ; δ = 0 : 5/5, la panne existe sans déficit) ; précurseur reproduit hors échantillon sur P3 ; le plan n'utilise jamais la réserve $\beta_j$.
-- **Remède exploratoire `nurel`** (libérer $\beta_j$ quand $\nu>10^{-3}$) : 15/15 cas rattrapés (graines vues), 40/40 sans filet sur graines neuves 2860–2899 (A″ 39/40), ergols inchangés ; [À CONSOLIDER]. Lemme A‴ (δ dans l'EKF + borne produit) pour la suite.
+- **Remède `nurel`** (libérer $\beta_j$ quand $\nu>10^{-3}$) : 15/15 cas rattrapés (graines vues) ; **100/100 sans filet sur graines neuves** (pré-pilote 40 + pilote pré-enregistré 60 ; A″ 97/100, 8 filets), ergols inchangés ; garantie P25 seulement sous la condition (C) ; [À CONSOLIDER] tant que le confirmatoire v3 n'est pas fait. Lemme A‴ (δ dans l'EKF + borne produit) pour la suite.
 - **Portée** : notre biais « fixe dans le site » = plateforme stabilisée (Apollo) ; un strapdown (ENCORE) a un biais lié au boîtier, le cas dur (Q90).
 - **Pour l'IAC** : centrer l'abstract sur H2 (A″ réduit les échecs sous déficit), « 99 % non démontré » ; un confirmatoire A‴ n'est possible qu'après une cause vérifiée et un pilote (2800–2859), règles dans `scripts/2026-11-21/cycle2/reviewer/REGLES_SUITE_ET_PREVISIONS.md`.
 
@@ -60,7 +60,8 @@ Retirés par le Reviewer : 1000 tirages, référence IPOPT.
 | 21 (fait, cycles 1–2) | confirmatoire : futilité, H1 rejetée, H2 confirmée ; diagnostic post hoc ; plan de vérification |
 | 21 (ancien plan) | **confirmatoire** en suivant `scripts/2026-11-20/cycle3/reviewer/CHECKLIST_21.md` : plan v2 + amendement v2a (L2 390, P3 230, bras A 100 ; ≈ 3 h sur 2 cœurs), lancé depuis une copie de `CODE_CONFIRMATOIRE/` après `sha256sum -c` ; ensuite seulement : strate de stress exploratoire (≈ 60 graines, biais 100 µg lié à la poussée), plan haché à part |
 | 21 (fait, cycle 3) | P3 (H1′ rejetée), test hors échantillon, vérifications (cause établie dans ces graines), `nurel` 40/40 en pré-pilote |
-| 22 | pilote haché de `nurel` (2800–2859, critère ≥ 59/60 et ≤ 1 filet en strate D), puis plan du confirmatoire A‴ (L2 3100–3489, P3 3500–3729, IMU 100 µg, ±2 %, `dmf=1` inchangés) ; ≈ 3 h de calcul |
+| 21 (fait, cycle 4) | pilote de `nurel` : 60/60, 0 filet (A″ 59/60, 7 filets) ; plan du confirmatoire v3 prêt (`scripts/2026-11-21/cycle4/reviewer/PLAN_CONFIRMATOIRE_A3P_v3.md`) |
+| 22 | (option) mini-pilotes P3 et `htrn=5` (Q95), puis confirmatoire v3 d'A‴ si fenêtre ≥ 3,5 h ; sinon : abstract sur H2 + résultat négatif + `nurel` exploratoire ; plan du confirmatoire A‴ (L2 3100–3489, P3 3500–3729, IMU 100 µg, ±2 %, `dmf=1` inchangés) ; ≈ 3 h de calcul |
 | 22–23 (si temps) | T/W, temps de calcul, butterfly |
 | 23 | réserve, ou relief simplifié + état d'échelle d'altimètre (Q74) |
 | 24–25 | écriture, figures |
@@ -232,5 +233,6 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $s_{az}$ | facteur d'échelle de l'accéléromètre sur l'axe de poussée (colinéaire à $\delta$ dans le canal poussée) | 2026-11-21 |
 | $\sigma_{\hat\delta}(j)$ | incertitude de $\hat\delta$ au nœud $j$, $\approx\sigma(b_\parallel)/\lVert u\rVert$ (option `ksig`) | 2026-11-21 |
 | $U_j$, $\sigma_{\delta,0}$, $N_r$ | borne supérieure de confiance courante de $\delta$ (A‴) ; prior moteur sur $\delta$ ; nombre de replanifications (k de Bonferroni) — $\varepsilon$ ici est le risque de A‴, distinct de $\varepsilon$ de la note | 2026-11-21 |
+| $s_r(k)$ | réserve laissée au nœud $k$ par le plan de recouvrement déclenché au nœud $j_r$ (condition (C) de `nurel`) | 2026-11-21 |
 | `nurel` | libère la réserve $\beta_j$ pour la replanification en cours si $\nu>$ seuil | 2026-11-21 |
 | `bframe=2`, `bframe=4`, `sbv_ug`, `qbv`, `diag`, `ksig` | filtres à 6 et 4 états de biais ; prior et marche aléatoire de $b_v$ ; instrumentation ; réserve sur $\hat\delta$ | 2026-11-21 |

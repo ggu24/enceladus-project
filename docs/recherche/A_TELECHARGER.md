@@ -162,6 +162,7 @@ Types d'accès :
 | dey2025raofmpc | Dey & Bhasin 2025, MPC adaptatif en retour de sortie à faisabilité garantie (arXiv) | `04 Incertitude - robuste, covariance, chance constraints` | `2025_Dey_adaptive-output-feedback-MPC.pdf` | ouvert | https://arxiv.org/pdf/2502.04048v1 | 2026-11-21 |
 | sostaric2007alhat | Sostaric 2007, guidage de descente propulsée pour l'atterrissage lunaire habité (AAS, NTRS) | `07 GNC systeme - hardware, autonomie, missions` | `2007_Sostaric_powered-descent-guidance-human-lunar.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20070004584/downloads/20070004584.pdf | 2026-11-21 |
 | queen2015mmskf | Queen 2015, filtre de Kalman d'identification de la poussée et des masses de MMS (ISSFD, NTRS) | `07 GNC systeme - hardware, autonomie, missions` | `2015_Queen_MMS-kalman-mass-thrust-id.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20150019913/downloads/20150019913.pdf | 2026-11-21 |
+| quan2025prisoft | Quan et al. 2025, assouplissement des contraintes par priorité dans un MPC sûr (arXiv) | `06 MPC et guidage embarque` | `2025_Quan_priority-driven-constraint-softening-MPC.pdf` | ouvert | https://arxiv.org/pdf/2503.15373v1 | 2026-11-21 |
 
 ## Téléchargés
 

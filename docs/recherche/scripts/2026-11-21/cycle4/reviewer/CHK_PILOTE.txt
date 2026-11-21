@@ -1,0 +1,18 @@
+== bras N (nurel=1e-3) : n=60, doublons 0, manquantes [], hors plage []
+  principal 60/60 (CP90u 96.2 %) ; site 58 ; filets 0 (dont strate D 0, D compte 22) ; hmin min 24.20, 1er centile 25.83 ; nurel declenche 20
+  VERDICT PILOTE (>=59/60 ET <=1 filet en D, n=60) : PASSE
+== bras 0 (A'') : n=60, doublons 0, manquantes [], hors plage []
+  principal 59/60 (CP90u 93.7 %) ; site 57 ; filets 7 (dont strate D 1, D compte 22) ; hmin min 24.20, 1er centile 32.40 ; nurel declenche 0
+   2802 delta -0.0005 prim True filet True hmin 224.6 td {'landed': True, 't_term': 247.9, 'vz': -1.005, 'vh': 0.068, 'rh': 71.58, 'hmin_before': 0.00043891172666121747, 'h_desc': 35.0, 't_hover': 200.5}
+   2807 delta -0.0020 prim False filet True hmin 381.3 td {'landed': True, 't_term': 75.8, 'vz': -3.518, 'vh': 0.907, 'rh': 394.49, 'hmin_before': 0.001120544080606578, 'h_desc': 1.1, 't_hover': 75.5}
+   2809 delta -0.0097 prim True filet True hmin 208.0 td {'landed': True, 't_term': 311.6, 'vz': -1.014, 'vh': 0.055, 'rh': 97.24, 'hmin_before': 5.609718334653735e-05, 'h_desc': 35.5, 't_hover': 264.0}
+   2816 delta -0.0177 prim True filet True hmin 389.9 td {'landed': True, 't_term': 259.8, 'vz': -0.962, 'vh': 0.018, 'rh': 16.43, 'hmin_before': 0.0003096940263560555, 'h_desc': 37.7, 't_hover': 207.5}
+   2847 delta -0.0066 prim True filet True hmin 216.5 td {'landed': True, 't_term': 333.6, 'vz': -0.978, 'vh': 0.008, 'rh': 6.37, 'hmin_before': 5.1072399088525344e-05, 'h_desc': 41.7, 't_hover': 278.5}
+   2853 delta +0.0135 prim True filet True hmin 371.9 td {'landed': True, 't_term': 420.0, 'vz': -1.009, 'vh': 0.045, 'rh': 30.09, 'hmin_before': 0.0004725130416147749, 'h_desc': 39.2, 't_hover': 368.5}
+   2859 delta -0.0086 prim True filet True hmin 386.0 td {'landed': True, 't_term': 382.3, 'vz': -0.979, 'vh': 0.043, 'rh': 38.38, 'hmin_before': 0.0002895059350578322, 'h_desc': 40.0, 't_hover': 329.0}
+== paires 60 : N seul 1, A'' seul 0, McNemar exact unil. p = 0.5 ; filets supprimes 7, crees 0
+  ergols N - 0 (contact des deux, n=59) : -1.726 [-2.948 ; -0.505] kg ; hmin N - 0 moy -26.50 m, min -350.31 m
+a9c25e544089cec10dbe9bdf8588a129030db95d9a04863bbd14daf57bc93647  /tmp/claude-0/-home-claude-enceladus-project/dfd3a9e4-a1f8-586b-ab9e-41fef5afc2b1/scratchpad/cycle4/pilote/code/PIL_N.jsonl
+13d92080270997b9c2d8e6a617b5bf3c8a163b7e42f41c8dc152ea20106f7c5f  /tmp/claude-0/-home-claude-enceladus-project/dfd3a9e4-a1f8-586b-ab9e-41fef5afc2b1/scratchpad/cycle4/pilote/code/PIL_0.jsonl
+paires sans filet n=53 ergols +0.033 [-0.019;+0.085] ; hmin N-0 moy +0.04 min -0.23 ; hmin N sur ces paires min 24.2
+hmin N < 20 : 0  A2P <20 : 0
