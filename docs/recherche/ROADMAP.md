@@ -1,12 +1,19 @@
 # Feuille de route
 
-*Mise à jour le 20 nov. 2026, cycles 1–3 (journal : `journal/2026-11-20.md`). L'historique est dans les journaux des 17 au 20.*
+*Mise à jour le 21 nov. 2026, cycles 1–2 (journal : `journal/2026-11-21.md`). L'historique est dans les journaux des 17 au 21.*
 
 Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), MC (Monte Carlo), EKF (filtre de Kalman étendu), NEES (test de cohérence d'un filtre), CP (borne de Clopper-Pearson), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids), IAC (International Astronautical Congress), JGCD (Journal of Guidance, Control, and Dynamics).
 
 ## Phase
 
 **Exécution** (depuis le 17 nov., jusqu'au run du 25 ; bilan le 26). « Problème choisi » étant vide dans `CONSIGNES.md`, la nuit a pris **le n° 1 de `DECISION.md`** : papier d'application, chaîne convexe séquentielle des orbites de Boone au sol du pôle Sud, MC avec filtre, sous-section P25. Aug peut changer de choix à tout moment dans `CONSIGNES.md`.
+
+## Le 21 nov. en bref
+
+- **Confirmatoire de A″ : H1 rejetée** (futilité pré-enregistrée, 3 échecs sur les 100 premiers tirages L2 ; 99/102, borne CP 93,6 %). **H2 confirmée** (A″ 30 contre A 1 sur 100 paires, p = 1,5e-8). Les 3 échecs passent par le filet du nœud 38 (9 filets sur 102). P3 : en cours (voir le journal). Résultats : `scripts/2026-11-21/confirmatoire/RESULTATS_L2A.md`.
+- **Diagnostic post hoc (à vérifier)** : le biais d'IMU de 100 µg fausse $\hat\delta$ avant la TRN (−0,4 à −1,3 % dans les 9 filets), le plan garde $\nu>0$ dès les nœuds 12–24. Vérification de 61 tirages hachée (`scripts/2026-11-21/cycle2/`).
+- **Portée** : notre biais « fixe dans le site » = plateforme stabilisée (Apollo) ; un strapdown (ENCORE) a un biais lié au boîtier, le cas dur (Q90).
+- **Pour l'IAC** : centrer l'abstract sur H2 (A″ réduit les échecs sous déficit), « 99 % non démontré » ; un confirmatoire A‴ n'est possible qu'après une cause vérifiée et un pilote (2800–2859), règles dans `scripts/2026-11-21/cycle2/reviewer/REGLES_SUITE_ET_PREVISIONS.md`.
 
 ## Où on en est (20 nov., cycle 3)
 
@@ -49,8 +56,10 @@ Retirés par le Reviewer : 1000 tirages, référence IPOPT.
 | 20 (fait, cycle 1) | ablation (la borne donne la marge), sur-poussée 30/30, biais d'IMU (0/30 à 300 µg, expliqué par le prior du filtre), $m_j$ sous A″, C2 abandonné, plan v1, 4 papiers |
 | 20 (fait, cycle 2) | IMU 100 µg cohérente (A, A″ 30/30), biais lié à la poussée (29/30 ; 300 µg : 4/20), code fusionné, plan v2 haché + amendement v2a, certificat sur 30 graines |
 | 20 (fait, cycle 3) | test causal H10, `bframe` prototypé, strate de stress 30/30, P25 v3, abstract v1.7, checklist du 21 |
-| 21 | **confirmatoire** en suivant `scripts/2026-11-20/cycle3/reviewer/CHECKLIST_21.md` : plan v2 + amendement v2a (L2 390, P3 230, bras A 100 ; ≈ 3 h sur 2 cœurs), lancé depuis une copie de `CODE_CONFIRMATOIRE/` après `sha256sum -c` ; ensuite seulement : strate de stress exploratoire (≈ 60 graines, biais 100 µg lié à la poussée), plan haché à part |
-| 22 | T/W, temps de calcul, butterfly |
+| 21 (fait, cycles 1–2) | confirmatoire : futilité, H1 rejetée, H2 confirmée ; diagnostic post hoc ; plan de vérification |
+| 21 (ancien plan) | **confirmatoire** en suivant `scripts/2026-11-20/cycle3/reviewer/CHECKLIST_21.md` : plan v2 + amendement v2a (L2 390, P3 230, bras A 100 ; ≈ 3 h sur 2 cœurs), lancé depuis une copie de `CODE_CONFIRMATOIRE/` après `sha256sum -c` ; ensuite seulement : strate de stress exploratoire (≈ 60 graines, biais 100 µg lié à la poussée), plan haché à part |
+| 22 | résultats de la vérification ; si la cause est confirmée : remède ($\delta$ dans l'EKF + prior moteur, Q91, Q93) et pilote A‴ sur 2800–2859 ; sinon : abstract sur H2 seul |
+| 22–23 (si temps) | T/W, temps de calcul, butterfly |
 | 23 | réserve, ou relief simplifié + état d'échelle d'altimètre (Q74) |
 | 24–25 | écriture, figures |
 
@@ -215,3 +224,9 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | `dhat=3`, `dhf=rls`, `gb`, `hsub` | options de code : A″ ; filtre de $\hat\delta$ aux moindres carrés récursifs ; repli (b) conditionné ; plancher d'altitude en sous-nœuds | 2026-11-19 |
 | $w_k$ | poids du filtre RLS, $(\lVert u_k\rVert/u_{\max})^2$ | 2026-11-19 |
 | C1, C2 | proposition C : réallocation de $\beta^\star$ à budget accru ; réserve « actionneur » $\delta_{\text{prior}}$ ajoutée à la réserve de navigation | 2026-11-19 |
+| $k_f$, $\underline p_{90}$ | nombre d'échecs du critère principal ; borne CP unilatérale à 90 % (amendement v2c) | 2026-11-21 |
+| $b_s$, $b_v$, $b_{v,\parallel}$ | biais d'accéléromètre fixe dans le site ; fixe dans le repère de la poussée ; sa composante axiale (lemme 0″) | 2026-11-21 |
+| $R_B(t)$, $\varepsilon_a(t)$ | rotation de la poussée ; erreur d'accélération totale vue par la navigation, $b_s+R_Bb_v$ | 2026-11-21 |
+| $s_{az}$ | facteur d'échelle de l'accéléromètre sur l'axe de poussée (colinéaire à $\delta$ dans le canal poussée) | 2026-11-21 |
+| $\sigma_{\hat\delta}(j)$ | incertitude de $\hat\delta$ au nœud $j$, $\approx\sigma(b_\parallel)/\lVert u\rVert$ (option `ksig`) | 2026-11-21 |
+| `bframe=2`, `bframe=4`, `sbv_ug`, `qbv`, `diag`, `ksig` | filtres à 6 et 4 états de biais ; prior et marche aléatoire de $b_v$ ; instrumentation ; réserve sur $\hat\delta$ | 2026-11-21 |
