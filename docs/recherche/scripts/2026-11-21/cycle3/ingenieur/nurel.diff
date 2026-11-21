@@ -1,0 +1,37 @@
+diff --git a/mc_final_vert2.py b/mc_final_vert2.py
+index e999a88..5d4cf8b 100644
+--- a/mc_final_vert2.py
++++ b/mc_final_vert2.py
+@@ -333,6 +333,7 @@ def run(i, nom):
+     PNU = [float(nu0)]; PDH = [DH[0]]; HN = []   # [c3] nu et delta_hat du plan en cours (repli b conditionne) ; altitudes vraies aux noeuds
+     X0G = (X.copy(), W.copy()); X, W = guard(0, X, W, xh0)
+     fuel_plan0 = float(ld.m0 - np.exp(X[-1, 6]))
++    NREL = []   # [21 c3] nurel : (noeud, nu avant liberation, nu apres)
+     NFB = [0]; TRIG = [None]; nfail = 0; nrti = 0; hmin = 1e9; nus = [nu0]; INNOV = []; TREP = []
+     for j in range(N):
+         if NAV == 'ekf' and j > 0:
+@@ -369,6 +370,16 @@ def run(i, nom):
+                 if Xn is None: nfail += 1; break
+                 X, W = Xn, Wn; Xs = X.copy(); nrti += 1; kk += 1
+                 if nuv < 1e-6: break
++            NUREL = float(kwm.get('nurel', 0))   # [Ingenieur 21 nov. nuit c3] nurel>0 : si nu > nurel apres les KM iterations, la reserve beta_j est LIBEREE
++            # pour ce plan (borne min(1-beta_j, 1-d) -> 1-d, d = delta_hat + dhm, comme plan_bound dhat=3) et KM iterations RTI de plus (au moins 3). Defaut 0 : code d'origine.
++            if NUREL > 0 and DHAT in (2, 3, 4) and (Xn is None or not (nuv <= NUREL)):
++                TF[0] = 1.0 - float(min(DH[0] + DHM, 0.2)); NREL.append((j, None if nuv != nuv else float(nuv)))
++                for k_ in range(max(KM, 3)):
++                    st, Xn, Wn, nuv, _ = M.sub(t[j:], xhj, Xs, W, Dj)
++                    if Xn is None: nfail += 1; break
++                    X, W = Xn, Wn; Xs = X.copy(); nrti += 1; kk += 1
++                    if nuv < 1e-6: break
++                NREL[-1] = NREL[-1] + (None if nuv != nuv else float(nuv),)
+             FB = float(kwm.get('fb', 0))
+             if FB > 0 and (Xn is None or not (nuv <= FB)): X, W = Xo, Wo; NFB[0] += 1   # R2 : repli sur le plan precedent si commande virtuelle > FB
+             nus.append(nuv); TREP.append(time.time() - tic_r)
+@@ -447,6 +458,7 @@ def run(i, nom):
+                                          bh_err_m=round(float(np.linalg.norm(PHs @ (BMAP[0] - BMH[0]))), 2))
+     if FB38: out['fb38'] = fbinfo if TRIG[0] is not None else None
+     if TRACE: out['trace'] = TRC
++    if float(kw.get('nurel', 0)) > 0: out['nurel'] = dict(thr=float(kw['nurel']), rel=NREL)
+     if VERT is not None: out['vert'] = dict(VERT)   # [20 c1] copie (VERT peut changer par graine avec dtab ; contenu identique sinon)
+     if DHAT == 4: out.update(dpri=DPRI, dpk=DPK, dpl_final=DPL[0])   # [20 c1]
+     if GBT != 1e-3: out.update(gbt=GBT)   # [20 c1]

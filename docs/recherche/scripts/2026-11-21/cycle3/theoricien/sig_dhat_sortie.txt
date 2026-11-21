@@ -1,0 +1,10 @@
+s_b  31 ug, sigma_d0 0.16 % : sigma_dhat(j) % = j8:0.12 j12:0.12 j16:0.12 j20:0.12 j24:0.11 j28:0.09 j32:0.07 j38:0.04 | corr(dhat, u.b_s) j12 +0.98 j24 +0.97
+s_b  31 ug, sigma_d0 0.50 % : sigma_dhat(j) % = j8:0.18 j12:0.18 j16:0.17 j20:0.16 j24:0.14 j28:0.10 j32:0.08 j38:0.04 | corr(dhat, u.b_s) j12 +0.99 j24 +0.98
+s_b  31 ug, sigma_d0 1.00 % : sigma_dhat(j) % = j8:0.19 j12:0.18 j16:0.18 j20:0.17 j24:0.15 j28:0.11 j32:0.08 j38:0.04 | corr(dhat, u.b_s) j12 +0.99 j24 +0.99
+s_b  31 ug, sigma_d0 3.00 % : sigma_dhat(j) % = j8:0.19 j12:0.19 j16:0.18 j20:0.17 j24:0.15 j28:0.11 j32:0.08 j38:0.04 | corr(dhat, u.b_s) j12 +0.99 j24 +0.99
+s_b 100 ug, sigma_d0 0.16 % : sigma_dhat(j) % = j8:0.15 j12:0.15 j16:0.15 j20:0.14 j24:0.13 j28:0.10 j32:0.08 j38:0.04 | corr(dhat, u.b_s) j12 +0.99 j24 +0.98
+s_b 100 ug, sigma_d0 0.50 % : sigma_dhat(j) % = j8:0.39 j12:0.38 j16:0.33 j20:0.27 j24:0.21 j28:0.12 j32:0.09 j38:0.05 | corr(dhat, u.b_s) j12 +1.00 j24 +0.99
+s_b 100 ug, sigma_d0 1.00 % : sigma_dhat(j) % = j8:0.52 j12:0.49 j16:0.41 j20:0.30 j24:0.23 j28:0.13 j32:0.09 j38:0.05 | corr(dhat, u.b_s) j12 +1.00 j24 +0.99
+s_b 100 ug, sigma_d0 3.00 % : sigma_dhat(j) % = j8:0.59 j12:0.56 j16:0.44 j20:0.32 j24:0.24 j28:0.13 j32:0.09 j38:0.05 | corr(dhat, u.b_s) j12 +1.00 j24 +0.99
+k (union sur 10 replanifications, eps = 0.05) = 2.58
+k (union sur 10 replanifications, eps = 0.1) = 2.33

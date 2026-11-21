@@ -1,0 +1,13 @@
+DIAG 1129 debut 03:48:21
+DIAG 1129 fin 03:49:06
+DIAG 1169 debut 03:49:06
+DIAG 1169 fin 03:49:30
+DIAG 1173 debut 03:49:30
+DIAG 1173 fin 03:49:54
+DIAG 1148 debut 03:49:54
+DIAG 1148 fin 03:50:32
+DIAG 1159 debut 03:50:32
+DIAG 1159 fin 03:51:17
+DIAG 1104 debut 03:51:17
+DIAG 1104 fin 03:51:45
+attendu dans CHK_DIAG.txt : 'differents : []' et 'ajoutes : ['diag']' pour chaque graine

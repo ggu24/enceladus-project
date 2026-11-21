@@ -1,0 +1,131 @@
+diff --git a/mc_final_vert2.py b/mc_final_vert2.py
+index e999a88..2211f09 100644
+--- a/mc_final_vert2.py
++++ b/mc_final_vert2.py
+@@ -92,6 +92,39 @@ def plan_bound(tf):
+     return tf * (1.0 - d), 1.0 - d, d
+ 
+ 
++def _sv(x):   # [21 c2] etat -> (h m, vz m/s, vh m/s, r_h m) dans le repere du site
++    r_s = C @ x[:3] * L; v_s = C @ x[3:6] * L
++    return M.hgt(x) * L, float(UHs @ v_s), float(np.linalg.norm(PHs @ v_s)), float(np.linalg.norm(PHs @ r_s))
++
++
++def _gate(x):   # [21 c2] ecart a la porte (meme formule que gate_err), m et m/s
++    return float(np.linalg.norm(C @ x[:3] - M.HG * M.UH) * L), float(np.linalg.norm(C @ x[3:6] + M.VG * M.UH) * L)
++
++
++def diag_node(j, wj, xt, xh):
++    um = ld.T_max / L * np.exp(-xt[6]); h, vz, vh, rh = _sv(xt); he, vze, vhe, rhe = _sv(xh)
++    return dict(j=j, h=round(h, 1), vz=round(vz, 3), vh=round(vh, 3), rh=round(rh, 1), e_h=round(h - he, 2), e_vz=round(vz - vze, 4), e_vh=round(vh - vhe, 4),
++                thr_cmd=round(float(np.linalg.norm(wcmd(wj, xt)[:3]) / um), 5), thr_real=round(float(np.linalg.norm(wtrue(wj, xt)[:3]) / um), 5),
++                thr_plan=round(float(np.linalg.norm(wj[:3]) / um), 5), dh=round(float(DH[0]), 5), TF=round(float(M.TF[0]), 5))
++
++
++def diag_rec(j, mode, kk, Dj, nuv, failed, X, W, tt, xhj, xt, P, nw, grec, trig):
++    """[21 c2] diag=1 : une ligne par replanification. Porte predite en boucle ouverte (plan W execute sans nu) depuis l'estime (modele) et depuis le vrai (poussee reelle)."""
++    xe = xhj.copy(); xv = xt.copy()
++    for k in range(len(W)):
++        xe = prop_est(xe, W[k], tt[k], tt[k + 1]); xv = prop_est(xv, wtrue(W[k], xv), tt[k], tt[k + 1])
++    h, vz, vh, rh = _sv(xt); he, vze, vhe, rhe = _sv(xhj); er = (xhj - xt)[:6]
++    d = dict(j=j, mode=mode, k=kk, Dj=round(float(Dj), 4), nu=float(nuv) if nuv == nuv else None, sub_fail=bool(failed), trig=trig,
++             beta_tf=round(float(1.0 - BPROF[j]) if BPROF is not None else float('nan'), 5), TF=round(float(M.TF[0]), 5), dh=round(float(DH[0]), 5), dhp=round(float(DHP[0]), 5),
++             h=round(h, 1), vz=round(vz, 3), vh=round(vh, 3), rh=round(rh, 1), h_est=round(he, 1), vz_est=round(vze, 3), vh_est=round(vhe, 3),
++             err_r_m=round(float(np.linalg.norm(er[:3]) * L), 2), err_v=round(float(np.linalg.norm(er[3:]) * L), 4),
++             sig_r_m=round(float(np.sqrt(np.trace(P[:3, :3]))), 2) if P is not None else None, sig_v=round(float(np.sqrt(np.trace(P[3:6, 3:6]))), 4) if P is not None else None,
++             gate_pred_est=[round(v, 3) for v in _gate(xe)], gate_pred_true=[round(v, 3) for v in _gate(xv)], hmin_plan_m=round(min(M.hgt(x_) for x_ in X) * L, 1),
++             varsigma=float(M.gap_win(X, W, nw)), guard=grec, thr_plan_max=round(float(max(np.linalg.norm(W[k, :3]) / (ld.T_max / L * np.exp(-X[k, 6])) for k in range(len(W)))), 5),
++             sub=M.LASTSUB[0])
++    return d
++
++
+ def wcmd(w, x):
+     """[dhat=1] commande moteur u/(1 - delta_hat) (sigma aussi : debit = commande), plafonnee a T_max."""
+     if not DHAT: return np.asarray(w, float)
+@@ -333,6 +366,8 @@ def run(i, nom):
+     PNU = [float(nu0)]; PDH = [DH[0]]; HN = []   # [c3] nu et delta_hat du plan en cours (repli b conditionne) ; altitudes vraies aux noeuds
+     X0G = (X.copy(), W.copy()); X, W = guard(0, X, W, xh0)
+     fuel_plan0 = float(ld.m0 - np.exp(X[-1, 6]))
++    NREL = []   # [21 c3] nurel : (noeud, nu avant liberation, nu apres)
++    DGR = []; DGN = []   # [Ingenieur 21 nov. nuit c2] diag=1 : par replanification / par noeud execute (lecture seule)
+     NFB = [0]; TRIG = [None]; nfail = 0; nrti = 0; hmin = 1e9; nus = [nu0]; INNOV = []; TREP = []
+     for j in range(N):
+         if NAV == 'ekf' and j > 0:
+@@ -369,12 +404,23 @@ def run(i, nom):
+                 if Xn is None: nfail += 1; break
+                 X, W = Xn, Wn; Xs = X.copy(); nrti += 1; kk += 1
+                 if nuv < 1e-6: break
++            NUREL = float(kwm.get('nurel', 0))   # [Ingenieur 21 nov. nuit c3] nurel>0 : si nu > nurel apres les KM iterations, la reserve beta_j est LIBEREE
++            # pour ce plan (borne min(1-beta_j, 1-d) -> 1-d, d = delta_hat + dhm, comme plan_bound dhat=3) et KM iterations RTI de plus (au moins 3). Defaut 0 : code d'origine.
++            if NUREL > 0 and DHAT in (2, 3, 4) and (Xn is None or not (nuv <= NUREL)):
++                TF[0] = 1.0 - float(min(DH[0] + DHM, 0.2)); NREL.append((j, None if nuv != nuv else float(nuv)))
++                for k_ in range(max(KM, 3)):
++                    st, Xn, Wn, nuv, _ = M.sub(t[j:], xhj, Xs, W, Dj)
++                    if Xn is None: nfail += 1; break
++                    X, W = Xn, Wn; Xs = X.copy(); nrti += 1; kk += 1
++                    if nuv < 1e-6: break
++                NREL[-1] = NREL[-1] + (None if nuv != nuv else float(nuv),)
+             FB = float(kwm.get('fb', 0))
+             if FB > 0 and (Xn is None or not (nuv <= FB)): X, W = Xo, Wo; NFB[0] += 1   # R2 : repli sur le plan precedent si commande virtuelle > FB
+             nus.append(nuv); TREP.append(time.time() - tic_r)
+             fbn = ({N - 2} if FB38 in (1, 3, 4, 5) else {N - 4, N - 2}) if FB38 else set()
+             if j in fbn and (Xn is None or not (nuv <= FBTH)): TRIG[0] = j
+             if TRIG[0] is None: X, W = guard(j, X, W, xhj, Dj, (Xo, Wo))
++            if M.DIAG: DGR.append(diag_rec(j, MODE, kk, Dj, nuv, Xn is None, X, W, t[j:], xhj, xt, P if NAV == 'ekf' else None, nxt(j), GPL[-1] if GPL and GPL[-1]['j'] == j else None, TRIG[0]))
+             if GPL and GPL[-1]['act'] in ('b',): pass   # plan precedent conserve : (PNU, PDH) inchanges
+             elif GPL and GPL[-1]['act'] == 'c': PNU[0] = np.inf; PDH[0] = DH[0]   # plan projete : non reutilisable en (b)
+             else: PNU[0] = float(GPL[-1].get('nu_a2', nuv)) if GPL else float(nuv); PDH[0] = DH[0]   # [19 c1] (si le filet se declenche, le plan n'est pas execute)
+@@ -387,6 +433,7 @@ def run(i, nom):
+         wj = W[0].copy()
+         if True:   # [19 c1] commande executee (plan) : fraction de poussee ||T||/T_max et ecart de relaxation
+             EXE.append((float(np.linalg.norm(wj[:3]) / (ld.T_max / L * np.exp(-xt[6]))), float((wj[3] - np.linalg.norm(wj[:3])) / (ld.T_max / L * np.exp(-xt[6])))))
++            if M.DIAG: DGN.append(diag_node(j, wj, xt, xh))
+         if NAV == 'ekf' and SUB > 1:   # cadence fine : propagation + mesures toutes les dt/SUB secondes
+             ts_ = np.linspace(t[j], t[j + 1], SUB + 1); xs_ = xt
+             for q in range(SUB):
+@@ -447,6 +494,8 @@ def run(i, nom):
+                                          bh_err_m=round(float(np.linalg.norm(PHs @ (BMAP[0] - BMH[0]))), 2))
+     if FB38: out['fb38'] = fbinfo if TRIG[0] is not None else None
+     if TRACE: out['trace'] = TRC
++    if M.DIAG: out['diag'] = dict(replan=DGR, nodes=DGN)
++    if float(kw.get('nurel', 0)) > 0: out['nurel'] = dict(thr=float(kw['nurel']), rel=NREL)
+     if VERT is not None: out['vert'] = dict(VERT)   # [20 c1] copie (VERT peut changer par graine avec dtab ; contenu identique sinon)
+     if DHAT == 4: out.update(dpri=DPRI, dpk=DPK, dpl_final=DPL[0])   # [20 c1]
+     if GBT != 1e-3: out.update(gbt=GBT)   # [20 c1]
+diff --git a/mc_term_TR.py b/mc_term_TR.py
+index e265267..c866c95 100644
+--- a/mc_term_TR.py
++++ b/mc_term_TR.py
+@@ -83,6 +83,9 @@ TTR = []   # [19 c1] fraction ||T||/T_max commandee a chaque pas de la phase ter
+ if TMIN > 0 and 'nomcache' not in kw: NOM = NOM[:-4] + '_tmin%g%s.pkl' % (TMIN, 'lin' if TMINLIN else '')
+ 
+ 
++DIAG = int(kw.get('diag', 0)); LASTSUB = [None]   # [Ingenieur 21 nov. nuit c2] diag=1 : etat du dernier sous-probleme (lecture seule ; aucun effet sur le calcul)
++
++
+ def sub(t, x0, X, W, Delta, lam=1e3):
+     N = len(t) - 1
+     Ad, Bd, cd = A.zoh_holdT(t, X, W)
+@@ -128,8 +131,21 @@ def sub(t, x0, X, W, Delta, lam=1e3):
+     try:
+         p.solve(solver='CLARABEL')
+     except Exception:
++        if DIAG: LASTSUB[0] = dict(st='exc', Delta=float(Delta), N=N)
+         return 'exc', None, None, np.nan, None
+-    if p.status not in ('optimal', 'optimal_inaccurate'): return p.status, None, None, np.nan, None
++    if p.status not in ('optimal', 'optimal_inaccurate'):
++        if DIAG: LASTSUB[0] = dict(st=p.status, Delta=float(Delta), N=N)
++        return p.status, None, None, np.nan, None
++    if DIAG:   # [21 c2] nu par noeud, trust region active, saturation de la borne haute, plancher, porte du plan, termes du cout
++        xv = xx.value; sv = sg.value; zr = X[:N, 6]; cap = TF[0] * ld.T_max / L * np.exp(-zr) * (1 - (xv[:N, 6] - zr))
++        nun = np.abs(nu.value).max(axis=1); ra = sv / cap; drv = model.C @ (xv[N, :3] - XG[:3]) * L; dvv = model.C @ (xv[N, 3:6] - XG[3:6]) * L
++        LASTSUB[0] = dict(ctx=CTX[0], st=p.status, Delta=float(Delta), N=N, nu=float(nun.max()), nu_k=int(nun.argmax()), nu_n=int((nun > 1e-6).sum()),
++                          nu_comp=[float(v) for v in np.abs(nu.value).max(axis=0)], tr=float(np.abs(xs.value - X / Sx).max() / Delta),
++                          sat_max=float(ra.max()), n_sat=int((ra > 0.999).sum()), sat0=float(ra[0]), TF=float(TF[0]),
++                          hmin_plan_m=float(min(hgt(xv[k]) for k in range(N + 1)) * L), hfloor_m=float(HFLOOR * L),
++                          gate_dr_m=[float(v) for v in drv], gate_dv_ms=[float(v) for v in dvv], br_m=float(BR * L), bv_ms=float(BV * L),
++                          J=float(p.value), J_nu=float(lam * np.abs(nu.value).sum()), J_gate=float(Jg.value) if SOFT else 0.0,
++                          fuel_plan_kg=float(np.exp(x0[6]) - np.exp(xv[N, 6])))
+     if TMIN > 0:
+         Wv = np.c_[u.value, sg.value]; GAPS.append(float(relax_gap(xx.value, Wv).max()))
+     g_ = relax_gap(xx.value, np.c_[u.value, sg.value]); LASTG[0] = g_; GTR.append((CTX[0], sum(1 for g in GTR if g[0] == CTX[0]), float(g_.max())))   # (noeud de replanification, n-ieme sous-probleme resolu, max varsigma)   # [19 c1] toujours

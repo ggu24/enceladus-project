@@ -1,0 +1,1 @@
+CONF_P3.jsonl n 230 max ecart r 0.050 m, v 0.0005 m/s
