@@ -1,0 +1,24 @@
+CMD C=[scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60] F=[beta=0.02995 bprof=/tmp/claude-0/-home-claude-enceladus-project/dfd3a9e4-a1f8-586b-ab9e-41fef5afc2b1/scratchpad/conf/run_conf/bstar.json ebias=1 fb38=5 dmf=1 tov=1 dtab=/tmp/claude-0/-home-claude-enceladus-project/dfd3a9e4-a1f8-586b-ab9e-41fef5afc2b1/scratchpad/conf/run_conf/DELTAS_v2.csv sb=9.80665e-4] A2=[dhat=3 dhf=rls gb=1 hsub=1] debut 02:18:11
+A 1100 fin 02:20:38 lignes 10
+L2 1100 fin 02:21:01 lignes 10
+A 1110 fin 02:22:51 lignes 20
+L2 1110 fin 02:23:57 lignes 20
+A 1120 fin 02:25:16 lignes 30
+L2 1120 fin 02:26:53 lignes 30
+A 1130 fin 02:27:34 lignes 40
+L2 1130 fin 02:29:35 lignes 40
+A 1140 fin 02:30:01 lignes 50
+A 1150 fin 02:32:14 lignes 60
+L2 1140 fin 02:32:40 lignes 50
+A 1160 fin 02:34:34 lignes 70
+L2 1150 fin 02:35:38 lignes 60
+A 1170 fin 02:36:45 lignes 80
+L2 1160 fin 02:38:21 lignes 70
+A 1180 fin 02:38:48 lignes 90
+A 1190 fin 02:41:01 lignes 100
+L2 1170 fin 02:41:12 lignes 80
+L2 1180 fin 02:43:33 lignes 90
+P3 1500 fin 02:43:54 lignes 10
+L2 1190 fin 02:46:06 lignes 100
+FUTILITE : L2 arrete a 02:46:42 (k_f = 3 sur 1100-1199, v2c C2) ; processus 1 (pid 626) puis python L2 i0=1200 (pid 3117) tues ; le bloc L2 1200 en cours est perdu
+P3 1510 fin 02:46:53 lignes 20

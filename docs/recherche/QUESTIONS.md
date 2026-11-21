@@ -480,5 +480,20 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - **Constat** : IM-1 volait avec des IMU tactiques à 3 mg (3σ) (karlgaard2025ndlaas, Table 1) ; une calibration en vol qui divise par 10 (hypothèse de lugo2022) donne 100 µg à 1σ ; Apollo 11 : 10–41 µg après calibration. A″ : biais 100 µg lié à la poussée 29/30 (S1) et 30/30 (strate de stress) ; 300 µg lié à la poussée 4/20, mais 18/20 s'il est fixe dans le site (le modèle de biais de l'EKF est en cause).
 - **Mon avis** : pour l'IAC, écrire « IMU tactique calibrée en vol avant l'allumage, biais 100 µg à 1σ ; un biais lié au véhicule au-delà demande un modèle de biais dans le repère corps », et tirer la loi de la strate de stress juste après le confirmatoire du 21, déclarée ici à l'avance (mêmes graines que la strate de déficit L2, colonne `eu_ug` ~ N(0, (100 µg)²), prior 100 µg). **Question à Tomohiro / TUM : la classe d'IMU d'ENCORE, et une calibration du biais moteur éteint est-elle prévue dans le concept d'opérations ?**
 
+### Q90. Quel modèle de biais d'IMU pour le cas nominal du papier : plateforme ou strapdown ? (21 nov., cycle 1)
+
+- **Constat** : notre EKF et le confirmatoire supposent un biais constant dans le repère du site, ce qui est le cas d'une plateforme stabilisée (Apollo, TN D-8227) ; les filtres strapdown de vol estiment le biais dans le repère du capteur (bishop2016dsekf éq. 22 ; ward2024 éq. 4). Notre vérité « axiale, nulle moteur éteint » (`eu_vec`) n'a pas d'équivalent physique net (Terrain) ; le cas réaliste est un biais du boîtier sur 3 axes, présent en balistique, calibré avant l'allumage, dont le résidu tourne avec la poussée.
+- **Mon avis** : garder H1 telle quelle (pré-enregistrée, portée « plateforme stabilisée »), et faire du biais strapdown 3 axes le cas de stress de l'IAC avec un filtre à biais lié au véhicule (`bframe=2` ou `4`), puis un confirmatoire dédié s'il tient. À trancher avec Tomohiro : quelle IMU pour ENCORE ?
+
+### Q91. Un prior sur le déficit de poussée tiré de la recette moteur ? (21 nov., cycle 1)
+
+- **Constat** : avant la TRN, $\sigma_\delta\approx$ 0,5–0,85 % à cause de la confusion avec $b_{v,\parallel}$ (lemme 0″) ; le DPS d'Apollo avait 1σ ≈ 0,16 % en pleine poussée (avvenire1972a15dps §4). Le RLS de $\hat\delta$ part sans prior informatif.
+- **Mon avis** : un prior $\sigma_\delta$ issu des essais au sol (≈ 0,2–0,5 %) dans un $\delta$ estimé conjointement dans l'EKF (au lieu du RLS séparé, qui ignore la corrélation +0,6–0,8) est le remède le plus simple ; à tester après le confirmatoire, sans toucher à A″ pour l'IAC.
+
+### Q92. ENCORE : moteur à manette, à poussée fixe ou pulsé ? (21 nov., cycle 1)
+
+- **Constat** : les données de dispersion d'Apollo (−0,15 à +0,9 %) ne valent qu'en pleine poussée ; une alimentation en blow-down ou des tirs pulsés (SLIM : 1,67 % à 1σ) changent l'échelle. Notre plage ±2 % est 4 × le 3σ Apollo mais ≈ 1σ SLIM.
+- **Mon avis** : à demander à Tomohiro / TUM (rejoint Q70, Q71, Q76) ; dans le papier, écrire les deux comparaisons.
+
 ## Tranchées
 

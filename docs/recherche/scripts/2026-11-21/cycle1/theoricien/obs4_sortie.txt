@@ -1,0 +1,5 @@
+bang plan                        rang 11/11
+bang sans rotation               rang 10/11
+bang plan, canal poussee seul    rang 4/11
+4 etats de biais, prior b_par 100 ug, bang : j12: s(b_par)  87.5 ug, s(delta) 0.615 % | j24: s(b_par)  72.6 ug, s(delta) 0.256 % | j28: s(b_par)  63.0 ug, s(delta) 0.131 % | j38: s(b_par)  26.7 ug, s(delta) 0.051 %
+4 etats de biais, prior b_par 300 ug, bang : j12: s(b_par) 154.5 ug, s(delta) 0.813 % | j24: s(b_par)  99.5 ug, s(delta) 0.277 % | j28: s(b_par)  78.3 ug, s(delta) 0.134 % | j38: s(b_par)  27.6 ug, s(delta) 0.052 %

@@ -1,0 +1,19 @@
+PLAN MC bframe=2 (Ingenieur, nuit du 21 nov. 2026, cycle 1) -- ecrit AVANT tout tirage bframe=2 ; a lancer au cycle 2 APRES la fin du confirmatoire (run_bf2.sh).
+Code : CODE_CONFIRMATOIRE (cycle2/ingenieur, mc_final_vert2.py sha256 48a7df2b...) + bframe2_eufsite.diff (= bframe2.diff [prototype bframe=1 du 20 c3 + bframe=2] + euf_site.diff du 20 c3, Experimentateur).
+bframe=2 : 6 etats de biais accelerometre dans l'EKF : b_s (etats 6-8, fixe dans le site) + b_v (etats 12-14 avec ebias=1, fixe dans le repere de la poussee COMMANDEE, convention RB de bframe=1).
+  Biais total vu dans le site = b_s + RB b_v ; F[3:6,6:9] = -I ; F[3:6,12:15] = -RB ; Q de b_v = qbv (defaut qb) ; prior de b_v = sbv_ug (defaut = prior de b_s).
+  Le tirage e0 (flux rn) est fait AVANT l'ajout des etats b_v : flux aleatoires inchanges, appariement exact avec les series de reference.
+Conditions communes : C, F du 19-20 nov. (scen=B ... ebias=1 fb38=5), A'' = dhat=3 dhf=rls gb=1 hsub=1, tov=1, sbv_ug=300 (meme reglage de filtre dans les 3 series).
+ 0. Rejeu du defaut (bframe absent) : CHK_P4_2000 (A, dthr=0) et CHK_P1_2000 (A'', 2 %) doivent reproduire CODE_CONFIRMATOIRE/CHK_*_2000.jsonl champ par champ (chk_fields.py, hors cpu, t_replan_med_s). Echec -> arret.
+ 1. C4 (S4-like, 300 ug LE LONG DE LA POUSSEE) : dthr=0.02 eu_ug=300 sbf_ug=300, graines 2000-2009 ; references appariees : S4.jsonl (defaut, 3/10 sur 2000-2009) et B4.jsonl (bframe=1, 9/10).
+ 2. CT (T-site, 300 ug FIXE DANS LE SITE) : idem + euf=site, graines 2000-2009 ; reference appariee : TSITE.jsonl graines 2000-2009 (defaut ; 18/20 sur 2000-2019).
+ 3. C2 (cas facile, 100 ug fixe dans le site, delta = 0) : sb=9.80665e-4, graines 2060-2069 ; references : S2.jsonl (defaut, 10/10) et B2.jsonl (bframe=1, 9/10).
+Duree estimee : 2 + 30 tirages x ~15-20 s (12 -> 15 etats) ~ 10-12 min sur un coeur [SUPPOSE : d'apres le cycle 3 du 20 nov., ~15 s/tirage].
+Statistiques : stats_pair.py du 20 nov. c3 (principal, crash, filet, h_min, ergols apparies IC t 90 %, McNemar exact) + NEES9 median ; critere principal identique au confirmatoire.
+PREVISIONS (avant tirage) :
+  C4 >= 8/10 principal (B4 : 9/10) ; CT >= 9/10 (TSITE : 2000-2009) ; C2 10/10 et ergols C2 - S2 dans [-0,5 ; +0,5] kg.
+  Critere d'adoption propose : aucune des 3 series moins bonne que la meilleure reference de sa ligne de plus d'1 echec ; sinon bframe=2 reste [NON PUBLIABLE].
+  Risque identifie par le test jouet (test_bframe2_sortie.txt, T4) : pendant la rotation de la poussee (noeuds 30-39), l'erreur relative du biais total
+  est 0,058 avec 6 etats contre 0,012-0,014 avec le filtre a 3 etats bien specifie -> convergence plus lente ; possible degradation legere du cas facile.
+Limites declarees : les composantes e1, e2 de b_v suivent un repere « quasi-vehicule » (axe x du site projete), pas un vrai repere corps (pas de roulis
+  simule) ; seule la composante le long de la poussee correspond au biais vrai e_u du simulateur. b_s et b_v ne sont separables que si la poussee tourne.

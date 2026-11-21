@@ -1,0 +1,37 @@
+--- a/mc_final_vert2.py	2026-11-21 02:34:43.898522371 +0100
++++ b/mc_final_vert2.py	2026-11-21 02:35:20.669571877 +0100
+@@ -155,6 +155,8 @@
+ # marche aleatoire de b_v : qbv (m^2/s^5, defaut qb). bframe absent ou 0 : code d'origine (NX, P0, F, Q inchanges).
+ IBV = NX; SBV = float(kw['sbv_ug']) * 9.80665e-6 if 'sbv_ug' in kw else None; QBV = float(kw.get('qbv', QB)); BVH = [np.zeros(3)]
+ if BFRAME == 2: NX = NX + 3
++BVAX = int(kw.get('bvax', 0))   # [Theoricien 21 nov. c1] bvax=1 (avec bframe=2) : mode 4 etats = b_s + composante AXIALE de b_v seule (prior et Q des axes e1, e2 de b_v nuls ; lemme 0'' : vérité simulée eu_vec purement axiale)
++BVM = np.diag([0.0, 0.0, 1.0]) if BVAX else np.eye(3)
+ # Convention : colonnes de RB = (e1, e2, e3) exprimees dans le repere du site ; e3 = direction de la poussee COMMANDEE (C w[:3]) ; e1 = axe x du site projete
+ # orthogonalement a e3 (axe y si |e3.x| > 0,9) ; e2 = e3 x e1. Poussee quasi nulle (< 1 % T_max) ou arc balistique : RB garde sa derniere valeur (I avant la 1re poussee).
+ # Biais estime dans le site = RB b_T ; dynamique de l'erreur : dv/dt = ... - RB b_T  (F[3:6, 6:9] = -RB, RB constant sur l'intervalle, commande constante).
+@@ -180,7 +182,7 @@
+     Phi = expm(F * dt)
+     Qc = np.zeros((NX, NX)); Qc[3:6, 3:6] = QA * np.eye(3); Qc[6:9, 6:9] = QB * np.eye(3)
+     if EBIAS: Qc[9:12, 9:12] = QM * np.eye(3)
+-    if BFRAME == 2: Qc[IBV:IBV + 3, IBV:IBV + 3] = QBV * np.eye(3)
++    if BFRAME == 2: Qc[IBV:IBV + 3, IBV:IBV + 3] = QBV * BVM
+     # Van Loan
+     n = NX; Mv = np.zeros((2 * n, 2 * n)); Mv[:n, :n] = -F; Mv[:n, n:] = Qc; Mv[n:, n:] = F.T
+     E = expm(Mv * dt); Qd = E[n:, n:].T @ E[:n, n:]
+@@ -315,7 +317,7 @@
+         b = e0[6:9].copy(); bh = np.zeros(3)
+         if SBF is not None: P[6:9, 6:9] = SBF ** 2 * np.eye(3)                 # biais vrai, biais estime
+         if BFRAME == 2:   # [21 nov. c1] etats b_v ajoutes APRES le tirage e0 (flux rn inchange : appariement exact avec bframe=0)
+-            P = np.pad(P, ((0, 3), (0, 3))); P[IBV:IBV + 3, IBV:IBV + 3] = (SBV if SBV is not None else (SBF if SBF is not None else SB)) ** 2 * np.eye(3)
++            P = np.pad(P, ((0, 3), (0, 3))); P[IBV:IBV + 3, IBV:IBV + 3] = (SBV if SBV is not None else (SBF if SBF is not None else SB)) ** 2 * BVM
+         xh = xt.copy(); xh[:3] -= Ci @ e0[:3] / L; xh[3:6] -= Ci @ e0[3:6] / L
+         xh0 = xh.copy(); NEES9 = []; NEES6 = []
+     TF = M.TF; BETA = M.BETA; TF[0] = 1.0 - BETA
+@@ -492,6 +494,7 @@
+     if EUM != 'both' or SBF is not None: out.update(eum=EUM, sbf_ug=None if SBF is None else SBF / 9.80665e-6)
+     if BFRAME == 2 and NAV == 'ekf': out.update(bframe=2, sbv_ug=None if SBV is None else SBV / 9.80665e-6, bs_hat_ug=[round(float(v) / 9.80665e-6, 1) for v in bh],
+                                                  bv_hat_ug=[round(float(v) / 9.80665e-6, 1) for v in BVH[0]], sbv_fin_ug=[round(float(np.sqrt(P[IBV + k, IBV + k])) / 9.80665e-6, 1) for k in range(3)])
++    if BFRAME == 2 and BVAX: out['bvax'] = 1
+     if TOV: out['tov'] = {k_: (round(v_, 5) if isinstance(v_, float) else v_) for k_, v_ in TOVR.items()}
+     if GB or M.HSUB or DHFM != 'ema' or DHAT == 3: out.update(gb=GB, hsub=M.HSUB, dhf=DHFM, hmin_nodes_m=round(min(HN) * L, 2) if HN else None)   # [c3] (champs ajoutes seulement si option active)
+     if DHAT: out.update(dhat=DHAT, dh_final=DH[0], dh_trace=DHT[::4], dh_all=DHT, dh_plan=DHLOG, n_scvx_replan=NSCV[0], dhg=DHG, dh0=DH0, dhm=DHM)

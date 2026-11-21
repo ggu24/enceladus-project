@@ -1,0 +1,5 @@
+6 etats, prior b_v 300 ug x3         sigma_r horiz. j20 1498.8 m, j24 2013.9 m, j25   28.3 m, j28  23.4 m, j38  16.1 m | s(delta) j24 0.745 %
+4 etats (axial 300, transverse 0)    sigma_r horiz. j20  771.6 m, j24  848.4 m, j25   28.3 m, j28  22.7 m, j38  15.3 m | s(delta) j24 0.277 %
+s_az : nav + canal poussee    rang 12/12 (val. sing. min/max 1.1e-07)
+s_az : canal poussee seul     rang 4/12 (val. sing. min/max 0.0e+00)
+s_az : nav seule              rang 10/12 (val. sing. min/max 0.0e+00)

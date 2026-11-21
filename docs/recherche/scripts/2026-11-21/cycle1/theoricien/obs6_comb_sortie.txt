@@ -1,0 +1,3 @@
+bang plan          j=38 sigma(bsy+bv2)/sqrt2-norm =   11.8 ug | bang plan          j=38 sigma(bsy-bv2)/sqrt2-norm =  100.1 ug | sigma(bv2) =   71.3 ug, sigma(delta) = 0.062 %
+bang psi=10 deg    j=38 sigma(bsy+bv2)/sqrt2-norm =   11.9 ug | bang psi=10 deg    j=38 sigma(bsy-bv2)/sqrt2-norm =   62.2 ug | sigma(bv2) =   46.7 ug, sigma(delta) = 0.063 %
+bang psi=20 deg    j=38 sigma(bsy+bv2)/sqrt2-norm =   12.8 ug | bang psi=20 deg    j=38 sigma(bsy-bv2)/sqrt2-norm =   35.1 ug | sigma(bv2) =   30.3 ug, sigma(delta) = 0.064 %

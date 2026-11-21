@@ -1,0 +1,140 @@
+diff --git a/mc_final_vert2.py b/mc_final_vert2.py
+index e999a88..d7fe798 100644
+--- a/mc_final_vert2.py
++++ b/mc_final_vert2.py
+@@ -104,7 +104,7 @@ def dh_update(wc, x, b, bh, rn_):
+     """[dhat=1] observation de delta : 1 - <a_mes - b_hat, u_cmd>/|u_cmd|^2, a_mes = poussee reelle + biais + bruit (flux separe) ; filtre du 1er ordre, borne [0 ; 0,2]."""
+     a = np.linalg.norm(wc[:3]); umax = ld.T_max / L * np.exp(-x[6])
+     if a < (0.01 if DHFM == 'rls' else 0.05) * umax: return
+-    am = wc[:3] * THF[:3] + Ci @ ((b - bh) + SIGA * rn_.standard_normal(3)) / L
++    am = wc[:3] * THF[:3] + Ci @ ((b - bsite(bh)) + SIGA * rn_.standard_normal(3)) / L
+     if EU and EUM in ('both', 'obs'): am = am + eu_vec(wc[:3] * THF[:3])
+     d = 1.0 - float(am @ wc[:3]) / a ** 2
+     if DHFM == 'rls':   # [c3] RLS pondere w = (||u||/umax)^2 : g = max(w / sum w, 0,3) ; bornes [-0,05 ; 0,10] (DIM_DHAT.md) ; gel apres la porte (phase terminale et filet : pas d'appel)
+@@ -144,13 +144,47 @@ def prop_est(x, w, t0, t1):
+     return sol.y[:, -1]
+ 
+ 
++BFRAME = int(kw.get('bframe', 0)); RB = [np.eye(3)]   # [Ingenieur 20 nov. c3] bframe=1 : etat de biais accelerometre de l'EKF dans le REPERE DE POUSSEE
++# [Ingenieur 21 nov. nuit c1] bframe=2 : 6 etats de biais = b_s (etats 6-8, fixe dans le SITE, comme bframe=0) + b_v (etats IBV..IBV+2, fixe dans le
++# REPERE DE POUSSEE, convention RB ci-dessous), places APRES les etats de carte (9-11 si ebias=1) pour garder leurs indices. Biais total vu dans le site :
++# b_s + RB b_v ; F[3:6, 6:9] = -I, F[3:6, IBV:IBV+3] = -RB. Prior de b_v : sbv_ug (micro-g, par axe ; defaut = prior de b_s : sbf_ug sinon sb) ;
++# marche aleatoire de b_v : qbv (m^2/s^5, defaut qb). bframe absent ou 0 : code d'origine (NX, P0, F, Q inchanges).
++# [21 nov. c1, critique croisee] bframe=4 : 4 etats = b_s (3, site) + b_par (1, LE LONG DE LA POUSSEE COMMANDEE RB e3), conforme au lemme 0'' du Theoricien
++# (LEMME_0pp.md) et a la verite du code (eu_vec : axial, nul si w = 0) : contribution ON * RB e3 * b_par, ON = 1 si la poussee de l'intervalle est non nulle.
++# F[3:6, IBV] = -ON RB e3 ; prior sbv_ug, marche aleatoire qbv (memes options que bframe=2).
++NBV = 3 if BFRAME == 2 else (1 if BFRAME == 4 else 0)
++IBV = NX; SBV = float(kw['sbv_ug']) * 9.80665e-6 if 'sbv_ug' in kw else None; QBV = float(kw.get('qbv', QB)); BVH = [np.zeros(NBV)]; ON = [0.0]
++NX = NX + NBV
++# Convention : colonnes de RB = (e1, e2, e3) exprimees dans le repere du site ; e3 = direction de la poussee COMMANDEE (C w[:3]) ; e1 = axe x du site projete
++# orthogonalement a e3 (axe y si |e3.x| > 0,9) ; e2 = e3 x e1. Poussee quasi nulle (< 1 % T_max) ou arc balistique : RB garde sa derniere valeur (I avant la 1re poussee).
++# Biais estime dans le site = RB b_T ; dynamique de l'erreur : dv/dt = ... - RB b_T  (F[3:6, 6:9] = -RB, RB constant sur l'intervalle, commande constante).
++
++
++def rb_update(w, x):
++    v = C @ np.asarray(w[:3], float); n = np.linalg.norm(v); ON[0] = 1.0 if n > 0 else 0.0
++    if n < 0.01 * ld.T_max / L * np.exp(-x[6]): return
++    e3 = v / n; a = np.array([1.0, 0.0, 0.0]) if abs(e3[0]) <= 0.9 else np.array([0.0, 1.0, 0.0])
++    e1 = a - (a @ e3) * e3; e1 /= np.linalg.norm(e1); RB[0] = np.c_[e1, np.cross(e3, e1), e3]
++
++
++def bvmat():   # [21 c1] matrice 3 x NBV : biais vu dans le site = b_s + bvmat() @ b_v
++    return RB[0] if BFRAME == 2 else ON[0] * RB[0][:, 2:3]
++
++
++def bsite(bh):
++    if BFRAME in (2, 4): return bh + bvmat() @ BVH[0]
++    return RB[0] @ bh if BFRAME == 1 else bh
++
++
+ def Phi_Q(xh, dt):
+     p = model.r_site + C @ xh[:3] * L; r = np.linalg.norm(p); u = p / r
+     G = MU / r ** 3 * (3 * np.outer(u, u) - np.eye(3))
+-    F = np.zeros((NX, NX)); F[:3, 3:6] = np.eye(3); F[3:6, :3] = G; F[3:6, 6:9] = -np.eye(3)
++    F = np.zeros((NX, NX)); F[:3, 3:6] = np.eye(3); F[3:6, :3] = G; F[3:6, 6:9] = -RB[0] if BFRAME == 1 else -np.eye(3)
++    if NBV: F[3:6, IBV:IBV + NBV] = -bvmat()
+     Phi = expm(F * dt)
+     Qc = np.zeros((NX, NX)); Qc[3:6, 3:6] = QA * np.eye(3); Qc[6:9, 6:9] = QB * np.eye(3)
+     if EBIAS: Qc[9:12, 9:12] = QM * np.eye(3)
++    if NBV: Qc[IBV:IBV + NBV, IBV:IBV + NBV] = QBV * np.eye(NBV)
+     # Van Loan
+     n = NX; Mv = np.zeros((2 * n, 2 * n)); Mv[:n, :n] = -F; Mv[:n, n:] = Qc; Mv[n:, n:] = F.T
+     E = expm(Mv * dt); Qd = E[n:, n:].T @ E[:n, n:]
+@@ -184,6 +218,7 @@ def MEAS(xt, xh, P, bh, rn):
+         K = P @ H.T @ np.linalg.inv(H @ P @ H.T + R); dx = K @ y; I_ = np.eye(NX) - K @ H; P = I_ @ P @ I_.T + K @ R @ K.T
+         xh = xh.copy(); xh[:3] += Ci @ dx[:3] / L; xh[3:6] += Ci @ dx[3:6] / L; bh = bh + dx[6:9]
+         if EBIAS: BMH[0] = BMH[0] + dx[9:12]
++        if NBV: BVH[0] = BVH[0] + dx[IBV:IBV + NBV]
+     return xh, P, bh
+ 
+ 
+@@ -261,7 +296,7 @@ def run(i, nom):
+     XT0 = xt.copy()
+     d0 = (float(np.linalg.norm(xt[:3] - nom['xi'][:3]) * L), float(np.linalg.norm(xt[3:6] - nom['xi'][3:6]) * L))
+     rn = np.random.default_rng(7000000 + 1000 * seed + i)   # flux separe pour la navigation
+-    RD = np.random.default_rng(11000000 + 1000 * seed + i); DH[0] = 0.0; DHK[0] = 0.0; del DHT[:]; TOVR.update(nb=0, nt=0, rb=0.0, rt=0.0, nb_unc=0, rb_unc=0.0)   # [dhat] flux separe (n'altere pas les autres)
++    RD = np.random.default_rng(11000000 + 1000 * seed + i); DH[0] = 0.0; DHK[0] = 0.0; del DHT[:]; RB[0] = np.eye(3); BVH[0] = np.zeros(NBV); ON[0] = 0.0; TOVR.update(nb=0, nt=0, rb=0.0, rt=0.0, nb_unc=0, rb_unc=0.0)   # [dhat] flux separe (n'altere pas les autres)
+     rm = np.random.default_rng(9000000 + 1000 * seed + i)   # flux separe pour la carte (ne perturbe pas les autres flux : appariement exact smap=0 / smap>0)
+     zz = rm.standard_normal(4); BMAP[0] = SMAP * (PHs @ zz[:3]) + SMAPZ * zz[3] * UHs
+     TRC = []
+@@ -283,6 +318,8 @@ def run(i, nom):
+         e0 = np.sqrt(np.diag(P[:9, :9])) * rn.standard_normal(9)      # e = vrai - estime (site, SI)
+         b = e0[6:9].copy(); bh = np.zeros(3)
+         if SBF is not None: P[6:9, 6:9] = SBF ** 2 * np.eye(3)                 # biais vrai, biais estime
++        if NBV:   # [21 nov. c1] etats b_v ajoutes APRES le tirage e0 (flux rn inchange : appariement exact avec bframe=0)
++            P = np.pad(P, ((0, NBV), (0, NBV))); P[IBV:IBV + NBV, IBV:IBV + NBV] = (SBV if SBV is not None else (SBF if SBF is not None else SB)) ** 2 * np.eye(NBV)
+         xh = xt.copy(); xh[:3] -= Ci @ e0[:3] / L; xh[3:6] -= Ci @ e0[3:6] / L
+         xh0 = xh.copy(); NEES9 = []; NEES6 = []
+     TF = M.TF; BETA = M.BETA; TF[0] = 1.0 - BETA
+@@ -339,10 +376,13 @@ def run(i, nom):
+             # ---------- mesures au noeud j ----------
+             CURJ[0] = j
+             if SUB == 1: xh, P, bh = MEAS(xt, xh, P, bh, rn)
+-            rt, vt = site(xt); rh_, vh_ = site(xh); e = np.r_[rt - rh_, vt - vh_, b - bh]
+-            NEES9.append(float(e @ np.linalg.solve(P[:9, :9], e))); NEES6.append(float(e[:6] @ np.linalg.solve(P[:6, :6], e[:6])))
++            rt, vt = site(xt); rh_, vh_ = site(xh); e = np.r_[rt - rh_, vt - vh_, b - bsite(bh)]
++            Pn_ = P
++            if BFRAME == 1: Tb_ = np.eye(P.shape[0]); Tb_[6:9, 6:9] = RB[0]; Pn_ = Tb_ @ P @ Tb_.T   # [c3] covariance vue dans le site, pour le NEES seulement
++            if NBV: Tb_ = np.eye(NX)[:IBV]; Tb_[6:9, IBV:IBV + NBV] = bvmat(); Pn_ = Tb_ @ P @ Tb_.T   # [21 c1] cov. de (r, v, b_s + bvmat b_v[, carte])
++            NEES9.append(float(e @ np.linalg.solve(Pn_[:9, :9], e))); NEES6.append(float(e[:6] @ np.linalg.solve(Pn_[:6, :6], e[:6])))
+             if EBIAS:
+-                e12 = np.r_[e, BMAP[0] - BMH[0]]; NEES12.append(float(e12 @ np.linalg.solve(P, e12)))
++                e12 = np.r_[e, BMAP[0] - BMH[0]]; NEES12.append(float(e12 @ np.linalg.solve(Pn_, e12)))
+                 TB_.append(dict(j=j, bz_hat=round(float(UHs @ BMH[0]), 2), sbz=round(float(np.sqrt(UHs @ P[9:12, 9:12] @ UHs)), 2),
+                                 bh_hat=round(float(np.linalg.norm(PHs @ BMH[0])), 2), sbh=round(float(np.sqrt(np.trace(PHs @ P[9:12, 9:12] @ PHs) / 2)), 2)))
+         if j in replan:
+@@ -385,6 +425,7 @@ def run(i, nom):
+                                 ez_m=round(float(UHs @ (C @ er[:3]) * L), 2), evz=round(float(UHs @ (C @ er[3:6]) * L), 3), sz_m=round(float(np.sqrt(UHs @ P[:3,:3] @ UHs)), 2) if NAV == 'ekf' else None))
+         if TRIG[0] is not None: break
+         wj = W[0].copy()
++        if BFRAME and NAV == 'ekf': rb_update(wj, xt)   # [c3] repere de poussee de l'intervalle [t_j, t_j+1]
+         if True:   # [19 c1] commande executee (plan) : fraction de poussee ||T||/T_max et ecart de relaxation
+             EXE.append((float(np.linalg.norm(wj[:3]) / (ld.T_max / L * np.exp(-xt[6]))), float((wj[3] - np.linalg.norm(wj[:3])) / (ld.T_max / L * np.exp(-xt[6])))))
+         if NAV == 'ekf' and SUB > 1:   # cadence fine : propagation + mesures toutes les dt/SUB secondes
+@@ -392,7 +433,7 @@ def run(i, nom):
+             for q in range(SUB):
+                 xn_, hs_ = M.step_dense(xs_, wtrue(wj, xs_), ts_[q], ts_[q + 1], ns=12); hmin = min(hmin, hs_)
+                 dt = ts_[q + 1] - ts_[q]; Phi, Qd = Phi_Q(xh, dt); P = Phi @ P @ Phi.T + Qd
+-                wm = wj.copy(); wm[:3] = (wtrue(wj, xh)[:3] if DIMU else wj[:3]) + Ci @ (b - bh) / L
++                wm = wj.copy(); wm[:3] = (wtrue(wj, xh)[:3] if DIMU else wj[:3]) + Ci @ (b - bsite(bh)) / L
+                 if EU and EUM in ('both', 'mech'): wm[:3] = wm[:3] + eu_vec(wtrue(wj, xs_))
+                 xh = prop_est(xh, wm, ts_[q], ts_[q + 1])
+                 nz = np.linalg.cholesky(Qd[:6, :6] + 1e-18 * np.eye(6)) @ rn.standard_normal(6)
+@@ -406,7 +447,7 @@ def run(i, nom):
+         if NAV == 'ekf':
+             dt = t[j + 1] - t[j]
+             Phi, Qd = Phi_Q(xh, dt); P = Phi @ P @ Phi.T + Qd
+-            wm = wj.copy(); wm[:3] = (wtrue(wj, xh)[:3] if DIMU else wj[:3]) + Ci @ (b - bh) / L        # acceleration de poussee mesuree moins biais estime (km/s^2, modele)
++            wm = wj.copy(); wm[:3] = (wtrue(wj, xh)[:3] if DIMU else wj[:3]) + Ci @ (b - bsite(bh)) / L        # acceleration de poussee mesuree moins biais estime (km/s^2, modele)
+             if EU and EUM in ('both', 'mech'): wm[:3] = wm[:3] + eu_vec(wtrue(wj, xt))
+             xh = prop_est(xh, wm, t[j], t[j + 1])
+             nz = np.linalg.cholesky(Qd[:6, :6] + 1e-18 * np.eye(6)) @ rn.standard_normal(6)   # bruit accelerometre integre
+@@ -452,6 +493,8 @@ def run(i, nom):
+     if GBT != 1e-3: out.update(gbt=GBT)   # [20 c1]
+     if EU or DMF: out.update(eu_ug=EU / 9.80665e-6, dmf=DMF)
+     if EUM != 'both' or SBF is not None: out.update(eum=EUM, sbf_ug=None if SBF is None else SBF / 9.80665e-6)
++    if NBV and NAV == 'ekf': out.update(bframe=BFRAME, sbv_ug=None if SBV is None else SBV / 9.80665e-6, bs_hat_ug=[round(float(v) / 9.80665e-6, 1) for v in bh],
++                                                 bv_hat_ug=[round(float(v) / 9.80665e-6, 1) for v in BVH[0]], sbv_fin_ug=[round(float(np.sqrt(P[IBV + k, IBV + k])) / 9.80665e-6, 1) for k in range(NBV)])
+     if TOV: out['tov'] = {k_: (round(v_, 5) if isinstance(v_, float) else v_) for k_, v_ in TOVR.items()}
+     if GB or M.HSUB or DHFM != 'ema' or DHAT == 3: out.update(gb=GB, hsub=M.HSUB, dhf=DHFM, hmin_nodes_m=round(min(HN) * L, 2) if HN else None)   # [c3] (champs ajoutes seulement si option active)
+     if DHAT: out.update(dhat=DHAT, dh_final=DH[0], dh_trace=DHT[::4], dh_all=DHT, dh_plan=DHLOG, n_scvx_replan=NSCV[0], dhg=DHG, dh0=DH0, dhm=DHM)

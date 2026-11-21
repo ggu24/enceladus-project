@@ -1,0 +1,2 @@
+Futilite (v2c C2), 2026-11-21 02:46:25
+n = 100 (1100-1199 presents : 100), k_f = 3 -> ARRET DE L2 (futilite)

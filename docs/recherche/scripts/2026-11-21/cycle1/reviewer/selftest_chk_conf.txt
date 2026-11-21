@@ -1,0 +1,161 @@
+selftest stats OK ; Newcombe 53/8/2/3 (95 %) : 0.0909 [-0.0031 ; 0.1927]
+
+##### FACTICE (attendu : L2 2 echecs/390 -> H1 rejetee ; futilite 1 echec -> pas d'arret ; P3 n=100 contigu -> H1' non decidable, CP 97,7 % ; H2 b=33 c=0 ou 1)
+[CONF_L2.jsonl] lignes 391, illisibles 1, doublons [1101], contigus n=390 (1100..1489), hors contiguite []
+   ATTENTION doublons : le 1er enregistrement est garde (aucun tirage refait selon le plan)
+[CONF_A.jsonl] lignes 100, illisibles 0, doublons [], contigus n=100 (1100..1199), hors contiguite []
+[CONF_P3.jsonl] lignes 229, illisibles 0, doublons [], contigus n=100 (1500..1599), hors contiguite [1601, 1602, 1603, 1604, 1605, 1606, 1607, 1608, 1609, 1610]
+  controle delta table/tirage L2 : 0 discordances []
+  controle delta table/tirage A : 0 discordances []
+  controle delta table/tirage P3 : 0 discordances []
+
+=== L2 (A'') : n = 390
+  PRINCIPAL 388/390, echecs 2, CP90 unilaterale 98.64 %
+   echec 1150 delta -0.0149 exc=Boom contact=False hmin=None rh_map=None td=None fuel=None filet=None why=None
+   echec 1480 delta +0.0191 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.0540127172292 filet=None why=None
+  (a) site vrai (chk_c3) 388/390 = 99.5 % [IC90 98.4 ; 99.9] ; variante v0 (principal ET td.rh<100) 388/390 = 99.5 % [IC90 98.4 ; 99.9]
+  (b) hmin>=20 m 388/390 = 99.5 % [IC90 98.4 ; 99.9] [seuil >= 99 % : TENU] ; min 8.00, 1er centile 40.00, mediane 40.00
+  (c) filet 7/390 = 1.8 % [IC90 0.8 ; 3.3] [seuil <= 2 % : TENU]
+  (d) crash 1 [1150]
+  (e) n_exe_gap>0 : 0 ; gd.n_bad>0 : 0 ; replis (a,b,c) = (0, 0, 0)
+  (f) |dh_final - delta| mediane 0.01003 max 0.02000 (n=389), Spearman contre delta 0.00
+  (g) ergols = 224.992 + 0.0012 kg/% x delta (r=0.016) ; mediane 224.995 kg
+  (h) tov.nb>0 : 0 []
+  (i) strate D : principal 145/146 (CP90u 97.36 %), hmin>=20 145/146, hmin min 8.00, filet 3, site 145
+  (i) strate B : principal 243/244 (CP90u 98.42 %), hmin>=20 243/244, hmin min -inf, filet 4, site 243
+  (i) strate N : principal 98/98 (CP90u 97.68 %), hmin>=20 98/98, hmin min 40.00, filet 2, site 98
+
+=== A (bras A, sans remede) : n = 100
+  PRINCIPAL 67/100, echecs 33, CP90 unilaterale 60.25 %
+   echec 1101 delta -0.0199 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.07706312764276 filet=None why=None
+   echec 1104 delta -0.0196 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=224.98061967545775 filet=None why=None
+   echec 1107 delta -0.0193 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.02345779292273 filet=None why=None
+   echec 1110 delta -0.0190 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=224.86270330641764 filet=None why=None
+   echec 1113 delta -0.0187 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.1987509831989 filet=None why=None
+   echec 1116 delta -0.0184 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.0942123277589 filet=None why=None
+   echec 1119 delta -0.0180 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=224.89972623128736 filet=None why=None
+   echec 1122 delta -0.0177 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=224.8804171835329 filet=None why=None
+   echec 1125 delta -0.0174 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.10523418569494 filet=None why=None
+   echec 1128 delta -0.0171 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.09034918446096 filet=None why=None
+   echec 1131 delta -0.0168 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.00574166620424 filet=None why=None
+   echec 1134 delta -0.0165 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.0310347570443 filet=None why=None
+   echec 1137 delta -0.0162 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=224.9388524385236 filet=None why=None
+   echec 1140 delta -0.0159 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.14788070598365 filet=None why=None
+   echec 1143 delta -0.0156 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.01761649516223 filet=None why=None
+   echec 1146 delta -0.0153 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.05862934190546 filet=None why=None
+   echec 1149 delta -0.0150 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=224.88721128237412 filet=None why=None
+   echec 1152 delta -0.0147 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.1090302391727 filet=None why=None
+   echec 1155 delta -0.0143 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.0357868890031 filet=None why=None
+   echec 1158 delta -0.0140 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.08847070060284 filet=None why=None
+   echec 1161 delta -0.0137 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=224.97195878557054 filet=None why=None
+   echec 1164 delta -0.0134 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=224.92176014240505 filet=None why=None
+   echec 1167 delta -0.0131 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.18359015866776 filet=None why=None
+   echec 1170 delta -0.0128 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.17674890811247 filet=None why=None
+   echec 1173 delta -0.0125 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.07149354045688 filet=None why=None
+   echec 1176 delta -0.0122 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.00228778180448 filet=None why=None
+   echec 1179 delta -0.0119 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.01442093034728 filet=None why=None
+   echec 1182 delta -0.0116 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=224.99906123380038 filet=None why=None
+   echec 1185 delta -0.0113 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.06235994757813 filet=None why=None
+   echec 1188 delta -0.0110 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.05899431035596 filet=None why=None
+   echec 1191 delta -0.0106 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.05109220438158 filet=None why=None
+   echec 1194 delta -0.0103 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.25528594223553 filet=None why=None
+   echec 1197 delta -0.0100 exc=None contact=True hmin=8.0 rh_map=30.0 td={'landed': True, 'vz': -1.0, 'vh': 0.1, 'rh': 50.0} fuel=225.126672767825 filet=None why=None
+  (a) site vrai (chk_c3) 67/100 = 67.0 % [IC90 58.5 ; 74.8] ; variante v0 (principal ET td.rh<100) 67/100 = 67.0 % [IC90 58.5 ; 74.8]
+  (b) hmin>=20 m 67/100 = 67.0 % [IC90 58.5 ; 74.8] [seuil >= 99 % : NON TENU] ; min 8.00, 1er centile 8.00, mediane 40.00
+  (c) filet 0/100 = 0.0 % [IC90 0.0 ; 3.0]
+  (d) crash 0 []
+  (e) n_exe_gap>0 : 0 ; gd.n_bad>0 : 0 ; replis (a,b,c) = (0, 0, 0)/tmp/claude-0/-home-claude-enceladus-project/dfd3a9e4-a1f8-586b-ab9e-41fef5afc2b1/scratchpad/cycle1/reviewer/chk_conf.py:138: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  rho = stats.spearmanr(x, e).correlation if len(pr) > 2 else float('nan')
+/tmp/claude-0/-home-claude-enceladus-project/dfd3a9e4-a1f8-586b-ab9e-41fef5afc2b1/scratchpad/cycle1/reviewer/chk_conf.py:168: RuntimeWarning: Precision loss occurred in moment calculation due to catastrophic cancellation. This occurs when the data are nearly identical. Results may be unreliable.
+  report_block("L2 (A'')", L2, DT); report_block('A (bras A, sans remede)', A, DT, a2=False); report_block("P3 (A'')", P3, DT)
+/usr/local/lib/python3.13/site-packages/scipy/stats/_stats_py.py:10940: RuntimeWarning: invalid value encountered in scalar divide
+  slope = ssxym / ssxm
+
+  (h) tov.nb>0 : 0 []
+  (i) strate B : principal 67/100 (CP90u 60.25 %), hmin>=20 67/100, hmin min 8.00, filet 0, site 67
+
+=== P3 (A'') : n = 100
+  PRINCIPAL 100/100, echecs 0, CP90 unilaterale 97.72 %
+  (a) site vrai (chk_c3) 100/100 = 100.0 % [IC90 97.0 ; 100.0] ; variante v0 (principal ET td.rh<100) 100/100 = 100.0 % [IC90 97.0 ; 100.0]
+  (b) hmin>=20 m 100/100 = 100.0 % [IC90 97.0 ; 100.0] [seuil >= 99 % : TENU] ; min 40.00, 1er centile 40.00, mediane 40.00
+  (c) filet 0/100 = 0.0 % [IC90 0.0 ; 3.0] [seuil <= 2 % : TENU]
+  (d) crash 0 []
+  (e) n_exe_gap>0 : 0 ; gd.n_bad>0 : 0 ; replis (a,b,c) = (0, 0, 0)
+  (f) |dh_final - delta| mediane 0.00100 max 0.00100 (n=100), Spearman contre delta nan
+  (g) ergols = 164.582 + 604.1600 kg/% x delta (r=0.000) ; mediane 225.011 kg
+  (h) tov.nb>0 : 0 []
+  (i) strate B : principal 100/100 (CP90u 97.72 %), hmin>=20 100/100, hmin min 40.00, filet 0, site 100
+  (i) strate N : principal 100/100 (CP90u 97.72 %), hmin>=20 100/100, hmin min 40.00, filet 0, site 100
+
+=== Futilite (L2, graines 1100-1199)
+  echecs 1 sur 100 disponibles [1150] -> pas d'arret
+
+=== Hypotheses
+  H1  L2 (<=1 echec / 390) : 2 echecs sur 390 ; litteral v2 -> REJETEE (k=2 > 1) ; regle CP>=99,0 % (v2c) -> REJETEE (borne 98.641 %)
+  H1' P3 (0 echec / 230) : 0 echecs sur 100 ; litteral v2 -> NON DECIDABLE au sens litteral (n=100 < 230) ; regle CP>=99,0 % (v2c) -> REJETEE (borne 97.724 %)
+  H2 : 100 paires ; deux succes 66, A'' seul 33, A seul 1, deux echecs 0 ; McNemar exact unilateral p = 2.04e-09
+       difference de taux A'' - A = +0.320 [IC90 Newcombe apparie +0.238 ; +0.402]
+       strate D : 0 paires ; echecs A'' 0 ; echecs A 0
+       strate B : 100 paires ; echecs A'' 1 ; echecs A 33
+       strate N : 0 paires ; echecs A'' 0 ; echecs A 0
+  ergols A'' - A (contact des deux) : -0.024 [-0.045 ; -0.003] (n=99) kg ; Wilcoxon bilateral p = 0.0973
+  ergols A'' - A, strate N : n<2 kg
+
+##### JSONL DU 20 (attendu, CHECKS_C2.txt l. 7 et 9 : S2 30/30 hmin min 31,1 ; S3 30/30 hmin min 32,3 ; S1 fichier = graines 2010-2029, 20 lignes)
+[CONF_L2.jsonl] lignes 30, illisibles 0, doublons [], contigus n=30 (1100..1129), hors contiguite []
+[CONF_A.jsonl] lignes 30, illisibles 0, doublons [], contigus n=30 (1100..1129), hors contiguite []
+[CONF_P3.jsonl] lignes 20, illisibles 0, doublons [], contigus n=20 (1500..1519), hors contiguite []
+  controle delta table/tirage L2 : 0 discordances []
+  controle delta table/tirage A : 0 discordances []
+  controle delta table/tirage P3 : 0 discordances []
+
+=== L2 (A'') : n = 30
+  PRINCIPAL 30/30, echecs 0, CP90 unilaterale 92.61 %
+  (a) site vrai (chk_c3) 28/30 = 93.3 % [IC90 80.5 ; 98.8] ; variante v0 (principal ET td.rh<100) 28/30 = 93.3 % [IC90 80.5 ; 98.8]
+  (b) hmin>=20 m 30/30 = 100.0 % [IC90 90.5 ; 100.0] [seuil >= 99 % : TENU] ; min 31.12, 1er centile 32.58, mediane 49.16
+  (c) filet 0/30 = 0.0 % [IC90 0.0 ; 9.5] [seuil <= 2 % : TENU]
+  (d) crash 0 []
+  (e) n_exe_gap>0 : 0 ; gd.n_bad>0 : 2 ; replis (a,b,c) = (2, 0, 0)
+  (f) |dh_final - delta| mediane 0.00029 max 0.00107 (n=30), Spearman contre delta nan
+  (g) ergols = nan + nan kg/% x delta (r=nan) ; mediane 221.510 kg
+  (h) tov.nb>0 : 0 []
+  (i) strate B : principal 30/30 (CP90u 92.61 %), hmin>=20 30/30, hmin min 31.12, filet 0, site 28
+  (i) strate N : principal 30/30 (CP90u 92.61 %), hmin>=20 30/30, hmin min 31.12, filet 0, site 28
+
+=== A (bras A, sans remede) : n = 30
+  PRINCIPAL 30/30, echecs 0, CP90 unilaterale 92.61 %
+  (a) site vrai (chk_c3) 28/30 = 93.3 % [IC90 80.5 ; 98.8] ; variante v0 (principal ET td.rh<100) 28/30 = 93.3 % [IC90 80.5 ; 98.8]
+  (b) hmin>=20 m 30/30 = 100.0 % [IC90 90.5 ; 100.0] [seuil >= 99 % : TENU] ; min 32.33, 1er centile 34.64, mediane 49.84
+  (c) filet 0/30 = 0.0 % [IC90 0.0 ; 9.5]
+  (d) crash 0 []
+  (e) n_exe_gap>0 : 0 ; gd.n_bad>0 : 1 ; replis (a,b,c) = (1, 0, 0)
+  (h) tov.nb>0 : 0 []
+  (i) strate B : principal 30/30 (CP90u 92.61 %), hmin>=20 30/30, hmin min 32.33, filet 0, site 28
+  (i) strate N : principal 30/30 (CP90u 92.61 %), hmin>=20 30/30, hmin min 32.33, filet 0, site 28
+
+=== P3 (A'') : n = 20
+  PRINCIPAL 19/20, echecs 1, CP90 unilaterale 81.90 %
+   echec 1505 delta +0.0200 exc=None contact=True hmin=8.79 rh_map=59.35 td={'landed': True, 't_term': 8.0, 'vz': -1.085, 'vh': 0.057, 'rh': 48.85, 'hmin_before': 0.0005353528255227502} fuel=225.414 filet=None why=[]
+  (a) site vrai (chk_c3) 19/20 = 95.0 % [IC90 78.4 ; 99.7] ; variante v0 (principal ET td.rh<100) 19/20 = 95.0 % [IC90 78.4 ; 99.7]
+  (b) hmin>=20 m 16/20 = 80.0 % [IC90 59.9 ; 92.9] [seuil >= 99 % : NON TENU] ; min 8.79, 1er centile 9.02, mediane 31.84
+  (c) filet 1/20 = 5.0 % [IC90 0.3 ; 21.6] [seuil <= 2 % : NON TENU]
+  (d) crash 0 []
+  (e) n_exe_gap>0 : 0 ; gd.n_bad>0 : 0 ; replis (a,b,c) = (0, 0, 0)
+  (f) |dh_final - delta| mediane 0.00061 max 0.00148 (n=20), Spearman contre delta nan
+  (g) ergols = nan + nan kg/% x delta (r=nan) ; mediane 224.262 kg
+  (h) tov.nb>0 : 0 []
+  (i) strate D : principal 19/20 (CP90u 81.90 %), hmin>=20 16/20, hmin min 8.79, filet 1, site 19
+
+=== Futilite (L2, graines 1100-1199)
+  echecs 0 sur 30 disponibles [] -> pas d'arret
+
+=== Hypotheses
+  H1  L2 (<=1 echec / 390) : 0 echecs sur 30 ; litteral v2 -> NON DECIDABLE au sens litteral (n=30 < 390) ; regle CP>=99,0 % (v2c) -> REJETEE (borne 92.612 %)
+  H1' P3 (0 echec / 230) : 1 echecs sur 20 ; litteral v2 -> REJETEE (k=1 > 0) ; regle CP>=99,0 % (v2c) -> REJETEE (borne 81.904 %)
+  H2 : 30 paires ; deux succes 30, A'' seul 0, A seul 0, deux echecs 0 ; McNemar exact unilateral p = 1
+       difference de taux A'' - A = +0.000 [IC90 Newcombe apparie -0.083 ; +0.083]
+       strate D : 0 paires ; echecs A'' 0 ; echecs A 0
+       strate B : 30 paires ; echecs A'' 0 ; echecs A 0
+       strate N : 30 paires ; echecs A'' 0 ; echecs A 0
+  ergols A'' - A (contact des deux) : -0.313 [-0.587 ; -0.039] (n=30) kg ; Wilcoxon bilateral p = 0.773
+  ergols A'' - A, strate N : -0.313 [-0.587 ; -0.039] (n=30) kg

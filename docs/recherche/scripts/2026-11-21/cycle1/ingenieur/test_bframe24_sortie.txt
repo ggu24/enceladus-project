@@ -1,0 +1,95 @@
+{
+ "T0_ebias0_maxdiff": 0.0,
+ "T0_ebias1_maxdiff": 0.0,
+ "bf2_T_RB_orthonorme": 2.1932471897982407e-17,
+ "bf2_T_RB_e3": 0.0,
+ "bf2_T1_J_bs_vs_-I": 1.000088900582341e-12,
+ "bf2_T1_J_bv_vs_-Bm": 1.3499201756417278e-12,
+ "bf2_T1_Phi_vs_expm(F_FD dt)": 1.3670842236024328e-09,
+ "bf2_T2_Phi_vs_ivp": 5.1273900680826046e-09,
+ "bf2_T2_Qd_sym": 0.0,
+ "bf2_T2_Qd_eigmin_rel": 5.871152209158102e-09,
+ "bf2_T2_Qd_bv_bloc_vs_QBV_dt": 1.0000000000000002,
+ "bf2_T3_Tb_vs_FD": 0.0,
+ "bf4_T_RB_orthonorme": 2.1932471897982407e-17,
+ "bf4_T_RB_e3": 0.0,
+ "bf4_T1_J_bs_vs_-I": 1.000088900582341e-12,
+ "bf4_T1_J_bv_vs_-Bm": 1.3499201756417278e-12,
+ "bf4_T1_Phi_vs_expm(F_FD dt)": 1.3670842236024328e-09,
+ "bf4_T2_Phi_vs_ivp": 5.309402695274912e-09,
+ "bf4_T2_Qd_sym": 0.0,
+ "bf4_T2_Qd_eigmin_rel": 5.872676575999767e-09,
+ "bf4_T2_Qd_bv_bloc_vs_QBV_dt": 1.0000000000000007,
+ "bf4_T3_Tb_vs_FD": 0.0,
+ "bf4_T5_moteur_eteint_Fcol": 0.0,
+ "bf4_T5_bsite_eteint": 0.0
+}
+{
+ "(i) 300 ug poussee": {
+  "bframe=0": {
+   "pre_5_9": 0.242,
+   "max_30_39": 0.663,
+   "final": 0.377
+  },
+  "bframe=1": {
+   "pre_5_9": 0.242,
+   "max_30_39": 0.014,
+   "final": 0.013
+  },
+  "bframe=2": {
+   "pre_5_9": 0.243,
+   "max_30_39": 0.058,
+   "final": 0.016
+  },
+  "bframe=4": {
+   "pre_5_9": 0.242,
+   "max_30_39": 0.044,
+   "final": 0.012
+  }
+ },
+ "(ii) 300 ug site": {
+  "bframe=0": {
+   "pre_5_9": 0.264,
+   "max_30_39": 0.012,
+   "final": 0.012
+  },
+  "bframe=1": {
+   "pre_5_9": 0.264,
+   "max_30_39": 0.689,
+   "final": 0.394
+  },
+  "bframe=2": {
+   "pre_5_9": 0.246,
+   "max_30_39": 0.058,
+   "final": 0.016
+  },
+  "bframe=4": {
+   "pre_5_9": 0.265,
+   "max_30_39": 0.043,
+   "final": 0.012
+  }
+ },
+ "(iii) les deux": {
+  "bframe=0": {
+   "pre_5_9": 0.242,
+   "max_30_39": 0.663,
+   "final": 0.377
+  },
+  "bframe=1": {
+   "pre_5_9": 0.242,
+   "max_30_39": 0.696,
+   "final": 0.39
+  },
+  "bframe=2": {
+   "pre_5_9": 0.243,
+   "max_30_39": 0.057,
+   "final": 0.016
+  },
+  "bframe=4": {
+   "pre_5_9": 0.242,
+   "max_30_39": 0.043,
+   "final": 0.012
+  }
+ }
+}
+UNITAIRES PASS
