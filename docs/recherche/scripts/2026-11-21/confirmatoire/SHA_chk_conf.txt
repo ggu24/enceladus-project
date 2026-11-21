@@ -1,0 +1,3 @@
+b954e5d944adfa4149194bc9169e2b9a45124b5d2c3bd548ef851ff603577b0d  chk_conf.py
+d982722c92b4f2226b1bd7b941019cb694853b0c1d7a0fff4f59492a048af9f4  selftest_chk_conf.txt
+hache le 2026-11-21 02:24:37 CET (Reviewer cycle 1, avant la fin du confirmatoire ; aucun regard sur run_conf/*.jsonl ni progress.txt)

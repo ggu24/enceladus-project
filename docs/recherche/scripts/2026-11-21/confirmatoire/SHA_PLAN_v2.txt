@@ -1,0 +1,11 @@
+7932ab4aab6902d56fbeb7f7625dba8025bd022ec8074880dde4c90308e1b63c  PLAN_CONFIRMATOIRE_A2P_v2.md
+d0b76ac62df43f97ebdd4a2cac9827f5bce8ffac8ebe2d0788cdc8e1a46d68d9  DELTAS_v2.csv
+db323787a81daf84680c831b74e5bbb77577d71bc8048cfb4cd784c45d91d57a  gen_table_v2.py
+00e9edccba55b6de7c286ddda2c947c250b326298b29b9197ace765769896446  run_confirmatoire.sh
+48a7df2bd573c61915184047a23241db3ca55c440018a5fcc100f633192df6e5  /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/CODE_CONFIRMATOIRE/mc_final_vert2.py
+57cbdfc8eb7f03a01ee32b014dcd7fcdc7110ee7b1d829563a71e9764ce2a1f7  /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/CODE_CONFIRMATOIRE/mc_term_TR.py
+e3928d65a6b6423bcb0b8ffb0c7d5a08a538168906faef2ec092dd2231e8e61c  /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/CODE_CONFIRMATOIRE/seq.py
+2aaabc61389acfd489a9b5f2133988f7bc4a5a5f24f8b5f92088a1bcd7d209e6  /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/CODE_CONFIRMATOIRE/bstar.json
+04:32:44
+afe6f01884ee927228535b95dfd37b4289530fdb4cc9bf87a990c444e5757ae5  /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/reviewer/ABSTRACT_IAC_v1_6.md
+20d93b41d98436128c8125c5660f8dc7e35b759f132b503c1f794566a603efde  /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/reviewer/ADDENDUM_PREVISION_v2.md
