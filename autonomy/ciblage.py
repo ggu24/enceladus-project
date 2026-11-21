@@ -11,7 +11,6 @@ P_f = (0, 0, h_p) en n_etapes, chaque Newton repartant de la solution précéden
 import numpy as np
 from autonomy import config
 from simulation.boone import boone_orbits
-from simulation.saturn_enceladus import saturn_enceladus_cr3bp
 
 # tolérances, pas et amortissement : autonomy/config/autonomy.yaml, section ciblage
 
@@ -29,8 +28,8 @@ def ball(m, x, t0, t1):
 
 def etat_apoapse(m, orbite):
     """État [r, v, ln m0] à l'apoapse (point le plus éloigné d'Encelade) de l'orbite de Boone, repère du site."""
-    cr = saturn_enceladus_cr3bp()
-    o = boone_orbits(cr, [orbite])[orbite]
+    cr = config.cr3bp()                                     # valeurs de config.SIM (config de test comprise)
+    o = boone_orbits(cr, [orbite], table=config.orbites())[orbite]
     d = np.linalg.norm(o.state_vec[:, :3] - np.asarray(cr.m2_pos), axis=1)
     return m.from_cr3bp(o.state_vec[np.argmax(d), :6])
 

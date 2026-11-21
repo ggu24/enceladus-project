@@ -1,7 +1,9 @@
 # Paramètres du guidage v2 (formulation v0, 19 nov. 2026).
 # Ce sont les valeurs par défaut. Un test peut en changer une partie avec son propre fichier dans
 # autonomy/tests/configs/ (voir autonomy/tests/configs/LISEZMOI.md).
-# Les constantes physiques (lander, CR3BP, J2, site) sont dans simulation/config/parametres.yaml.
+# Les constantes physiques (lander, CR3BP, J2, site) sont dans simulation/config/parametres.yaml ; une config de
+# test peut les changer dans une section `simulation:` (même structure). La poussée min est simulation.lander.t_min
+# (décision du 9 nov. avec Tomohiro : 0 <= T <= T_max).
 # Attention au format YAML : écrire les flottants avec un point (1.0e-4, pas 1e-4, sinon c'est lu comme du texte).
 
 mission:
@@ -10,7 +12,6 @@ mission:
   t_lead: 960.0         # s : allumage avant le périapse visé
   t_b: 1800.0           # s : durée du freinage (fixe en v0)
   n: 40                 # nombre d'intervalles : nœuds t_0..t_N répartis uniformément sur [allumage, allumage + t_b]
-  t_min: 0.0            # N : poussée minimale (décision du 9 nov. avec Tomohiro : 0 <= T <= T_max)
 
 # Désorbitation : Newton + homotopie (autonomy/ciblage.py)
 ciblage:
@@ -33,6 +34,55 @@ scvx:
   sx: [1.0, 1.0, 1.0, 0.1, 0.1, 0.1, 1.0]   # échelles d'état : 1 km, 0,1 km/s (100 m/s), 1 sur z
   su: 1.0e-4                  # échelle de commande : 1e-4 km/s^2 = 0,1 m/s^2
   lambda: 1.0e+3              # poids de la commande virtuelle
-  poids_ergols: 100.0         # poids de -(z_N - z_0)
+  poids_ergols: 50.0         # poids de -(z_N - z_0)
   solveur: CLARABEL
-  m_brulee: 200.0             # kg : masse brûlée supposée par la référence initiale (« ligne droite »)
+  m_brulee: 50.0             # kg : masse brûlée supposée par la référence initiale (« ligne droite »)
+
+
+# Boucle SCvx (autonomy/scvx.py) : relinéariser, résoudre, évaluer dans la vraie dynamique, accepter ou rejeter.
+#   rho = gain réel / gain prévu du coût J = -poids_ergols (z_N - z_0) + lambda * somme |défauts / sx|
+#   (défaut d'un pas : vraie dynamique depuis X[k] - X[k+1], c'est ce que nu compense dans le SOCP)
+boucle:
+  itmax: 40                   # itérations max (acceptées + rejetées)
+  delta_0: 1.0                # région de confiance initiale (réduite : 1 = 1 km, 100 m/s, 1 sur ln m)
+  delta_min: 1.0e-4           # Delta plus petit que ça : on s'arrête (la boucle ne progresse plus)
+  delta_max: 50.0
+  rho_rejet: 0.1              # rho < rho_rejet : le modèle linéaire a menti, plan rejeté, Delta / facteur_delta
+  rho_bon: 0.7                # rho > rho_bon : très bon accord, Delta x facteur_delta
+  facteur_delta: 2.0
+  # arrêt « convergé » quand les trois sont vrais pour un plan accepté :
+  tol_defaut_r: 1.0           # m : défaut max de la vraie dynamique en position, sur un pas
+  tol_defaut_v: 1.0e-2        # m/s : défaut max en vitesse, sur un pas
+  tol_dx: 1.0e-3              # changement max du plan entre deux itérations acceptées (réduit : 1e-3 = 1 m, 0,1 m/s)
+
+# Cône d'approche (glide slope) autour de la verticale du site, sur les derniers nœuds :
+#     r3 >= tan(angle) * ||(r1, r2)||        (repère du site : le lander reste au-dessus d'une pente de « angle »)
+# Une marge de violation s_k >= 0, pénalisée par scvx.lambda, garde le SOCP faisable tant que la référence est hors
+# du cône ; la boucle la pousse vers 0 et ne déclare « convergé » que si la violation < tol_m.
+cone:
+  actif: false                # false : bloc 2 et 3 inchangés ; activé dans tests/configs/bloc_4.yaml
+  angle_deg: 30.0             # angle minimal au-dessus de l'horizontale du site
+  noeuds: 8                   # appliqué aux nœuds N - noeuds .. N - 1 (8 x 45 s = les 6 dernières minutes)
+  tol_m: 0.1                  # m : violation max admise pour déclarer la boucle convergée
+
+# Monte Carlo (autonomy/monte_carlo.py) : le plan est calculé UNE fois avec les valeurs nominales, puis volé dans
+# n_tirages « réalités » tirées au hasard (gaussiennes centrées, écarts-types ci-dessous). Boucle ouverte : on rejoue
+# la même poussée T_k quoi qu'il arrive. Un sigma à 0 désactive l'erreur correspondante.
+# Valeurs indicatives (ordres de grandeur génériques), À CONFIRMER avec l'équipe / la littérature pour L4.
+monte_carlo:
+  n_tirages: 500
+  n_par_erreur: 100           # tirages de l'analyse « une erreur à la fois » (0 : pas d'analyse)
+  graine: 0                   # même graine = mêmes tirages, résultats reproductibles
+  sigma:                      # 1 sigma
+    position_m: 30.0          # navigation : position à l'allumage, par axe
+    vitesse_ms: 0.05          # navigation : vitesse à l'allumage, par axe
+    masse_kg: 2.0             # masse à l'allumage
+    poussee_biais: 0.01       # norme de la poussée, relatif, constant pendant le vol
+    poussee_bruit: 0.005      # norme de la poussée, relatif, retiré à chaque intervalle
+    pointage_deg: 0.2         # dépointage constant de la poussée, par axe (petite rotation)
+    isp: 0.01                 # Isp, relatif
+    j2: 0.05                  # J2 d'Encelade, relatif
+  succes:                     # un vol est un succès si les quatre sont vrais à t_N
+    ecart_m: 10.0             # distance au site
+    vitesse_ms: 1.0           # vitesse
+    # + ergols restants >= 0 et jamais sous le sol (sphère du niveau du site) aux nœuds

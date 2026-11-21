@@ -14,7 +14,20 @@ def pas_exact(m, x, w, t0, t1, rtol=1e-11, atol=1e-11):
     """Un pas non linéaire à poussée tenue : x(t1) à partir de x(t0) = x et de la commande w = (u, sigma)."""
     p = np.exp(x[6]) * np.asarray(w, float)            # p = (T_k, Gamma_k), tenus sur l'intervalle
     rhs = lambda s, y: m.f(y, p * np.exp(-y[6]))       # w(t) = p / m(t)
-    return solve_ivp(rhs, (t0, t1), np.asarray(x, float), method='DOP853', rtol=rtol, atol=atol).y[:, -1]
+    sol = solve_ivp(rhs, (t0, t1), np.asarray(x, float), method='DOP853', rtol=rtol, atol=atol)
+    if not sol.success:
+        raise RuntimeError('pas_exact : intégration ratée sur [%.0f, %.0f] s : %s' % (t0, t1, sol.message))
+    return sol.y[:, -1]
+
+
+def pas_dense(m, x, w, t0, t1, t_eval, rtol=1e-11, atol=1e-13):
+    """Comme pas_exact, mais renvoie les états aux instants t_eval de [t0, t1] (len(t_eval), 7)."""
+    p = np.exp(x[6]) * np.asarray(w, float)
+    rhs = lambda s, y: m.f(y, p * np.exp(-y[6]))
+    sol = solve_ivp(rhs, (t0, t1), np.asarray(x, float), method='DOP853', rtol=rtol, atol=atol, t_eval=t_eval)
+    if not sol.success:
+        raise RuntimeError('pas_dense : intégration ratée sur [%.0f, %.0f] s : %s' % (t0, t1, sol.message))
+    return sol.y.T
 
 
 def rejeu(m, t, x0, W):
@@ -51,7 +64,11 @@ def discretise(m, t, Xb, Wb, rtol=1e-10, atol=1e-12):
             return np.concatenate([m.f(x, p * em), (J @ Phi).ravel(), (J @ Psi + Bc * em).ravel()])
 
         y0 = np.concatenate([Xb[k], np.eye(NX).ravel(), np.zeros(NX * NW)])
-        y1 = solve_ivp(rhs, (t[k], t[k + 1]), y0, method='DOP853', rtol=rtol, atol=atol).y[:, -1]
+        sol = solve_ivp(rhs, (t[k], t[k + 1]), y0, method='DOP853', rtol=rtol, atol=atol)
+        if not sol.success:
+            raise RuntimeError('discretise : intégration ratée sur l\'intervalle %d [%.0f, %.0f] s : %s'
+                               % (k, t[k], t[k + 1], sol.message))
+        y1 = sol.y[:, -1]
         Phi = y1[NX:NX + NX * NX].reshape(NX, NX)
         Psi = y1[NX + NX * NX:].reshape(NX, NW)
         A[k] = Phi

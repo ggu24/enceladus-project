@@ -17,6 +17,11 @@ def reference_initiale(m, xi, t, m_brulee=None):
         u_k = (v_{k+1} - v_k) / dt - a(r_k, v_k),  sigma_k = ||u_k||.
     """
     m_brulee = config.SCVX['m_brulee'] if m_brulee is None else m_brulee
+    m_i, ergols = np.exp(xi[6]), np.exp(xi[6]) - m.lander.m_dry
+    if not 0 <= m_brulee <= ergols:
+        raise ValueError('scvx.m_brulee = %.0f kg impossible : à l\'allumage le lander a %.0f kg dont %.0f kg d\'ergols '
+                         '(m_dry = %.0f kg). La référence finirait sous la masse sèche : prendre m_brulee <= %.0f kg.'
+                         % (m_brulee, m_i, ergols, m.lander.m_dry, ergols))
     N = len(t) - 1
     s = (t - t[0]) / (t[-1] - t[0])
     Xbal = m.propagate(xi, t, np.zeros((N, 4)), rtol=1e-10, atol=1e-12)

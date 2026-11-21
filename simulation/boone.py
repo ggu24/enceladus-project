@@ -11,11 +11,13 @@ from simulation.config import P
 BOONE_TABLE5 = {nom: tuple(v) for nom, v in P['orbites_boone'].items()}
 
 
-def boone_orbits(cr3bp, names=None):
-    """Renvoie {nom: Halo} apres correction differentielle SEMpy (state_vec, m2_apsis, ...)."""
+def boone_orbits(cr3bp, names=None, table=None):
+    """Renvoie {nom: Halo} apres correction differentielle SEMpy (state_vec, m2_apsis, ...).
+    table : {nom: (x0, z0, vy0, tau, point)}, BOONE_TABLE5 par defaut."""
+    table = BOONE_TABLE5 if table is None else table
     out = {}
-    for name in names or BOONE_TABLE5:
-        x0, z0, vy0, tau, lp = BOONE_TABLE5[name]
+    for name in names or table:
+        x0, z0, vy0, tau, lp = table[name]
         orbit = Halo(cr3bp, getattr(cr3bp, lp), Halo.Family.northern,
                      state0=np.array([x0, 0.0, z0, 0.0, vy0, 0.0]))
         orbit.T12 = tau / 2.0

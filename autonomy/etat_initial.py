@@ -10,7 +10,6 @@ import os
 import numpy as np
 from autonomy import config
 from autonomy.ciblage import etat_apoapse, temps_periapse, cibler, verifier, ball
-from simulation.descent import G0
 
 CACHE = os.path.join(os.path.dirname(__file__), 'cache')
 CLES = ('xi', 't', 'x0', 'dv', 'T')
@@ -18,7 +17,8 @@ CLES = ('xi', 't', 'x0', 'dv', 'T')
 
 def _charge(m, recalcul):
     """Lit le cache, ou recalcule toute la chaîne apoapse -> allumage et la met en cache."""
-    cle = dict(mission={k: v for k, v in config.P['mission'].items() if k != 't_min'}, ciblage=config.CIBLAGE,
+    sim = {k: v for k, v in config.SIM.items() if k != 'lander'}
+    cle = dict(mission=config.P['mission'], ciblage=config.CIBLAGE, simulation=sim,
                m0=m.lander.m0, isp=m.lander.isp)            # tout ce dont dépend l'allumage
     empreinte = hashlib.md5(json.dumps(cle, sort_keys=True).encode()).hexdigest()[:8]
     f = os.path.join(CACHE, 'allumage_%s_%s.npz' % (config.ORBITE.replace(' ', '_'), empreinte))
@@ -32,8 +32,11 @@ def _charge(m, recalcul):
     verifier(err_m, rv, quoi=config.ORBITE)
     dvn = np.linalg.norm(dv) * m.L                               # m/s
     x1 = x0.copy(); x1[3:6] += dv
-    x1[6] = np.log(m.lander.m0 * np.exp(-dvn / (m.lander.isp * G0)))   # Tsiolkovski
+    x1[6] = np.log(m.lander.m0 * np.exp(-dvn * m.lander.alpha))       # Tsiolkovski, alpha = 1 / (Isp g0)
     ti = T - config.T_LEAD
+    if ti <= 0:
+        raise ValueError('mission.t_lead = %.0f s trop grand : le périapse visé est %.0f s après la désorbitation, '
+                         'l\'allumage tomberait avant elle' % (config.T_LEAD, T))
     xi = ball(m, x1, 0.0, ti)                                    # vol balistique jusqu'à l'allumage
     t = np.linspace(ti, ti + config.T_B, config.N + 1)
     os.makedirs(CACHE, exist_ok=True)

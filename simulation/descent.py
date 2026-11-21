@@ -36,7 +36,7 @@ class Lander:
     m0: float = P['lander']['m0']          # masse humide [kg]
     m_dry: float = P['lander']['m_dry']    # m0 - contenu des reservoirs tampons (H2 39 kg + O2 235 kg) [kg]
     isp: float = P['lander']['isp']        # [s], valeur conservatrice d'ENCORE
-    T_max: float = P['lander']['t_max']    c
+    T_max: float = P['lander']['t_max']    # rho2 [N] (T/W = 1,5 a m0)
     T_min: float = P['lander']['t_min']    # rho1 [N], HYPOTHESE : 30 % de T_max reste une hypothese pour l'instant, est ce qu'on peut couper les moteurs pendant la descente ?
 
     @property

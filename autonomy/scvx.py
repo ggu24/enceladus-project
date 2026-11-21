@@ -1,0 +1,125 @@
+"""Bloc 3 : la boucle SCvx (région de confiance + commande virtuelle).
+
+À chaque itération, autour de la référence (Xb, Wb) :
+  1. linéariser la vraie dynamique (discretisation.discretise, bloc 1) ;
+  2. résoudre le SOCP (sous_probleme.sous_probleme, bloc 2) -> plan (X, W, nu) et coût prédit L ;
+  3. évaluer le plan dans la VRAIE dynamique : coût réel J(X, W), avec les défauts d'un pas
+         D_k = pas_exact(X_k, W_k) - X_{k+1}     (ce que nu compensait) ;
+  4. rho = (J(Xb, Wb) - J(X, W)) / (J(Xb, Wb) - L)   gain réel / gain prévu par le modèle linéaire :
+         rho < rho_rejet           -> plan rejeté (la linéarisation a menti), Delta / facteur
+         rho >= rho_rejet          -> plan accepté, il devient la référence
+         rho > rho_bon             -> en plus, Delta x facteur
+  5. arrêt « convergé » sur un plan accepté quand  max|D_r| < tol_defaut_r,  max|D_v| < tol_defaut_v,  que le plan
+     n'a presque plus bougé (max |X - Xb| / sx < tol_dx) et, si cone.actif, que la violation du cône < cone.tol_m.
+     Sinon arrêt sur itmax ou Delta < delta_min.
+
+J a les mêmes unités que le coût du SOCP (-poids (z_N - z_0) + lambda * somme |nu|) : nu ~ D / sx, d'où rho comparable.
+Paramètres : autonomy/config/autonomy.yaml, section boucle (et scvx pour lambda, sx).
+"""
+import time
+import numpy as np
+from autonomy import config
+from autonomy.discretisation import discretise, pas_exact
+from autonomy.reference import reference_initiale
+from autonomy.sous_probleme import sous_probleme, verifier_solution, violation_cone
+
+
+def defauts(m, t, X, W):
+    """D (N, 7) : vraie dynamique sur un pas depuis X[k] avec W[k], moins X[k+1] (unités du modèle : km, km/s, ln m)."""
+    return np.array([pas_exact(m, X[k], W[k], t[k], t[k + 1]) - X[k + 1] for k in range(len(W))])
+
+
+def cout_reel(X, D, x_init):
+    """J(X, W) : ergols + lambda * (défauts de la vraie dynamique, réduits par sx, + violation du cône en km),
+    comme le coût du SOCP avec nu et la marge du cône."""
+    sx, lam = np.asarray(config.SCVX['sx'], float), float(config.SCVX['lambda'])
+    return (-float(config.SCVX['poids_ergols']) * (X[-1, 6] - x_init[6])
+            + lam * np.abs(D / sx).sum() + lam * violation_cone(X).sum())
+
+
+def scvx(m, xi, t, Xb=None, Wb=None, h_plancher=0.0, x_but=None, verbose=True):
+    """Boucle SCvx depuis x_i sur la grille t. Référence initiale : reference_initiale si Xb, Wb ne sont pas donnés.
+
+    Renvoie un dict : statut ('convergé', 'itmax atteint', 'Delta effondré'), X, W, nu (dernier plan accepté),
+    Xb0, Wb0 (référence initiale), D (défauts du plan final), iterations, historique (une ligne par itération).
+    """
+    bo, sx, L = config.BOUCLE, np.asarray(config.SCVX['sx'], float), m.L
+    if Xb is None or Wb is None:
+        Xb, Wb = reference_initiale(m, xi, t)
+    Xb0, Wb0 = Xb.copy(), Wb.copy()
+    D = defauts(m, t, Xb, Wb)
+    J = cout_reel(Xb, D, xi)
+    Delta, nu = float(bo['delta_0']), np.zeros((len(Wb), 7))
+    lin = None                                     # (A, B, c) de la référence courante, gardé si le plan est rejeté
+    hist, statut = [], 'itmax atteint'
+    if verbose:
+        print(' it  accepté      J            L          rho     Delta    |nu|max   défaut r   défaut v    |dX|    ergols'
+              '   cône')
+        print('                                                                       m         m/s     réduit    kg'
+              '      m')
+    for it in range(int(bo['itmax'])):
+        tic = time.time()
+        if lin is None:
+            lin = discretise(m, t, Xb, Wb)
+        r = verifier_solution(sous_probleme(m, xi, Xb, Wb, *lin, Delta, h_plancher=h_plancher, x_but=x_but))
+        X, W, Lp = r['X'], r['W'], r['cout_predit']
+        Dn = defauts(m, t, X, W)
+        Jn = cout_reel(X, Dn, xi)
+        prevu, reel = J - Lp, J - Jn
+        rho = reel / prevu if abs(prevu) > 1e-12 * max(1.0, abs(J)) else 1.0
+        dX = float(np.abs((X - Xb) / sx).max())
+        dr, dv = np.linalg.norm(Dn[:, :3], axis=1).max() * L, np.linalg.norm(Dn[:, 3:6], axis=1).max() * L
+        accepte = rho >= bo['rho_rejet']
+        cone_m = float(violation_cone(X).max(initial=0.0) * L)      # violation du cône (m)
+        hist.append(dict(it=it, accepte=accepte, J=Jn, L=Lp, rho=rho, Delta=Delta, nu_max=r['nu_max'],
+                         defaut_r_m=dr, defaut_v_ms=dv, dX=dX, ergols_kg=np.exp(xi[6]) - np.exp(X[-1, 6]),
+                         cone_m=cone_m, duree_s=time.time() - tic))
+        if verbose:
+            h = hist[-1]
+            print('%3d  %-5s %12.4f %12.4f %8.3f %8.3g %10.2e %10.3g %10.3g %9.2e %7.2f %8.3g'
+                  % (it, 'oui' if accepte else 'NON', h['J'], h['L'], rho, Delta, h['nu_max'], dr, dv, dX,
+                     h['ergols_kg'], cone_m))
+        if not accepte:
+            Delta /= bo['facteur_delta']
+            if Delta < bo['delta_min']:
+                statut = 'Delta effondré'
+                break
+            continue
+        Xb, Wb, J, D, nu, lin = X, W, Jn, Dn, r['nu'], None      # le plan devient la référence
+        if rho > bo['rho_bon']:
+            Delta = min(Delta * bo['facteur_delta'], bo['delta_max'])
+        if (dr < bo['tol_defaut_r'] and dv < bo['tol_defaut_v'] and dX < bo['tol_dx']
+                and cone_m < config.CONE['tol_m']):
+            statut = 'convergé'
+            break
+    return dict(statut=statut, X=Xb, W=Wb, nu=nu, D=D, Xb0=Xb0, Wb0=Wb0, iterations=len(hist), historique=hist)
+
+
+def sauve(nom, m, t, xi, s):
+    """Rejeu du plan final depuis x_i, rejeu dense de l'arrivée, sauvegarde dans autonomy/resultats/<nom>.npz
+    (format lu par figure_plan.py). Renvoie le rejeu Xr (N+1, 7)."""
+    import os
+    from autonomy.discretisation import rejeu, pas_dense
+    from autonomy.sous_probleme import noeuds_cone
+    X, W, N, L = s['X'], s['W'], len(t) - 1, m.L
+    Xr = rejeu(m, t, xi, W)
+    Xp = np.array([pas_exact(m, X[k], W[k], t[k], t[k + 1]) for k in range(N)])
+    # arrivée en continu : les 3 derniers intervalles du rejeu, échantillonnés finement (et de plus en plus près de t_N)
+    td, Xd, kd = [], [], []
+    for k in range(N - 3, N):
+        te = np.linspace(t[k], t[k + 1], 300)
+        if k == N - 1:
+            te = np.unique(np.r_[te, t[k + 1] - np.logspace(-3, np.log10(t[k + 1] - t[k]), 300)])
+        td.append(te); Xd.append(pas_dense(m, Xr[k], W[k], t[k], t[k + 1], te)); kd.append(np.full(len(te), k))
+    H = s['historique']
+    ks = noeuds_cone(N)
+    out = os.path.join(os.path.dirname(__file__), 'resultats')
+    os.makedirs(out, exist_ok=True)
+    np.savez(os.path.join(out, nom + '.npz'), t=t, X=X, W=W, nu=s['nu'], Xb=s['Xb0'], Wb=s['Wb0'], Xr=Xr, Xp=Xp,
+             xi=xi, SX=np.asarray(config.SCVX['sx'], float), L=L, T_max=m.lander.T_max, m_dry=m.lander.m_dry,
+             R=m.R / L, r_site=m.r_site / L, C=m.C, statut=s['statut'],
+             td=np.concatenate(td), Xd=np.vstack(Xd), kd=np.concatenate(kd),
+             cone_deg=config.CONE['angle_deg'] if len(ks) else np.nan, cone_k0=ks[0] if len(ks) else -1,
+             hist_cles=np.array(list(H[0])), hist=np.array([[float(h[k]) for k in H[0]] for h in H]))
+    print('plan sauvegardé : autonomy/resultats/%s.npz' % nom)
+    return Xr

@@ -13,19 +13,29 @@ cr3bp:
 j2: 0.0025                       # J2 d'Encelade (Boone, Table 1), rayon de référence R
 g0: 9.80665                      # gravité standard terrestre, uniquement pour convertir l'Isp [m/s^2]
 
-# Lander ENCORE (TUM). Les valeurs marquées HYPOTHESE sont à confirmer.
+# # Lander ENCORE (TUM). Les valeurs marquées HYPOTHESE sont à confirmer.
+# lander:
+#   m0: 3000.0                     # masse humide [kg]
+#   m_dry: 2726.0                  # m0 - contenu des réservoirs tampons (H2 39 kg + O2 235 kg) [kg]
+#   isp: 370.0                     # [s], valeur conservatrice d'ENCORE
+#   t_max: 500.0                   # rho2 [N] (T/W = 1,5 à m0)
+#   t_min: 150.0                   # rho1 [N], HYPOTHESE : 30 % de T_max ; est-ce qu'on peut couper les moteurs pendant la descente ?
+
+# Lander L4 (ESA). Sources : rapport du comité d'experts L4 (Martins et al., avril 2024, §4.3.2.1, §5.1.2, Table 3)
+# et Ordoubadian et al. (EPSC 2026 : allocation lander de 600 kg). L'ESA ne publie ni poussée, ni Isp, ni ergols :
+# les valeurs HYPOTHESE sont des choix à nous, à remplacer dès qu'on a la référence de l'équipe ISAE.
 lander:
-  m0: 3000.0                     # masse humide [kg]
-  m_dry: 2726.0                  # m0 - contenu des réservoirs tampons (H2 39 kg + O2 235 kg) [kg]
-  isp: 370.0                     # [s], valeur conservatrice d'ENCORE
-  t_max: 500.0                   # rho2 [N] (T/W = 1,5 à m0)
-  t_min: 150.0                   # rho1 [N], HYPOTHESE : 30 % de T_max ; est-ce qu'on peut couper les moteurs pendant la descente ?
+  m0: 800.0        # [kg] lander en double lancement (comité d'experts 2024) ; variante 600 kg (études 2025)
+  m_dry: 727.0     # [kg] HYPOTHESE : même fraction d'ergols qu'avant (9,1 %), soit ~73 kg pour ~270 m/s + marge
+  isp: 320.0       # [s] HYPOTHESE : moteur biergol (MMH/MON) de la classe 400 N, ordre de grandeur à confirmer
+  t_max: 136.0     # [N] HYPOTHESE : T/W = 1,5 à m0 (g = 0,1135 m/s²) ; à balayer : 272 N (T/W 3), 500 N (T/W 5,5)
+  t_min: 0.0       # [N] le moteur se coupe : la phase finale est en chute libre (comité d'experts, §4.3.2.1)
 
 # Site d'atterrissage. Longitude comptée depuis la direction anti-Saturne (+xi), positive vers +eta.
 site:
   lat_deg: -90.0
   lon_deg: 0.0
-  altitude: 0.0                  # [m] au-dessus de la sphère de rayon R
+  altitude: 10.0                  # [m] au-dessus de la sphère de rayon R
 
 # Orbites de référence de Boone (Table 5) : [x0, z0, vy0, tau (période adimensionnée), point de Lagrange]
 orbites_boone:

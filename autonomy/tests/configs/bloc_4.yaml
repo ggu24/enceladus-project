@@ -1,0 +1,6 @@
+# Config du test du bloc 4 (cône d'approche) : seulement les clés qui changent par rapport à
+# autonomy/config/autonomy.yaml et à simulation/config/parametres.yaml (section simulation).
+cone:
+  actif: true
+  angle_deg: 30.0             # le lander reste au-dessus d'une pente de 30° vue du site
+  noeuds: 8                   # les 8 derniers nœuds (6 min)

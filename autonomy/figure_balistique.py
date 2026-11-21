@@ -10,8 +10,6 @@ import matplotlib.pyplot as plt
 from autonomy import config
 from autonomy.etat_initial import desorbitation
 from simulation.boone import boone_orbits
-from simulation.saturn_enceladus import saturn_enceladus_cr3bp
-from simulation.descent import G0
 
 BLEU, ORANGE = '#2a78d6', '#eb6834'          # palette de référence, slots 1-2 (validés CVD)
 ENCRE, GRIS, GRILLE = '#0b0b0b', '#8a8984', '#e6e5e0'
@@ -26,15 +24,15 @@ def synodique(X):
 
 
 # NRHO de Boone (SEMpy), convertie point par point
-cr = saturn_enceladus_cr3bp()
-orb = boone_orbits(cr, [config.ORBITE])[config.ORBITE]
+cr = config.cr3bp()
+orb = boone_orbits(cr, [config.ORBITE], table=config.orbites())[config.ORBITE]
 P_nrho = synodique(np.array([m.from_cr3bp(s[:6]) for s in orb.state_vec]))
 
 # arc balistique depuis l'apoapse, après désorbitation
 x0, dv, T = desorbitation(m)
 dvn = np.linalg.norm(dv) * L
 x1 = x0.copy(); x1[3:6] += dv
-x1[6] = np.log(m.lander.m0 * np.exp(-dvn / (m.lander.isp * G0)))
+x1[6] = np.log(m.lander.m0 * np.exp(-dvn * m.lander.alpha))
 ti = T - config.T_LEAD
 t = np.unique(np.r_[np.linspace(0, T, 3000), ti])
 X = m.propagate(x1, t, np.zeros((len(t) - 1, 4)), rtol=1e-11, atol=1e-11)
