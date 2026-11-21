@@ -1,0 +1,6 @@
+PP-N (nurel) : n=40 principal 40/40 filet 0 hmin min 24.4 nurel declenche 18
+PP-0 (A″) : n=40 principal 39/40 filet 1 hmin min 16.4 nurel declenche 0
+   graine 2890 delta 0.005347 prim False filet True hmin 429.3 td {'landed': True, 't_term': 113.9, 'vz': -1.52, 'vh': 2.186, 'rh': 179.37, 'hmin_before': 0.0006415673248625353, 'h_desc': None, 't_hover': 114.0}
+P3-N : n=6 principal 6/6 filet 0 hmin min 21.1 nurel declenche 6
+paires 40 : principal nurel seul 1, A″ seul 0 (McNemar unil. p=0.5) ; filet supprime 1, cree 0
+ergols nurel - A″ (paires sans filet en A″, n=39) : moy -0.062, med +0.000, max |.| 2.348 ; hmin moy +0.15
