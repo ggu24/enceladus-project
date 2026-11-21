@@ -6,24 +6,37 @@ mouvement. Il les utilise à travers `EnceladusDescent` (`f`, `jac_x`, `B`, `pro
 
 **v0** : déterministe (aucune erreur de navigation), freinage SCvx de l'allumage jusqu'au sol, durée de freinage fixe.
 
+## Organisation
+
+```
+autonomy/
+├── config/      autonomy.yaml (paramètres du guidage) et son chargeur
+├── guidage/     le logiciel de guidage : ciblage, etat_initial, discretisation, reference, sous_probleme, scvx, lqr
+├── analyse/     évaluation : monte_carlo
+├── figures/     scripts de figures : plan, monte_carlo, balistique (sorties de balistique : figures/sorties/)
+├── tests/       un dossier par test : script, config et résultats ensemble (voir tests/LISEZMOI.md)
+└── cache/       états d'allumage déjà calculés
+```
+
 ## État d'avancement
 
 | Bloc | Fichier | Statut |
 |---|---|---|
 | Désorbitation + état d'allumage | `ciblage.py`, `etat_initial.py` | fait |
-| 1. Discrétisation exacte et linéarisation | `discretisation.py` | fait, testé (`tests/test_bloc_1.py`) |
-| 2. Sous-problème convexe (SOCP) | `sous_probleme.py`, `reference.py` | fait, testé (`tests/test_bloc_2.py`) |
-| 3. Boucle SCvx (itérations, région de confiance) | `scvx.py` | fait, testé (`tests/test_bloc_3.py`) |
-| 4. Cône d'approche (glide slope) | `sous_probleme.py`, `scvx.py` | fait, testé (`tests/test_bloc_4.py`) |
-| 5. Monte Carlo en boucle ouverte | `monte_carlo.py`, `figure_monte_carlo.py` | fait (`tests/test_bloc_5.py`) |
-| 6. Boucle fermée (recalcul en vol) | — | **à faire** |
+| 1. Discrétisation exacte et linéarisation | `discretisation.py` | fait, testé (`tests/briques/linearisation/test_linearisation.py`) |
+| 2. Sous-problème convexe (SOCP) | `sous_probleme.py`, `reference.py` | fait, testé (`tests/briques/sous_probleme/test_sous_probleme.py`) |
+| 3. Boucle SCvx (itérations, région de confiance) | `scvx.py` | fait, testé (`tests/guidage/scvx/test_scvx.py`) |
+| 4. Cône d'approche (glide slope) | `sous_probleme.py`, `scvx.py` | fait, testé (`tests/guidage/cone/test_cone.py`) |
+| 5. Monte Carlo en boucle ouverte | `monte_carlo.py`, `figure_monte_carlo.py` | fait (`tests/robustesse/monte_carlo_ouvert/test_monte_carlo_ouvert.py`) |
+| 6. Suivi du plan par LQR (Riccati, gains variables) | `guidage/lqr.py` | fait (`tests/robustesse/lqr/test_lqr.py`) |
+| 7. Boucle fermée par recalcul du SCvx en vol | — | **à faire** |
 
 ---
 
 ## La chaîne de calcul
 
 ```
-                       autonomy/config/autonomy.yaml  (+ tests/configs/<nom>.yaml par-dessus)
+                       autonomy/config/autonomy.yaml  (+ tests/<thème>/test_<nom>.yaml par-dessus)
                                      │
                                      ▼
                        config  ── modele() ──► EnceladusDescent (simulation/)
@@ -73,8 +86,9 @@ mouvement. Il les utilise à travers `EnceladusDescent` (`f`, `jac_x`, `B`, `pro
 | `__init__.py` | Charge le YAML et expose les variables ci-dessous. Fournit `modele()`. |
 
 ### `charge(nom=None)`
-Relit `autonomy.yaml`, puis applique `tests/configs/<nom>.yaml` par-dessus si `nom` est donné (un chemin `.yaml`
-complet marche aussi). La fusion est récursive (`_fusionne`) : seules les clés présentes sont écrasées, et **une clé
+Relit `autonomy.yaml`, puis applique la config de test `nom` par-dessus si elle est donnée. `trouve_config(nom)`
+accepte le `__file__` d'un test (→ le `.yaml` du même nom à côté), un chemin `.yaml`, ou un nom court cherché dans
+tous les dossiers de `tests/`. `resultats(__file__)` donne le dossier de résultats d'un test, en miroir de `tests/`. La fusion est récursive (`_fusionne`) : seules les clés présentes sont écrasées, et **une clé
 inconnue lève `KeyError`**, ce qui attrape les fautes de frappe. Elle est appelée une fois à l'import avec les
 défauts.
 
@@ -110,7 +124,7 @@ lander, site, J2 et CR3BP tirés de `SIM` (donc modifiables par une config de te
 
 ---
 
-## `ciblage.py` : désorbitation par Newton + homotopie
+## `guidage/ciblage.py` : désorbitation par Newton + homotopie
 
 Inconnues $y = (\Delta v \in \mathbb R^3\ [\text{km/s}],\ \tau\ [\text{s}])$. On ajoute $\Delta v$ à l'apoapse, on
 vole sans poussée pendant $\tau$, et on veut :
@@ -158,7 +172,7 @@ ainsi de construire tout le freinage sur un ciblage raté.
 
 ---
 
-## `etat_initial.py` : l'état d'allumage (avec cache)
+## `guidage/etat_initial.py` : l'état d'allumage (avec cache)
 
 ### `_charge(m, recalcul) → dict`
 1. **Empreinte** : md5 de `mission` (sans `t_min`, qui ne change pas l'arc), `ciblage`, `m0` et `isp`. Ce sont tous
@@ -180,7 +194,7 @@ Changer un paramètre crée un nouveau fichier ; revenir en arrière réutilise 
 
 ---
 
-## `discretisation.py` : bloc 1, pas exact et linéarisation
+## `guidage/discretisation.py` : bloc 1, pas exact et linéarisation
 
 Notations : $x = (r, v, z)$ et $w = (u, \sigma)$. Sur $[t_k, t_{k+1}]$, on tient constantes la **poussée**
 $T_k = m_k u_k$ et $\Gamma_k = m_k \sigma_k$, comme un vrai moteur. Donc $u(t) = T_k/m(t)$ et
@@ -191,7 +205,7 @@ $\sigma(t) = \Gamma_k/m(t)$ : $u$ grandit pendant l'intervalle à mesure que la 
 ### `pas_exact(m, x, w, t0, t1) → x(t1)`
 $p = e^{z}\,w = (T_k, \Gamma_k)$, puis intègre $\dot y = f(y,\ p\,e^{-y_z})$ avec DOP853 (`rtol = atol = 1e-11`).
 **C'est la « vraie » dynamique discrète** : celle contre laquelle on vérifie tout.
-**Appelée par** : `rejeu`, `tests/test_bloc_1.py`.
+**Appelée par** : `rejeu`, `tests/briques/test_linearisation.py`.
 
 ### `rejeu(m, t, x0, W) → X (N+1, 7)`
 Enchaîne `pas_exact` sur tous les intervalles : ce que donne réellement la suite de commandes `W`. Pas encore appelée : elle servira à la boucle SCvx (bloc 3).
@@ -216,7 +230,7 @@ Tolérances `rtol = 1e-10`, `atol = 1e-12`. **Appelée par** les tests (et, plus
 
 ---
 
-## `reference.py` : la référence initiale du SCvx
+## `guidage/reference.py` : la référence initiale du SCvx
 
 ### `reference_initiale(m, xi, t, m_brulee=None) → (Xb, Wb)`
 Il faut seulement que la référence respecte les deux bouts (départ $x_i$, arrivée au site au repos). Elle n'a pas
@@ -229,7 +243,7 @@ besoin d'être réalisable : la commande virtuelle ν absorbe l'écart.
 
 ---
 
-## `sous_probleme.py` : bloc 2, le SOCP d'une itération
+## `guidage/sous_probleme.py` : bloc 2, le SOCP d'une itération
 
 ### `altitude_lin(m, rb) → (h, n)`
 $\rho = r_{site}/L + C\,\bar r$ (position vue du centre d'Encelade), $h = \lVert\rho\rVert - R/L$, et la verticale
@@ -260,15 +274,15 @@ $$\min\ -100\,(z_N - z_0) + \lambda\sum_k\lVert\nu_k\rVert_1$$
 
 ---
 
-## `figure_balistique.py` : la figure de la phase 1
+## `figures/balistique.py` : la figure de la phase 1
 
 Trace (a) la NRHO et l'arc balistique en vue depuis Saturne (η, ζ), et (b) l'altitude en fonction du temps (échelle
 log), avec l'allumage et le périapse visé. Données : `desorbitation()`, puis le même calcul que `_charge` (Tsiolkovski,
-`propagate`). `python -m autonomy.figure_balistique [sortie.png]`.
+`propagate`). `python -m autonomy.figures.balistique [sortie.png]`.
 
 ---
 
-## `scvx.py` : bloc 3, la boucle SCvx
+## `guidage/scvx.py` : bloc 3, la boucle SCvx
 
 ### `defauts(m, t, X, W) → D (N, 7)`
 $D_k$ = `pas_exact(X[k], W[k])` − $X_{k+1}$ : de combien la vraie dynamique s'écarte du plan sur un pas. C'est ce
@@ -293,7 +307,7 @@ Renvoie `statut`, `X, W, nu, D` (dernier plan accepté), `Xb0, Wb0` (référence
 
 ---
 
-## `monte_carlo.py` : bloc 5, Monte Carlo en boucle ouverte
+## `analyse/monte_carlo.py` : bloc 5, Monte Carlo en boucle ouverte
 
 Le plan (X, W) est calculé **une fois** avec les valeurs nominales (ce que le guidage croit). Il est ensuite volé dans
 `n_tirages` « réalités » tirées au hasard, avec des gaussiennes centrées d'écart-type `monte_carlo.sigma`. Un σ à 0
@@ -309,16 +323,34 @@ désactive l'erreur correspondante.
 | `monte_carlo(m, t, xi, X, W, n, sigma, graine)` | n vols ; renvoie les mesures (tableaux), `succes` et les tirages. Même graine = mêmes tirages. |
 | `une_erreur_a_la_fois(...)` | Pour chaque erreur seule (les autres σ à 0), `n_par_erreur` vols : quelle erreur domine. |
 
-`figure_monte_carlo.py` lit `resultats/bloc_5.npz` et écrit dans `resultats/bloc_5/` : `monte_carlo.png` (positions à
+`figures/monte_carlo.py` lit `monte_carlo.npz` dans un dossier de résultats (ex. `resultats/robustesse/monte_carlo_ouvert/`) et écrit dans ce même dossier : `monte_carlo.png` (positions à
 $t_N$ vues de dessus, histogrammes de l'écart, de la vitesse et des ergols), `sensibilite.png` (écart médian et au
 99e percentile pour chaque erreur seule) et `tirages.csv` (une ligne par vol).
 
 ---
 
-## `figure_plan.py` : voir un plan du SCvx
+## `guidage/lqr.py` : suivi du plan par LQR
 
-Lit `resultats/bloc_2.npz`, que `tests/test_bloc_2.py` écrit avec le plan pour Δ = 1. Affiche un tableau nœud par nœud
-et écrit dans `resultats/bloc_2/` :
+Le plan (X, W) du SCvx est figé. À chaque nœud, on mesure l'état et on corrige la poussée tenue sur l'intervalle :
+$T_k = T_{k,\text{plan}} - K_k\,(x_\text{mesuré} - X_k)$, puis on sature à $[T_{min}, T_{max}]$ (dans `analyse/monte_carlo.vol`).
+
+| Fonction | Rôle |
+|---|---|
+| `poids()` | (Q, QN, R) en SI depuis `lqr` : mode `diag` → $Q = \rho\,\mathrm{diag}(q)$, $Q_N = \rho\,\mathrm{diag}(q_n)$, $R = \mathrm{diag}(r)$ ; mode `complet` → matrices `Q` (7×7), `QN` (7×7), `R` (3×3). |
+| `modele_ecart(m, t, X, W)` | (A, B) de l'écart au plan **à poussée tenue**, tirés de `discretise` : $A_T = A - (B w)\,e_z^\top$ ; $B_T = B_u/m_k + B_\Gamma/m_k\,\hat T^\top$ (débit massique, $\Gamma = \lVert T\rVert$). |
+| `gains(m, t, X, W)` | Riccati discrète rétrograde : $P_N = Q_N$, $K_k = (R + B^\top P_{k+1} B)^{-1} B^\top P_{k+1} A$, $P_k = Q + A^\top P_{k+1}(A - B K_k)$. Q, R convertis du SI (m, m/s ; N) aux unités du modèle (km). |
+
+Le Monte Carlo (`monte_carlo(..., K=K)`) vole alors le plan en boucle fermée : état mesuré = état vrai + bruit
+(`sigma.mesure_*`), erreurs moteur appliquées après la correction. Même graine que la boucle ouverte = mêmes réalités.
+`figures/monte_carlo.py` trace en plus `comparaison.png` (courbes cumulées boucle ouverte vs LQR) et compare les deux
+dans `sensibilite.png`.
+
+---
+
+## `figures/plan.py` : voir un plan du SCvx
+
+Lit `plan.npz` dans un dossier de résultats (`resultats/briques/sous_probleme/`, `resultats/guidage/scvx/`,
+`resultats/guidage/cone/`). Affiche un tableau nœud par nœud et écrit dans ce même dossier :
 
 | Fichier | Contenu |
 |---|---|
@@ -327,34 +359,36 @@ et écrit dans `resultats/bloc_2/` :
 | `poussee.png` | T selon x (e1, sud), y (e2, est), z (e3, verticale du site), puis \|T\|, avec ±T_max. |
 | `direction.png` | Cosinus directeurs de T dans le repère du site ; angles avec −v et avec la verticale locale du lander. |
 | `etat.png` | Altitude vraie, vitesse, masse, \|ν\|. |
-| `arrivee.png` | Pour `bloc_3.npz` et `bloc_4.npz` : rejeu en continu sur les 3 derniers intervalles. Vue de côté, zoom sur les 2,5 derniers mètres, pente d'arrivée γ, angle de la poussée et vitesses en fonction de la distance au site. |
-| `convergence.png` | Pour `bloc_3.npz` et `bloc_4.npz` : ν, défauts et changement du plan à chaque itération (acceptée / rejetée). |
+| `arrivee.png` | Pour les plans de `guidage/` : rejeu en continu sur les 3 derniers intervalles. Vue de côté, zoom sur les 2,5 derniers mètres, pente d'arrivée γ, angle de la poussée et vitesses en fonction de la distance au site. |
+| `convergence.png` | Pour les plans de `guidage/` : ν, défauts et changement du plan à chaque itération (acceptée / rejetée). |
 | `valeurs.csv` | Toutes les valeurs nœud par nœud (r, v, masse, T, direction, angles, ν, rejeu, erreurs). |
 
 Trois courbes reviennent sur les figures : la **référence** Xb, le **plan** X (SOCP) et le **rejeu** (les mêmes
 poussées dans la vraie dynamique). Tant que ν ≠ 0, le plan et le rejeu diffèrent : le plan n'est pas réalisable.
-`python -m autonomy.figure_plan [plan.npz]`.
+`python -m autonomy.figures.plan [plan.npz]`.
 
 ---
 
-## `tests/` : les tests des blocs
+## `tests/` : les tests, rangés par thème
 
-Ce sont des scripts (pas des tests pytest) : ils s'exécutent de haut en bas et affichent leurs résultats.
+Ce sont des scripts (pas des tests pytest) : ils s'exécutent de haut en bas et affichent leurs résultats. Chaque test a
+son dossier, avec le script, sa config (même nom, `.yaml`) et ses résultats (`resultats/`). Index
+complet, commandes et mode d'emploi des configs : [`tests/LISEZMOI.md`](tests/LISEZMOI.md).
 
 | Test | Ce qu'il vérifie | Doit afficher |
 |---|---|---|
-| `test_bloc_1.py` | Référence = 60 % de T_max opposée à la vitesse. (1) $A\bar x + B\bar w + c$ redonne l'état suivant ; (2) perturbation de taille ε → erreur en ε². | écart ~1e-11 m, rapport ≈ 4,00 |
-| `test_bloc_3.py` | Boucle SCvx complète depuis la ligne droite, puis rejeu du plan final depuis $x_i$. Sauvegarde `resultats/bloc_3.npz`. | `convergé`, ν ~ 1e-12, rejeu à < 1 mm du site |
-| `test_bloc_4.py` | Boucle SCvx avec cône à 30° sur les 8 derniers nœuds : élévation β aux nœuds et en continu sur l'arrivée, rejeu. Sauvegarde `resultats/bloc_4.npz`. | `convergé`, β ≥ 30° partout |
-| `test_bloc_5.py` | Plan nominal (SCvx + cône), puis Monte Carlo en boucle ouverte et une erreur à la fois. Sauvegarde `resultats/bloc_5.npz`. | taux de succès, statistiques à $t_N$, classement des erreurs |
-| `test_bloc_2.py` | Depuis la ligne droite : (1) SOCP faisable grâce à ν pour Δ = 1 et 0,1 ; (2) poussée ≤ T_max, $\sigma - \lVert u\rVert$ ≈ 0, arrivée au site ; (3) une référence absurde (reste en $x_i$) → infaisable. | `optimal`, …, `infeasible` |
+| `briques/linearisation/` | Référence = 60 % de T_max opposée à la vitesse. (1) $A\bar x + B\bar w + c$ redonne l'état suivant ; (2) perturbation de taille ε → erreur en ε². | écart ~1e-11 m, rapport ≈ 4,00 |
+| `briques/sous_probleme/` | Depuis la ligne droite : (1) SOCP faisable grâce à ν pour Δ = 1 et 0,1 ; (2) poussée ≤ T_max, $\sigma - \lVert u\rVert$ ≈ 0, arrivée au site ; (3) une référence absurde (reste en $x_i$) → infaisable. | `optimal`, …, `infeasible` |
+| `guidage/scvx/` | Boucle SCvx complète depuis la ligne droite, puis rejeu du plan final depuis $x_i$. | `convergé`, ν ~ 1e-12, rejeu à < 1 mm du site |
+| `guidage/cone/` | Boucle SCvx avec cône à 30° sur les 8 derniers nœuds : élévation β aux nœuds et en continu sur l'arrivée, rejeu. | `convergé`, β ≥ 30° partout |
+| `robustesse/monte_carlo_ouvert/` | Plan nominal (SCvx + cône), puis Monte Carlo en boucle ouverte et une erreur à la fois. | taux de succès, statistiques à $t_N$, classement des erreurs |
+| `robustesse/lqr/` | Même Monte Carlo, plan suivi par LQR (gains de Riccati), comparé à la boucle ouverte sur les mêmes tirages ; une erreur à la fois pour les deux. | sans erreur : correction ~0 ; succès, médiane et 99e pct côte à côte |
 
 ```bash
-python -m autonomy.tests.test_bloc_1            # config : tests/configs/bloc_1.yaml
-python -m autonomy.tests.test_bloc_1 mon_essai  # config : tests/configs/mon_essai.yaml
+python -m autonomy.tests.guidage.cone.test_cone              # config : tests/guidage/test_cone.yaml
+python -m autonomy.tests.guidage.cone.test_cone cone_60deg   # config : tests/**/cone_60deg.yaml
+python -m autonomy.figures.plan autonomy/tests/guidage/cone/resultats
 ```
-
-Chaque fichier de `tests/configs/` ne contient que les clés à changer (voir `tests/configs/LISEZMOI.md`).
 
 ---
 

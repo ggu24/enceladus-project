@@ -1,9 +1,0 @@
-# Config du test du bloc 3 (boucle SCvx) : seulement les clés qui changent par rapport à autonomy/config/autonomy.yaml
-# (mission, ciblage, scvx, boucle) et à simulation/config/parametres.yaml (section simulation, même structure).
-# Vide = valeurs par défaut. Exemples :
-# boucle:
-#   itmax: 60
-#   tol_defaut_r: 0.1
-# simulation:
-#   lander:
-#     t_max: 272.0

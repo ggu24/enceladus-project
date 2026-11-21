@@ -1,6 +1,6 @@
 # Paramètres du guidage v2 (formulation v0, 19 nov. 2026).
 # Ce sont les valeurs par défaut. Un test peut en changer une partie avec son propre fichier dans
-# autonomy/tests/configs/ (voir autonomy/tests/configs/LISEZMOI.md).
+# autonomy/tests/<thème>/<test>/, à côté du test (voir autonomy/tests/LISEZMOI.md).
 # Les constantes physiques (lander, CR3BP, J2, site) sont dans simulation/config/parametres.yaml ; une config de
 # test peut les changer dans une section `simulation:` (même structure). La poussée min est simulation.lander.t_min
 # (décision du 9 nov. avec Tomohiro : 0 <= T <= T_max).
@@ -37,9 +37,10 @@ scvx:
   poids_ergols: 50.0         # poids de -(z_N - z_0)
   solveur: CLARABEL
   m_brulee: 50.0             # kg : masse brûlée supposée par la référence initiale (« ligne droite »)
+  marge_poussee: 0.05        # beta = b_T / T_max : part de T_max réservée au retour d'état
 
 
-# Boucle SCvx (autonomy/scvx.py) : relinéariser, résoudre, évaluer dans la vraie dynamique, accepter ou rejeter.
+# Boucle SCvx (autonomy/guidage/scvx.py) : relinéariser, résoudre, évaluer dans la vraie dynamique, accepter ou rejeter.
 #   rho = gain réel / gain prévu du coût J = -poids_ergols (z_N - z_0) + lambda * somme |défauts / sx|
 #   (défaut d'un pas : vraie dynamique depuis X[k] - X[k+1], c'est ce que nu compense dans le SOCP)
 boucle:
@@ -60,14 +61,14 @@ boucle:
 # Une marge de violation s_k >= 0, pénalisée par scvx.lambda, garde le SOCP faisable tant que la référence est hors
 # du cône ; la boucle la pousse vers 0 et ne déclare « convergé » que si la violation < tol_m.
 cone:
-  actif: false                # false : bloc 2 et 3 inchangés ; activé dans tests/configs/bloc_4.yaml
+  actif: false                # activé dans tests/guidage/cone/test_cone.yaml
   angle_deg: 30.0             # angle minimal au-dessus de l'horizontale du site
   noeuds: 8                   # appliqué aux nœuds N - noeuds .. N - 1 (8 x 45 s = les 6 dernières minutes)
   tol_m: 0.1                  # m : violation max admise pour déclarer la boucle convergée
 
-# Monte Carlo (autonomy/monte_carlo.py) : le plan est calculé UNE fois avec les valeurs nominales, puis volé dans
-# n_tirages « réalités » tirées au hasard (gaussiennes centrées, écarts-types ci-dessous). Boucle ouverte : on rejoue
-# la même poussée T_k quoi qu'il arrive. Un sigma à 0 désactive l'erreur correspondante.
+# Monte Carlo (autonomy/analyse/monte_carlo.py) : le plan est calculé UNE fois avec les valeurs nominales, puis volé
+# dans n_tirages « réalités » tirées au hasard (gaussiennes centrées, écarts-types ci-dessous), en boucle ouverte (la
+# même poussée T_k quoi qu'il arrive) ou suivi par LQR. Un sigma à 0 désactive l'erreur correspondante.
 # Valeurs indicatives (ordres de grandeur génériques), À CONFIRMER avec l'équipe / la littérature pour L4.
 monte_carlo:
   n_tirages: 500
@@ -82,7 +83,27 @@ monte_carlo:
     pointage_deg: 0.2         # dépointage constant de la poussée, par axe (petite rotation)
     isp: 0.01                 # Isp, relatif
     j2: 0.05                  # J2 d'Encelade, relatif
+    # bruits de mesure (navigation en vol), retirés à chaque nœud ; ne servent qu'en boucle fermée (LQR)
+    mesure_position_m: 10.0   # par axe
+    mesure_vitesse_ms: 0.01   # par axe
+    mesure_masse_kg: 1.0
   succes:                     # un vol est un succès si les quatre sont vrais à t_N
     ecart_m: 10.0             # distance au site
     vitesse_ms: 1.0           # vitesse
     # + ergols restants >= 0 et jamais sous le sol (sphère du niveau du site) aux nœuds
+
+# Suivi du plan par LQR à temps variable (autonomy/guidage/lqr.py). Riccati discrète rétrograde sur la dynamique
+# linéarisée autour du plan (poussée tenue sur chaque intervalle) ; à chaque nœud, correction de poussée
+#     T_k = T_k,plan - K_k (x_mesuré - x_k,plan)                (puis saturation à T_max)
+# Coût  J = somme dx_k' Q dx_k + dT_k' R dT_k  +  dx_N' QN dx_N,  en unités SI :
+#     dx = (position m, vitesse m/s, ln m),  dT = correction de poussée en N.
+# Règle de Bryson : poids = 1 / (écart acceptable)^2.
+lqr:
+  mode: diag                  # diag : Q = rho diag(q), QN = rho diag(qn), R = diag(r) ; complet : matrices Q, QN, R
+  rho: 1.0                    # (mode diag) facteur sur Q et QN : > 1 suit le plan plus serré, < 1 économise la poussée
+  q:  [1.0e-2, 1.0e-2, 1.0e-2, 1.0e+2, 1.0e+2, 1.0e+2, 0.0]    # 10 m, 0,1 m/s ; masse non suivie
+  qn: [1.0, 1.0, 1.0, 1.0e+4, 1.0e+4, 1.0e+4, 0.0]             # à l'arrivée : 1 m, 0,01 m/s
+  r:  [1.0e-2, 1.0e-2, 1.0e-2]                                  # 10 N de correction
+  Q:                          # (mode complet) matrice 7x7, ex. [[...], [...], ...]
+  QN:                         # (mode complet) matrice 7x7
+  R:                          # (mode complet) matrice 3x3

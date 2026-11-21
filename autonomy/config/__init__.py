@@ -4,14 +4,16 @@ v0 : déterministe (0 erreur), freinage SCvx de l'allumage jusqu'au sol, cône d
 La dynamique vient de simulation/descent.py (déjà validée contre SEMpy) ; le guidage est réécrit ici.
 
 Les valeurs sont dans autonomy/config/autonomy.yaml (guidage) et simulation/config/parametres.yaml (physique,
-section `simulation` ici). Un test change ce qu'il veut avec config.charge('<nom>'), qui applique
-autonomy/tests/configs/<nom>.yaml par-dessus, y compris une section `simulation:` (même structure que
-parametres.yaml). Ces changements valent pour tout ce que le test construit via config (modele(), cr3bp(), SIM),
+section `simulation` ici). Un test change ce qu'il veut avec config.charge(__file__), qui applique par-dessus le
+.yaml du même nom à côté du test (autonomy/tests/<thème>/test_<nom>.yaml), y compris une section `simulation:` (même
+structure que parametres.yaml). Ces changements valent pour tout ce que le test construit via config (modele(), cr3bp(), SIM),
 sans toucher aux fichiers ni aux autres scripts.
 """
 import copy
+import glob
 import os
 
+import numpy as np
 import yaml
 
 import simulation.descent as descent
@@ -21,7 +23,7 @@ from simulation.saturn_enceladus import saturn_enceladus_cr3bp
 
 ICI = os.path.dirname(__file__)
 DEFAUT = os.path.join(ICI, 'autonomy.yaml')
-CONFIGS_TESTS = os.path.join(ICI, '..', 'tests', 'configs')
+TESTS = os.path.normpath(os.path.join(ICI, '..', 'tests'))
 
 
 def _lit(f):
@@ -94,6 +96,28 @@ def _verifie(P, fichier):
     for k, v in mc['succes'].items():
         if not v > 0:
             err.append('monte_carlo.succes.%s = %g doit être > 0' % (k, v))
+    lq = P['lqr']
+    if lq['mode'] not in ('diag', 'complet'):
+        err.append('lqr.mode = %r doit être diag ou complet' % lq['mode'])
+    elif lq['mode'] == 'diag':
+        for k, n in (('q', 7), ('qn', 7), ('r', 3)):
+            if len(lq[k]) != n or min(lq[k]) < 0:
+                err.append('lqr.%s doit avoir %d valeurs >= 0, reçu %s' % (k, n, lq[k]))
+        if min(lq['r']) <= 0:
+            err.append('lqr.r doit être > 0 (sinon la poussée est gratuite), reçu %s' % lq['r'])
+        if not lq['rho'] > 0:
+            err.append('lqr.rho = %g doit être > 0' % lq['rho'])
+    else:
+        for k, n, defpos in (('Q', 7, False), ('QN', 7, False), ('R', 3, True)):
+            M = lq[k]
+            if M is None or np.shape(M) != (n, n):
+                err.append('lqr.%s doit être une matrice %dx%d en mode complet' % (k, n, n))
+                continue
+            M = np.asarray(M, float)
+            v = np.linalg.eigvalsh(0.5 * (M + M.T))
+            if not np.allclose(M, M.T) or v.min() < (1e-12 if defpos else -1e-12):
+                err.append('lqr.%s doit être symétrique %s (valeurs propres %s)'
+                           % (k, 'définie positive' if defpos else 'positive', np.round(v, 6)))
     ergols = la['m0'] - la['m_dry']
     if not 0 <= sc['m_brulee'] <= ergols:
         err.append('scvx.m_brulee = %g kg doit être entre 0 et les ergols du lander, m0 - m_dry = %g kg'
@@ -103,19 +127,60 @@ def _verifie(P, fichier):
     return P
 
 
+def trouve_config(nom):
+    """Chemin du .yaml d'une config de test. nom peut être :
+      - le __file__ d'un test (test_cone.py -> test_cone.yaml à côté) ;
+      - un chemin vers un .yaml ;
+      - un nom court (« test_cone », « mon_essai ») cherché dans tous les dossiers de autonomy/tests/."""
+    if nom.endswith('.py'):
+        nom = nom[:-3] + '.yaml'
+    if os.path.exists(nom):
+        return nom
+    trouves = glob.glob(os.path.join(TESTS, '**', os.path.basename(nom).removesuffix('.yaml') + '.yaml'),
+                        recursive=True)
+    if len(trouves) == 1:
+        return trouves[0]
+    dispo = sorted(os.path.relpath(p, TESTS) for p in glob.glob(os.path.join(TESTS, '**', '*.yaml'), recursive=True))
+    raise FileNotFoundError('config de test %s : %s (configs disponibles : %s)'
+                            % (nom, 'plusieurs fichiers de ce nom' if trouves else 'introuvable', ', '.join(dispo)))
+
+
+def resultats(fichier_test):
+    """Dossier des résultats d'un test, à côté de lui :
+    autonomy/tests/guidage/cone/test_cone.py -> autonomy/tests/guidage/cone/resultats/ (créé s'il n'existe pas).
+    Si le test a été lancé avec une autre config (variante), sous-dossier à son nom : .../resultats/<variante>/,
+    pour ne pas écraser les résultats de la config par défaut."""
+    d = os.path.join(os.path.dirname(os.path.abspath(fichier_test)), 'resultats')
+    defaut = os.path.splitext(os.path.abspath(fichier_test))[0] + '.yaml'
+    if os.path.abspath(FICHIER) not in (os.path.abspath(DEFAUT), defaut):
+        d = os.path.join(d, os.path.splitext(os.path.basename(FICHIER))[0])
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def _applique(P, fichier, vus=()):
+    """Fusionne la config de test `fichier` dans P. Si elle contient `herite: <autre config>`, celle-ci est
+    appliquée d'abord : une variante ne contient que ce qui change par rapport à la config dont elle hérite."""
+    if fichier in vus:
+        raise ValueError('héritage circulaire entre configs : %s' % ' -> '.join(vus + (fichier,)))
+    c = _lit(fichier)
+    parent = c.pop('herite', None)
+    if parent:
+        _applique(P, trouve_config(parent), vus + (fichier,))
+    _fusionne(P, c)
+
+
 def charge(nom=None):
-    """(Re)charge autonomy.yaml + simulation/config/parametres.yaml (section `simulation`), puis
-    autonomy/tests/configs/<nom>.yaml par-dessus si nom est donné."""
-    global P, SIM, ORBITE, H_P, T_LEAD, T_B, N, T_MIN, CIBLAGE, SCVX, BOUCLE, CONE, MONTE_CARLO
+    """(Re)charge autonomy.yaml + simulation/config/parametres.yaml (section `simulation`), puis la config de test
+    `nom` par-dessus si elle est donnée (voir trouve_config)."""
+    global P, FICHIER, SIM, ORBITE, H_P, T_LEAD, T_B, N, T_MIN, CIBLAGE, SCVX, BOUCLE, CONE, MONTE_CARLO, LQR
     P, fichier = _lit(DEFAUT), DEFAUT
     P['simulation'] = copy.deepcopy(P_SIM)              # copie : parametres.yaml n'est jamais modifié
     if nom:
-        fichier = nom if nom.endswith('.yaml') else os.path.join(CONFIGS_TESTS, nom + '.yaml')
-        if not os.path.exists(fichier):
-            raise FileNotFoundError('config de test introuvable : %s (fichiers disponibles : %s)'
-                                    % (fichier, ', '.join(sorted(os.listdir(CONFIGS_TESTS)))))
-        _fusionne(P, _lit(fichier))
+        fichier = trouve_config(nom)
+        _applique(P, fichier)
     _verifie(P, fichier)
+    FICHIER = fichier
     SIM = P['simulation']
     mi = P['mission']
     ORBITE = mi['orbite']
@@ -125,7 +190,7 @@ def charge(nom=None):
     N = int(mi['n'])               # nombre d'intervalles
     T_MIN = float(SIM['lander']['t_min'])   # N : poussée minimale (simulation.lander.t_min)
     CIBLAGE, SCVX, BOUCLE, CONE = P['ciblage'], P['scvx'], P['boucle'], P['cone']
-    MONTE_CARLO = P['monte_carlo']
+    MONTE_CARLO, LQR = P['monte_carlo'], P['lqr']
     descent.G0 = float(SIM['g0'])  # lu à l'appel par Lander.alpha
     return P
 

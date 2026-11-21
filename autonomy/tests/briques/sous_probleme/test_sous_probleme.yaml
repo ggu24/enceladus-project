@@ -1,0 +1,14 @@
+# Config de test_sous_probleme (brique 2) : seulement les clés qui changent par rapport à autonomy/config/autonomy.yaml
+# (mission, ciblage, scvx) et à simulation/config/parametres.yaml (section simulation, même structure).
+# Exemples :
+# mission:
+#   h_p: 2.0
+#   n: 60
+
+simulation:
+  lander:
+    m0: 800.0
+    m_dry: 700.0
+    isp: 320.0
+    t_max: 150.0
+    t_min: 0.0
