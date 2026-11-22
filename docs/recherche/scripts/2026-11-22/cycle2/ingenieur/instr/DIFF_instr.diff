@@ -1,0 +1,52 @@
+--- /home/claude/enceladus-project/docs/recherche/scripts/2026-11-21/cycle4/pilote/code/mc_term_TR.py	2026-11-22 02:12:34.161704959 +0100
++++ mc_term_TR.py	2026-11-22 03:16:04.044774081 +0100
+@@ -83,6 +83,7 @@
+ if TMIN > 0 and 'nomcache' not in kw: NOM = NOM[:-4] + '_tmin%g%s.pkl' % (TMIN, 'lin' if TMINLIN else '')
+ 
+ 
++TINSTR = int(kw.get('tinstr', 0)); SZP = [None]   # [Ingenieur 22 nov. c2] tinstr=1 : garde le 1er sous-probleme (taille canonicalisee mesuree HORS chronometrage) ; 0 : code d'origine
+ DIAG = int(kw.get('diag', 0)); LASTSUB = [None]   # [Ingenieur 21 nov. nuit c2] diag=1 : etat du dernier sous-probleme (lecture seule ; aucun effet sur le calcul)
+ 
+ 
+@@ -130,6 +131,7 @@
+     p = cp.Problem(cp.Minimize(-(xx[N, 6] - x0[6]) * 100 + lam * cp.sum(cp.abs(nu)) + Jg), cons)
+     try:
+         p.solve(solver='CLARABEL')
++        if TINSTR and SZP[0] is None: SZP[0] = p   # [c2] lecture seule
+     except Exception:
+         if DIAG: LASTSUB[0] = dict(st='exc', Delta=float(Delta), N=N)
+         return 'exc', None, None, np.nan, None
+--- /home/claude/enceladus-project/docs/recherche/scripts/2026-11-21/cycle4/pilote/code/mc_final_vert2.py	2026-11-22 02:12:34.161704959 +0100
++++ mc_final_vert2.py	2026-11-22 03:16:19.869216865 +0100
+@@ -365,6 +365,7 @@
+         GPL.append(rec); return X, W
+     PNU = [float(nu0)]; PDH = [DH[0]]; HN = []   # [c3] nu et delta_hat du plan en cours (repli b conditionne) ; altitudes vraies aux noeuds
+     X0G = (X.copy(), W.copy()); X, W = guard(0, X, W, xh0)
++    T_IGN = time.time() - tic; TREPG = []   # [Ingenieur 22 nov. c2] tinstr : temps de l'allumage (SCvx it0 + garde-fou) ; temps par replanification garde-fou compris
+     fuel_plan0 = float(ld.m0 - np.exp(X[-1, 6]))
+     NREL = []   # [21 c3] nurel : (noeud, nu avant liberation, nu apres)
+     DGR = []; DGN = []   # [Ingenieur 21 nov. nuit c2] diag=1 : par replanification / par noeud execute (lecture seule)
+@@ -420,6 +421,7 @@
+             fbn = ({N - 2} if FB38 in (1, 3, 4, 5) else {N - 4, N - 2}) if FB38 else set()
+             if j in fbn and (Xn is None or not (nuv <= FBTH)): TRIG[0] = j
+             if TRIG[0] is None: X, W = guard(j, X, W, xhj, Dj, (Xo, Wo))
++            TREPG.append((j, time.time() - tic_r))   # [c2] tinstr (lecture seule)
+             if M.DIAG: DGR.append(diag_rec(j, MODE, kk, Dj, nuv, Xn is None, X, W, t[j:], xhj, xt, P if NAV == 'ekf' else None, nxt(j), GPL[-1] if GPL and GPL[-1]['j'] == j else None, TRIG[0]))
+             if GPL and GPL[-1]['act'] in ('b',): pass   # plan precedent conserve : (PNU, PDH) inchanges
+             elif GPL and GPL[-1]['act'] == 'c': PNU[0] = np.inf; PDH[0] = DH[0]   # plan projete : non reutilisable en (b)
+@@ -496,6 +498,15 @@
+     if TRACE: out['trace'] = TRC
+     if M.DIAG: out['diag'] = dict(replan=DGR, nodes=DGN)
+     if float(kw.get('nurel', 0)) > 0: out['nurel'] = dict(thr=float(kw['nurel']), rel=NREL)
++    if M.TINSTR:   # [Ingenieur 22 nov. c2] instrumentation du temps de calcul (champs ajoutes seulement si tinstr=1)
++        out['tinstr'] = dict(t_ign_s=round(T_IGN, 4), it0=it0, trep_s=[round(float(x), 4) for x in TREP], trep_g_s=[(int(j_), round(float(x), 4)) for j_, x in TREPG],
++                             k=[d['k'] for d in TRC] if TRACE else None, guard_bad=GD['n_bad'])
++        if M.SZP[0] is not None:
++            tc = time.time(); dat, _, _ = M.SZP[0].get_problem_data('CLARABEL'); dims = dat.get('dims')
++            out['tinstr'].update(sz=dict(n_var=int(dat['A'].shape[1]), n_con=int(dat['A'].shape[0]), nnz_A=int(dat['A'].nnz), n_eq=int(getattr(dims, 'zero', -1)), n_lin=int(getattr(dims, 'nonneg', -1)), n_soc=len(getattr(dims, 'soc', [])), soc_sizes=sorted(set(int(v) for v in getattr(dims, 'soc', []))),
++                                         size_metrics=dict(n_scal_var=int(M.SZP[0].size_metrics.num_scalar_variables), n_eq=int(M.SZP[0].size_metrics.num_scalar_eq_constr), n_leq=int(M.SZP[0].size_metrics.num_scalar_leq_constr)),
++                                         t_canon_s=round(time.time() - tc, 4), N_sub=int(len(nom['t']) - 1)))
++            M.SZP[0] = None
+     if VERT is not None: out['vert'] = dict(VERT)   # [20 c1] copie (VERT peut changer par graine avec dtab ; contenu identique sinon)
+     if DHAT == 4: out.update(dpri=DPRI, dpk=DPK, dpl_final=DPL[0])   # [20 c1]
+     if GBT != 1e-3: out.update(gbt=GBT)   # [20 c1]

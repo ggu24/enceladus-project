@@ -8,13 +8,14 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 
 **Exécution** (depuis le 17 nov., jusqu'au run du 25 ; bilan le 26). « Problème choisi » étant vide dans `CONSIGNES.md`, la nuit a pris **le n° 1 de `DECISION.md`** : papier d'application, chaîne convexe séquentielle des orbites de Boone au sol du pôle Sud, MC avec filtre, sous-section P25. Aug peut changer de choix à tout moment dans `CONSIGNES.md`.
 
-## Le 22 nov. en bref (cycle 1)
+## Le 22 nov. en bref (cycles 1–2)
 
 - **Confirmatoire v3 de A‴ (= A″ + `nurel=1e-3`) lancé à 02:18:53** selon `scripts/2026-11-21/cycle4/reviewer/PLAN_CONFIRMATOIRE_A3P_v3.md` (L2 3100–3489, bras A″ 3100–3299, P3 3500–3729 ; $H_{	ext{stop}}$ 06:35) ; pré-enregistrement et rejeux du défaut identiques dans `scripts/2026-11-22/confirmatoire/` ; gabarit des résultats haché à 02:28:31 (`GABARIT_RESULTATS_v3.md`). Résultat attendu au cycle 2.
 - **T/W = 1,47 à la gravité d'Encelade** (500 N, 3000 kg) : bas, pas haut (Apollo LM ≈ 1,8 ; HLS 1,54 ; Argonaut 1,58) ; consigne cochée ; balayage reporté au 23 (patch `tmax=` nécessaire, Q96).
 - **Temps de calcul** : médiane 0,28 s par replanification au sol (CVXPY + CLARABEL), pire appel non mesuré ; latence non simulée, à écrire dans la portée (Q97).
 - **Sous-section P25 v1** écrite pour le papier (`scripts/2026-11-22/cycle1/theoricien/P25_SECTION_v1.md`) ; `nurel` local (prop. N) en perspective, pas piloté (Q98).
 - 3 papiers lus (li2025throttle, zaragoza2025dhmpc, lishkova2024) : aucun n'estime le déficit en ligne ni ne traite l'infaisabilité par une règle de recouvrement.
+- **Cycle 2** : futilité passée (0/100) ; kerrigan2000soft lu : le détecteur $\nu$ ne vaut que si $\lambda$ dépasse la norme duale des multiplicateurs (marge ×10 mesurée sur 5 sous-problèmes, (Hλ′)) ; **le filet échoue par $v_z$ au nœud 38 (≤ −5,85 m/s), pas par la vitesse latérale** (post hoc, Q99) ; P25 v2, portée (16 hypothèses ; la plus attaquable : attitude et désalignement de poussée), plan du papier, abstract v1.9, figures `fig22_F1/F3/F6` ; Açıkmeşe 2011 et thèse de Carson à déposer par Aug.
 
 ## Le 21 nov. en bref
 
@@ -71,7 +72,7 @@ Retirés par le Reviewer : 1000 tirages, référence IPOPT.
 | 21 (fait, cycle 4) | pilote de `nurel` : 60/60, 0 filet (A″ 59/60, 7 filets) ; plan du confirmatoire v3 prêt (`scripts/2026-11-21/cycle4/reviewer/PLAN_CONFIRMATOIRE_A3P_v3.md`) |
 | 22 (cycle 1, fait) | confirmatoire v3 lancé (fenêtre 4 h 15) ; gabarit haché ; T/W vérifié ; temps de calcul ; P25 v1 ; 3 papiers |
 | 22 (cycle 2) | résultat du confirmatoire v3 (3 scripts), gabarit rempli ; exploratoire : `htrn=5` (2930–2989, $\beta^\star$ gelé), pire temps d'appel instrumenté |
-| 23 | T/W 1000 N (gelé) et nominal 400 N (patch `tmax=` + rejeu d'identité, Q96) ; Açıkmeşe 2011 (Q72) ; butterfly si temps |
+| 23 | T/W 1000 N (gelé) et nominal 400 N (patch prêt : `scripts/2026-11-22/cycle2/ingenieur/tw/`, Q96) ; Açıkmeşe 2011 si Aug le dépose (Q72) ; profil de poussée du filet sur rejeux (Q99) ; butterfly si temps |
 | 23–24 | réserve, ou relief simplifié + état d'échelle d'altimètre (Q74) |
 | 24–25 | écriture, figures |
 
@@ -253,4 +254,6 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | NG, NL, NS | `nurel` global (code actuel), local, local doux | 2026-11-22 |
 | $h_{\text{TRN}}$, $\sigma_{\text{TRN}}(h)$ | altitude de début de TRN (`htrn`) ; bruit de TRN $\max(20\text{ m},0{,}005\,h)$ | 2026-11-22 |
 | $L$ | latence de calcul d'une replanification | 2026-11-22 |
+| (Hλ′), $\Xi_j$, $y_j^\star$ | hypothèse de pénalité exacte révisée ; domaine borné où elle porte ; multiplicateur optimal du sous-problème sans $\nu$ (distinct de l'innovation $\tilde y_i$) | 2026-11-22 |
+| BP | variante « borne produit » (ancien « A‴ » de `LEMME_A3P.md` ; A‴ désigne désormais A″ + `nurel`) | 2026-11-22 |
 | $k_f$, $\underline p_{90}$ | nombre d'échecs ; borne de Clopper-Pearson unilatérale à 90 % (déjà dans le journal du 21) | 2026-11-22 |

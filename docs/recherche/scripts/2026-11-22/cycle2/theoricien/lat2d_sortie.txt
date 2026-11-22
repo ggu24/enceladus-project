@@ -1,0 +1,12 @@
+c* = fraction minimale de a_max (0,1755) ; disponible au noeud 36-38 : 1 - beta - (delta - dhat) ~ 0,99-0,98
+T=  90 s vz0=-5.0: | vx 0: libre 0.967 fixe 0.967 | vx 2: libre 0.968 fixe 0.969 | vx 4: libre 0.977 fixe 0.983 | vx 6: libre 0.998 fixe 1.013 | vx 8: libre 1.036 fixe 1.057 
+T= 135 s vz0=-5.0: | vx 0: libre 0.844 fixe 0.844 | vx 2: libre 0.845 fixe 0.848 | vx 4: libre 0.850 fixe 0.859 | vx 6: libre 0.861 fixe 0.879 | vx 8: libre 0.880 fixe 0.907 
+T= 180 s vz0=-5.0: | vx 0: libre 0.845 fixe 0.845 | vx 2: libre 0.845 fixe 0.846 | vx 4: libre 0.845 fixe 0.851 | vx 6: libre 0.846 fixe 0.862 | vx 8: libre 0.855 fixe 0.877 
+
+derivee dc*/dvx autour de vx=6 (cible fixe x0 + vx_plan*T/2 avec vx_plan = 6 : ecart lateral non prevu dvx)
+ T=90 dvx=0.0: c* = 1.013
+ T=90 dvx=0.5: c* = 1.014
+ T=90 dvx=1.0: c* = 1.017
+ T=135 dvx=0.0: c* = 0.879
+ T=135 dvx=0.5: c* = 0.892
+ T=135 dvx=1.0: c* = 0.907

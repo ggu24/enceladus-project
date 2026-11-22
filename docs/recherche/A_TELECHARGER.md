@@ -166,6 +166,7 @@ Types d'accès :
 | li2025throttle | Li et al. 2025, replanification d'un lanceur réutilisable sous panne de régulation de poussée (MDPI Aerospace) | `02 SCvx, PTR - convexification sequentielle` | `2025_Li_reusable-launcher-replanning-throttling-fault.pdf` | ouvert | https://www.mdpi.com/2226-4310/12/3/166/pdf | 2026-11-22 |
 | zaragoza2025dhmpc | Zaragoza Prous et al. 2025, MPC à horizon décroissant pour l'atterrissage de lanceurs (MDPI Aerospace) | `06 MPC et guidage embarque` | `2025_ZaragozaProus_decreasing-horizon-MPC-landing.pdf` | ouvert | https://www.mdpi.com/2226-4310/12/2/111/pdf | 2026-11-22 |
 | lishkova2024 | Lishkova et al. 2024, atterrissage lunaire avec divert faisable sous incertitude de navigation (CDC 2024, MERL) | `04 Incertitude - robuste, covariance, chance constraints` | `2024_Lishkova_divert-feasible-lunar-landing.pdf` | ouvert | https://merl.com/publications/docs/TR2024-174.pdf | 2026-11-22 |
+| kerrigan2000soft | Kerrigan & Maciejowski 2000, contraintes souples et pénalité exacte en MPC (UKACC Control 2000) | `06 MPC et guidage embarque` | `2000_Kerrigan_soft-constraints-exact-penalty-MPC.pdf` | ouvert | https://spiral.imperial.ac.uk/bitstreams/eab28a06-a8d9-4c8a-b1d8-16c61b63c105/download | 2026-11-22 |
 
 ## Téléchargés
 

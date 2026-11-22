@@ -531,7 +531,15 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 - **Théoricien** : NL (libérer $\beta$ seulement sur $[j_r,j_r^+)$) rend la condition (C) vraie par construction sous (Hδ⁺) (prop. N) ; jouet 1-D : NL 16/18, NS 17/18, NG 9/18, A″ 2/18.
 - **Objections** : le régime du jouet qui sépare les variantes (erreur de $\hat\delta$ de 2 % jusqu'au nœud 20) n'existe pas dans nos 23 filets (médiane −0,67 % au nœud 16, aucun ≤ −1,5 %) ; à 1 % toutes les variantes font 18/18 (Expérimentateur) ; NL et NS indiscernables (16/18 contre 17/18) ; la prop. N suppose en plus un poids de $\nu$ au-dessus du seuil de pénalité exacte (Kerrigan & Maciejowski 2000, non lu) (Veille) ; le patch avait un défaut (le garde-fou tournait en NG), corrigé par l'Ingénieur, jamais exécuté.
+- **22 nov., cycle 2** : (Hλ) vérifiée empiriquement sur 5 sous-problèmes faisables (pénalité $\ell_1$, $\lambda=10^3$ ; max $\lvert S_x y\rvert$ = 100, marge ×10 ; Ingénieur, `cycle2/ingenieur/hl/`) ; asymétrie (Théoricien) : $\nu\ne0$ pour toute infaisabilité qui passe par la dynamique, la pénalité exacte n'exclut que les fausses alarmes ; $\nu$ ne relâche ni la trust region ni la boîte de la porte (infaisable même avec $\nu$ : cas à 300 m).
 - **Mon avis** : NG reste le remède du confirmatoire et du papier IAC ; NL comme proposition (prop. N) et perspective JGCD ; pas de pilote NL tant que le régime réaliste ne les sépare pas.
+
+
+### Q99. Pourquoi le filet du nœud 38 échoue-t-il : vitesse latérale ou vitesse verticale ? (22 nov., cycle 2)
+
+- **Constat** (Expérimentateur, `scripts/2026-11-22/cycle2/experimentateur/filets21.py`, post hoc sur les 23 filets du 21, graines vues) : $v_z$ au déclenchement **sépare parfaitement** les 9 échecs (−6,71 à −5,85 m/s) des 14 filets rattrapés (−5,70 à −2,68 m/s) ; la marge d'arrêt vertical $h-v_z^2/(2(T_{\max}/m-g))$ aussi (+27 à +144 m contre +175 à +223 m) ; $v_h$ est **plus faible** dans les échecs (médiane 6,4 contre 7,6 m/s). Le mécanisme « vitesse latérale qui épuise l'autorité » du jouet 2-D du Théoricien (`cycle2/theoricien/FILET_LATERAL.md`) est donc contredit ; son régime ressemble aux filets rattrapés. La phrase « ≈ 6 m/s vers 390 m » ne valait que pour les 3 échecs L2 (`RESULTATS_L2A.md` l. 6), mal généralisée au cycle 1.
+- **Hypothèse** [SUPPOSÉ] : la loi terminale du filet n'utilise pas toute l'autorité verticale quand $|v_z|\gtrsim$ 5,8 m/s au nœud 38.
+- **Mon avis** : vérifier sur les rejeux instrumentés (profil de poussée du filet) au run du 23, sans nouveau tirage ; si c'est confirmé, un filet « arrêt vertical d'abord » serait un remède simple, à pré-enregistrer à part. Ne rien écrire de causal dans le papier avant.
 
 
 ## Tranchées

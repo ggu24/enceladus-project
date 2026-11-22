@@ -1,0 +1,27 @@
+--- /home/claude/enceladus-project/docs/recherche/scripts/2026-11-21/cycle4/pilote/code/mc_term_TR.py	2026-11-22 02:12:34.161704959 +0100
++++ mc_term_TR.py	2026-11-22 03:19:54.621932302 +0100
+@@ -20,6 +20,7 @@
+ A = seq.A; model, ld, L, AS, Sx = seq.model, seq.ld, seq.L, seq.AS, seq.Sx
+ G0 = 9.80665
+ kw = dict(a.split('=', 1) for a in sys.argv[1:])
++if 'tmax' in kw: object.__setattr__(ld, 'T_max', float(kw['tmax']))   # [Ingenieur 22 nov. c2] tmax=<N> : poussee max ; Lander est un dataclass FIGE, modifie EN PLACE (instance unique partagee A.ld = seq.ld = model.lander) ; absent : 500 N (simulation/descent.py l. 37), code d'origine
+ scen, n, seed = kw.get('scen', 'A'), int(kw.get('n', 100)), int(kw.get('seed', 1))
+ # [km, km/s]
+ SC = dict(A=dict(sr=0.300, sv=0.3e-3, ser0=0.050, sev0=0.05e-3, serf=0.005, sevf=0.02e-3),
+@@ -29,13 +30,14 @@
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ ORB = kw.get('orb', 'NRHO L2')   # [cycle1 16 nov., Reviewer] orbite de Boone de depart
+ HOMOT = int(kw.get('homot', 1))   # [Ingenieur 17 nov., Q51] homotopie par defaut ; homot=0 : seq.target (Newton direct, ancien L2)
+-NOM = kw.get('nomcache', HERE + '/nominal_' + ORB.replace(' ', '_') + ('' if HOMOT else '_seqtarget') + '.pkl')
++TWS = '' if not any(k_ in kw for k_ in ('tmax', 'tb', 'tlead')) else '_T%g_tb%g_tl%g' % (ld.T_max, float(kw.get('tb', 1800.0)), float(kw.get('tlead', 960.0)))   # [c2] cache nominal par T/W (vide : nom d'origine)
++NOM = kw.get('nomcache', HERE + '/nominal_' + ORB.replace(' ', '_') + ('' if HOMOT else '_seqtarget') + TWS + '.pkl')
+ TGTOL = float(kw.get('tgtol', 1.0))   # m : tolerance sur l'erreur au periapse (Q51) ; voir TargetingError
+ TGIT = int(kw.get('tgit', 60))       # iterations de Newton max par pas d'homotopie (tgit=1 : non-convergence forcee pour test)
+ 
+ 
+ TargetingError = T_.TargetingError
+-Nb, TB, TLEAD, HP = 40, 1800.0, 960.0, 2.0
++Nb, TB, TLEAD, HP = 40, float(kw.get('tb', 1800.0)), float(kw.get('tlead', 960.0)), 2.0   # [Ingenieur 22 nov. c2] tb=, tlead= optionnels (s) ; defauts d'origine
+ 
+ 
+ def target_homot(x0, hp, tp, nstep=4, itmax=None):
