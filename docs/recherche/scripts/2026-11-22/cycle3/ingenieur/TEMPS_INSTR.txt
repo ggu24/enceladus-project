@@ -1,0 +1,18 @@
+30 tirages instrumentes, 300 replanifications
+  replanification (sans garde-fou)           n= 300  med 0.372  p95 5.783  p99 10.531  max 11.940 s
+  replanification (garde-fou compris)        n= 300  med 0.372  p95 5.783  p99 10.531  max 11.940 s
+  allumage (SCvx it0 + garde-fou)            n=  30  med 10.870  p95 12.764  p99 13.668  max 14.031 s
+  pire replanification : graine 2998 noeud 4 : 11.940 s
+  pire allumage : graine 2992 : 14.031 s (it0 = 12)
+    k= 1 : n=230  med 0.292  max 0.917 s  (par sous-probleme 0.292 s)
+    k= 2 : n= 17  med 1.309  max 1.815 s  (par sous-probleme 0.654 s)
+    k= 3 : n= 13  med 1.008  max 1.747 s  (par sous-probleme 0.336 s)
+    k= 4 : n=  8  med 1.774  max 3.849 s  (par sous-probleme 0.444 s)
+    k= 5 : n=  7  med 4.472  max 4.852 s  (par sous-probleme 0.894 s)
+    k= 6 : n= 10  med 5.513  max 5.850 s  (par sous-probleme 0.919 s)
+    k= 7 : n=  2  med 5.731  max 5.810 s  (par sous-probleme 0.819 s)
+    k= 9 : n=  1  med 7.469  max 7.469 s  (par sous-probleme 0.830 s)
+    k=12 : n= 12  med 9.899  max 11.940 s  (par sous-probleme 0.825 s)
+  regression t = -0.617 + 0.883 k (s)
+  taille du 1er sous-probleme (N=40) apres canonicalisation CVXPY : {'n_var': 1341, 'n_con': 1961, 'nnz_A': 6757, 'n_eq': 287, 'n_lin': 1514, 'n_soc': 40, 'soc_sizes': [4]} ; size_metrics {'n_scal_var': 727, 'n_eq': 287, 'n_leq': 327} ; canonicalisation seule 0.002 s
+  garde-fou declenche (n_bad>0) : 0 tirages

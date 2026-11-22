@@ -1,0 +1,34 @@
+== A'' : 200 tirages, 15 filets, 7 echecs (principal)
+   3222 d -0.38% j38 h  408.8 vz  -6.74 vh  6.09 marge  +65.0 t_term   79.7 td.vz -3.541 td.vh 1.362 -> ECHEC | regle echec 
+   3214 d +0.16% j38 h  370.0 vz  -6.50 vh  6.03 marge  +50.0 t_term   73.4 td.vz -3.582 td.vh 0.82 -> ECHEC | regle echec 
+   3273 d -1.44% j38 h  403.6 vz  -6.43 vh  6.03 marge  +90.9 t_term   85.4 td.vz -3.021 td.vh 1.966 -> ECHEC | regle echec 
+   3128 d +1.31% j38 h  387.2 vz  -6.05 vh  6.41 marge +110.4 t_term   88.8 td.vz -2.674 td.vh 1.723 -> ECHEC | regle echec 
+   3277 d +1.78% j38 h  360.1 vz  -5.93 vh  7.36 marge  +94.0 t_term   81.8 td.vz -2.875 td.vh 0.06 -> ECHEC | regle echec 
+   3182 d -0.70% j38 h  367.4 vz  -5.78 vh  6.74 marge +115.0 t_term   94.5 td.vz -1.995 td.vh 0.791 -> ECHEC | regle ok << ERREUR
+   3219 d -1.72% j38 h  407.0 vz  -5.58 vh  7.19 marge +177.6 t_term  372.0 td.vz -0.968 td.vh 0.03 -> OK | regle ok 
+   3166 d -0.04% j38 h  396.7 vz  -5.57 vh  6.85 marge +167.8 t_term  328.3 td.vz -0.947 td.vh 0.061 -> OK | regle ok 
+   3187 d +1.21% j38 h  386.0 vz  -5.54 vh  7.18 marge +155.1 t_term  116.7 td.vz -1.056 td.vh 0.92 -> ECHEC | regle ok << ERREUR
+   3189 d -1.85% j38 h  407.9 vz  -5.50 vh  7.04 marge +185.1 t_term  341.0 td.vz -0.984 td.vh 0.01 -> OK | regle ok 
+   3176 d +1.94% j38 h  363.2 vz  -5.26 vh  7.54 marge +154.4 t_term  119.2 td.vz -0.888 td.vh 0.337 -> OK | regle ok 
+   3136 d +0.58% j38 h  395.1 vz  -5.10 vh  7.61 marge +204.0 t_term  386.2 td.vz -1.01 td.vh 0.073 -> OK | regle ok 
+   3203 d +0.76% j38 h  379.0 vz  -5.04 vh  7.91 marge +192.9 t_term  385.0 td.vz -1.02 td.vh 0.064 -> OK | regle ok 
+   3123 d +1.46% j38 h  375.5 vz  -4.92 vh  8.04 marge +199.2 t_term  477.8 td.vz -0.995 td.vh 0.033 -> OK | regle ok 
+   3110 d -1.49% j38 h  177.2 vz  -1.98 vh 11.33 marge +148.1 t_term  287.2 td.vz -1.032 td.vh 0.059 -> OK | regle ok 
+== A'''-L2 : 390 tirages, 2 filets, 0 echecs (principal)
+   3277 d +1.78% j38 h  278.5 vz  -4.43 vh  8.13 marge +132.1 t_term  247.6 td.vz -0.963 td.vh 0.026 -> OK | regle ok 
+   3311 d +1.41% j38 h  276.7 vz  -3.04 vh  8.26 marge +209.0 t_term  357.8 td.vz -1.026 td.vh 0.068 -> OK | regle ok 
+== A'''-P3 : 230 tirages, 3 filets, 0 echecs (principal)
+   3604 d +1.62% j38 h  215.3 vz  -3.23 vh  9.96 marge +137.7 t_term  291.0 td.vz -0.964 td.vh 0.041 -> OK | regle ok 
+   3652 d +1.85% j38 h  208.4 vz  -3.10 vh 10.08 marge +137.0 t_term  283.8 td.vz -0.987 td.vh 0.087 -> OK | regle ok 
+   3532 d +1.57% j38 h  156.5 vz  -1.41 vh 11.70 marge +141.7 t_term  317.7 td.vz -1.016 td.vh 0.086 -> OK | regle ok 
+
+Table regle (lignes = issue vraie, colonnes = predit ok / predit echec) : {'ok': [13, 0], 'fail': [2, 5]}
+Fisher (predit echec vs issue) p = 0.00135
+
+== Precurseur : erreur dhat_16 - delta (%), filets contre autres
+  A''      filets n=15 med -0.59 [-0.91 ; 0.30] | autres n=185 med 0.04 p5 -0.53 | filets sous p5 des autres : 10/15 ; Mann-Whitney p = 3.9e-08
+      regle du 21 (err16 <= -0,4 %) : filets 13/15, autres 13/185
+  A'''-L2  filets n=2 med -0.69 [-0.82 ; -0.57] | autres n=388 med -0.00 p5 -0.56 | filets sous p5 des autres : 2/2 ; Mann-Whitney p = 0.0021
+      regle du 21 (err16 <= -0,4 %) : filets 2/2, autres 48/388
+  A'''-P3  filets n=3 med 0.44 [0.11 ; 0.55] | autres n=227 med 0.01 p5 -0.56 | filets sous p5 des autres : 0/3 ; Mann-Whitney p = 0.97
+      regle du 21 (err16 <= -0,4 %) : filets 0/3, autres 23/227

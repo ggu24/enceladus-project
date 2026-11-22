@@ -1,0 +1,24 @@
+CMD sh run_instr.sh (DRY=0) C=[scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60] F=[beta=0.02995 bprof=/tmp/claude-0/-home-claude-enceladus-project/4053ea65-ef98-56bf-bc38-3304faf57b4d/scratchpad/cycle3/instr/bstar.json ebias=1 fb38=5 dmf=1 tov=1 dtab=/tmp/claude-0/-home-claude-enceladus-project/4053ea65-ef98-56bf-bc38-3304faf57b4d/scratchpad/cycle3/instr/DELTAS_instr.csv sb=9.80665e-4] A2=[dhat=3 dhf=rls gb=1 hsub=1] N3=[nurel=1e-3] tinstr=1 ; rejeu F2=[beta=0.02995 bprof=/tmp/claude-0/-home-claude-enceladus-project/4053ea65-ef98-56bf-bc38-3304faf57b4d/scratchpad/cycle3/instr/bstar.json ebias=1 fb38=5 dmf=1 tov=1 dtab=/tmp/claude-0/-home-claude-enceladus-project/4053ea65-ef98-56bf-bc38-3304faf57b4d/scratchpad/cycle3/instr/DELTAS_v2.csv sb=9.80665e-4] debut 05:36:58
+mc_final_vert2.py: OK
+mc_term_TR.py: OK
+seq.py: OK
+bstar.json: OK
+nominal_NRHO_L2.pkl: OK
+nominal_Halo_P3_L1.pkl: OK
+DELTAS_instr.csv: OK
+gen_table_instr.py: OK
+run_instr.sh: OK
+cmp_id.py: OK
+ID0 fin 05:37:31 lignes 1
+ID1 fin 05:38:06 lignes 1
+graine 1129 : 642 feuilles, 0 differences (exclus ['cpu', 't_replan_med_s'])
+graine 1129 : 642 feuilles, 0 differences (exclus ['cpu', 't_replan_med_s', 'tinstr'])
+ID2 fin 05:38:37 lignes 1
+graine 2800 : 1879 feuilles, 0 differences (exclus ['cpu', 't_replan_med_s', 'tinstr'])
+TI 2990,2991,2992,2993,2994 fin 05:40:34 lignes 5
+TI 2995,2996,2997,2998,2999 fin 05:42:30 lignes 10
+TI 3730,3731,3732,3733,3734 fin 05:44:44 lignes 15
+TI 3735,3736,3737,3738,3739 fin 05:46:41 lignes 20
+TI 3740,3741,3742,3743,3744 fin 05:49:06 lignes 25
+TI 3745,3746,3747,3748,3749 fin 05:51:14 lignes 30
+TERMINE 05:51:14

@@ -1,0 +1,20 @@
+=== L2 : n = 390 graines ; succes (critere principal) = 390 ; champ ok du code = 370 ; filets fb38>0 = 2
+  declenchees : 148/390 ; liberations : 194
+  noeud du 1er declenchement : {4: 10, 12: 19, 16: 34, 20: 30, 24: 39, 32: 1, 36: 15}
+  >= 2 declenchements : 32/148 ; motifs : [((20, 36), 4), ((16, 20), 4), ((24, 36), 3), ((16, 24), 2), ((16, 20, 24), 2), ((4, 20), 2), ((12, 36), 2), ((20, 24), 2), ((4, 24), 2), ((12, 20), 2), ((12, 24), 1), ((4, 20, 24, 36), 1), ((12, 16, 36, 38), 1), ((16, 36), 1), ((16, 20, 24, 28, 32, 36, 38), 1), ((12, 16, 20, 24), 1), ((16, 20, 36), 1)]
+  signature (C) violee (1er <= 24, re-declenchement >= 28) : 14 graines [3119, 3123, 3159, 3178, 3182, 3277, 3291, 3300, 3311, 3358, 3363, 3368, 3391, 3421]
+  dont re-declenchement au plan suivant immediat : 13
+  liberations inefficaces : 29 ; noeuds Counter({36: 16, 4: 10, 38: 2, 32: 1}) ; graines [3123, 3147, 3151, 3157, 3159, 3178, 3220, 3239, 3277, 3291, 3300, 3311, 3318, 3346, 3350, 3363, 3368, 3385, 3391, 3408]
+  h_min_cont declenchees, 1 fois   : n=116 min 27.7 mediane 47.4 m ; echecs principal 0 ; filets 0
+  h_min_cont declenchees, >=2      : n=32 min 16.0 mediane 47.4 m ; echecs principal 0 ; filets 2
+  h_min_cont non declenchees       : n=242 min 23.5 mediane 48.9 m ; echecs principal 0 ; filets 0
+=== P3 : n = 230 graines ; succes (critere principal) = 230 ; champ ok du code = 218 ; filets fb38>0 = 3
+  declenchees : 72/230 ; liberations : 92
+  noeud du 1er declenchement : {4: 4, 12: 12, 16: 17, 20: 17, 24: 13, 36: 9}
+  >= 2 declenchements : 18/72 ; motifs : [((36, 38), 3), ((12, 16), 3), ((16, 20, 24), 2), ((20, 36), 2), ((16, 24), 1), ((16, 36), 1), ((24, 32), 1), ((12, 36), 1), ((4, 24), 1), ((20, 24), 1), ((12, 20), 1), ((4, 20), 1)]
+  signature (C) violee (1er <= 24, re-declenchement >= 28) : 5 graines [3511, 3551, 3589, 3605, 3645]
+  dont re-declenchement au plan suivant immediat : 9
+  liberations inefficaces : 14 ; noeuds Counter({36: 7, 4: 4, 38: 3}) ; graines [3513, 3532, 3578, 3604, 3605, 3613, 3639, 3645, 3648, 3652, 3729]
+  h_min_cont declenchees, 1 fois   : n=54 min 32.0 mediane 49.4 m ; echecs principal 0 ; filets 0
+  h_min_cont declenchees, >=2      : n=18 min 28.8 mediane 51.4 m ; echecs principal 0 ; filets 3
+  h_min_cont non declenchees       : n=158 min 23.3 mediane 49.0 m ; echecs principal 0 ; filets 0

@@ -1,0 +1,20 @@
+A2 2931 h 324 vz -4.93 vh 7.44 OK regle ok 
+A2 2940 h 395 vz -5.56 vh 6.87 ECHEC regle ok <<
+A2 2941 h 370 vz -4.85 vh 7.51 OK regle ok 
+A2 2942 h 412 vz -5.47 vh 6.93 OK regle ok 
+A2 2948 h 247 vz -2.29 vh 10.50 OK regle ok 
+A2 2951 h 415 vz -5.71 vh 6.75 ECHEC regle ok <<
+A2 2953 h 397 vz -5.41 vh 7.18 OK regle ok 
+A2 2954 h 322 vz -3.86 vh 8.48 OK regle ok 
+A2 2956 h 404 vz -6.18 vh 6.37 ECHEC regle echec 
+A2 2957 h 362 vz -5.27 vh 8.35 OK regle ok 
+A2 2963 h 348 vz -5.67 vh 8.22 ECHEC regle ok <<
+A2 2969 h 334 vz -3.92 vh 9.13 OK regle ok 
+A2 2973 h 363 vz -4.70 vh 7.91 OK regle ok 
+A2 2974 h 378 vz -5.13 vh 7.13 OK regle ok 
+A2 2978 h 355 vz -4.64 vh 8.93 OK regle ok 
+A2 2979 h 367 vz -6.06 vh 7.86 ECHEC regle echec 
+A2 2982 h 354 vz -5.69 vh 6.81 ECHEC regle ok <<
+A3 2969 h 332 vz -4.00 vh 8.60 OK regle ok 
+A3 2982 h 386 vz -5.63 vh 5.63 ECHEC regle ok <<
+lignes issue (ok, echec) x colonnes predit (ok, echec) : [[12, 0], [5, 2]]

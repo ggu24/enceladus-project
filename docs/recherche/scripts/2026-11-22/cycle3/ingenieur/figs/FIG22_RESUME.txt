@@ -1,0 +1,16 @@
+CONF3_L2.jsonl : 390 lignes, contigues 390 (3100-3489)
+CONF3_P3.jsonl : 230 lignes, contigues 230 (3500-3729)
+CONF3_A2.jsonl : 200 lignes, contigues 200 (3100-3299)
+(a) A2 : n=200 principal 193 echecs 7 [3128, 3182, 3187, 3214, 3222, 3273, 3277] filets 15 [3110, 3123, 3128, 3136, 3166, 3176, 3182, 3187, 3189, 3203, 3214, 3219, 3222, 3273, 3277]
+    hmin : min 22.1, 1er centile 27.6, mediane 48.8 m
+(a) L2 : n=390 principal 390 echecs 0 [] filets 2 [3277, 3311]
+    hmin : min 16.0, 1er centile 27.4, mediane 48.4 m
+(a) P3 : n=230 principal 230 echecs 0 [] filets 3 [3532, 3604, 3652]
+    hmin : min 23.3, 1er centile 26.4, mediane 49.4 m
+(b) ergols A3-A'' : moyenne -0.490 [-0.987 ; +0.006] kg n=200 ; mediane +0.000 ; min -31.252 max +15.865
+    ergols, paires sans filet dans aucun bras : moyenne +0.025 [-0.010 ; +0.059] kg n=185
+(b) h_{\min} A3-A'' : moyenne -22.704 [-32.682 ; -12.726] m n=200 ; mediane +0.000 ; min -366.400 max +26.070
+    h_{\min}, paires sans filet dans aucun bras : moyenne +0.668 [+0.293 ; +1.043] m n=185
+(b) paires communes 200 (sans exc 200) ; discordantes 7 : A3 seul [3128, 3182, 3187, 3214, 3222, 3273, 3277] ; A'' seul []
+(c) L2 : 194 declenchements sur 390 tirages (148 avec >=1) ; par noeud {4: 10, 12: 19, 16: 36, 20: 44, 24: 51, 28: 1, 32: 2, 36: 29, 38: 2} ; nu apres > seuil {4: 10, 32: 1, 36: 16, 38: 2} ; dans un tirage a filet 11, a echec 0
+(c) P3 : 92 declenchements sur 230 tirages (72 avec >=1) ; par noeud {4: 4, 12: 12, 16: 20, 20: 21, 24: 18, 32: 1, 36: 13, 38: 3} ; nu apres > seuil {4: 4, 36: 7, 38: 3} ; dans un tirage a filet 6, a echec 0

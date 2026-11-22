@@ -1,0 +1,8 @@
+== H5 : A3 60 tirages, A'' 60, paires 60 (2930-2989)
+  A3   principal 59/60 ; echecs [(2982, 1.24, ['vh', 'rh'])] ; filets 2 [2969, 2982] ; hmin min 25.4 med 49.7 m ; ergols med 222.10 kg
+  A''  principal 54/60 ; echecs [(2940, 1.48, []), (2951, 1.42, ['vh', 'rh']), (2956, 0.52, ['vz', 'vh', 'rh']), (2963, -0.59, ['vz', 'vh', 'rh']), (2979, -0.6, ['vz', 'rh']), (2982, 1.24, ['vz', 'vh', 'rh'])] ; filets 17 [2931, 2940, 2941, 2942, 2948, 2951, 2953, 2954, 2956, 2957, 2963, 2969, 2973, 2974, 2978, 2979, 2982] ; hmin min 25.4 med 51.9 m ; ergols med 222.29 kg
+  paires discordantes : A3 seul 5, A'' seul 0 ; McNemar exact unilateral (indicatif) p = 0.0312
+  A3 - A'' fuel (paires sans filet, n=43) : -0.079 [-0.142 ; -0.016] kg
+  A3 - A'' hmin_cont_m (paires sans filet, n=43) : -0.086 [-0.193 ; +0.021] m
+  nurel : 53 declenchements dans 28 tirages ; par noeud {20: 8, 24: 21, 28: 9, 32: 5, 36: 8, 38: 2} ; nu apres > 1e-3 : [(2941, 32), (2941, 36), (2946, 36), (2961, 36), (2963, 32), (2963, 36), (2969, 36), (2969, 38), (2982, 28), (2982, 32), (2982, 36), (2982, 38)]
+  declenchements aux noeuds <= 24 (avant la zone certifiee 28-38, risque P25 de Q95) : 29

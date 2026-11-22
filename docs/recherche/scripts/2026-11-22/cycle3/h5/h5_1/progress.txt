@@ -1,0 +1,23 @@
+CMD sh run_h5.sh 1 (DRY=0) graines 2930-2959 C=[scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=5 ptrn=0.005 kp=0 smap=40 smapz=60] F=[beta=0.02995 bprof=/tmp/claude-0/-home-claude-enceladus-project/4053ea65-ef98-56bf-bc38-3304faf57b4d/scratchpad/cycle3/h5_1/bstar.json ebias=1 fb38=5 dmf=1 tov=1 dtab=/tmp/claude-0/-home-claude-enceladus-project/4053ea65-ef98-56bf-bc38-3304faf57b4d/scratchpad/cycle3/h5_1/DELTAS_h5.csv sb=9.80665e-4] A2=[dhat=3 dhf=rls gb=1 hsub=1] N3=[nurel=1e-3] debut 04:54:31
+mc_final_vert2.py: OK
+mc_term_TR.py: OK
+seq.py: OK
+bstar.json: OK
+nominal_NRHO_L2.pkl: OK
+nominal_Halo_P3_L1.pkl: OK
+DELTAS_h5.csv: OK
+gen_table_h5.py: OK
+run_h5.sh: OK
+A3 2930 fin 04:56:35 lignes 5
+A2 2930 fin 04:58:46 lignes 5
+A3 2935 fin 05:00:38 lignes 10
+A2 2935 fin 05:02:21 lignes 10
+A3 2940 fin 05:04:09 lignes 15
+A2 2940 fin 05:06:00 lignes 15
+A3 2945 fin 05:08:00 lignes 20
+A2 2945 fin 05:10:02 lignes 20
+A3 2950 fin 05:12:00 lignes 25
+A2 2950 fin 05:14:09 lignes 25
+A3 2955 fin 05:16:14 lignes 30
+A2 2955 fin 05:18:28 lignes 30
+TERMINE 1 05:18:28

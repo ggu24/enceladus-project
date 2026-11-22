@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Mise à jour le 22 nov. 2026, cycle 1 (journal : `journal/2026-11-22.md`). L'historique est dans les journaux des 17 au 22.*
+*Mise à jour le 22 nov. 2026, cycles 1–3 (journal : `journal/2026-11-22.md`). L'historique est dans les journaux des 17 au 22.*
 
 Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), MC (Monte Carlo), EKF (filtre de Kalman étendu), NEES (test de cohérence d'un filtre), CP (borne de Clopper-Pearson), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids), IAC (International Astronautical Congress), JGCD (Journal of Guidance, Control, and Dynamics).
 
@@ -8,7 +8,10 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 
 **Exécution** (depuis le 17 nov., jusqu'au run du 25 ; bilan le 26). « Problème choisi » étant vide dans `CONSIGNES.md`, la nuit a pris **le n° 1 de `DECISION.md`** : papier d'application, chaîne convexe séquentielle des orbites de Boone au sol du pôle Sud, MC avec filtre, sous-section P25. Aug peut changer de choix à tout moment dans `CONSIGNES.md`.
 
-## Le 22 nov. en bref (cycles 1–2)
+## Le 22 nov. en bref (cycles 1–3)
+
+- **RÉSULTAT : confirmatoire v3 de A‴ (= A″ + `nurel`) : H1 ACCEPTÉE (L2 390/390, borne CP 99,41 %), H1′ ACCEPTÉE (P3 230/230, 99,00 %), H2′ soutenue (7 contre 0 face à A″, p = 0,0078)** ; filets 0,5 % et 1,3 % ; $h_{\min}$ min 16,0 m ; ergols inchangés hors filets. [PUBLIABLE] sous portée déclarée (biais d'IMU plateforme stabilisée, TRN dès 30 km, $\beta^\star$ sur L2, latence nulle, 3-DoF) ; citer la campagne du 21 (H1 rejetée) au même niveau ; `nurel` conçu après elle. Résultats : `scripts/2026-11-22/cycle3/reviewer/RESULTATS_v3.md`, abstract v2.0 : `.../ABSTRACT_IAC_v2_0.md`.
+- Exploratoires : `htrn=5` A‴ 59/60 contre A″ 54/60 (zone grise) ; pire temps d'appel 11,9 s au sol, solveur ≈ 4 % (discrétisation 68 %) ; (C) non tenue structurellement par `nurel` global ; filets d'A‴ en P3 à $\hat\delta$ surestimé (à examiner).
 
 - **Confirmatoire v3 de A‴ (= A″ + `nurel=1e-3`) lancé à 02:18:53** selon `scripts/2026-11-21/cycle4/reviewer/PLAN_CONFIRMATOIRE_A3P_v3.md` (L2 3100–3489, bras A″ 3100–3299, P3 3500–3729 ; $H_{	ext{stop}}$ 06:35) ; pré-enregistrement et rejeux du défaut identiques dans `scripts/2026-11-22/confirmatoire/` ; gabarit des résultats haché à 02:28:31 (`GABARIT_RESULTATS_v3.md`). Résultat attendu au cycle 2.
 - **T/W = 1,47 à la gravité d'Encelade** (500 N, 3000 kg) : bas, pas haut (Apollo LM ≈ 1,8 ; HLS 1,54 ; Argonaut 1,58) ; consigne cochée ; balayage reporté au 23 (patch `tmax=` nécessaire, Q96).
@@ -71,10 +74,11 @@ Retirés par le Reviewer : 1000 tirages, référence IPOPT.
 | 21 (fait, cycle 3) | P3 (H1′ rejetée), test hors échantillon, vérifications (cause établie dans ces graines), `nurel` 40/40 en pré-pilote |
 | 21 (fait, cycle 4) | pilote de `nurel` : 60/60, 0 filet (A″ 59/60, 7 filets) ; plan du confirmatoire v3 prêt (`scripts/2026-11-21/cycle4/reviewer/PLAN_CONFIRMATOIRE_A3P_v3.md`) |
 | 22 (cycle 1, fait) | confirmatoire v3 lancé (fenêtre 4 h 15) ; gabarit haché ; T/W vérifié ; temps de calcul ; P25 v1 ; 3 papiers |
-| 22 (cycle 2) | résultat du confirmatoire v3 (3 scripts), gabarit rempli ; exploratoire : `htrn=5` (2930–2989, $\beta^\star$ gelé), pire temps d'appel instrumenté |
+| 22 (cycles 2–3, fait) | **confirmatoire v3 : H1, H1′ acceptées, H2′ soutenue** ; `htrn=5` 59/60 ; pire temps 11,9 s ; P25 v3 ; abstract v2.0 ; figures `fig22_*` |
 | 23 | T/W 1000 N (gelé) et nominal 400 N (patch prêt : `scripts/2026-11-22/cycle2/ingenieur/tw/`, Q96) ; Açıkmeşe 2011 si Aug le dépose (Q72) ; profil de poussée du filet sur rejeux (Q99) ; butterfly si temps |
 | 23–24 | réserve, ou relief simplifié + état d'échelle d'altimètre (Q74) |
-| 24–25 | écriture, figures |
+| 24–25 | écriture (ordre du Reviewer : §7, §2–4, §8.1–8.5, §1 en dernier), figure F2 (schéma), légende F1 |
+| 26 | `BILAN.md` (plan : `scripts/2026-11-22/cycle2/reviewer/PLAN_BILAN_26.md`) |
 
 Si une nuit tombe : sacrifier le relief en boucle fermée, jamais le déficit de poussée. À demander à Tomohiro / TUM : dispersion de poussée et plage de manette d'ENCORE (Q70, Q71, Q76). Pas de MPC + RL (`DECISION.md` §6). Convention : Clopper-Pearson unilatérale à 90 %.
 

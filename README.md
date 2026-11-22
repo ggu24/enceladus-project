@@ -47,6 +47,16 @@ Note : [`docs/maree-saturne-modele-dynamique.md`](docs/maree-saturne-modele-dyna
 | `simulation/scripts/jacobi_ground_speed.py` | Vitesse balistique au pôle Sud fixée par la constante de Jacobi, 4 orbites de Boone |
 | `simulation/scripts/error_vs_tdyn.py` | Erreur 2 corps vs CR3BP en fonction de t / t_dyn → `docs/figures/error_vs_tdyn.png` |
 
+## Recherche nocturne (scripts datés)
+
+Les campagnes Monte Carlo de la recherche sont dans `docs/recherche/scripts/<date>/` (journal : `docs/recherche/journal/`, état : `docs/recherche/ROADMAP.md`).
+
+| Dossier | Contenu |
+|---|---|
+| `docs/recherche/scripts/2026-11-21/cycle4/pilote/code/` | Code figé de la chaîne guidage + EKF (`mc_final_vert2.py`, `mc_term_TR.py`, `seq.py`, `bstar.json`) utilisé par le confirmatoire v3 ; sous-problème SOCP en CVXPY + CLARABEL, commande virtuelle pénalisée en $\ell_1$ ($\lambda = 10^3$) |
+| `docs/recherche/scripts/2026-11-22/confirmatoire/` | Confirmatoire pré-enregistré v3 de A‴ (= A″ + `nurel=1e-3`) : L2 390/390, P3 230/230, paires contre A″ 7 contre 0 ; `res/` = jsonl et sorties de `stats_conf3.py`, `chk_conf3.py`, `recalc_v3_rev.py` |
+| `docs/recherche/scripts/2026-11-22/cycle{1,2,3}/` | Livrables des agents : figures du papier (`cycle2/experimentateur/fig_papier.py`, `cycle3/ingenieur/fig_conf3_en.py`), temps de calcul (`cycle1/ingenieur/temps_calcul.py`, `cycle2/ingenieur/instr/`, mesures `cycle3/instr/TI_A3.jsonl`), mini-pilote `htrn=5` (`cycle2/ingenieur/h5/`, données `cycle3/h5/`), patch T/W pour le 23 (`cycle2/ingenieur/tw/`) |
+
 ## Setup (une seule fois)
 
 Dans ton venv activé :
