@@ -1,0 +1,24 @@
+CHK_P4_2000.jsonl vs A2P_P4.jsonl seed 2000 | lignes chk 1 match 1 | ref 30 match 1
+  feuilles chk 519 ref 519 (comparees 517, exclues ['/cpu', '/t_replan_med_s'])
+  seulement chk: [] seulement ref: []
+  differentes: 0 []
+  ok=True why=[] fuel=221.774 hmin=38.33
+  VERDICT: IDENTIQUE
+CHK_P1_2000.jsonl vs A2P_P1.jsonl seed 2000 | lignes chk 1 match 1 | ref 30 match 1
+  feuilles chk 614 ref 614 (comparees 612, exclues ['/cpu', '/t_replan_med_s'])
+  seulement chk: [] seulement ref: []
+  differentes: 0 []
+  ok=True why=[] fuel=238.963 hmin=223.71
+  VERDICT: IDENTIQUE
+CHK_L2_1129.jsonl vs CONF_L2.jsonl seed 1129 | lignes chk 1 match 1 | ref 102 match 1
+  feuilles chk 624 ref 624 (comparees 622, exclues ['/cpu', '/t_replan_med_s'])
+  seulement chk: [] seulement ref: []
+  differentes: 0 []
+  ok=False why=['vz', 'vh', 'rh'] fuel=219.409 hmin=379.77
+  VERDICT: IDENTIQUE
+CHK_P3_1500.jsonl vs CONF_P3.jsonl seed 1500 | lignes chk 1 match 1 | ref 230 match 1
+  feuilles chk 628 ref 628 (comparees 626, exclues ['/cpu', '/t_replan_med_s'])
+  seulement chk: [] seulement ref: []
+  differentes: 0 []
+  ok=False why=['rh'] fuel=220.728 hmin=44.9
+  VERDICT: IDENTIQUE

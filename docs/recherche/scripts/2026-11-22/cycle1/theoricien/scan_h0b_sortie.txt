@@ -1,0 +1,40 @@
+--- delta=0.02 E0=0.01 DH=0.0
+ h0=2298: A2 OK  t[] C!0 nu2e-10; NG OK  t[] C!0 nu2e-10; NL OK  t[] C!0 nu2e-10; NS OK  t[] C!0 nu2e-10;
+ h0=2302: A2 OK  t[] C!0 nu2e-10; NG OK  t[] C!0 nu2e-10; NL OK  t[] C!0 nu2e-10; NS OK  t[] C!0 nu2e-10;
+ h0=2306: A2 OK  t[] C!0 nu1e-10; NG OK  t[] C!0 nu1e-10; NL OK  t[] C!0 nu1e-10; NS OK  t[] C!0 nu1e-10;
+ h0=2310: A2 OK  t[] C!0 nu1e-10; NG OK  t[] C!0 nu1e-10; NL OK  t[] C!0 nu1e-10; NS OK  t[] C!0 nu1e-10;
+ h0=2320: A2 OK  t[] C!0 nu2e-10; NG OK  t[] C!0 nu2e-10; NL OK  t[] C!0 nu2e-10; NS OK  t[] C!0 nu2e-10;
+ h0=2335: A2 OK  t[] C!0 nu8e-11; NG OK  t[] C!0 nu8e-11; NL OK  t[] C!0 nu8e-11; NS OK  t[] C!0 nu8e-11;
+ h0=2350: A2 OK  t[] C!0 nu6e-11; NG OK  t[] C!0 nu6e-11; NL OK  t[] C!0 nu6e-11; NS OK  t[] C!0 nu6e-11;
+ h0=2370: A2 OK  t[] C!0 nu3e-11; NG OK  t[] C!0 nu3e-11; NL OK  t[] C!0 nu3e-11; NS OK  t[] C!0 nu3e-11;
+ h0=2390: A2 OK  t[] C!0 nu2e-11; NG OK  t[] C!0 nu2e-11; NL OK  t[] C!0 nu2e-11; NS OK  t[] C!0 nu2e-11;
+--- delta=0.02 E0=0.02 DH=0.0
+ h0=2298: A2 ECH t[] C!0 nu2e+01; NG OK  t[12, 16] C!2 nu2e-10; NL OK  t[12, 20, 24, 28] C!0 nu6e-01; NS OK  t[12, 20, 24] C!2 nu2e-10;
+ h0=2302: A2 ECH t[] C!0 nu1e+01; NG OK  t[12, 20, 24, 28] C!3 nu2e-10; NL OK  t[12, 20, 24] C!0 nu5e-01; NS OK  t[12, 20, 24] C!1 nu2e-10;
+ h0=2306: A2 ECH t[] C!0 nu1e+01; NG ECH t[16, 20, 24, 28, 32, 36, 38] C!3 nu2e-01; NL OK  t[16, 20, 24] C!0 nu4e-01; NS OK  t[16, 20, 24] C!1 nu2e-10;
+ h0=2310: A2 ECH t[] C!0 nu1e+01; NG ECH t[16, 20, 24, 28, 32, 36, 38] C!3 nu1e-01; NL OK  t[16, 20, 24] C!0 nu3e-01; NS OK  t[16, 20, 24] C!1 nu2e-10;
+ h0=2320: A2 ECH t[] C!0 nu5e+00; NG OK  t[16, 20, 24, 28] C!3 nu1e-10; NL OK  t[16, 20, 24] C!0 nu1e-01; NS OK  t[16, 20, 24] C!1 nu1e-10;
+ h0=2335: A2 ECH t[] C!0 nu2e+00; NG OK  t[16, 20, 24] C!3 nu1e-10; NL OK  t[16, 20] C!0 nu8e-11; NS OK  t[16, 20] C!0 nu9e-11;
+ h0=2350: A2 ECH t[] C!0 nu2e+00; NG OK  t[16, 20] C!2 nu1e-10; NL OK  t[16, 20] C!0 nu2e-10; NS OK  t[16] C!0 nu9e-11;
+ h0=2370: A2 ECH t[] C!0 nu9e-01; NG OK  t[20, 24] C!2 nu1e-10; NL OK  t[20, 24] C!0 nu3e-01; NS OK  t[20, 24] C!1 nu1e-10;
+ h0=2390: A2 OK  t[] C!0 nu2e-01; NG OK  t[20, 24] C!2 nu1e-10; NL OK  t[20] C!0 nu1e-10; NS OK  t[20] C!0 nu6e-11;
+--- delta=0.02 E0=0.01 DH=10.0
+ h0=2298: A2 OK  t[] C!0 nu9e-02; NG OK  t[28] C!0 nu1e-10; NL OK  t[28] C!0 nu3e-02; NS OK  t[28] C!0 nu1e-10;
+ h0=2302: A2 OK  t[] C!0 nu6e-02; NG OK  t[28] C!0 nu1e-10; NL OK  t[28] C!0 nu1e-10; NS OK  t[28] C!0 nu1e-10;
+ h0=2306: A2 OK  t[] C!0 nu3e-02; NG OK  t[28] C!0 nu9e-11; NL OK  t[28] C!0 nu9e-11; NS OK  t[28] C!0 nu1e-10;
+ h0=2310: A2 OK  t[] C!0 nu2e-10; NG OK  t[] C!0 nu2e-10; NL OK  t[] C!0 nu2e-10; NS OK  t[] C!0 nu2e-10;
+ h0=2320: A2 OK  t[] C!0 nu1e-10; NG OK  t[] C!0 nu1e-10; NL OK  t[] C!0 nu1e-10; NS OK  t[] C!0 nu1e-10;
+ h0=2335: A2 OK  t[] C!0 nu7e-11; NG OK  t[] C!0 nu7e-11; NL OK  t[] C!0 nu7e-11; NS OK  t[] C!0 nu7e-11;
+ h0=2350: A2 OK  t[] C!0 nu6e-11; NG OK  t[] C!0 nu6e-11; NL OK  t[] C!0 nu6e-11; NS OK  t[] C!0 nu6e-11;
+ h0=2370: A2 OK  t[] C!0 nu2e-11; NG OK  t[] C!0 nu2e-11; NL OK  t[] C!0 nu2e-11; NS OK  t[] C!0 nu2e-11;
+ h0=2390: A2 OK  t[] C!0 nu2e-11; NG OK  t[] C!0 nu2e-11; NL OK  t[] C!0 nu2e-11; NS OK  t[] C!0 nu2e-11;
+--- delta=0.02 E0=0.02 DH=10.0
+ h0=2298: A2 ECH t[] C!0 nu1e+01; NG ECH t[16, 20, 24, 28, 32, 36, 38] C!3 nu6e-01; NL ECH t[16, 20, 24, 28, 32, 36, 38] C!0 nu3e-01; NS OK  t[16, 20, 24, 28, 32, 36, 38] C!1 nu7e-02;
+ h0=2302: A2 ECH t[] C!0 nu1e+01; NG ECH t[16, 20, 24, 28, 32, 36, 38] C!3 nu5e-01; NL OK  t[16, 20, 24, 28, 32, 36, 38] C!0 nu3e-01; NS OK  t[16, 20, 24, 28] C!1 nu2e-10;
+ h0=2306: A2 ECH t[] C!0 nu9e+00; NG ECH t[16, 20, 24, 28, 32, 36, 38] C!3 nu4e-01; NL OK  t[16, 20, 24, 28, 32, 36, 38] C!0 nu2e-01; NS OK  t[16, 20, 24, 28] C!1 nu1e-10;
+ h0=2310: A2 ECH t[] C!0 nu7e+00; NG ECH t[16, 20, 24, 28, 32, 36, 38] C!3 nu4e-01; NL OK  t[16, 20, 24, 28] C!0 nu1e-01; NS OK  t[16, 20, 24] C!1 nu1e-10;
+ h0=2320: A2 ECH t[] C!0 nu3e+00; NG ECH t[16, 20, 24, 28, 32, 36, 38] C!3 nu2e-01; NL OK  t[16, 20, 28, 32, 36, 38] C!0 nu1e-01; NS OK  t[16, 20, 28, 32, 36, 38] C!0 nu3e-03;
+ h0=2335: A2 ECH t[] C!0 nu2e+00; NG OK  t[16, 20, 24, 28, 32, 36, 38] C!3 nu7e-02; NL OK  t[16, 20, 28] C!0 nu7e-03; NS OK  t[16, 28, 32, 36, 38] C!0 nu6e-02;
+ h0=2350: A2 ECH t[] C!0 nu1e+00; NG ECH t[20, 24, 28, 32, 36, 38] C!2 nu4e-01; NL ECH t[20, 24, 28, 32, 36, 38] C!0 nu5e-01; NS ECH t[20, 24, 28, 32, 36, 38] C!2 nu3e-01;
+ h0=2370: A2 ECH t[] C!0 nu7e-01; NG ECH t[20, 24, 28, 32, 36, 38] C!2 nu2e-01; NL OK  t[20, 24, 28] C!0 nu4e-02; NS OK  t[20, 24] C!1 nu6e-11;
+ h0=2390: A2 OK  t[] C!0 nu1e-01; NG OK  t[28, 32, 36, 38] C!0 nu3e-02; NL OK  t[28, 32, 36, 38] C!0 nu6e-02; NS OK  t[28, 32, 36, 38] C!0 nu3e-02;

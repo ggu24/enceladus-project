@@ -1,0 +1,17 @@
+--- ../../theoricien/patch/b/mc_final_vert2.py	2026-11-22 02:26:11.548925174 +0100
++++ nl/code_b2/mc_final_vert2.py	2026-11-22 02:38:22.631185557 +0100
+@@ -417,13 +417,13 @@
+                     X, W = Xn, Wn; Xs = X.copy(); nrti += 1; kk += 1
+                     if nuv < 1e-6: break
+                 NREL[-1] = NREL[-1] + (None if nuv != nuv else float(nuv),)
+-                M.TFV[0] = None   # [Theoricien 22 nov. c1] retour a la borne scalaire pour les plans suivants
+             FB = float(kwm.get('fb', 0))
+             if FB > 0 and (Xn is None or not (nuv <= FB)): X, W = Xo, Wo; NFB[0] += 1   # R2 : repli sur le plan precedent si commande virtuelle > FB
+             nus.append(nuv); TREP.append(time.time() - tic_r)
+             fbn = ({N - 2} if FB38 in (1, 3, 4, 5) else {N - 4, N - 2}) if FB38 else set()
+             if j in fbn and (Xn is None or not (nuv <= FBTH)): TRIG[0] = j
+             if TRIG[0] is None: X, W = guard(j, X, W, xhj, Dj, (Xo, Wo))
++            M.TFV[0] = None   # [Theoricien 22 nov. c1 ; deplace par l'Ingenieur c1] retour a la borne scalaire APRES le garde-fou (ses iterations voient la borne locale)
+             if M.DIAG: DGR.append(diag_rec(j, MODE, kk, Dj, nuv, Xn is None, X, W, t[j:], xhj, xt, P if NAV == 'ekf' else None, nxt(j), GPL[-1] if GPL and GPL[-1]['j'] == j else None, TRIG[0]))
+             if GPL and GPL[-1]['act'] in ('b',): pass   # plan precedent conserve : (PNU, PDH) inchanges
+             elif GPL and GPL[-1]['act'] == 'c': PNU[0] = np.inf; PDH[0] = DH[0]   # plan projete : non reutilisable en (b)

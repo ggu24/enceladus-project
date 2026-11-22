@@ -1,0 +1,85 @@
+Temps de calcul du guidage (temps muraux, 2 coeurs charges ; voir en-tete du script)
+
+== A'' L2 (conf. 21) : 102 tirages (fichier /home/claude/enceladus-project/docs/recherche/scripts/2026-11-21/confirmatoire/res_L2A/CONF_L2.jsonl)
+  t_replan_med_s (s, mediane par tirage)       n= 102  med 0.281  p95 0.689  max 0.818  min 0.236
+  k : sous-problemes par replanification       n=1020  med 1  p95 6  max 12  min 1
+  k max par tirage                             n= 102  med 5  p95 12  max 12  min 1
+  replanifications par tirage                  n= 102  med 10  p95 10  max 10  min 10
+  it0 : iterations SCvx a l'allumage           n= 102  med 10  p95 12  max 12  min 6
+  sous-problemes par descente (it0+n_rti)      n= 102  med 28  p95 50  max 64  min 17
+  t / sous-probleme ~ t_replan_med/k_med (s)   n= 102  med 0.260  p95 0.369  max 0.512  min 0.158
+  cpu : simulation complete (s, mural)         n= 102  med 14.6  p95 26.1  max 34.8  min 8.2
+  plans refuses par le garde-fou (gd.n_bad>0) : 5 tirages ; n_scvx_replan>0 : 72 tirages
+
+== A L2 (conf. 21) : 100 tirages (fichier /home/claude/enceladus-project/docs/recherche/scripts/2026-11-21/confirmatoire/res_L2A/CONF_A.jsonl)
+  t_replan_med_s (s, mediane par tirage)       n= 100  med 0.306  p95 0.652  max 0.830  min 0.230
+  k : sous-problemes par replanification       n=1000  med 1  p95 3  max 3  min 1
+  k max par tirage                             n= 100  med 3  p95 3  max 3  min 1
+  replanifications par tirage                  n= 100  med 10  p95 10  max 10  min 10
+  it0 : iterations SCvx a l'allumage           n= 100  med 12  p95 12  max 12  min 7
+  sous-problemes par descente (it0+n_rti)      n= 100  med 24  p95 39  max 40  min 17
+  t / sous-probleme ~ t_replan_med/k_med (s)   n= 100  med 0.237  p95 0.324  max 0.422  min 0.148
+  cpu : simulation complete (s, mural)         n= 100  med 12.6  p95 16.0  max 17.2  min 7.9
+  plans refuses par le garde-fou (gd.n_bad>0) : 3 tirages ; n_scvx_replan>0 : 0 tirages
+
+== A'' P3 (conf. 21) : 230 tirages (fichier /home/claude/enceladus-project/docs/recherche/scripts/2026-11-21/confirmatoire/res_all/CONF_P3.jsonl)
+  t_replan_med_s (s, mediane par tirage)       n= 230  med 0.280  p95 0.634  max 0.953  min 0.237
+  k : sous-problemes par replanification       n=2300  med 1  p95 12  max 12  min 1
+  k max par tirage                             n= 230  med 8  p95 12  max 12  min 1
+  replanifications par tirage                  n= 230  med 10  p95 10  max 10  min 10
+  it0 : iterations SCvx a l'allumage           n= 230  med 10  p95 12  max 12  min 6
+  sous-problemes par descente (it0+n_rti)      n= 230  med 30  p95 48  max 72  min 17
+  t / sous-probleme ~ t_replan_med/k_med (s)   n= 230  med 0.261  p95 0.352  max 0.440  min 0.128
+  cpu : simulation complete (s, mural)         n= 230  med 15.7  p95 25.2  max 36.6  min 7.9
+  plans refuses par le garde-fou (gd.n_bad>0) : 9 tirages ; n_scvx_replan>0 : 194 tirages
+
+== A3 nurel L2 (pilote 21) : 60 tirages (fichier /home/claude/enceladus-project/docs/recherche/scripts/2026-11-21/cycle4/pilote/PIL_N.jsonl)
+  t_replan_med_s (s, mediane par tirage)       n=  60  med 0.289  p95 0.384  max 0.500  min 0.232
+  k : sous-problemes par replanification       n= 600  med 1  p95 12  max 15  min 1
+  k max par tirage                             n=  60  med 8  p95 12  max 15  min 2
+  replanifications par tirage                  n=  60  med 10  p95 10  max 10  min 10
+  it0 : iterations SCvx a l'allumage           n=  60  med 10  p95 12  max 12  min 6
+  sous-problemes par descente (it0+n_rti)      n=  60  med 30  p95 44  max 53  min 17
+  t / sous-probleme ~ t_replan_med/k_med (s)   n=  60  med 0.284  p95 0.380  max 0.420  min 0.232
+  cpu : simulation complete (s, mural)         n=  60  med 18.0  p95 27.0  max 30.2  min 9.1
+  plans refuses par le garde-fou (gd.n_bad>0) : 6 tirages ; n_scvx_replan>0 : 50 tirages
+
+== A'' L2 (pilote 21, diag=1) : 60 tirages (fichier /home/claude/enceladus-project/docs/recherche/scripts/2026-11-21/cycle4/pilote/PIL_0.jsonl)
+  t_replan_med_s (s, mediane par tirage)       n=  60  med 0.277  p95 0.574  max 0.922  min 0.236
+  k : sous-problemes par replanification       n= 600  med 1  p95 12  max 12  min 1
+  k max par tirage                             n=  60  med 8  p95 12  max 12  min 2
+  replanifications par tirage                  n=  60  med 10  p95 10  max 10  min 10
+  it0 : iterations SCvx a l'allumage           n=  60  med 10  p95 12  max 12  min 6
+  sous-problemes par descente (it0+n_rti)      n=  60  med 30  p95 47  max 53  min 17
+  t / sous-probleme ~ t_replan_med/k_med (s)   n=  60  med 0.270  p95 0.398  max 0.435  min 0.158
+  cpu : simulation complete (s, mural)         n=  60  med 18.1  p95 27.1  max 29.4  min 9.3
+  plans refuses par le garde-fou (gd.n_bad>0) : 5 tirages ; n_scvx_replan>0 : 50 tirages
+
+== TOUS FICHIERS
+  t_replan_med_s (s)                           n= 552  med 0.281  p95 0.632  max 0.953  min 0.230
+  k par replanification                        n=5520  med 1  p95 7  max 15  min 1
+  k max par tirage                             n= 552  med 5  p95 12  max 15  min 1
+  replanifications par tirage                  n= 552  med 10  p95 10  max 10  min 10
+  it0                                          n= 552  med 10  p95 12  max 12  min 6
+  sous-problemes par descente                  n= 552  med 29  p95 47  max 72  min 17
+  t / sous-probleme (s) [SUPPOSE]              n= 552  med 0.260  p95 0.362  max 0.512  min 0.128
+  cpu simulation (s)                           n= 552  med 15.1  p95 25.5  max 36.6  min 7.9
+
+Pire replanification estimee (ce CPU) : k_max 15 x t/sous-probleme p95 0.362 s = 5.44 s [SUPPOSE : temps lineaire en k]
+Allumage (SCvx it0 = 12) : ~ 4.35 s [SUPPOSE]
+
+Intervalle entre replanifications : 180 s (noeuds 4..36, 4 noeuds de 45 s), 90 s entre 36 et 38 [nominal_*.pkl : 40 noeuds de 45 s].
+La simulation suppose une replanification INSTANTANEE (aucune latence de calcul modelisee : grep latence/delay vide).
+
+== BENCH (SOCP synthetique, N=40 ; CVXPY 1.9.3 ; solveur CLARABEL) ; ce CPU : Intel(R) Xeon(R) Processor @ 2.10GHz
+  statut optimal ; total 0.107 s (med 5) ; canonicalisation CVXPY 0.089 s ; solveur CLARABEL 0.0151 s ; part solveur 14 % ; iterations IPM 20
+
+Projection processeur de vol. Facteur F = ralentissement d'un coeur de vol par rapport a ce CPU :
+  borne basse F=25 [SUPPOSE] : rapport Dhrystone, ce Xeon ~10 000 DMIPS/coeur [SUPPOSE, non mesure] contre RAD750 >400 MIPS Dhrystone 2.1 a 200 MHz
+  (fiche BAE 2025) et GR740 425 DMIPS/coeur a 250 MHz (GR740-OVERVIEW, Gaisler) ; borne haute F=100 [SUPPOSE] : penalite flottant double/memoire.
+  (i) temps mural Python/CVXPY, PESSIMISTE : replanification mediane 0.28 s -> 7-28 s ; pire (k=15) 5.4 s -> 136-544 s
+  (ii) solveur seul (code dedie, sans reconstruction CVXPY), t_sol = 0.015 s/sous-probleme (bench synthetique) [SUPPOSE representatif] :
+      k=1 (mediane)      0.02 s ici -> 0.4-1.5 s en vol (F=25-100) ; a comparer a 90-180 s entre replanifications
+      k=7 (p95)          0.11 s ici -> 2.6-10.5 s en vol (F=25-100) ; a comparer a 90-180 s entre replanifications
+      k=15 (max)         0.23 s ici -> 5.6-22.6 s en vol (F=25-100) ; a comparer a 90-180 s entre replanifications
+      allumage it0=12    0.18 s ici -> 4.5-18.1 s en vol (F=25-100) ; a comparer a 90-180 s entre replanifications

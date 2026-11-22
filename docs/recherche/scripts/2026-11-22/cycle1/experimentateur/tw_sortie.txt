@@ -1,0 +1,18 @@
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+Lander : m0 3000 kg, m_dry 2726 kg, Isp 370 s, T_max 500 N, T_min 150 N
+g_Encelade (GM/R^2, code) = 0.1135 m/s^2 ; R = 252.1 km
+n = 5.291e-05 rad/s ; terme de maree au pole n^2 R = 7.06e-04 m/s^2 (0.622 % de g)
+g au pole avec J2 (1+3J2) et maree : 0.1150 m/s^2
+  T/W a Terre 9,80665              : m0 0.0170 | fin freinage 2783 kg 0.0183 | m_dry 0.0187
+  T/W a Lune 1,625                 : m0 0.1026 | fin freinage 2783 kg 0.1106 | m_dry 0.1129
+  T/W a Encelade GM/R^2            : m0 1.4689 | fin freinage 2783 kg 1.5834 | m_dry 1.6165
+  T/W a Encelade pole (J2+maree)   : m0 1.4490 | fin freinage 2783 kg 1.5620 | m_dry 1.5946
+  n_eff = (1-beta) T/(m g_E), beta=0.03, m=3000 : 1.425
+  n_eff = (1-beta) T/(m g_E), beta=0.03, m=2783 : 1.536
+  n_eff = (1-beta) T/(m g_E), beta=0.00, m=3000 : 1.469
+  n_eff = (1-beta) T/(m g_E), beta=0.00, m=2783 : 1.583
+Poussee pour T/W = 1,5 a m0 (Encelade) : 510.6 N ; a T/W terrestre 1,5 : 44130 N
+Acceleration de poussee T/m0 = 0.1667 m/s^2 = 17.00 mg_terre
+Debit max T/(Isp g0) = 0.1378 kg/s ; 274 kg a pleine poussee : 1988 s
+Erreur de la consigne : 500/(3000*0,113) = 1.475 (et non 1475)

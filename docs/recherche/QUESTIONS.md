@@ -513,5 +513,26 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - **Mon avis** : demander à Tomohiro / TUM l'altitude réaliste de début de TRN pour ENCORE ; si c'est ≈ 5 km, ajouter un mini-pilote `htrn=5` (et un mini-pilote P3) avant le confirmatoire v3. Garder 30 km pour le confirmatoire v3 (c'est la configuration de tout le dossier), et l'écrire dans la portée.
 
 
+- **22 nov., cycle 1 (Théoricien, jouet)** : $\sigma_{\hat\delta}$ au nœud 16 ≈ 0,26 % avec la TRN dès 30 km contre ≈ 0,41–0,44 % à 5 km : facteur ≈ 1,7, limité par $\sigma_{\text{TRN}}=\max(20\text{ m},0{,}005\,h)$ ; valeurs à reporter dans le lemme 0″ pour la configuration C : 0,37 / 0,26 / 0,13 % aux nœuds 12 / 16 / 24 [jouet]. Désaccord : le Théoricien juge le mini-pilote `htrn=5` inutile si la portée est écrite ; le Reviewer le veut, car ce facteur 1,7 est justement le risque P25 de `nurel`. Tranché pour cette nuit : mini-pilote exploratoire `htrn=5` au cycle 2, $\beta^\star$ gelé (test de stress déclaré).
+
+### Q96. T/W : 500 N est-il « haut » ? Faut-il un balayage, et avec quels réglages ? (22 nov., cycle 1)
+
+- **Constat** [VÉRIFIÉ : `simulation/descent.py` l. 32–38, `scripts/2026-11-22/cycle1/experimentateur/tw_check.py`] : le code utilise 3000 kg, 500 N, Isp 370 s, soit T/W (rapport poussée/poids) = $500/(3000\times0{,}1135)\approx1{,}47$ à la gravité d'Encelade (1,58 en fin de freinage). C'est **bas**, pas haut : sous l'Apollo LM (≈ 1,8, Wilhite 2008), un peu sous Starship HLS (1,54) et Argonaut (1,58), d'après le registre (Veille, critique) ; la fourchette « 1,8–3,3 » de l'Expérimentateur était fausse en bas. Consigne de Tomohiro cochée.
+- **Balayage** : aucune option $T_{\max}$ dans le code figé ; il faut un patch (`tmax=`, cache nominal par T/W), un rejeu d'identité, et décider **avant** de geler ou de réallouer $\beta^\star$, porte et filet. À 400 N (T/W 1,17), décélération nette ≈ 3,4 fois plus faible, freinage ≈ 3 fois plus long : TB = 1800 s probablement insuffisant (Ingénieur, Théoricien).
+- **Mon avis** : demander à Tomohiro / TUM la poussée réelle d'ENCORE ; au run du 23, 1000 N (faisable avec $\beta^\star$ gelé, test de stress déclaré) et 400 N (nominal seul : s'il dépasse 274 kg, c'est déjà un résultat) ; pas de balayage complet avant le bilan.
+
+### Q97. La latence de calcul n'est pas simulée : faut-il un essai avec retard ? (22 nov., cycle 1)
+
+- **Constat** [VÉRIFIÉ : `scripts/2026-11-22/cycle1/ingenieur/TEMPS_CALCUL.txt`] : replanification supposée instantanée ; au sol (Python + CVXPY + CLARABEL), médiane des médianes par tirage 0,28 s, max des médianes 0,95 s ; **le pire appel n'est pas mesuré** (borne 4–8 s : jusqu'à 15 sous-problèmes) ; ≈ 86 % du temps est la mise en forme CVXPY (banc synthétique). Projection vol (facteur 25–100, [SUPPOSÉ]) sur le solveur seul : 0,4–23 s, sous les 90–180 s entre replanifications.
+- **Théoricien** : avec compensation (planifier depuis l'état prédit), le lemme tient avec l'horizon $T_j-L$ ; la correction croît comme $(T_j/(T_j-L))^2$ : ×1,3 au nœud 36 et ×1,8 au nœud 38 pour $L$ = 23 s, donc la couverture des nœuds 36–38 baisse dès $L\gtrsim$ 10–20 s. Sans compensation : rédhibitoire.
+- **Mon avis** : écrire « replanification instantanée supposée » dans la portée de l'IAC, mesurer le pire appel (instrumentation) au cycle 2 ; essai avec retard d'un pas seulement si le temps le permet après le bilan.
+
+### Q98. `nurel` global (NG), local (NL) ou local doux (NS) ? (22 nov., cycle 1)
+
+- **Théoricien** : NL (libérer $\beta$ seulement sur $[j_r,j_r^+)$) rend la condition (C) vraie par construction sous (Hδ⁺) (prop. N) ; jouet 1-D : NL 16/18, NS 17/18, NG 9/18, A″ 2/18.
+- **Objections** : le régime du jouet qui sépare les variantes (erreur de $\hat\delta$ de 2 % jusqu'au nœud 20) n'existe pas dans nos 23 filets (médiane −0,67 % au nœud 16, aucun ≤ −1,5 %) ; à 1 % toutes les variantes font 18/18 (Expérimentateur) ; NL et NS indiscernables (16/18 contre 17/18) ; la prop. N suppose en plus un poids de $\nu$ au-dessus du seuil de pénalité exacte (Kerrigan & Maciejowski 2000, non lu) (Veille) ; le patch avait un défaut (le garde-fou tournait en NG), corrigé par l'Ingénieur, jamais exécuté.
+- **Mon avis** : NG reste le remède du confirmatoire et du papier IAC ; NL comme proposition (prop. N) et perspective JGCD ; pas de pilote NL tant que le régime réaliste ne les sépare pas.
+
+
 ## Tranchées
 

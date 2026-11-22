@@ -1,0 +1,24 @@
+# Veille ciblée — cycle 1, nuit du 22 nov. 2026
+
+Lecture : texte intégral HTML (MDPI) ou PDF (MERL) parcouru en entier via WebFetch, par tranches (0–100 k et 100 k–fin caractères pour MDPI). Les tableaux en image (MDPI) ne sont pas lisibles par cette voie. Le proxy bloque mdpi.com et merl.com depuis curl.
+
+## P1 — li2025throttle
+- Réf. : K. Li, W. Zhang, H. Yuan, J. Zhou, Y. Ma (Beijing Institute of Astronautical Systems Engineering), « Mission Re-Planning of Reusable Launch Vehicles Under Throttling Fault in the Recovery Flight Based on Controllable Set Analysis and a Deep Neural Network », *Aerospace* 12(3):166, MDPI, 2025. DOI 10.3390/aerospace12030166. Accès ouvert : https://www.mdpi.com/2226-4310/12/3/166 (PDF : https://www.mdpi.com/2226-4310/12/3/166/pdf).
+- Problème : une panne de régulation de poussée réduit la plage $[T_{\min},T_{\max}]$ (§1, éq. 9) et l'atterrissage propulsé peut devenir infaisable. Les auteurs replanifient l'angle d'attaque de la descente non propulsée et l'altitude de rallumage.
+- Méthode : SCvx avec LCvx, FOH, commande virtuelle et région de confiance (§3, éq. 17–32), sous CVX avec MOSEK/ECOS. Ensemble commandable 4D approché par des polyèdres et des LP successifs (§4.2, éq. 33). Probabilité de faisabilité : intégrale d'une gaussienne sur l'ensemble (éq. 41–42, $\sigma_r=100$ m, $\sigma_v=15$ m/s). Un réseau de neurones 5→16→8→8→2 sert de substitut (§5, fig. 11).
+- Chiffres : ensemble commandable juste à 98,5 % en position et 99,1 % en vitesse sur 1 000 tirages (§6.1). Probabilités prédites de 99,97 / 98,12 / 78,52 % pour les cas 65 / 75 / 85 %, contre 100 / 97,7 / 67,3 % en Monte Carlo à 1 000 tirages (§6.2). Le réseau répond en environ 280 ms, contre au moins 250 optimisations de 3 s environ, soit 750 s (§6). Le tableau 1 donne 67,4 t, 335 s d'Isp et une plage de 0,55 à 1,0.
+- Ce qui bloque : la panne est supposée **connue et diagnostiquée** « avec précision suffisante » (§1). Les écarts sont supposés gaussiens et non corrélés (éq. 39–40). Le paper n'a pas de section de limites. L'écart prédiction/MC à 85 % vient de la variation de l'altitude de rallumage (§6.2).
+
+## P2 — zaragoza2025dhmpc
+- Réf. : G. Zaragoza Prous, E. Grustan-Gutierrez, L. Felicetti (Cranfield), « A Decreasing Horizon Model Predictive Control for Landing Reusable Launch Vehicles », *Aerospace* 12(2):111, MDPI, 2025. DOI 10.3390/aerospace12020111. Accès ouvert : https://www.mdpi.com/2226-4310/12/2/111.
+- Problème : un MPC à horizon fuyant repousse sans cesse l'instant d'atterrissage, d'où un vol stationnaire jusqu'à épuisement (résumé, §1). Les auteurs proposent un MPC à horizon décroissant $TH\leftarrow TH(1-UF)$, $PH\leftarrow PH(1-UF)$ (§3.2, algorithme 1).
+- Méthode : modèle 2D à masse ponctuelle de premier étage Falcon 9 avec un seul moteur. Relaxation $\Gamma\ge\|T\|$ et $\ln m$ (éq. 12–15), traînée traitée comme une perturbation, solveur SeDuMi.
+- Chiffres : sur 1 188 cas de réglage, 348 sont faisables (tableau 5). L'horizon de prédiction faisable minimal est de 28 s (§4.2). Le réglage retenu, PH 32 s, TH 64 s et UF 0,08, laisse une erreur finale d'environ 1,7 m et 1,9 m/s (§4.2.2). Les études Monte Carlo comptent 500 cas, sans taux global publié (§4.3). Les limites de faisabilité sont $X\le2800$ m et $|V_z|\approx280$ m/s (§5).
+- Ce qui bloque : en cas d'infaisabilité, le cas est seulement classé comme échec, sans contrainte souple ni repli (§4.2.1). Le paper ne modélise aucune incertitude de poussée ou de modèle. Les panne moteur sont citées comme travaux futurs (§5).
+
+## P3 — lishkova2024 (listé « à trouver », lu ici)
+- Réf. : Y. Lishkova, A. P. Vinod, S. Di Cairano, A. Weiss, « Divert-feasible lunar landing under navigational uncertainty », IEEE CDC 2024. DOI 10.1109/CDC56724.2024.10886637. Version ouverte : MERL TR2024-174, https://merl.com/publications/docs/TR2024-174.pdf.
+- Problème : garantir un détournement faisable, avec probabilité au moins $\alpha$, sous une incertitude de navigation gaussienne $y=x+\nu$ (éq. 2, 4a–b). Motivation : atterrissage au pôle Sud lunaire (§I).
+- Méthode : tube ellipsoïdal $\chi^2_6$ (éq. 5–7) et contraintes resserrées par fonction support (éq. 9). LCvx en log-masse (OCP 1). Ensembles commandables stochastiques internes construits par des LP d'expansion de facettes (OCP 2–3, algorithme 1, théorèmes 1–2).
+- Chiffres (tableau I) : masse sèche 900 kg, poussée de 1 657 à 4 419 N, Isp 255 s, $\alpha=0{,}7$. Le Monte Carlo de 100 tirages atteint la zone à 100 % (§VI-A, fig. 3a). Le paper ne donne ni temps de calcul ni chiffre de référence.
+- Ce qui bloque : seule l'incertitude sur l'état initial est traitée. Les auteurs renvoient l'incertitude de dynamique aux travaux futurs (§VII). La masse n'est pas une dimension des ensembles (remarque 1). Le théorème 2 n'a qu'une esquisse de preuve.

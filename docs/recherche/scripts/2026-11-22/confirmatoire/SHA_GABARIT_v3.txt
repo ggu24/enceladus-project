@@ -1,0 +1,7 @@
+aeaca87b27aa1c463e296e2133ac03af3a5e505e600999b0d734de25c5ac057e  GABARIT_RESULTATS_v3.md
+56bbd1bbe98bb1246cedb322a5ac9ca476fac212852078a138c10eb73705d00e  recalc_v3_rev.py
+30475cd05b35b942c5aecb10005ab370dd0e9c3ba0b2d8696eeb89a18da12294  cmp_rejeu.py
+hache le 2026-11-22 02:28:31 CET (Reviewer cycle 1), avant la fin du confirmatoire v3 et sans lecture de ses fichiers ; version finale (hachages precedents 02:26:50 et 02:26:58 : en-tete, puis retrait des ergols toutes paires, artefact du filet)
+f9f582f7885d2fcc32fc9119d593df65362d5de7970f9a4cf3c3e870ed817e84  AUDIT_PREREG_v3.md
+c63bf6a9633b07748689ad71dacb06343269ff2d2df4d86c65b0cc04a891241b  MANQUES_PAPIER_v1_5.md
+297da8c68c9467c42d20d550f27c436ed87ee3d4299f7a0051f962c3879ffe90  mkfake.py

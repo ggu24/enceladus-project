@@ -163,6 +163,9 @@ Types d'accès :
 | sostaric2007alhat | Sostaric 2007, guidage de descente propulsée pour l'atterrissage lunaire habité (AAS, NTRS) | `07 GNC systeme - hardware, autonomie, missions` | `2007_Sostaric_powered-descent-guidance-human-lunar.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20070004584/downloads/20070004584.pdf | 2026-11-21 |
 | queen2015mmskf | Queen 2015, filtre de Kalman d'identification de la poussée et des masses de MMS (ISSFD, NTRS) | `07 GNC systeme - hardware, autonomie, missions` | `2015_Queen_MMS-kalman-mass-thrust-id.pdf` | ouvert | https://ntrs.nasa.gov/api/citations/20150019913/downloads/20150019913.pdf | 2026-11-21 |
 | quan2025prisoft | Quan et al. 2025, assouplissement des contraintes par priorité dans un MPC sûr (arXiv) | `06 MPC et guidage embarque` | `2025_Quan_priority-driven-constraint-softening-MPC.pdf` | ouvert | https://arxiv.org/pdf/2503.15373v1 | 2026-11-21 |
+| li2025throttle | Li et al. 2025, replanification d'un lanceur réutilisable sous panne de régulation de poussée (MDPI Aerospace) | `02 SCvx, PTR - convexification sequentielle` | `2025_Li_reusable-launcher-replanning-throttling-fault.pdf` | ouvert | https://www.mdpi.com/2226-4310/12/3/166/pdf | 2026-11-22 |
+| zaragoza2025dhmpc | Zaragoza Prous et al. 2025, MPC à horizon décroissant pour l'atterrissage de lanceurs (MDPI Aerospace) | `06 MPC et guidage embarque` | `2025_ZaragozaProus_decreasing-horizon-MPC-landing.pdf` | ouvert | https://www.mdpi.com/2226-4310/12/2/111/pdf | 2026-11-22 |
+| lishkova2024 | Lishkova et al. 2024, atterrissage lunaire avec divert faisable sous incertitude de navigation (CDC 2024, MERL) | `04 Incertitude - robuste, covariance, chance constraints` | `2024_Lishkova_divert-feasible-lunar-landing.pdf` | ouvert | https://merl.com/publications/docs/TR2024-174.pdf | 2026-11-22 |
 
 ## Téléchargés
 

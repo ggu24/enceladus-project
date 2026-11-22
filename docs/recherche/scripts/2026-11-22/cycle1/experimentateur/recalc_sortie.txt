@@ -1,0 +1,54 @@
+== 1. Confirmatoire configuration A (17-18 nov.)
+A L2 cumul (190-419,440-499,730-789) graines 190-789 n=350 | principal 350/350 (CP90u 99.34 %) | site vrai 329/350 | filets 0 | ergols med 221.6 max 230.6 kg | hmin min 23.8 med 49.1 m
+  dont 190-419                     graines 190-419 n=230 | principal 230/230 (CP90u 99.00 %) | site vrai 215/230 | filets 0 | ergols med 221.8 max 230.6 kg | hmin min 23.8 med 48.9 m
+A P3 (190-419)                     graines 190-419 n=230 | principal 230/230 (CP90u 99.00 %) | site vrai 217/230 | filets 0 | ergols med 222.2 max 234.8 kg | hmin min 20.8 med 49.3 m
+
+== 2. Klumpp contre convexe (60 paires 730-789)
+Klumpp                             graines 730-789 n=60 | principal 60/60 (CP90u 96.24 %) | site vrai 57/60 | filets 0 | ergols med 245.7 max 251.9 kg | hmin min 42.3 med 49.6 m
+Convexe A                          graines 730-789 n=60 | principal 60/60 (CP90u 96.24 %) | site vrai 55/60 | filets 0 | ergols med 221.4 max 227.2 kg | hmin min 32.2 med 49.3 m
+  ergols K - A : +23.63 [+22.83 ; +24.44] (n=60, t 90 % bil.) ; mediane +23.92
+
+== 3. Seuil de deficit sans remede (configuration A)
+SEUIL_S0 dthr=[None]               graines 1030-1059 n=30 | principal 30/30 (CP90u 92.61 %) | site vrai 28/30 | filets 0 | ergols med 221.4 max 227.4 kg | hmin min 38.5 med 48.9 m
+      crash (hmin<=0 ou non pose ou vz/vh hors) : 0
+SEUIL_S05 dthr=[0.005]             graines 1030-1059 n=30 | principal 26/30 (CP90u 75.10 %) | site vrai 24/30 | filets 10 | ergols med 222.4 max 249.6 kg | hmin min 9.9 med 44.7 m
+      crash (hmin<=0 ou non pose ou vz/vh hors) : 3
+SEUIL_S10 dthr=[0.01]              graines 1030-1059 n=30 | principal 9/30 (CP90u 18.99 %) | site vrai 8/30 | filets 30 | ergols med 254.2 max 264.6 kg | hmin min 307.2 med 352.6 m
+      crash (hmin<=0 ou non pose ou vz/vh hors) : 21
+SEUIL_S15 dthr=[0.015]             graines 1030-1059 n=30 | principal 0/30 (CP90u 0.00 %) | site vrai 0/30 | filets 30 | ergols med 220.8 max 220.8 kg | hmin min 302.1 med 336.2 m
+      crash (hmin<=0 ou non pose ou vz/vh hors) : 29
+ENV_R0 dthr=[None]                 graines 2060-2089 n=30 | principal 30/30 (CP90u 92.61 %) | site vrai 28/30 | filets 0 | ergols med 221.3 max 226.9 kg | hmin min 34.6 med 49.9 m
+ENV_P08 dthr=[0.008]               graines 2060-2089 n=30 | principal 9/30 (CP90u 18.99 %) | site vrai 8/30 | filets 30 | ergols med 242.4 max 258.9 kg | hmin min 266.3 med 353.3 m
+ENV_M10 dthr=[-0.01]               graines 2060-2089 n=30 | principal 30/30 (CP90u 92.61 %) | site vrai 26/30 | filets 0 | ergols med 219.9 max 225.3 kg | hmin min 46.6 med 56.8 m
+
+== 4. Confirmatoire A'' (21 nov.)
+A'' L2                             graines 1100-1201 n=102 | principal 99/102 (CP90u 93.57 %) | site vrai 93/102 | filets 9 | ergols med 221.5 max 266.4 kg | hmin min 23.3 med 48.3 m
+A (bras apparie)                   graines 1100-1199 n=100 | principal 68/100 (CP90u 61.29 %) | site vrai 64/100 | filets 40 | ergols med 221.8 max 263.3 kg | hmin min 14.4 med 55.6 m
+A'' P3                             graines 1500-1729 n=230 | principal 224/230 (CP90u 95.47 %) | site vrai 212/230 | filets 14 | ergols med 222.1 max 263.1 kg | hmin min 20.0 med 48.6 m
+  H2 : 100 paires ; A'' seul 30 ; A seul 1 ; McNemar exact unilateral p = 1.49e-08
+  strate delta >= 0,5 % : 39 paires ; A'' 37/39 ; A 7/39
+  ergols A'' - A (contacts des deux) : -1.93 [-3.52 ; -0.33] (n=67, t 90 % bil.)
+  ergols A'' - A, |delta|<=0,5 % : -0.41 [-1.95 ; +1.12] (n=29, t 90 % bil.)
+  echecs L2 : [1129, 1169, 1173]  filets parmi echecs : [1129, 1169, 1173]
+  echecs P3 : [1509, 1513, 1534, 1592, 1643, 1701]  tous filets : True
+  CP90u bilateral-free : 224/230 -> 95.47 % ; 99/102 -> 93.57 %
+
+== 5. nurel sur graines neuves (pre-pilote 2860-2899 + pilote 2800-2859)
+A''' (nurel=1e-3)                  graines 2800-2899 n=100 | principal 100/100 (CP90u 97.72 %) | site vrai 98/100 | filets 0 | ergols med 221.6 max 230.4 kg | hmin min 24.2 med 48.3 m
+A'' memes graines                  graines 2800-2899 n=100 | principal 98/100 (CP90u 94.77 %) | site vrai 96/100 | filets 8 | ergols med 221.8 max 246.9 kg | hmin min 16.4 med 49.4 m
+  pre-pilote nurel                 graines 2860-2899 n=40 | principal 40/40 (CP90u 94.41 %) | site vrai 40/40 | filets 0 | ergols med 221.5 max 225.6 kg | hmin min 24.4 med 49.0 m
+  pilote nurel                     graines 2800-2859 n=60 | principal 60/60 (CP90u 96.24 %) | site vrai 58/60 | filets 0 | ergols med 221.6 max 230.4 kg | hmin min 24.2 med 48.1 m
+  pre-pilote A''                   graines 2860-2899 n=40 | principal 39/40 (CP90u 90.62 %) | site vrai 39/40 | filets 1 | ergols med 221.6 max 225.6 kg | hmin min 16.4 med 49.4 m
+  pilote A''                       graines 2800-2859 n=60 | principal 59/60 (CP90u 93.67 %) | site vrai 57/60 | filets 7 | ergols med 221.8 max 246.9 kg | hmin min 24.2 med 49.4 m
+  ergols nurel - A'' : -1.06 [-1.81 ; -0.32] (n=98, t 90 % bil.)
+  nurel declenche (rel non vide) : 38/100
+
+== 6. nurel sur graines vues (echecs ou filets du confirmatoire)
+  cibles L2 (echec ou filet A'') : [1115, 1123, 1129, 1131, 1135, 1148, 1169, 1173, 1195]
+  NUREL.jsonl graines : [1104, 1115, 1123, 1129, 1131, 1135, 1148, 1159, 1169, 1173, 1195] {1129: 0.001, 1169: 0.001, 1173: 0.001, 1115: 0.001, 1123: 0.001, 1131: 0.001, 1135: 0.001, 1148: 0.001, 1195: 0.001, 1159: 0.001, 1104: 0.001}
+  NUREL cibles L2 : principal sans filet 9/9
+  P3_N graines : [1509, 1513, 1534, 1592, 1643, 1701]  cibles P3 : [1509, 1513, 1534, 1592, 1643, 1701]  principal sans filet 6/6
+
+== 7. Seuil a 50 % (interpolation lineaire entre 0,5 % [1030-1059] et 0,8 % [2060-2089], graines differentes)
+  principal              : 0.87 a 0,5 % ; 0.30 a 0,8 % ; 50 % vers 0.69 %
+  principal sans filet   : 0.63 a 0,5 % ; 0.00 a 0,8 % ; 50 % vers 0.56 %

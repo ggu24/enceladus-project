@@ -22,7 +22,7 @@ Fusionnées dans `claude/recherche-quotidienne` au début de chaque nuit (jamais
 ## Retours de Tomohiro (réunion du 9 nov. 2026)
 
 - [x] Poussée entre $0$ et $T_{\max}$ pour l'instant (faire simple). → journal 2026-11-10
-- [ ] Valeur de la poussée jugée haute : à vérifier (ENCORE : ≈ 500 N pour un lander de ≈ 3 t, T/W 1,5).
+- [x] Valeur de la poussée jugée haute : à vérifier (ENCORE : ≈ 500 N pour un lander de ≈ 3 t, T/W 1,5). → journal 2026-11-22
 - [x] Démarrer la descente plutôt à l'apoapse de l'orbite. → journal 2026-11-10
 - [x] Tester les différentes orbites et configurations. → journal 2026-11-10
 

@@ -1,0 +1,34 @@
+--- /home/claude/enceladus-project/docs/recherche/scripts/2026-11-22/confirmatoire/chk_conf3.py	2026-11-22 02:18:24.447863003 +0100
++++ chk_conf3b.py	2026-11-22 02:37:38.881706526 +0100
+@@ -1,5 +1,7 @@
+ """chk_conf3.py -- v3 (22 nov. 2026) : chk_conf.py du 21 avec plages/noms v3 seulement (diff minimal ; bras apparie = A'', 200 paires 3100-3299 ; dans les sorties 'A' = A'' et 'A''' = A3).
+ chk_conf.py -- Reviewer, nuit du 21 nov. 2026, cycle 1. Recalcul INDEPENDANT du confirmatoire A'' (n'importe PAS stats_conf.py).
++[22 nov. c1, Ingenieur] COPIE chk_conf3b.py (chk_conf3.py hache intact) : R1 seulement, libelles des sorties H2 / strates / ergols en A3 / A'' (au lieu de A'' / A).
++(R3 et R4 deja conformes dans chk_conf3.py : regle CP imprimee, premier doublon garde.)
+ Ecrit et hache AVANT la fin du confirmatoire, sans regard sur $SCRATCH/conf/run_conf/*.jsonl (teste sur donnees factices / jsonl du 20).
+ 
+ Definitions (reecrites depuis chk_c3.py du 20 nov. et PLAN_CONFIRMATOIRE_A2P_v0.md par. 4-5, plan v2 par. 4, v2a C2, v2b A6-A7) :
+@@ -177,18 +179,18 @@
+         a = sum(is_prim(L2[k]) and is_prim(A[k]) for k in com); b = sum(is_prim(L2[k]) and not is_prim(A[k]) for k in com)
+         c = sum(is_prim(A[k]) and not is_prim(L2[k]) for k in com); d = len(com) - a - b - c
+         th, lo, hi = newcombe_paired(a, b, c, d)
+-        print('  H2 : %d paires ; deux succes %d, A\'\' seul %d, A seul %d, deux echecs %d ; McNemar exact unilateral p = %.3g' % (len(com), a, b, c, d, mcnemar_uni(b, c)))
+-        print('       difference de taux A\'\' - A = %+.3f [IC90 Newcombe apparie %+.3f ; %+.3f]' % (th, lo, hi))
++        print('  H2 : %d paires ; deux succes %d, A3 seul %d, A\'\' seul %d, deux echecs %d ; McNemar exact unilateral p = %.3g' % (len(com), a, b, c, d, mcnemar_uni(b, c)))
++        print('       difference de taux A3 - A\'\' = %+.3f [IC90 Newcombe apparie %+.3f ; %+.3f]' % (th, lo, hi))
+         for nm, f in STRATA:
+             cs = [k for k in com if f(DT[k])]
+-            print('       strate %s : %d paires ; echecs A\'\' %d ; echecs A %d' % (nm, len(cs), sum(not is_prim(L2[k]) for k in cs), sum(not is_prim(A[k]) for k in cs)))
++            print('       strate %s : %d paires ; echecs A3 %d ; echecs A\'\' %d' % (nm, len(cs), sum(not is_prim(L2[k]) for k in cs), sum(not is_prim(A[k]) for k in cs)))
+         cc = [k for k in com if is_contact(L2[k]) and is_contact(A[k])]
+         dd = [L2[k]['fuel'] - A[k]['fuel'] for k in cc]
+         if len(dd) > 1:
+             wp = stats.wilcoxon(dd).pvalue if any(abs(x) > 0 for x in dd) else 1.0
+-            print('  ergols A\'\' - A (contact des deux) : %s kg ; Wilcoxon bilateral p = %.3g' % (t90(dd), wp))
++            print('  ergols A3 - A\'\' (contact des deux, filets COMPRIS : relevees au filet) : %s kg ; Wilcoxon bilateral p = %.3g' % (t90(dd), wp))
+             dn = [L2[k]['fuel'] - A[k]['fuel'] for k in cc if abs(DT[k]) <= 0.005]
+-            print('  ergols A\'\' - A, strate N : %s kg' % t90(dn))
++            print('  ergols A3 - A\'\', strate N : %s kg' % t90(dn))
+ 
+ # ---------- auto-test (donnees factices + jsonl du 20 nov. ; jamais run_conf) ----------
+ def selftest():

@@ -1,0 +1,49 @@
+--- a/mc_term_TR.py	2026-11-22 02:26:11.498606113 +0100
++++ b/mc_term_TR.py	2026-11-22 02:26:11.548623852 +0100
+@@ -71,6 +71,7 @@
+ XG = np.r_[np.linalg.solve(model.C, HG * UH), np.linalg.solve(model.C, -VG * UH)] if HG > 0 else np.zeros(6)
+ GATE = float(kw.get("gate", 0)); BCONST = int(kw.get("bconst", 0)); GK = int(kw.get("gk", 6))
+ SOFT = int(kw.get('soft', 0)); BR = float(kw.get('br', 0.030)); BV = float(kw.get('bv', 0.5e-3)); WG = float(kw.get('wg', 0.1))   # km, km/s
++TFV = [None]   # [Theoricien 22 nov. c1] fractions de T_max par noeud du sous-probleme (None : TF[0] partout, code d'origine)
+ TF = [1.0 - BETA]   # reserve de poussee vue par le planificateur, decroissante lineairement avec le temps (0 au dernier noeud)
+ TMIN = float(kw.get('tmin', 0.0)); TMINLIN = int(kw.get('tminlin', 0))   # [Ingenieur 18 nov. c3] poussee minimale rho1 = tmin T_max (0 : code inchange)
+ GAPS = []   # [c3] par sous-probleme resolu : max_k (sigma_k - ||u_k||) / (T_max e^{-z_k}) (exactitude de la relaxation), rempli seulement si tmin > 0
+@@ -95,7 +96,7 @@
+     for k in range(N):
+         zr = X[k, 6]
+         cons += [xx[k + 1] == Ad[k] @ xx[k] + Bd[k] @ cp.hstack([u[k], sg[k]]) + cd[k] + cp.multiply(Sx, nu[k]),
+-                 cp.norm(us[k]) <= ss[k], ss[k] >= 0, sg[k] <= TF[0] * ld.T_max / L * np.exp(-zr) * (1 - (xx[k, 6] - zr))]
++                 cp.norm(us[k]) <= ss[k], ss[k] >= 0, sg[k] <= (TF[0] if TFV[0] is None else TFV[0][k]) * ld.T_max / L * np.exp(-zr) * (1 - (xx[k, 6] - zr))]   # [Theoricien 22 nov. c1] TFV : borne par noeud (nurel local)
+         if TMIN > 0:   # [c3] borne basse LCvx sigma >= rho1 e^{-z0}(1 - dz + dz^2/2) (tminlin=1 : linearisee), z0 = reference SCvx
+             dz = xx[k, 6] - zr
+             cons += [sg[k] >= DHF[0] * TMIN * ld.T_max / L * np.exp(-zr) * (1 - dz + (0 if TMINLIN else 0.5 * cp.square(dz)))]   # [19 c2] DHF = 1 - delta_hat (dhat=2), 1 sinon
+@@ -137,7 +138,7 @@
+         if DIAG: LASTSUB[0] = dict(st=p.status, Delta=float(Delta), N=N)
+         return p.status, None, None, np.nan, None
+     if DIAG:   # [21 c2] nu par noeud, trust region active, saturation de la borne haute, plancher, porte du plan, termes du cout
+-        xv = xx.value; sv = sg.value; zr = X[:N, 6]; cap = TF[0] * ld.T_max / L * np.exp(-zr) * (1 - (xv[:N, 6] - zr))
++        xv = xx.value; sv = sg.value; zr = X[:N, 6]; cap = (TF[0] if TFV[0] is None else np.asarray(TFV[0][:N])) * ld.T_max / L * np.exp(-zr) * (1 - (xv[:N, 6] - zr))
+         nun = np.abs(nu.value).max(axis=1); ra = sv / cap; drv = model.C @ (xv[N, :3] - XG[:3]) * L; dvv = model.C @ (xv[N, 3:6] - XG[3:6]) * L
+         LASTSUB[0] = dict(ctx=CTX[0], st=p.status, Delta=float(Delta), N=N, nu=float(nun.max()), nu_k=int(nun.argmax()), nu_n=int((nun > 1e-6).sum()),
+                           nu_comp=[float(v) for v in np.abs(nu.value).max(axis=0)], tr=float(np.abs(xs.value - X / Sx).max() / Delta),
+--- a/mc_final_vert2.py	2026-11-22 02:26:11.498540551 +0100
++++ b/mc_final_vert2.py	2026-11-22 02:26:11.548925174 +0100
+@@ -407,13 +407,17 @@
+             NUREL = float(kwm.get('nurel', 0))   # [Ingenieur 21 nov. nuit c3] nurel>0 : si nu > nurel apres les KM iterations, la reserve beta_j est LIBEREE
+             # pour ce plan (borne min(1-beta_j, 1-d) -> 1-d, d = delta_hat + dhm, comme plan_bound dhat=3) et KM iterations RTI de plus (au moins 3). Defaut 0 : code d'origine.
+             if NUREL > 0 and DHAT in (2, 3, 4) and (Xn is None or not (nuv <= NUREL)):
+-                TF[0] = 1.0 - float(min(DH[0] + DHM, 0.2)); NREL.append((j, None if nuv != nuv else float(nuv)))
++                NURL = int(kwm.get('nurl', 0))   # [Theoricien 22 nov. c1] nurl=1 : nurel LOCAL, reserve liberee sur [j, j_suivant) seulement ; borne A'' (TF[0]) au-dela. Defaut 0 : nurel global.
++                TFA = float(TF[0]); TF[0] = 1.0 - float(min(DH[0] + DHM, 0.2)); NREL.append((j, None if nuv != nuv else float(nuv)))
++                if NURL:
++                    jn = min([r_ for r_ in replan if r_ > j], default=N); TFV_ = np.full(N - j, TFA); TFV_[:jn - j] = TF[0]; M.TFV[0] = TFV_
+                 for k_ in range(max(KM, 3)):
+                     st, Xn, Wn, nuv, _ = M.sub(t[j:], xhj, Xs, W, Dj)
+                     if Xn is None: nfail += 1; break
+                     X, W = Xn, Wn; Xs = X.copy(); nrti += 1; kk += 1
+                     if nuv < 1e-6: break
+                 NREL[-1] = NREL[-1] + (None if nuv != nuv else float(nuv),)
++                M.TFV[0] = None   # [Theoricien 22 nov. c1] retour a la borne scalaire pour les plans suivants
+             FB = float(kwm.get('fb', 0))
+             if FB > 0 and (Xn is None or not (nuv <= FB)): X, W = Xo, Wo; NFB[0] += 1   # R2 : repli sur le plan precedent si commande virtuelle > FB
+             nus.append(nuv); TREP.append(time.time() - tic_r)

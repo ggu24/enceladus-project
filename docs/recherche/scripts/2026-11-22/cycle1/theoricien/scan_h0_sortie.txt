@@ -1,0 +1,45 @@
+--- delta=0.02 E0=0.02 DH=30.0
+ h0=2400: A2 ECH trig[] C!0 f60.41; NG ECH trig[28, 32, 36, 38] C!0 f60.35; NL ECH trig[28, 32, 36, 38] C!0 f60.35; NS ECH trig[28, 32, 36, 38] C!0 f60.35;
+ h0=2415: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2430: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2445: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2460: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2475: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2490: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2505: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2520: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2535: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2550: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2565: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2580: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2595: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+--- delta=0.02 E0=0.015 DH=60.0
+ h0=2400: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2415: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2430: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2445: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2460: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2475: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2490: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2505: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2520: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2535: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2550: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2565: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2580: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2595: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+--- delta=0.0 E0=0.01 DH=60.0
+ h0=2400: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2415: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2430: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2445: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2460: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2475: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2490: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2505: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2520: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2535: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2550: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2565: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2580: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;
+ h0=2595: A2 OK  trig[] C!0 f60.20; NG OK  trig[] C!0 f60.20; NL OK  trig[] C!0 f60.20; NS OK  trig[] C!0 f60.20;

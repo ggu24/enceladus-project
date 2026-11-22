@@ -1,0 +1,66 @@
+[CONF3_L2.jsonl] lignes 61, illisibles 1, doublons [3101], contigus n=60 (3100..3159), hors contiguite []
+   ATTENTION doublons : le 1er enregistrement est garde (aucun tirage refait selon le plan)
+[CONF3_A2.jsonl] lignes 60, illisibles 0, doublons [], contigus n=60 (3100..3159), hors contiguite []
+[CONF3_P3.jsonl] lignes 59, illisibles 0, doublons [], contigus n=30 (3500..3529), hors contiguite [3531, 3532, 3533, 3534, 3535, 3536, 3537, 3538, 3539, 3540]
+  controle delta table/tirage L2 : 0 discordances []
+  controle delta table/tirage A : 0 discordances []
+  controle delta table/tirage P3 : 0 discordances []
+
+=== L2 (A3 = A''') : n = 60
+  PRINCIPAL 58/60, echecs 2, CP90 unilaterale 91.37 %
+   echec 3105 delta +0.0039 exc=None contact=True hmin=5.0 rh_map=17.85 td={'landed': True, 't_term': 43.9, 'vz': -1.014, 'vh': 0.072, 'rh': 61.07, 'hmin_before': 0.00035891740495230806} fuel=220.234 filet=None why=[]
+   echec 3110 delta -0.0049 exc=Boom contact=False hmin=None rh_map=None td=None fuel=None filet=None why=None
+  (a) site vrai (chk_c3) 56/60 = 93.3 % [IC90 85.4 ; 97.7] ; variante v0 (principal ET td.rh<100) 56/60 = 93.3 % [IC90 85.4 ; 97.7]
+  (b) hmin>=20 m 58/60 = 96.7 % [IC90 89.9 ; 99.4] [seuil >= 99 % : NON TENU] ; min 5.00, 1er centile 16.14, mediane 48.11
+  (c) filet 1/60 = 1.7 % [IC90 0.1 ; 7.7] [seuil <= 2 % : TENU]
+  (d) crash 1 [3110]
+  (e) n_exe_gap>0 : 0 ; gd.n_bad>0 : 5 ; replis (a,b,c) = (6, 0, 0)
+  (f) |dh_final - delta| mediane 0.00025 max 0.00133 (n=59), Spearman contre delta 0.10
+  (g) ergols = 221.971 + -0.0123 kg/% x delta (r=-0.006) ; mediane 221.636 kg
+  (h) tov.nb>0 : 14 [(3102, {'nb': 2, 'nt': 0, 'rb': 1.00053, 'rt': 0.72481, 'nb_unc': 2, 'rb_unc': 1.00064}), (3107, {'nb': 4, 'nt': 0, 'rb': 1.00201, 'rt': 0.62978, 'nb_unc': 4, 'rb_unc': 1.00459}), (3108, {'nb': 1, 'nt': 0, 'rb': 1.00067, 'rt': 0.64884, 'nb_unc': 1, 'rb_unc': 1.00067}), (3109, {'nb': 6, 'nt': 0, 'rb': 1.00969, 'rt': 0.62945, 'nb_unc': 6, 'rb_unc': 1.01013}), (3116, {'nb': 3, 'nt': 0, 'rb': 1.01771, 'rt': 0.62933, 'nb_unc': 3, 'rb_unc': 1.02061}), (3117, {'nb': 4, 'nt': 0, 'rb': 1.0127, 'rt': 0.64739, 'nb_unc': 4, 'rb_unc': 1.01343}), (3124, {'nb': 6, 'nt': 0, 'rb': 1.00116, 'rt': 0.63038, 'nb_unc': 6, 'rb_unc': 1.00271}), (3128, {'nb': 1, 'nt': 0, 'rb': 1.00495, 'rt': 0.69066, 'nb_unc': 1, 'rb_unc': 1.00495}), (3130, {'nb': 1, 'nt': 0, 'rb': 1.00339, 'rt': 0.76434, 'nb_unc': 1, 'rb_unc': 1.0096}), (3137, {'nb': 2, 'nt': 0, 'rb': 1.01157, 'rt': 0.71608, 'nb_unc': 2, 'rb_unc': 1.01162})]
+  (i) strate D : principal 22/22 (CP90u 90.06 %), hmin>=20 22/22, hmin min 37.14, filet 1, site 22
+  (i) strate B : principal 36/38 (CP90u 86.59 %), hmin>=20 36/38, hmin min -inf, filet 0, site 34
+  (i) strate N : principal 14/16 (CP90u 70.04 %), hmin>=20 14/16, hmin min -inf, filet 0, site 13
+
+=== A2 (bras A'', sans nurel) : n = 60
+  PRINCIPAL 59/60, echecs 1, CP90 unilaterale 93.67 %
+   echec 3107 delta -0.0020 exc=None contact=False hmin=381.33 rh_map=320.65 td={'landed': True, 't_term': 75.8, 'vz': -3.518, 'vh': 0.907, 'rh': 394.49, 'hmin_before': 0.001120544080606578, 'h_desc': 1.1, 't_hover': 75.5} fuel=215.516 filet={'j': 38, 'h_m': 381.3, 'vz': -6.547, 'vh': 6.106, 'rh_m': 198.8, 'hmin_m': 381.33} why=['vz', 'vh', 'rh']
+  (a) site vrai (chk_c3) 57/60 = 95.0 % [IC90 87.6 ; 98.6] ; variante v0 (principal ET td.rh<100) 57/60 = 95.0 % [IC90 87.6 ; 98.6]
+  (b) hmin>=20 m 60/60 = 100.0 % [IC90 95.1 ; 100.0] [seuil >= 99 % : TENU] ; min 24.20, 1er centile 32.40, mediane 49.38
+  (c) filet 7/60 = 11.7 % [IC90 5.6 ; 20.8] [seuil <= 2 % : NON TENU]
+  (d) crash 1 [3107]
+  (e) n_exe_gap>0 : 0 ; gd.n_bad>0 : 5 ; replis (a,b,c) = (5, 0, 0)
+  (f) |dh_final - delta| mediane 0.00029 max 0.00133 (n=60), Spearman contre delta 0.07
+  (g) ergols = 223.551 + -0.3524 kg/% x delta (r=-0.066) ; mediane 221.820 kg
+  (h) tov.nb>0 : 8 [(3108, {'nb': 1, 'nt': 0, 'rb': 1.00067, 'rt': 0.64884, 'nb_unc': 1, 'rb_unc': 1.00067}), (3110, {'nb': 1, 'nt': 0, 'rb': 1.00489, 'rt': 0.64967, 'nb_unc': 1, 'rb_unc': 1.00489}), (3117, {'nb': 1, 'nt': 0, 'rb': 1.00005, 'rt': 0.63, 'nb_unc': 1, 'rb_unc': 1.00005}), (3124, {'nb': 2, 'nt': 0, 'rb': 1.0007, 'rt': 0.63046, 'nb_unc': 2, 'rb_unc': 1.0007}), (3128, {'nb': 1, 'nt': 0, 'rb': 1.00495, 'rt': 0.69066, 'nb_unc': 1, 'rb_unc': 1.00495}), (3130, {'nb': 1, 'nt': 0, 'rb': 1.00339, 'rt': 0.76434, 'nb_unc': 1, 'rb_unc': 1.0096}), (3137, {'nb': 1, 'nt': 0, 'rb': 1.00002, 'rt': 0.63016, 'nb_unc': 1, 'rb_unc': 1.00002}), (3151, {'nb': 1, 'nt': 0, 'rb': 1.00044, 'rt': 0.73952, 'nb_unc': 1, 'rb_unc': 1.00044})]
+  (i) strate D : principal 22/22 (CP90u 90.06 %), hmin>=20 22/22, hmin min 38.19, filet 1, site 22
+  (i) strate B : principal 37/38 (CP90u 90.15 %), hmin>=20 38/38, hmin min 24.20, filet 6, site 35
+  (i) strate N : principal 15/16 (CP90u 77.78 %), hmin>=20 16/16, hmin min 42.33, filet 2, site 14
+
+=== P3 (A3) : n = 30
+  PRINCIPAL 30/30, echecs 0, CP90 unilaterale 92.61 %
+  (a) site vrai (chk_c3) 30/30 = 100.0 % [IC90 90.5 ; 100.0] ; variante v0 (principal ET td.rh<100) 30/30 = 100.0 % [IC90 90.5 ; 100.0]
+  (b) hmin>=20 m 30/30 = 100.0 % [IC90 90.5 ; 100.0] [seuil >= 99 % : TENU] ; min 26.97, 1er centile 30.19, mediane 48.10
+  (c) filet 0/30 = 0.0 % [IC90 0.0 ; 9.5] [seuil <= 2 % : TENU]
+  (d) crash 0 []
+  (e) n_exe_gap>0 : 0 ; gd.n_bad>0 : 4 ; replis (a,b,c) = (5, 0, 0)
+  (f) |dh_final - delta| mediane 0.00022 max 0.00133 (n=30), Spearman contre delta 0.10
+  (g) ergols = 222.319 + -0.4147 kg/% x delta (r=-0.159) ; mediane 221.718 kg
+  (h) tov.nb>0 : 9 [(3502, {'nb': 2, 'nt': 0, 'rb': 1.00053, 'rt': 0.72481, 'nb_unc': 2, 'rb_unc': 1.00064}), (3507, {'nb': 4, 'nt': 0, 'rb': 1.00201, 'rt': 0.62978, 'nb_unc': 4, 'rb_unc': 1.00459}), (3508, {'nb': 1, 'nt': 0, 'rb': 1.00067, 'rt': 0.64884, 'nb_unc': 1, 'rb_unc': 1.00067}), (3509, {'nb': 6, 'nt': 0, 'rb': 1.00969, 'rt': 0.62945, 'nb_unc': 6, 'rb_unc': 1.01013}), (3510, {'nb': 1, 'nt': 0, 'rb': 1.00489, 'rt': 0.63153, 'nb_unc': 1, 'rb_unc': 1.00489}), (3516, {'nb': 3, 'nt': 0, 'rb': 1.01771, 'rt': 0.62933, 'nb_unc': 3, 'rb_unc': 1.02061}), (3517, {'nb': 4, 'nt': 0, 'rb': 1.0127, 'rt': 0.64739, 'nb_unc': 4, 'rb_unc': 1.01343}), (3524, {'nb': 6, 'nt': 0, 'rb': 1.00116, 'rt': 0.63038, 'nb_unc': 6, 'rb_unc': 1.00271}), (3528, {'nb': 1, 'nt': 0, 'rb': 1.00495, 'rt': 0.69066, 'nb_unc': 1, 'rb_unc': 1.00495})]
+  (i) strate D : principal 9/9 (CP90u 77.43 %), hmin>=20 9/9, hmin min 38.19, filet 0, site 9
+  (i) strate B : principal 21/21 (CP90u 89.62 %), hmin>=20 21/21, hmin min 26.97, filet 0, site 21
+  (i) strate N : principal 9/9 (CP90u 77.43 %), hmin>=20 9/9, hmin min 26.97, filet 0, site 9
+
+=== Futilite (L2, graines 3100-3199)
+  echecs 2 sur 60 disponibles [3105, 3110] -> pas d'arret
+
+=== Hypotheses
+  H1  L2 (<=1 echec / 390) : 2 echecs sur 60 ; litteral v2 -> REJETEE (k=2 > 1) ; regle CP>=99,0 % (v2c) -> REJETEE (borne 91.372 %)
+  H1' P3 (0 echec / 230) : 0 echecs sur 30 ; litteral v2 -> NON DECIDABLE au sens litteral (n=30 < 230) ; regle CP>=99,0 % (v2c) -> REJETEE (borne 92.612 %)
+  H2 : 60 paires ; deux succes 57, A'' seul 1, A seul 2, deux echecs 0 ; McNemar exact unilateral p = 0.875
+       difference de taux A'' - A = -0.017 [IC90 Newcombe apparie -0.081 ; +0.043]
+       strate D : 22 paires ; echecs A'' 0 ; echecs A 0
+       strate B : 38 paires ; echecs A'' 2 ; echecs A 1
+       strate N : 16 paires ; echecs A'' 2 ; echecs A 1
+  ergols A'' - A (contact des deux) : -1.781 [-3.021 ; -0.542] (n=58) kg ; Wilcoxon bilateral p = 0.0409
+  ergols A'' - A, strate N : -0.746 [-2.153 ; +0.661] (n=14) kg
