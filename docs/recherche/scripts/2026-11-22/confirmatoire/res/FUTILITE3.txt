@@ -1,0 +1,1 @@
+n = 100 (3100-3199 presents : 100), k_f = 0 -> L2 continue

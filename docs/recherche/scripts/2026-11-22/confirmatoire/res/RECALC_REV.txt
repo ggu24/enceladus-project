@@ -1,0 +1,33 @@
+[CONF3_L2.jsonl] illisibles 0, doublons [], n contigu 390 (3100..3489) [coupe a H_stop 06:35:00]
+[CONF3_A2.jsonl] illisibles 0, doublons [], n contigu 200 (3100..3299) [coupe a H_stop 06:35:00]
+[CONF3_P3.jsonl] illisibles 0, doublons [], n contigu 230 (3500..3729) [coupe a H_stop 06:35:00]
+
+--- H1 / H1'
+L2 A3 (H1) : n=390, echecs 0 [], borne CP90u 99.411 % -> ACCEPTEE ; filets 2 (0.5 %)
+   strate D : 146 tirages, echecs 0, filets 2
+   strate B : 244 tirages, echecs 0, filets 0
+   strate N : 98 tirages, echecs 0, filets 0
+   hmin min 16.02 ; 1er centile (rang 3) 25.34 ; part >= 20 m 389/390
+A2 = A'' (bras apparie) : n=200, echecs 7 [3128, 3182, 3187, 3214, 3222, 3273, 3277], borne CP90u 94.185 % -> REJETEE ; filets 15 (7.5 %)
+   strate D : 67 tirages, echecs 3, filets 7
+   strate B : 133 tirages, echecs 4, filets 8
+   strate N : 55 tirages, echecs 2, filets 3
+   hmin min 22.05 ; 1er centile (rang 2) 27.66 ; part >= 20 m 200/200
+P3 A3 (H1') : n=230, echecs 0 [], borne CP90u 99.004 % -> ACCEPTEE ; filets 3 (1.3 %)
+   strate D : 86 tirages, echecs 0, filets 3
+   strate B : 144 tirages, echecs 0, filets 0
+   strate N : 57 tirages, echecs 0, filets 0
+   hmin min 23.32 ; 1er centile (rang 2) 26.31 ; part >= 20 m 230/230
+
+--- Futilite : k_f = 0 sur 100 presents [] -> continue
+
+--- H2' : 200 paires ; A3 seul succes 7, A'' seul succes 0 ; McNemar exact unilateral p = 0.007812 -> significatif (p<0,05)
+   strate D : 67 paires ; echecs A3 0 ; echecs A'' 3 ; filets A3 1 ; filets A'' 7
+   strate B : 133 paires ; echecs A3 0 ; echecs A'' 4 ; filets A3 0 ; filets A'' 8
+   strate N : 55 paires ; echecs A3 0 ; echecs A'' 2 ; filets A3 0 ; filets A'' 3
+   (j) hmin A3 - A'' (toutes paires sans exception, n=200) : min -366.40, 1er centile -361.09, mediane +0.00
+   (j) hmin A3 - A'' (paires sans filet, n=185) : min -4.48, 1er centile -4.37, mediane +0.00
+   ergols A3 - A'' : moyenne -0.727 kg (contact des deux, n=193) ; +0.025 kg (sans filet, n=185)
+   (j) L2 : nurel declenche sur 148/390 graines, 194 liberations ; enregistrements sans champ nurel : 0 (attendu 0)
+   (j) P3 : nurel declenche sur 72/230 graines, 92 liberations ; enregistrements sans champ nurel : 0 (attendu 0)
+   controle bras A'' : enregistrements AVEC champ nurel : 0 (attendu 0)
