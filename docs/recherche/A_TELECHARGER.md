@@ -167,6 +167,11 @@ Types d'accès :
 | zaragoza2025dhmpc | Zaragoza Prous et al. 2025, MPC à horizon décroissant pour l'atterrissage de lanceurs (MDPI Aerospace) | `06 MPC et guidage embarque` | `2025_ZaragozaProus_decreasing-horizon-MPC-landing.pdf` | ouvert | https://www.mdpi.com/2226-4310/12/2/111/pdf | 2026-11-22 |
 | lishkova2024 | Lishkova et al. 2024, atterrissage lunaire avec divert faisable sous incertitude de navigation (CDC 2024, MERL) | `04 Incertitude - robuste, covariance, chance constraints` | `2024_Lishkova_divert-feasible-lunar-landing.pdf` | ouvert | https://merl.com/publications/docs/TR2024-174.pdf | 2026-11-22 |
 | kerrigan2000soft | Kerrigan & Maciejowski 2000, contraintes souples et pénalité exacte en MPC (UKACC Control 2000) | `06 MPC et guidage embarque` | `2000_Kerrigan_soft-constraints-exact-penalty-MPC.pdf` | ouvert | https://spiral.imperial.ac.uk/bitstreams/eab28a06-a8d9-4c8a-b1d8-16c61b63c105/download | 2026-11-22 |
+| menou2022aas | Ménou, Bourgeois, Petit 2022, guidage nominal et d'urgence par QP (AAS 22-604) | `06 MPC et guidage embarque` | `2022_Menou_nominal-emergency-landing-QP.pdf` | ouvert | https://cas.minesparis.psl.eu/~petit/papers/aas22/main.pdf | 2026-11-23 |
+| menou2022rb | Ménou, Bourgeois, Petit 2022, gestion des contraintes d'un atterrissage infaisable (HAL) | `06 MPC et guidage embarque` | `2022_Menou_managing-constraints-infeasible-landing.pdf` | ouvert | https://cas.minesparis.psl.eu/~petit/papers/rb22/main.pdf | 2026-11-23 |
+| nataf2026obpdg | Nataf & Shaferman 2026, descente propulsée optimale à poussée bornée sans collision (arXiv) | `01 LCvx - atterrissage propulse` | `2026_Nataf_bounded-thrust-powered-descent.pdf` | ouvert | https://arxiv.org/pdf/2606.17050 | 2026-11-23 |
+| blackmore2011tb | Blackmore & Açıkmeşe 2011, Tech Brief « Minimum Landing Error PDG » (NTRS) | `01 LCvx - atterrissage propulse` | `2011_Blackmore_minimum-landing-error-techbrief.pdf` | ouvert | https://ntrs.nasa.gov/citations/20120001230 | 2026-11-23 |
+| blackmore2010mle | Blackmore, Açıkmeşe, Scharf 2010, « Minimum-Landing-Error Powered-Descent Guidance for Mars Landing Using Convex Optimization », JGCD 33(4) | `01 LCvx - atterrissage propulse` | `2010_Blackmore_minimum-landing-error-PDG.pdf` | payant | https://login.gorgone.univ-toulouse.fr/login?url=https://arc.aiaa.org/doi/10.2514/1.47202 | 2026-11-23 |
 
 ## Téléchargés
 

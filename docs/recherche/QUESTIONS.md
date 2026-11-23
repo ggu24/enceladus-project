@@ -522,6 +522,7 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - **Constat** [VÉRIFIÉ : `simulation/descent.py` l. 32–38, `scripts/2026-11-22/cycle1/experimentateur/tw_check.py`] : le code utilise 3000 kg, 500 N, Isp 370 s, soit T/W (rapport poussée/poids) = $500/(3000\times0{,}1135)\approx1{,}47$ à la gravité d'Encelade (1,58 en fin de freinage). C'est **bas**, pas haut : sous l'Apollo LM (≈ 1,8, Wilhite 2008), un peu sous Starship HLS (1,54) et Argonaut (1,58), d'après le registre (Veille, critique) ; la fourchette « 1,8–3,3 » de l'Expérimentateur était fausse en bas. Consigne de Tomohiro cochée.
 - **Balayage** : aucune option $T_{\max}$ dans le code figé ; il faut un patch (`tmax=`, cache nominal par T/W), un rejeu d'identité, et décider **avant** de geler ou de réallouer $\beta^\star$, porte et filet. À 400 N (T/W 1,17), décélération nette ≈ 3,4 fois plus faible, freinage ≈ 3 fois plus long : TB = 1800 s probablement insuffisant (Ingénieur, Théoricien).
 - **Mon avis** : demander à Tomohiro / TUM la poussée réelle d'ENCORE ; au run du 23, 1000 N (faisable avec $\beta^\star$ gelé, test de stress déclaré) et 400 N (nominal seul : s'il dépasse 274 kg, c'est déjà un résultat) ; pas de balayage complet avant le bilan.
+- **23 nov., cycle 1 (exploratoire)** : nominaux NRHO L2 : 1000 N 213,8 kg ; 400 N infaisable à $t_b$ = 1800 et 1950 s, faisable à 2400 s (247,9 kg, 26 kg de marge). MC A‴ réglage gelé : 1000 N 19/20 (crash 4219 par le plafond $a_{zc}$ du filet), 400 N 4/10 (ergols). **Le réglage de 500 N ne se transporte pas** ; aucun seuil de T/W à écrire. Toujours à demander à Tomohiro / TUM : la poussée réelle d'ENCORE. Journal 2026-11-23.
 
 ### Q97. La latence de calcul n'est pas simulée : faut-il un essai avec retard ? (22 nov., cycle 1)
 
@@ -544,6 +545,24 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - **Mon avis** : vérifier sur les rejeux instrumentés (profil de poussée du filet) au run du 23, sans nouveau tirage ; si c'est confirmé, un filet « arrêt vertical d'abord » serait un remède simple, à pré-enregistrer à part. Ne rien écrire de causal dans le papier avant.
 - **22 nov., cycle 3 (hors échantillon, 39 nouveaux filets)** : **affaiblie** : $v_z\le-5{,}8$ m/s → échec dans 7/7 cas (aucun faux positif), mais la moitié des échecs a lieu au-dessus du seuil (−5,8 à −5,4 m/s mêlés) ; à écrire comme condition suffisante d'échec. Les 3 filets d'A‴ en P3 ($\hat\delta$ surestimé, 156–279 m) relèvent d'un autre mécanisme.
 
+- **23 nov., cycle 1 : TRANCHÉE (mécanisme)** : le filet plafonne la décélération verticale nette à $a_{zc}$ = 0,04 m/s² (`mc_final_vert2.py` l. 223, 242) alors que $T_{\max}/m-g\approx$ 0,066 m/s² ; la marge $h-(v_z^2-1{,}5^2)/(2a_{zc})$ classe 42/43 filets (post hoc) ; rejeux instrumentés : 0,0400 m/s² sur 100 % des pas. Remède post hoc `fbv` : 9/9 + 4219. Suite : Q100. Journal 2026-11-23.
+
+### Q100. Filet corrigé : plafond fixe relevé ($a_{zc}\ge$ 0,055 m/s²) ou plafond lié à la décélération requise (`fbv`) ? Et peut-on pré-enregistrer des paramètres choisis sur graines vues ? (23 nov., cycle 1)
+
+- **Constat** [VÉRIFIÉ : `scripts/2026-11-23/cycle1/experimentateur/issues_sortie.txt`] : `fbv=1` (plafond $\max(a_{zc},1{,}5a_{\text{req}})$, $v_0$ = 1 m/s, $h_s$ = 20 m) rattrape les 7 échecs d'A″ du v3 et la graine 4219 à 1000 N ; coût jusqu'à +39,5 kg (3277 à 13 kg du budget).
+- **Théoricien** : un $a_{zc}$ fixe ≥ 0,055 m/s² suffit à 500 N ; **Expérimentateur, Reviewer** : un plafond fixe bride encore 84 % de l'autorité à 1000 N ; `fbv` suit T/W. Le Reviewer a haché un plan (`scripts/2026-11-23/cycle1/reviewer/PLAN_FILET_FBV_24_v0.md` : A″ contre A″ + `fbv`, graines neuves, McNemar, garde-fou 0 dépassement de 274 kg) mais fige des paramètres choisis sur des graines vues.
+- **Mon avis** : `fbv` avec un garde-fou ergols ; paramètres figés tels quels et déclarés comme choisis post hoc (c'est l'évaluation sur graines neuves qui compte) ; Aug peut changer les valeurs avant le run.
+
+### Q101. La nouveauté de `nurel` survit-elle à Ménou, Bourgeois & Petit 2022 ? (23 nov., cycle 1)
+
+- **Constat** [VÉRIFIÉ : lecture via WebFetch de menou2022aas et menou2022rb] : mode d'urgence par cascade de LP qui négocie des paramètres (site, incidence) seulement si le QP est infaisable ; poussée non négociable ; marge éq. 11 jamais libérée ; pas de faisabilité récursive. Blackmore 2010 (Tech Brief) : repli « minimum landing error ».
+- **Texte proposé (Théoricien)** : « Ménou et al. restore feasibility a posteriori by negotiating mission parameters, while thrust is never negotiated. Chain A‴ withholds a thrust reserve $\beta^\star_j$ from every nominal replan a priori, so that the plan at node $j$ stays feasible at $j+1$ under bounded navigation and thrust errors (P25); the virtual control $\nu$ only detects infeasibility and returns this pre-allocated authority. No target or constraint is altered. »
+- **Mon avis** : la nouveauté se rétrécit (ne plus revendiquer « relâcher sur infaisabilité ») mais tient ; il reste à lire la thèse de Ménou 2023 et Açıkmeşe 2011, qui peuvent contenir une marge libérable.
+
+### Q102. Co-critère (c) du v3 : « non tenu en P3-D » ou « tenu au global » ? (23 nov., cycle 1)
+
+- **Constat** [VÉRIFIÉ : Reviewer, recalculé par l'Expérimentateur] : P3-D 3/86 = 3,5 % > 2 % (IC90 [1,0 ; 8,8]), L2-D 1,4 % ; les 3 filets sont rattrapés.
+- **Mon avis** : lecture littérale (non tenu), déclarée dans le papier avec le défaut du plan (seuil franchi dès 2 filets sur 86) ; aucune décision ne change.
 
 ## Tranchées
 
