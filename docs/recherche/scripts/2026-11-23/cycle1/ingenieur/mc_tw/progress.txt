@@ -1,0 +1,40 @@
+PREVISIONS_TW.md: OK
+gen_table_tw.py: OK
+DELTAS_tw.csv: OK
+CMD T1000 i0=4200 n=20 [tmax=1000] C=[scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60] F=[beta=0.02995 bprof=/tmp/claude-0/-home-claude-enceladus-project/5ce9621c-5781-5a2f-b8a1-fa31ea61210d/scratchpad/cycle1/ingenieur/mc_tw/bstar.json ebias=1 fb38=5 dmf=1 tov=1 dtab=/tmp/claude-0/-home-claude-enceladus-project/5ce9621c-5781-5a2f-b8a1-fa31ea61210d/scratchpad/cycle1/ingenieur/mc_tw/DELTAS_tw.csv sb=9.80665e-4] A2=[dhat=3 dhf=rls gb=1 hsub=1] N3=[nurel=1e-3] debut 02:25:08
+T1000 4200 fin 02:25:35
+T1000 4201 fin 02:26:01
+T1000 4202 fin 02:26:39
+T1000 4203 fin 02:27:11
+T1000 4204 fin 02:27:45
+T1000 4205 fin 02:28:12
+T1000 4206 fin 02:28:39
+T1000 4207 fin 02:29:09
+T1000 4208 fin 02:29:34
+T1000 4209 fin 02:30:08
+T1000 4210 fin 02:30:34
+T1000 4211 fin 02:31:02
+T1000 4212 fin 02:31:30
+T1000 4213 fin 02:31:57
+T1000 4214 fin 02:32:27
+T1000 4215 fin 02:33:02
+T1000 4216 fin 02:33:37
+T1000 4217 fin 02:34:06
+T1000 4218 fin 02:34:28
+T1000 4219 fin 02:35:03
+T1000 TERMINE 02:35:03
+PREVISIONS_TW.md: OK
+gen_table_tw.py: OK
+DELTAS_tw.csv: OK
+CMD T400 i0=4220 n=10 [tmax=400 tb=2400 tlead=1260] C=[scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60] F=[beta=0.02995 bprof=/tmp/claude-0/-home-claude-enceladus-project/5ce9621c-5781-5a2f-b8a1-fa31ea61210d/scratchpad/cycle1/ingenieur/mc_tw/bstar.json ebias=1 fb38=5 dmf=1 tov=1 dtab=/tmp/claude-0/-home-claude-enceladus-project/5ce9621c-5781-5a2f-b8a1-fa31ea61210d/scratchpad/cycle1/ingenieur/mc_tw/DELTAS_tw.csv sb=9.80665e-4] A2=[dhat=3 dhf=rls gb=1 hsub=1] N3=[nurel=1e-3] debut 02:35:05
+T400 4220 fin 02:36:01
+T400 4221 fin 02:37:04
+T400 4222 fin 02:38:00
+T400 4223 fin 02:38:53
+T400 4224 fin 02:40:13
+T400 4225 fin 02:41:01
+T400 4226 fin 02:41:54
+T400 4227 fin 02:42:47
+T400 4228 fin 02:43:31
+T400 4229 fin 02:44:13
+T400 TERMINE 02:44:13

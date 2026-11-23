@@ -1,0 +1,3 @@
+  xi : forme (7,), ecart max 0.000e+00
+NOMINAL IDENTIQUE
+autonomy.targeting.TargetingError: nominal infaisable (T_max 400 N, TB 1800 s, TLEAD 960 s) : nu 0.21, ecart 0.00044 m / 21.6 m/s

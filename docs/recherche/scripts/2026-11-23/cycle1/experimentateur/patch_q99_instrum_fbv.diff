@@ -1,0 +1,46 @@
+--- a/docs/recherche/scripts/2026-11-21/cycle4/pilote/code/mc_final_vert2.py	2026-11-23 02:18:42.707724937 +0100
++++ b/mc_final_vert2.py (copie experimentateur 23 nov.)	2026-11-23 02:20:12.575285581 +0100
+@@ -196,6 +196,10 @@
+ NO38 = int(kw.get('no38', 0))   # 1 : pas de replanification au noeud N-2 (plan du noeud 36 execute jusqu'a la porte)
+ # [cycle4 16 nov., Reviewer, Q49] FB38 : regle de repli pre-enregistree (PREREG.txt) : si nu_j > 1e-3 au noeud 38 (fb38=1) ou 36/38 (fb38=2) -> loi P66 (M.terminal) jusqu'au contact
+ FB38 = int(kw.get('fb38', 0)); FBTH = float(kw.get('fbth', 1e-3))
++# [Experimentateur 23 nov. c1, Q99] FBT : trace du filet (instrumentation seule, ne change rien au calcul) ; FBV=1 : filet 'arret vertical d'abord' (POST HOC) :
++#   la borne montante azc de l'acceleration verticale nette est relevee a max(azc, FBVK * a_req), a_req = (v_desc^2 - FBV0^2) / (2 max(h - FBVH, 1)) (estime),
++#   bornee par T_max (clip existant) ; descente (borne -azc) inchangee. FBV=0 : code d'origine.
++FBT = []; FBV = int(kw.get('fbv', 0)); FBVK = float(kw.get('fbvk', 1.5)); FBV0 = float(kw.get('fbv0', 1.0)); FBVH = float(kw.get('fbvh', 20.0))
+ 
+ 
+ def MEAS(xt, xh, P, bh, rn):
+@@ -239,12 +243,22 @@
+         fn = model.f(np.r_[xh[:6], xh[6]], np.zeros(4))[3:6]
+         us = a_s - C @ fn; umax = ld.T_max / L * np.exp(-x[6])          # repere du site (C orthogonale)
+         uz = float(UH @ us); uhv = Pm @ us
+-        if desc: gz = -float(UH @ (C @ fn)); uz = gz + float(np.clip(uz - gz, -azc / 1e3, azc / 1e3))
++        uz0 = uz; gz = -float(UH @ (C @ fn)); azu = azc
++        if desc and FBV:
++            hz = UH @ r_s * L; vzd = -float(UH @ v_s) * L
++            if vzd > FBV0: azu = max(azc, FBVK * (vzd ** 2 - FBV0 ** 2) / (2 * max(hz - FBVH, 1.0)))
++        if desc: uz = gz + float(np.clip(uz - gz, -azc / 1e3, azu / 1e3))
++        uz1 = uz
+         uz = float(np.clip(uz, -umax, umax)); hmax = np.sqrt(max(umax ** 2 - uz ** 2, 0.0))
+         if np.linalg.norm(uhv) > hmax: uhv = uhv * hmax / np.linalg.norm(uhv)
+         u = Ci @ (uz * UH + uhv); nu_ = np.linalg.norm(u)
+         u, nu_ = M.tfloor(u, umax)   # [19 c1, Q70] T_min dans le filet
+         w = np.r_[u, nu_]; tov_rec(w, x, 't'); p = np.exp(x[6]) * wtrue(w, x)
++        if TRACE:   # [23 c1] trace filet (m/s^2, m, m/s) : verite et commande ; p[:3]/exp(x6) = acceleration de poussee reelle (modele)
++            vt = C @ x[3:6] * L; ur = C @ (p[:3] / np.exp(x[6])) * 1e3; uc = C @ u * 1e3
++            FBT.append([round(tt - t0, 1), round(M.hgt(x) * L, 2), round(float(UH @ vt), 3), round(float(np.linalg.norm(Pm @ vt)), 3), round(float(UH @ v_s) * L, 3),
++                        round(uz0 * 1e3, 5), round(uz1 * 1e3, 5), round(float(UH @ uc), 5), round(float(np.linalg.norm(uc)), 5), round(umax * 1e3, 5),
++                        round(float(np.linalg.norm(uc)) / (umax * 1e3), 4), round(float(UH @ ur), 5), round(float(np.linalg.norm(ur)), 5), round(gz * 1e3, 5), round(azu * 1.0, 4), int(busy), h_desc is None])
+         ev = lambda s_, y: M.hgt(y); ev.terminal = True; ev.direction = -1
+         sol = solve_ivp(lambda s_, y: model.f(y, p / np.exp(y[6])), (tt, tt + dt), x, method='DOP853', rtol=1e-10, atol=1e-12, events=ev)
+         x = sol.y[:, -1]; tt = sol.t[-1]
+@@ -493,6 +507,8 @@
+     if NAV == 'ekf' and EBIAS: out.update(ebias=1, nees12=[round(v, 2) for v in NEES12], btrace=TB_, bz_hat_m=round(float(UHs @ BMH[0]), 2), bh_hat_m=round(float(np.linalg.norm(PHs @ BMH[0])), 2),
+                                          bh_err_m=round(float(np.linalg.norm(PHs @ (BMAP[0] - BMH[0]))), 2))
+     if FB38: out['fb38'] = fbinfo if TRIG[0] is not None else None
++    if TRACE and FBT: out['fbtrace'] = dict(cols=['t', 'h', 'vz', 'vh', 'vz_est', 'uz_kv', 'uz_azc', 'uz_cmd', 'u_cmd', 'umax', 'u_umax', 'uz_reel', 'u_reel', 'gz_est', 'azu', 'busy', 'avant_desc'], rows=list(FBT)); del FBT[:]
++    if FBV: out['fbv'] = dict(k=FBVK, v0=FBV0, h=FBVH)
+     if TRACE: out['trace'] = TRC
+     if M.DIAG: out['diag'] = dict(replan=DGR, nodes=DGN)
+     if float(kw.get('nurel', 0)) > 0: out['nurel'] = dict(thr=float(kw['nurel']), rel=NREL)

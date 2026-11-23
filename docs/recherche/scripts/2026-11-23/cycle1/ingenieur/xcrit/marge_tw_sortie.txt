@@ -1,0 +1,7 @@
+graine 4219 : h 596.2 m, vz -10.27, vh 25.00 m/s ; marge(azc=0,04) -693 m ; marge(T/m-g=0.242) +383 m ; issue vz_td -7.83 vh_td 4.24 why ['vz', 'vh']
+graine 4220 : h 225.6 m, vz -2.25, vh 9.97 m/s ; marge(azc=0,04) +191 m ; marge(T/m-g=0.032) +182 m ; issue vz_td -1.02 vh_td 0.03 why ['ergols']
+graine 4221 : h 323.0 m, vz -4.48, vh 7.45 m/s ; marge(azc=0,04) +101 m ; marge(T/m-g=0.032) +45 m ; issue vz_td -1.01 vh_td 7.04 why ['vh', 'rh']
+graine 4223 : h 226.9 m, vz -1.90, vh 10.42 m/s ; marge(azc=0,04) +210 m ; marge(T/m-g=0.032) +206 m ; issue vz_td -1.01 vh_td 0.05 why ['ergols']
+graine 4225 : h 197.0 m, vz -1.48, vh 11.10 m/s ; marge(azc=0,04) +198 m ; marge(T/m-g=0.032) +198 m ; issue vz_td -0.99 vh_td 0.06 why ['ergols']
+graine 4227 : h 243.9 m, vz -2.42, vh 9.82 m/s ; marge(azc=0,04) +199 m ; marge(T/m-g=0.032) +187 m ; issue vz_td -1.01 vh_td 0.03 why ['ergols']
+graine 4229 : h 317.0 m, vz -3.80, vh 8.20 m/s ; marge(azc=0,04) +165 m ; marge(T/m-g=0.032) +126 m ; issue vz_td -0.98 vh_td 0.03 why ['ergols']

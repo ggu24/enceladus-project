@@ -1,0 +1,40 @@
+R0 debut 02:17:44
+R0 fin 02:18:32
+E1 nominal tmax=500 debut 02:19:42
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+Orbit initialized via its initial state
+T_max 500.0 N, TB 1800 s, TLEAD 960 s, cache nominal_NRHO_L2_T500_tb1800_tl960.pkl, 19.0 s
+r : {'iters': 10, 'cpu': 7.0, 'nu': 3.000416304528918e-11, 'fuel_brake': 211.33535543763674, 'm_end': 2783.2260677258387, 'miss_r_m': 1.43754831320345e-06, 'miss_v_ms': 3.4695150707043554e-09, 'hmin_km': -3.8613734432146885e-10, 'feas': True} fuel_deorb 5.439
+  t : forme (41,), ecart max 0.000e+00
+  X : forme (41, 7), ecart max 0.000e+00
+  W : forme (40, 4), ecart max 0.000e+00
+  xi : forme (7,), ecart max 0.000e+00
+NOMINAL IDENTIQUE
+graine 1129 : 642 feuilles, 0 differences (exclus ['cpu', 't_replan_med_s'])
+E1 fin 02:20:41
+E2 [tmax=1000] debut 02:20:41
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+Orbit initialized via its initial state
+T_max 1000.0 N, TB 1800 s, TLEAD 960 s, cache nominal_NRHO_L2_T1000_tb1800_tl960.pkl, 54.8 s
+r : {'iters': 49, 'cpu': 41.3, 'nu': 3.166017648279094e-11, 'fuel_brake': 208.36436055434433, 'm_end': 2786.197062609131, 'miss_r_m': 2.201042086638951e-06, 'miss_v_ms': 2.752837346253226e-09, 'hmin_km': -4.6139803089317866e-10, 'feas': True} fuel_deorb 5.439
+E2 [tmax=400] debut 02:21:47
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+Orbit initialized via its initial state
+T_max 400.0 N, TB 1800 s, TLEAD 960 s, cache nominal_NRHO_L2_T400_tb1800_tl960.pkl, 61.3 s
+r : {'iters': 60, 'cpu': 49.0, 'nu': 0.20955238853817207, 'fuel_brake': 268.5614232521398, 'm_end': 2725.9999999113356, 'miss_r_m': 0.00044034282958470224, 'miss_v_ms': 21.593137626032807, 'hmin_km': -1.3844524460182583e-07, 'feas': False} fuel_deorb 5.439
+E2 [tmax=400 tb=1950 tlead=1035] debut 02:23:00
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+Orbit initialized via its initial state
+T_max 400.0 N, TB 1950 s, TLEAD 1035 s, cache nominal_NRHO_L2_T400_tb1950_tl1035.pkl, 63.1 s
+r : {'iters': 60, 'cpu': 49.8, 'nu': 0.12459905700272657, 'fuel_brake': 268.5614230056717, 'm_end': 2726.0000001578037, 'miss_r_m': 0.001810750272556786, 'miss_v_ms': 13.596527696463346, 'hmin_km': -6.447469331760658e-07, 'feas': False} fuel_deorb 5.439
+E2 [tmax=400 tb=2400 tlead=1260] debut 02:24:16
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+Orbit initialized via its initial state
+T_max 400.0 N, TB 2400 s, TLEAD 1260 s, cache nominal_NRHO_L2_T400_tb2400_tl1260.pkl, 36.4 s
+r : {'iters': 29, 'cpu': 23.6, 'nu': 1.981317959953255e-08, 'fuel_brake': 242.47788893227425, 'm_end': 2752.083534231201, 'miss_r_m': 3.475572633498815e-06, 'miss_v_ms': 4.3661722168374015e-09, 'hmin_km': -3.282565330664511e-09, 'feas': True} fuel_deorb 5.439
+TERMINE 02:25:04

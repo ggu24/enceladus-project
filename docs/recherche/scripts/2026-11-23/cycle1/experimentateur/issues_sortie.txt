@@ -1,0 +1,14 @@
+code/R_instr.jsonl 3214 contact_ok False hmin_cont 370.04 rh_map 300.56 principal False fuel 215.071 t_term 73.4
+code/R_instr.jsonl 3182 contact_ok False hmin_cont 367.37 rh_map 94.15 principal False fuel 217.606 t_term 94.5
+code/R_instr.jsonl 3187 contact_ok False hmin_cont 385.96 rh_map 80.71 principal False fuel 221.137 t_term 116.7
+code/R_instr.jsonl 3219 contact_ok True hmin_cont 407.0 rh_map 16.09 principal True fuel 244.141 t_term 372.0
+code/R_instr.jsonl 3166 contact_ok True hmin_cont 396.71 rh_map 30.46 principal True fuel 239.973 t_term 328.3
+code/R_fbv.jsonl 3214 contact_ok True hmin_cont 370.04 rh_map 18.93 principal True fuel 254.602 t_term 478.8
+code/R_fbv.jsonl 3182 contact_ok True hmin_cont 367.37 rh_map 22.76 principal True fuel 246.888 t_term 420.8
+code/R_fbv.jsonl 3187 contact_ok True hmin_cont 385.96 rh_map 17.85 principal True fuel 241.681 t_term 353.7
+code/R_fbv.jsonl 3219 contact_ok True hmin_cont 407.0 rh_map 15.23 principal True fuel 248.936 t_term 426.5
+code/R_fbv.jsonl 3166 contact_ok True hmin_cont 396.71 rh_map 32.37 principal True fuel 247.397 t_term 414.9
+code/R_fbv2.jsonl 3222 contact_ok True hmin_cont 408.8 rh_map 18.46 principal True fuel 259.082 t_term 538.5 td -1.003 0.085
+code/R_fbv2.jsonl 3273 contact_ok True hmin_cont 403.55 rh_map 19.94 principal True fuel 252.886 t_term 478.5 td -1.028 0.058
+code/R_fbv2.jsonl 3128 contact_ok True hmin_cont 387.2 rh_map 2.65 principal True fuel 246.026 t_term 417.8 td -1.029 0.033
+code/R_fbv2.jsonl 3277 contact_ok True hmin_cont 360.1 rh_map 23.87 principal True fuel 261.009 t_term 554.4 td -0.966 0.022

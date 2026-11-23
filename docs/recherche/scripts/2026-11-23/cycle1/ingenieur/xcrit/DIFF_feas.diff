@@ -1,0 +1,29 @@
+--- a/mc_term_TR.py
++++ b/mc_term_TR.py
+@@ -51,7 +51,7 @@
+ 
+ 
+ def nominal():
+-    if os.path.exists(NOM) and not int(kw.get('nocache', 0)): return pickle.load(open(NOM, 'rb'))
++    if os.path.exists(NOM) and not int(kw.get('nocache', 0)): return _feas_ok(pickle.load(open(NOM, 'rb')))
+     x0 = A.start_state(ORB, 'apo'); tp, _ = A.time_to_periapsis(x0, 9 * 3600)
+     if int(kw.get('homot', 1)):   # [cycle3 16 nov., Theoricien] homotopie + pas bornes de o9.py (2026-11-13/cycle4, l. 20-41) : branche 6,4 m/s
+         dv, T, err, rv = target_homot(x0, HP, tp)
+@@ -64,9 +64,17 @@
+     r, X, W = seq.brake(xi, t, iters=60, **(dict(tmin=TMIN, tminlin=TMINLIN) if TMIN > 0 else {}))
+     d = dict(xi=xi, t=t, X=X, W=W, r=r, dv_deorb=dvn, fuel_deorb=ld.m0 - m1)
+     d.update(err_m=float(err), method='homotopie' if HOMOT else 'seq.target', orb=ORB, T_peri=float(T))
++    _feas_ok(d)   # [Ingenieur 23 nov. c1] AVANT la mise en cache : un nominal infaisable n'est jamais ecrit ni utilise
+     tmp = NOM + '.%d.tmp' % os.getpid(); pickle.dump(d, open(tmp, 'wb')); os.replace(tmp, NOM); return d   # ecriture atomique (2 flux)
+ 
+ 
++def _feas_ok(d):
++    """[Ingenieur 23 nov. c1] refuse un nominal infaisable (seq.py l. 105 : hmin > -10 m, nu < 1e-6, ecart final < 50 m et < 0,5 m/s) ; nofeas=1 : ancien comportement."""
++    if not d['r']['feas'] and not int(kw.get('nofeas', 0)):
++        raise TargetingError('nominal infaisable (T_max %g N, TB %g s, TLEAD %g s) : nu %.3g, ecart %.3g m / %.3g m/s' % (ld.T_max, TB, TLEAD, d['r']['nu'], d['r']['miss_r_m'], d['r']['miss_v_ms']))
++    return d
++
++
+ BETA = float(kw.get("beta", 0.03))
+ HOVER = int(kw.get("hover", 0)); HG = float(kw.get("hg", 0.050)); VG = float(kw.get("vg", 0.001)); HFLOOR = float(kw.get("hfloor", 0.040)) if HG > 0 else 0.0
+ UH = model.r_site / np.linalg.norm(model.r_site)

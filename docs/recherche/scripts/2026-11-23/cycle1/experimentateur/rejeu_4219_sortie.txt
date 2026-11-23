@@ -1,0 +1,7 @@
+fb38 identiques avant filet: True {'j': 38, 'h_m': 596.2, 'vz': -10.267, 'vh': 25.005, 'rh_m': 1023.8, 'hmin_m': 596.22}
+orig td {'landed': True, 't_term': 65.7, 'vz': -7.83, 'vh': 4.237, 'rh': 63.36, 'hmin_before': 0.0012844414651738134, 'h_desc': 5.2, 't_hover': 65.0} fuel 208.304 rh_map 56.91 hmin_cont 596.22
+fbv td {'landed': True, 't_term': 292.1, 'vz': -0.995, 'vh': 0.052, 'rh': 27.46, 'hmin_before': 7.273428690268702e-05, 'h_desc': 12.7, 't_hover': 268.5} fuel 233.434 rh_map 39.96 hmin_cont 596.22
+h<=500 t 10.0 vz -9.00 vh 22.46 anet 0.1253 azu 0.125 umax-g 0.243 u/umax 1.000
+h<=300 t 36.5 vz -6.15 vh 15.28 anet 0.0988 azu 0.099 umax-g 0.244 u/umax 1.000
+h<=100 t 83.5 vz -2.65 vh 1.34 anet 0.0579 azu 0.058 umax-g 0.246 u/umax 1.000
+h<=20 t 159.5 vz -0.07 vh 0.54 anet 0.0001 azu 0.040 umax-g 0.247 u/umax 0.315

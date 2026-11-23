@@ -1,0 +1,6 @@
+CONF3_P3 D d>=0.5% n 86 filets 3 3.49% IC90 bilat [1.0 ; 8.8]
+CONF3_P3 B d<0.5% n 144 filets 0 0.00% IC90 bilat [0.0 ; 2.1]
+CONF3_P3 N |d|<=0.5% n 57 filets 0 0.00% IC90 bilat [0.0 ; 5.1]
+CONF3_L2 D d>=0.5% n 146 filets 2 1.37% IC90 bilat [0.2 ; 4.2]
+CONF3_L2 B d<0.5% n 244 filets 0 0.00% IC90 bilat [0.0 ; 1.2]
+CONF3_L2 N |d|<=0.5% n 98 filets 0 0.00% IC90 bilat [0.0 ; 3.0]

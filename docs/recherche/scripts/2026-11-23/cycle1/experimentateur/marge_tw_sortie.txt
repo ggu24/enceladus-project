@@ -1,0 +1,9 @@
+== TW_T1000.jsonl : 20 tirages, 1 filets
+  4219 h 596.2 vz -10.27 vh 25.00 rh 1023.8 | a_net 0.0400 marge -693.3 -> predit ECHEC | td vz -7.83 vh 4.237 fuel 208.3 rh_map 56.91 -> ECHEC
+== TW_T400.jsonl : 10 tirages, 6 filets
+  4220 h 225.6 vz -2.25 vh 9.97 rh 469.5 | a_net 0.0345 marge +185.0 -> predit OK | td vz -1.02 vh 0.026 fuel 297.4 rh_map 14.62 -> ECHEC
+  4221 h 323.0 vz -4.48 vh 7.45 rh 162.3 | a_net 0.0327 marge +50.9 -> predit OK | td vz -1.006 vh 7.036 fuel 263.9 rh_map 746.59 -> ECHEC
+  4223 h 226.9 vz -1.90 vh 10.42 rh 522.7 | a_net 0.0347 marge +207.2 -> predit OK | td vz -1.011 vh 0.052 fuel 300.2 rh_map 58.74 -> ECHEC
+  4225 h 197.0 vz -1.48 vh 11.10 rh 604.1 | a_net 0.0345 marge +197.7 -> predit OK | td vz -0.992 vh 0.058 fuel 297.8 rh_map 34.7 -> ECHEC
+  4227 h 243.9 vz -2.42 vh 9.82 rh 374.9 | a_net 0.0347 marge +191.8 -> predit OK | td vz -1.006 vh 0.031 fuel 300.4 rh_map 43.11 -> ECHEC
+  4229 h 317.0 vz -3.80 vh 8.20 rh 222.6 | a_net 0.0354 marge +145.4 -> predit OK | td vz -0.984 vh 0.033 fuel 314.1 rh_map 43.19 -> ECHEC

@@ -1,0 +1,17 @@
+== code/R_fbv2.jsonl
+  3222  td vz -1.003 vh 0.085 fuel 259.082 | identique CONF3_A2 (td, fuel) : False | fbv : {'k': 1.5, 'v0': 1.0, 'h': 20.0}
+     h0 408.8 vz0 -6.74 vh0 6.09 | phase vz<-1,5 : 185 pas (92 s) | ecretage azc actif sur 185/185 pas de cette phase
+     phase de freinage : a_net cmd med 0.0627 [0.0400 ; 0.0660] m/s2, a_net reel med 0.0629, plafond net (T_max vertical) med 0.0660 -> fraction utilisee 0.95
+     ||T||/T_max cmd med 1.000 [1.000 ; 1.000] ; uz_cmd/umax med 0.982 ; commande kv (avant azc) med 0.510 m/s2 net
+  3273  td vz -1.028 vh 0.058 fuel 252.886 | identique CONF3_A2 (td, fuel) : False | fbv : {'k': 1.5, 'v0': 1.0, 'h': 20.0}
+     h0 403.6 vz0 -6.43 vh0 6.03 | phase vz<-1,5 : 187 pas (94 s) | ecretage azc actif sur 187/187 pas de cette phase
+     phase de freinage : a_net cmd med 0.0525 [0.0400 ; 0.0660] m/s2, a_net reel med 0.0524, plafond net (T_max vertical) med 0.0661 -> fraction utilisee 0.79
+     ||T||/T_max cmd med 1.000 [1.000 ; 1.000] ; uz_cmd/umax med 0.924 ; commande kv (avant azc) med 0.444 m/s2 net
+  3128  td vz -1.029 vh 0.033 fuel 246.026 | identique CONF3_A2 (td, fuel) : False | fbv : {'k': 1.5, 'v0': 1.0, 'h': 20.0}
+     h0 387.2 vz0 -6.05 vh0 6.41 | phase vz<-1,5 : 188 pas (94 s) | ecretage azc actif sur 188/188 pas de cette phase
+     phase de freinage : a_net cmd med 0.0491 [0.0400 ; 0.0659] m/s2, a_net reel med 0.0470, plafond net (T_max vertical) med 0.0661 -> fraction utilisee 0.74
+     ||T||/T_max cmd med 1.000 [1.000 ; 1.000] ; uz_cmd/umax med 0.905 ; commande kv (avant azc) med 0.400 m/s2 net
+  3277  td vz -0.966 vh 0.022 fuel 261.009 | identique CONF3_A2 (td, fuel) : False | fbv : {'k': 1.5, 'v0': 1.0, 'h': 20.0}
+     h0 360.1 vz0 -5.93 vh0 7.36 | phase vz<-1,5 : 171 pas (86 s) | ecretage azc actif sur 171/171 pas de cette phase
+     phase de freinage : a_net cmd med 0.0567 [0.0400 ; 0.0660] m/s2, a_net reel med 0.0537, plafond net (T_max vertical) med 0.0661 -> fraction utilisee 0.86
+     ||T||/T_max cmd med 1.000 [1.000 ; 1.000] ; uz_cmd/umax med 0.948 ; commande kv (avant azc) med 0.409 m/s2 net

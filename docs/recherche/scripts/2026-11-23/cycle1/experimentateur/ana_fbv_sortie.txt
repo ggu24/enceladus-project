@@ -1,0 +1,51 @@
+== code/R_fbv.jsonl
+  3214  td vz -0.317 vh 0.032 fuel 254.602 | identique CONF3_A2 (td, fuel) : False | fbv : {'k': 1.5, 'v0': 1.0, 'h': 20.0}
+     h0 370.0 vz0 -6.50 vh0 6.03 | phase vz<-1,5 : 172 pas (86 s) | ecretage azc actif sur 172/172 pas de cette phase
+     phase de freinage : a_net cmd med 0.0659 [0.0400 ; 0.0661] m/s2, a_net reel med 0.0656, plafond net (T_max vertical) med 0.0661 -> fraction utilisee 1.00
+     ||T||/T_max cmd med 1.000 [1.000 ; 1.000] ; uz_cmd/umax med 1.000 ; commande kv (avant azc) med 0.495 m/s2 net
+     h<=300 m : t   11.5 vz  -5.75 vh  6.03 a_net_cmd 0.0659 ||T||/Tmax 1.000 busy 1
+     h<=200 m : t   31.5 vz  -4.43 vh  6.03 a_net_cmd 0.0660 ||T||/Tmax 1.000 busy 1
+     h<=100 m : t   59.5 vz  -2.67 vh  5.42 a_net_cmd 0.0540 ||T||/Tmax 1.000 busy 1
+     h<= 50 m : t   83.0 vz  -1.62 vh  3.46 a_net_cmd 0.0400 ||T||/Tmax 1.000 busy 1
+     h<= 20 m : t  112.0 vz  -0.46 vh  0.74 a_net_cmd 0.0400 ||T||/Tmax 1.000 busy 1
+     h<=  5 m : t  385.5 vz  -0.04 vh  0.53 a_net_cmd 0.0000 ||T||/Tmax 0.625 busy 1
+  3182  td vz -0.965 vh 0.104 fuel 246.888 | identique CONF3_A2 (td, fuel) : False | fbv : {'k': 1.5, 'v0': 1.0, 'h': 20.0}
+     h0 367.4 vz0 -5.78 vh0 6.74 | phase vz<-1,5 : 169 pas (84 s) | ecretage azc actif sur 169/169 pas de cette phase
+     phase de freinage : a_net cmd med 0.0488 [0.0400 ; 0.0659] m/s2, a_net reel med 0.0488, plafond net (T_max vertical) med 0.0661 -> fraction utilisee 0.74
+     ||T||/T_max cmd med 1.000 [1.000 ; 1.000] ; uz_cmd/umax med 0.903 ; commande kv (avant azc) med 0.390 m/s2 net
+     h<=300 m : t   13.0 vz  -4.92 vh  6.74 a_net_cmd 0.0656 ||T||/Tmax 1.000 busy 1
+     h<=200 m : t   36.5 vz  -3.54 vh  5.62 a_net_cmd 0.0518 ||T||/Tmax 1.000 busy 1
+     h<=100 m : t   73.5 vz  -1.93 vh  2.40 a_net_cmd 0.0400 ||T||/Tmax 1.000 busy 1
+     h<= 50 m : t  205.5 vz  -0.01 vh  1.24 a_net_cmd 0.0002 ||T||/Tmax 0.633 busy 1
+     h<= 20 m : t  400.5 vz  -0.96 vh  0.10 a_net_cmd -0.0001 ||T||/Tmax 0.624 busy 0
+     h<=  5 m : t  416.0 vz  -0.96 vh  0.10 a_net_cmd -0.0001 ||T||/Tmax 0.624 busy 0
+  3187  td vz -0.994 vh 0.075 fuel 241.681 | identique CONF3_A2 (td, fuel) : False | fbv : {'k': 1.5, 'v0': 1.0, 'h': 20.0}
+     h0 386.0 vz0 -5.54 vh0 7.18 | phase vz<-1,5 : 183 pas (92 s) | ecretage azc actif sur 183/183 pas de cette phase
+     phase de freinage : a_net cmd med 0.0431 [0.0400 ; 0.0609] m/s2, a_net reel med 0.0412, plafond net (T_max vertical) med 0.0662 -> fraction utilisee 0.65
+     ||T||/T_max cmd med 1.000 [1.000 ; 1.000] ; uz_cmd/umax med 0.871 ; commande kv (avant azc) med 0.382 m/s2 net
+     h<=300 m : t   17.0 vz  -4.60 vh  6.28 a_net_cmd 0.0540 ||T||/Tmax 1.000 busy 1
+     h<=200 m : t   42.5 vz  -3.39 vh  4.37 a_net_cmd 0.0442 ||T||/Tmax 1.000 busy 1
+     h<=100 m : t   79.5 vz  -1.96 vh  1.00 a_net_cmd 0.0400 ||T||/Tmax 1.000 busy 1
+     h<= 50 m : t  126.5 vz  -0.29 vh  1.72 a_net_cmd 0.0102 ||T||/Tmax 0.693 busy 1
+     h<= 20 m : t  334.0 vz  -0.99 vh  0.07 a_net_cmd -0.0010 ||T||/Tmax 0.620 busy 0
+     h<=  5 m : t  349.0 vz  -0.99 vh  0.07 a_net_cmd -0.0001 ||T||/Tmax 0.625 busy 0
+  3219  td vz -0.969 vh 0.030 fuel 248.936 | identique CONF3_A2 (td, fuel) : False | fbv : {'k': 1.5, 'v0': 1.0, 'h': 20.0}
+     h0 407.0 vz0 -5.58 vh0 7.19 | phase vz<-1,5 : 183 pas (92 s) | ecretage azc actif sur 174/183 pas de cette phase
+     phase de freinage : a_net cmd med 0.0411 [0.0258 ; 0.0599] m/s2, a_net reel med 0.0411, plafond net (T_max vertical) med 0.0662 -> fraction utilisee 0.62
+     ||T||/T_max cmd med 1.000 [1.000 ; 1.000] ; uz_cmd/umax med 0.860 ; commande kv (avant azc) med 0.397 m/s2 net
+     h<=300 m : t   22.0 vz  -4.37 vh  5.86 a_net_cmd 0.0504 ||T||/Tmax 1.000 busy 1
+     h<=200 m : t   48.5 vz  -3.17 vh  3.63 a_net_cmd 0.0400 ||T||/Tmax 1.000 busy 1
+     h<=100 m : t   91.0 vz  -1.50 vh  0.45 a_net_cmd 0.0400 ||T||/Tmax 1.000 busy 1
+     h<= 50 m : t  187.5 vz  -0.10 vh  1.51 a_net_cmd 0.0028 ||T||/Tmax 0.649 busy 1
+     h<= 20 m : t  406.0 vz  -0.97 vh  0.03 a_net_cmd -0.0001 ||T||/Tmax 0.623 busy 0
+     h<=  5 m : t  421.5 vz  -0.97 vh  0.03 a_net_cmd 0.0000 ||T||/Tmax 0.624 busy 0
+  3166  td vz -0.962 vh 0.061 fuel 247.397 | identique CONF3_A2 (td, fuel) : False | fbv : {'k': 1.5, 'v0': 1.0, 'h': 20.0}
+     h0 396.7 vz0 -5.57 vh0 6.85 | phase vz<-1,5 : 178 pas (89 s) | ecretage azc actif sur 178/178 pas de cette phase
+     phase de freinage : a_net cmd med 0.0421 [0.0400 ; 0.0613] m/s2, a_net reel med 0.0420, plafond net (T_max vertical) med 0.0662 -> fraction utilisee 0.64
+     ||T||/T_max cmd med 1.000 [1.000 ; 1.000] ; uz_cmd/umax med 0.866 ; commande kv (avant azc) med 0.398 m/s2 net
+     h<=300 m : t   19.5 vz  -4.46 vh  5.77 a_net_cmd 0.0525 ||T||/Tmax 1.000 busy 1
+     h<=200 m : t   45.5 vz  -3.23 vh  3.68 a_net_cmd 0.0416 ||T||/Tmax 1.000 busy 1
+     h<=100 m : t   87.5 vz  -1.55 vh  0.24 a_net_cmd 0.0400 ||T||/Tmax 1.000 busy 1
+     h<= 50 m : t  184.0 vz  -0.10 vh  0.84 a_net_cmd 0.0028 ||T||/Tmax 0.645 busy 1
+     h<= 20 m : t  394.5 vz  -0.96 vh  0.06 a_net_cmd -0.0000 ||T||/Tmax 0.624 busy 1
+     h<=  5 m : t  410.0 vz  -0.96 vh  0.06 a_net_cmd 0.0001 ||T||/Tmax 0.624 busy 1
