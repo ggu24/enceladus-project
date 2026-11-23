@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Mise à jour le 23 nov. 2026, cycles 1–3 (journal : `journal/2026-11-23.md`). L'historique est dans les journaux des 17 au 23.*
+*Mise à jour le 23 nov. 2026, cycles 1–4 (journal : `journal/2026-11-23.md`). L'historique est dans les journaux des 17 au 23.*
 
 Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), MC (Monte Carlo), EKF (filtre de Kalman étendu), NEES (test de cohérence d'un filtre), CP (borne de Clopper-Pearson), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids), IAC (International Astronautical Congress), JGCD (Journal of Guidance, Control, and Dynamics).
 
@@ -12,6 +12,7 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 
 - **RÉSULTAT (cycles 2–3) : pilote pré-enregistré du filet corrigé, H3 ACCEPTÉE** : graines neuves 5000–5399, chaîne A″ ; 25 filets, A″ + `fbv` 25/25 contre 13/25 (12 contre 0, McNemar $p=2{,}4\cdot10^{-4}$), 0 dépassement de 274 kg (max 257,5 kg), $v_h$ ≤ 0,29 m/s, 10/10 contrôles identiques, recalcul indépendant concordant. [PUBLIABLE] en §9 sous portée (paramètres choisis sur graines vues, A″, 500 N, $T_{\max}/m-g>a_{zc}$) ; la chaîne A‴ du papier garde le filet d'origine. Résultats : `scripts/2026-11-23/cycle3/reviewer/RESULTATS_FBV.md`.
 - Échecs $v_h$ à marge verticale positive expliqués (reciblage pendant un freinage jamais arrêté ; condition (S), 25/25) ; $\delta>0$ non compensé dans le filet (`wcmd`, Q104). `fbv` sans effet à 400 N.
+- Cycle 4 (exploratoire) : `fbv` 25/25 tient à $k_{\text{fb}}$ = 2 et $h_{\text{fb}}$ = 40 m, pas à $k_{\text{fb}}$ = 1 (23/25) ; papier v0.3 en un fichier : `scripts/2026-11-23/cycle4/reviewer/PAPIER_IAC_v0_3.md`.
 - **Code de départ unique** : `scripts/2026-11-23/cycle3/ingenieur/PATCH_code_papier_v4.diff` (v3 + `fbtrace` + `fbv` + T/W + test `feas`), rejeux d'identité exacts.
 
 - **Q99 tranchée (mécanisme)** : le filet du nœud 38 plafonne la décélération verticale nette à $a_{zc}$ = 0,04 m/s² (≈ 60 % de l'autorité à 500 N) ; marge d'arrêt à $a_{zc}$ : 42/43 filets classés (post hoc) ; rejeux instrumentés bit à bit. Filet corrigé `fbv` (post hoc) : 7/7 échecs d'A″ rattrapés + 4219 à 1000 N ; ergols jusqu'à 261 kg. [À CONSOLIDER] ; MC pré-enregistré à faire (Q100).

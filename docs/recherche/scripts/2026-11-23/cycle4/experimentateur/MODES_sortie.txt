@@ -1,0 +1,4 @@
+pilote  n=25 contact en stationnaire [5072] ; h_desc<20 m [] ; t_hover med 325
+k1.0    n=25 contact en stationnaire [5072, 5103, 5131] ; h_desc<20 m [(5006, 10.4), (5078, 1.7), (5089, 8.7), (5110, 16.5), (5159, 5.1), (5167, 2.1), (5221, 3.2), (5226, 4.3)] ; t_hover med 270
+k2.0    n=25 contact en stationnaire [] ; h_desc<20 m [(5072, 6.8)] ; t_hover med 369
+h40     n=25 contact en stationnaire [] ; h_desc<20 m [(5072, 11.9)] ; t_hover med 337
