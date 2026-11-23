@@ -1,0 +1,6 @@
+4220 pas 1022 | pas azu>azc : 0 | dont uz ecrete par T_max (uz_cmd<uz_azc) : 0 | marge umax-g [m/s2] min 0.0323 max 0.0347 | vz_est min -2.227
+4221 pas 244 | pas azu>azc : 230 | dont uz ecrete par T_max (uz_cmd<uz_azc) : 230 | marge umax-g [m/s2] min 0.0325 max 0.0329 | vz_est min -4.462
+4223 pas 1073 | pas azu>azc : 0 | dont uz ecrete par T_max (uz_cmd<uz_azc) : 0 | marge umax-g [m/s2] min 0.0324 max 0.0348 | vz_est min -2.003
+4225 pas 1033 | pas azu>azc : 0 | dont uz ecrete par T_max (uz_cmd<uz_azc) : 0 | marge umax-g [m/s2] min 0.0323 max 0.0347 | vz_est min -2.0
+4227 pas 1094 | pas azu>azc : 0 | dont uz ecrete par T_max (uz_cmd<uz_azc) : 0 | marge umax-g [m/s2] min 0.0323 max 0.0348 | vz_est min -2.415
+4229 pas 1378 | pas azu>azc : 0 | dont uz ecrete par T_max (uz_cmd<uz_azc) : 0 | marge umax-g [m/s2] min 0.0324 max 0.0356 | vz_est min -3.812

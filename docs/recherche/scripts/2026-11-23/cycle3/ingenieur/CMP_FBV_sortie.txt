@@ -1,0 +1,8 @@
+graine | base: ok why fuel t_hover vz vh | fbv: ok why fuel t_hover h_desc vz vh rh | dfuel
+4220 | False ['ergols'] 297.438 469.5 -1.02 0.026 | False ['ergols'] 297.438 469.5 29.3 -1.02 0.026 89.35 True | +0.000
+4221 | False ['vh', 'rh'] 263.853 117.5 -1.006 7.036 | False ['vh', 'rh'] 263.853 117.5 3.9 -1.006 7.036 745.07 True | +0.000
+4223 | False ['ergols'] 300.235 487.5 -1.011 0.052 | False ['ergols'] 300.235 487.5 36.6 -1.011 0.052 46.63 True | +0.000
+4225 | False ['ergols'] 297.805 459.0 -0.992 0.058 | False ['ergols'] 297.805 459.0 44.5 -0.992 0.058 93.37 True | +0.000
+4227 | False ['ergols'] 300.419 497.5 -1.006 0.031 | False ['ergols'] 300.419 497.5 37.0 -1.006 0.031 52.51 True | +0.000
+4229 | False ['ergols'] 314.126 631.5 -0.984 0.033 | False ['ergols'] 314.126 631.5 44.1 -0.984 0.033 17.24 True | +0.000
+n=6 ; ok fbv 0 ; dfuel median +0.000 min +0.000 max +0.000 ; nb dfuel>=-1 : 6

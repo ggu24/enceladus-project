@@ -1,0 +1,111 @@
+Code du papier v4 (Ingenieur, 23 nov. 2026, cycle 3) -- patch unique sur le code fige du v3
+Base v3 : docs/recherche/scripts/2026-11-21/cycle4/pilote/code/ (mc_final_vert2.py 9c33d166..., mc_term_TR.py a3841b39..., seq.py e3928d65... inchange)
+Resultat : mc_final_vert2.py 61d55f2b... (fbtrace si trace=1 ; fbv=0 par defaut, fbvk/fbv0/fbvh)
+           mc_term_TR.py     ab0b9b19... (tmax=, tb=, tlead= optionnels + cache nominal suffixe si present ; test feas du nominal, nofeas=1 pour l'ancien comportement)
+Application : cd <copie du v3> && git apply PATCH_code_papier_v4.diff   (ou patch -p1 < PATCH_code_papier_v4.diff)
+Defaut (aucune option nouvelle) : identique au v3 hors champ ajoute 'fbtrace' (rejeux 1129 et 3214, voir progress.txt)
+
+diff --git a/mc_final_vert2.py b/mc_final_vert2.py
+index 2211f09..cb5fafe 100644
+--- a/mc_final_vert2.py
++++ b/mc_final_vert2.py
+@@ -196,6 +196,10 @@ BPROF = {int(k_): float(v_) for k_, v_ in json.load(open(kw['bprof'])).items()}
+ NO38 = int(kw.get('no38', 0))   # 1 : pas de replanification au noeud N-2 (plan du noeud 36 execute jusqu'a la porte)
+ # [cycle4 16 nov., Reviewer, Q49] FB38 : regle de repli pre-enregistree (PREREG.txt) : si nu_j > 1e-3 au noeud 38 (fb38=1) ou 36/38 (fb38=2) -> loi P66 (M.terminal) jusqu'au contact
+ FB38 = int(kw.get('fb38', 0)); FBTH = float(kw.get('fbth', 1e-3))
++# [Experimentateur 23 nov. c1, Q99] FBT : trace du filet (instrumentation seule, ne change rien au calcul) ; FBV=1 : filet 'arret vertical d'abord' (POST HOC) :
++#   la borne montante azc de l'acceleration verticale nette est relevee a max(azc, FBVK * a_req), a_req = (v_desc^2 - FBV0^2) / (2 max(h - FBVH, 1)) (estime),
++#   bornee par T_max (clip existant) ; descente (borne -azc) inchangee. FBV=0 : code d'origine.
++FBT = []; FBV = int(kw.get('fbv', 0)); FBVK = float(kw.get('fbvk', 1.5)); FBV0 = float(kw.get('fbv0', 1.0)); FBVH = float(kw.get('fbvh', 20.0))
+ 
+ 
+ def MEAS(xt, xh, P, bh, rn):
+@@ -239,12 +243,22 @@ def terminal_pv(x, t0, eb, dt=0.5, tmax=400.0, kv=0.3, retarget=False, kpos=0.01
+         fn = model.f(np.r_[xh[:6], xh[6]], np.zeros(4))[3:6]
+         us = a_s - C @ fn; umax = ld.T_max / L * np.exp(-x[6])          # repere du site (C orthogonale)
+         uz = float(UH @ us); uhv = Pm @ us
+-        if desc: gz = -float(UH @ (C @ fn)); uz = gz + float(np.clip(uz - gz, -azc / 1e3, azc / 1e3))
++        uz0 = uz; gz = -float(UH @ (C @ fn)); azu = azc
++        if desc and FBV:
++            hz = UH @ r_s * L; vzd = -float(UH @ v_s) * L
++            if vzd > FBV0: azu = max(azc, FBVK * (vzd ** 2 - FBV0 ** 2) / (2 * max(hz - FBVH, 1.0)))
++        if desc: uz = gz + float(np.clip(uz - gz, -azc / 1e3, azu / 1e3))
++        uz1 = uz
+         uz = float(np.clip(uz, -umax, umax)); hmax = np.sqrt(max(umax ** 2 - uz ** 2, 0.0))
+         if np.linalg.norm(uhv) > hmax: uhv = uhv * hmax / np.linalg.norm(uhv)
+         u = Ci @ (uz * UH + uhv); nu_ = np.linalg.norm(u)
+         u, nu_ = M.tfloor(u, umax)   # [19 c1, Q70] T_min dans le filet
+         w = np.r_[u, nu_]; tov_rec(w, x, 't'); p = np.exp(x[6]) * wtrue(w, x)
++        if TRACE:   # [23 c1] trace filet (m/s^2, m, m/s) : verite et commande ; p[:3]/exp(x6) = acceleration de poussee reelle (modele)
++            vt = C @ x[3:6] * L; ur = C @ (p[:3] / np.exp(x[6])) * 1e3; uc = C @ u * 1e3
++            FBT.append([round(tt - t0, 1), round(M.hgt(x) * L, 2), round(float(UH @ vt), 3), round(float(np.linalg.norm(Pm @ vt)), 3), round(float(UH @ v_s) * L, 3),
++                        round(uz0 * 1e3, 5), round(uz1 * 1e3, 5), round(float(UH @ uc), 5), round(float(np.linalg.norm(uc)), 5), round(umax * 1e3, 5),
++                        round(float(np.linalg.norm(uc)) / (umax * 1e3), 4), round(float(UH @ ur), 5), round(float(np.linalg.norm(ur)), 5), round(gz * 1e3, 5), round(azu * 1.0, 4), int(busy), h_desc is None])
+         ev = lambda s_, y: M.hgt(y); ev.terminal = True; ev.direction = -1
+         sol = solve_ivp(lambda s_, y: model.f(y, p / np.exp(y[6])), (tt, tt + dt), x, method='DOP853', rtol=1e-10, atol=1e-12, events=ev)
+         x = sol.y[:, -1]; tt = sol.t[-1]
+@@ -493,6 +507,8 @@ def run(i, nom):
+     if NAV == 'ekf' and EBIAS: out.update(ebias=1, nees12=[round(v, 2) for v in NEES12], btrace=TB_, bz_hat_m=round(float(UHs @ BMH[0]), 2), bh_hat_m=round(float(np.linalg.norm(PHs @ BMH[0])), 2),
+                                          bh_err_m=round(float(np.linalg.norm(PHs @ (BMAP[0] - BMH[0]))), 2))
+     if FB38: out['fb38'] = fbinfo if TRIG[0] is not None else None
++    if TRACE and FBT: out['fbtrace'] = dict(cols=['t', 'h', 'vz', 'vh', 'vz_est', 'uz_kv', 'uz_azc', 'uz_cmd', 'u_cmd', 'umax', 'u_umax', 'uz_reel', 'u_reel', 'gz_est', 'azu', 'busy', 'avant_desc'], rows=list(FBT)); del FBT[:]
++    if FBV: out['fbv'] = dict(k=FBVK, v0=FBV0, h=FBVH)
+     if TRACE: out['trace'] = TRC
+     if M.DIAG: out['diag'] = dict(replan=DGR, nodes=DGN)
+     if float(kw.get('nurel', 0)) > 0: out['nurel'] = dict(thr=float(kw['nurel']), rel=NREL)
+diff --git a/mc_term_TR.py b/mc_term_TR.py
+index c866c95..9472f19 100644
+--- a/mc_term_TR.py
++++ b/mc_term_TR.py
+@@ -20,6 +20,7 @@ import autonomy.targeting as T_
+ A = seq.A; model, ld, L, AS, Sx = seq.model, seq.ld, seq.L, seq.AS, seq.Sx
+ G0 = 9.80665
+ kw = dict(a.split('=', 1) for a in sys.argv[1:])
++if 'tmax' in kw: object.__setattr__(ld, 'T_max', float(kw['tmax']))   # [Ingenieur 22 nov. c2] tmax=<N> : poussee max ; Lander est un dataclass FIGE, modifie EN PLACE (instance unique partagee A.ld = seq.ld = model.lander) ; absent : 500 N (simulation/descent.py l. 37), code d'origine
+ scen, n, seed = kw.get('scen', 'A'), int(kw.get('n', 100)), int(kw.get('seed', 1))
+ # [km, km/s]
+ SC = dict(A=dict(sr=0.300, sv=0.3e-3, ser0=0.050, sev0=0.05e-3, serf=0.005, sevf=0.02e-3),
+@@ -29,13 +30,14 @@ for k in list(SC):
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ ORB = kw.get('orb', 'NRHO L2')   # [cycle1 16 nov., Reviewer] orbite de Boone de depart
+ HOMOT = int(kw.get('homot', 1))   # [Ingenieur 17 nov., Q51] homotopie par defaut ; homot=0 : seq.target (Newton direct, ancien L2)
+-NOM = kw.get('nomcache', HERE + '/nominal_' + ORB.replace(' ', '_') + ('' if HOMOT else '_seqtarget') + '.pkl')
++TWS = '' if not any(k_ in kw for k_ in ('tmax', 'tb', 'tlead')) else '_T%g_tb%g_tl%g' % (ld.T_max, float(kw.get('tb', 1800.0)), float(kw.get('tlead', 960.0)))   # [c2] cache nominal par T/W (vide : nom d'origine)
++NOM = kw.get('nomcache', HERE + '/nominal_' + ORB.replace(' ', '_') + ('' if HOMOT else '_seqtarget') + TWS + '.pkl')
+ TGTOL = float(kw.get('tgtol', 1.0))   # m : tolerance sur l'erreur au periapse (Q51) ; voir TargetingError
+ TGIT = int(kw.get('tgit', 60))       # iterations de Newton max par pas d'homotopie (tgit=1 : non-convergence forcee pour test)
+ 
+ 
+ TargetingError = T_.TargetingError
+-Nb, TB, TLEAD, HP = 40, 1800.0, 960.0, 2.0
++Nb, TB, TLEAD, HP = 40, float(kw.get('tb', 1800.0)), float(kw.get('tlead', 960.0)), 2.0   # [Ingenieur 22 nov. c2] tb=, tlead= optionnels (s) ; defauts d'origine
+ 
+ 
+ def target_homot(x0, hp, tp, nstep=4, itmax=None):
+@@ -49,7 +51,7 @@ def check_target(err_m, rv, meth):
+ 
+ 
+ def nominal():
+-    if os.path.exists(NOM) and not int(kw.get('nocache', 0)): return pickle.load(open(NOM, 'rb'))
++    if os.path.exists(NOM) and not int(kw.get('nocache', 0)): return _feas_ok(pickle.load(open(NOM, 'rb')))
+     x0 = A.start_state(ORB, 'apo'); tp, _ = A.time_to_periapsis(x0, 9 * 3600)
+     if int(kw.get('homot', 1)):   # [cycle3 16 nov., Theoricien] homotopie + pas bornes de o9.py (2026-11-13/cycle4, l. 20-41) : branche 6,4 m/s
+         dv, T, err, rv = target_homot(x0, HP, tp)
+@@ -62,9 +64,17 @@ def nominal():
+     r, X, W = seq.brake(xi, t, iters=60, **(dict(tmin=TMIN, tminlin=TMINLIN) if TMIN > 0 else {}))
+     d = dict(xi=xi, t=t, X=X, W=W, r=r, dv_deorb=dvn, fuel_deorb=ld.m0 - m1)
+     d.update(err_m=float(err), method='homotopie' if HOMOT else 'seq.target', orb=ORB, T_peri=float(T))
++    _feas_ok(d)   # [Ingenieur 23 nov. c1] AVANT la mise en cache : un nominal infaisable n'est jamais ecrit ni utilise
+     tmp = NOM + '.%d.tmp' % os.getpid(); pickle.dump(d, open(tmp, 'wb')); os.replace(tmp, NOM); return d   # ecriture atomique (2 flux)
+ 
+ 
++def _feas_ok(d):
++    """[Ingenieur 23 nov. c1] refuse un nominal infaisable (seq.py l. 105 : hmin > -10 m, nu < 1e-6, ecart final < 50 m et < 0,5 m/s) ; nofeas=1 : ancien comportement."""
++    if not d['r']['feas'] and not int(kw.get('nofeas', 0)):
++        raise TargetingError('nominal infaisable (T_max %g N, TB %g s, TLEAD %g s) : nu %.3g, ecart %.3g m / %.3g m/s' % (ld.T_max, TB, TLEAD, d['r']['nu'], d['r']['miss_r_m'], d['r']['miss_v_ms']))
++    return d
++
++
+ BETA = float(kw.get("beta", 0.03))
+ HOVER = int(kw.get("hover", 0)); HG = float(kw.get("hg", 0.050)); VG = float(kw.get("vg", 0.001)); HFLOOR = float(kw.get("hfloor", 0.040)) if HG > 0 else 0.0
+ UH = model.r_site / np.linalg.norm(model.r_site)

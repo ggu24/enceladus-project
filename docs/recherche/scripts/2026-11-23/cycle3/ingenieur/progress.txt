@@ -1,0 +1,15 @@
+PREVISION_TW400_FBV.md: OK
+CMD C=[scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60] F=[beta=0.02995 bprof=/tmp/claude-0/-home-claude-enceladus-project/5ce9621c-5781-5a2f-b8a1-fa31ea61210d/scratchpad/cycle3/ingenieur/tw_fbv/bstar.json ebias=1 fb38=5 dmf=1 tov=1 dtab=/tmp/claude-0/-home-claude-enceladus-project/5ce9621c-5781-5a2f-b8a1-fa31ea61210d/scratchpad/cycle3/ingenieur/tw_fbv/DELTAS_tw.csv sb=9.80665e-4] A2=[dhat=3 dhf=rls gb=1 hsub=1] N3=[nurel=1e-3] TW=[tmax=400 tb=2400 tlead=1260] FBV=[fbv=1 fbvk=1.5 fbv0=1.0 fbvh=20] debut 04:29:32
+R0 4220 fin 04:30:24
+graine 4220 : 687 feuilles, 0 differences (exclus ['cpu', 'fbtrace', 't_replan_med_s'])
+FBV 4220 fin 04:31:18
+FBV 4221 fin 04:32:25
+FBV 4223 fin 04:33:22
+FBV 4225 fin 04:34:10
+FBV 4227 fin 04:35:05
+FBV 4229 fin 04:35:48
+V4 1129 fin 04:36:18
+graine 1129 : 3541 feuilles, 0 differences (exclus ['cpu', 't_replan_med_s'])
+V4 3214 fin 04:36:57
+graine 3214 : 3307 feuilles, 0 differences (exclus ['cpu', 't_replan_med_s'])
+TOUT TERMINE 04:36:58

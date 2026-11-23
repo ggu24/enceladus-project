@@ -7,3 +7,81 @@ A2 p1 5000 fin 03:07:23 lignes 10
 A2 p2 5200 fin 03:07:45 lignes 10
 A2 p2 5210 fin 03:11:07 lignes 20
 A2 p1 5010 fin 03:11:17 lignes 20
+A2 p1 5020 fin 03:14:29 lignes 30
+A2 p2 5220 fin 03:14:31 lignes 30
+A2 p1 5030 fin 03:17:26 lignes 40
+A2 p2 5230 fin 03:17:43 lignes 40
+A2 p1 5040 fin 03:21:08 lignes 50
+A2 p2 5240 fin 03:21:29 lignes 50
+A2 p1 5050 fin 03:24:47 lignes 60
+A2 p2 5250 fin 03:24:55 lignes 60
+A2 p2 5260 fin 03:28:16 lignes 70
+A2 p1 5060 fin 03:28:18 lignes 70
+A2 p2 5270 fin 03:31:16 lignes 80
+A2 p1 5070 fin 03:31:56 lignes 80
+A2 p2 5280 fin 03:34:37 lignes 90
+A2 p1 5080 fin 03:35:07 lignes 90
+A2 p2 5290 fin 03:37:54 lignes 100
+A2 p1 5090 fin 03:38:19 lignes 100
+A2 p1 5100 fin 03:41:41 lignes 110
+A2 p2 5300 fin 03:41:45 lignes 110
+A2 p2 5310 fin 03:45:00 lignes 120
+A2 p1 5110 fin 03:45:47 lignes 120
+A2 p2 5320 fin 03:48:13 lignes 130
+A2 p1 5120 fin 03:49:25 lignes 130
+A2 p2 5330 fin 03:51:29 lignes 140
+A2 p1 5130 fin 03:52:32 lignes 140
+A2 p2 5340 fin 03:54:38 lignes 150
+A2 p1 5140 fin 03:55:56 lignes 150
+A2 p2 5350 fin 03:57:51 lignes 160
+A2 p1 5150 fin 03:59:30 lignes 160
+A2 p2 5360 fin 04:00:58 lignes 170
+A2 p1 5160 fin 04:03:15 lignes 170
+A2 p2 5370 fin 04:04:20 lignes 180
+A2 p1 5170 fin 04:06:16 lignes 180
+A2 p2 5380 fin 04:08:07 lignes 190
+A2 p1 5180 fin 04:10:16 lignes 190
+A2 p2 5390 fin 04:11:42 lignes 200
+A2 p2 TERMINE 2026-11-23 04:11:42
+A2 p1 5190 fin 04:13:51 lignes 200
+A2 p1 TERMINE 2026-11-23 04:13:51
+CMD FBV C=[scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60] F=[beta=0.02995 bprof=/tmp/claude-0/-home-claude-enceladus-project/5ce9621c-5781-5a2f-b8a1-fa31ea61210d/scratchpad/cycle2/ingenieur/code/bstar.json ebias=1 fb38=5 dmf=1 tov=1 dtab=/tmp/claude-0/-home-claude-enceladus-project/5ce9621c-5781-5a2f-b8a1-fa31ea61210d/scratchpad/cycle2/ingenieur/code/DELTAS_fbv.csv sb=9.80665e-4] A2=[dhat=3 dhf=rls gb=1 hsub=1] FV=[fbv=1 fbvk=1.5 fbv0=1.0 fbvh=20] L1=[5006,5049,5056,5078,5081,5091,5110,5133,5167,5204,5221,5229,5259,5301,5343,5352,5387,5394] L2=[5007,5053,5072,5080,5089,5103,5131,5159,5175,5217,5226,5248,5273,5332,5347,5385,5390] debut 2026-11-23 04:14:12
+FBV q1 5006 fin 04:14:40
+FBV q2 5007 fin 04:14:40
+FBV q2 5053 fin 04:15:13
+FBV q1 5049 fin 04:15:16
+FBV q2 5072 fin 04:15:42
+FBV q1 5056 fin 04:15:52
+FBV q2 5080 fin 04:16:13
+FBV q1 5078 fin 04:16:27
+FBV q2 5089 fin 04:16:56
+FBV q1 5081 fin 04:16:57
+FBV q1 5091 fin 04:17:34
+FBV q2 5103 fin 04:17:42
+FBV q2 5131 fin 04:18:16
+FBV q1 5110 fin 04:18:30
+FBV q1 5133 fin 04:18:58
+FBV q2 5159 fin 04:19:01
+FBV q1 5167 fin 04:19:32
+FBV q2 5175 fin 04:19:40
+FBV q2 5217 fin 04:20:10
+FBV q1 5204 fin 04:20:10
+FBV q1 5221 fin 04:20:46
+FBV q2 5226 fin 04:20:47
+FBV q1 5229 fin 04:21:16
+FBV q2 5248 fin 04:21:38
+FBV q1 5259 fin 04:21:52
+FBV q2 5273 fin 04:22:22
+FBV q1 5301 fin 04:22:30
+FBV q2 5332 fin 04:22:55
+FBV q1 5343 fin 04:23:02
+FBV q2 5347 fin 04:23:31
+FBV q1 5352 fin 04:23:35
+FBV q2 5385 fin 04:23:57
+FBV q1 5387 fin 04:24:04
+FBV q2 5390 fin 04:24:30
+FBV q2 TERMINE 2026-11-23 04:24:30
+FBV q1 5394 fin 04:24:40
+FBV q1 TERMINE 2026-11-23 04:24:40
+FBV TERMINE 2026-11-23 04:24:40
+CMP_BRAS code 0 04:24:40

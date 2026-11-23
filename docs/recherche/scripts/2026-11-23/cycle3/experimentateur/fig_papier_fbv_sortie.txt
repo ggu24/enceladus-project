@@ -1,0 +1,1 @@
+fig_papier_fbv.png : 25 pairs, A'' ok 13, fbv ok 25, fuel fbv max 257.53 kg, 137 Ko

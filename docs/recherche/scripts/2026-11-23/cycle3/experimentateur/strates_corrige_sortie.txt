@@ -1,0 +1,17 @@
+graines A'' : 400 ; paires a filet : 25 ; d = +0,005 exactement : 0
+
+== A'' (bras 1), partition disjointe
+  D  (d >= +0,5 %)               : n 150, principal 146, filets 10, echecs  4
+  N  (|d| <= 0,5 %, d < +0,5 %)  : n 100, principal  99, filets  3, echecs  1
+  B- (d < -0,5 %)                : n 150, principal 143, filets 12, echecs  7
+  [B du hache = N u B-]          : n 250, principal 242, filets 15, echecs  8
+  somme des trois strates disjointes : 400 (doit valoir 400)
+
+== Paires a filet, partition disjointe
+  D  (d >= +0,5 %)               : 10 paires ; echecs A'' 4, echecs fbv 0 ; ergols fbv max 247.71 ; graines [5006, 5053, 5056, 5072, 5089, 5110, 5204, 5352, 5387, 5394]
+  N  (|d| <= 0,5 %, d < +0,5 %)  :  3 paires ; echecs A'' 1, echecs fbv 0 ; ergols fbv max 248.24 ; graines [5103, 5229, 5347]
+  B- (d < -0,5 %)                : 12 paires ; echecs A'' 7, echecs fbv 0 ; ergols fbv max 257.53 ; graines [5078, 5080, 5081, 5131, 5159, 5167, 5221, 5226, 5248, 5273, 5332, 5390]
+  [B du hache = N u B-]          : 15 paires ; echecs A'' 8, echecs fbv 0 ; ergols fbv max 257.53 ; graines [5078, 5080, 5081, 5103, 5131, 5159, 5167, 5221, 5226, 5229, 5248, 5273, 5332, 5347, 5390]
+  somme des trois strates disjointes : 25 (doit valoir 25)
+
+  etiquette corrigee des graines marquees BN dans le hache : {5103: 'N', 5229: 'N', 5347: 'N'}

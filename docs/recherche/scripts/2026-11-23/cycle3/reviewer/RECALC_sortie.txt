@@ -1,0 +1,53 @@
+A n 400 dup [] contigu True ; V n 35 dup []
+filets A2 25 [5006, 5053, 5056, 5072, 5078, 5080, 5081, 5089, 5103, 5110, 5131, 5159, 5167, 5204, 5221, 5226, 5229, 5248, 5273, 5332, 5347, 5352, 5387, 5390, 5394]
+V = F u L2 ? True ctrl a filet []
+ok != principal A [(5024, False, True, ['rh']), (5042, False, True, ['rh']), (5073, False, True, ['rh']), (5076, False, True, ['rh']), (5090, False, True, ['rh']), (5098, False, True, ['rh']), (5119, False, True, ['rh']), (5133, False, True, ['rh']), (5134, False, True, ['rh']), (5142, False, True, ['rh']), (5186, False, True, ['rh']), (5207, False, True, ['rh']), (5211, False, True, ['rh']), (5234, False, True, ['rh']), (5260, False, True, ['rh']), (5281, False, True, ['rh']), (5282, False, True, ['rh']), (5288, False, True, ['rh']), (5322, False, True, ['rh']), (5352, False, True, ['rh']), (5368, False, True, ['rh']), (5375, False, True, ['rh']), (5383, False, True, ['rh'])]
+ok != principal V [(5072, False, True, ['rh']), (5133, False, True, ['rh']), (5352, False, True, ['rh'])]
+A2 bloc n=400 principal 388 (CP90u 95.59%) site vrai 365 crash 12 pas_pose 0 ergols max 246.97 >274 0 hmin min 18.7 causes {'vz': 10, 'vh': 6, 'rh_map': 4} vh max 2.781
+A2 paires n=25 principal 13 (CP90u 37.51%) site vrai 12 crash 12 pas_pose 0 ergols max 246.97 >274 0 hmin min 192.4 causes {'vz': 10, 'vh': 6, 'rh_map': 4} vh max 2.781
+fbv paires n=25 principal 25 (CP90u 91.20%) site vrai 23 crash 0 pas_pose 0 ergols max 257.53 >274 0 hmin min 192.4 causes {} vh max 0.290
+b 12 [5006, 5072, 5078, 5089, 5103, 5110, 5131, 5159, 5167, 5221, 5226, 5273] c 0 [] p McNemar 0.000244140625
+sA 13 sV 25
+site vrai paires A 12 V 23 V echec site [(5072, 102.46), (5352, 116.69)]
+fb38 egaux True
+ctrl 5007 625 feuilles 0 diff [] fbv {'k': 1.5, 'v0': 1.0, 'h': 20.0}
+ctrl 5049 625 feuilles 0 diff [] fbv {'k': 1.5, 'v0': 1.0, 'h': 20.0}
+ctrl 5091 625 feuilles 0 diff [] fbv {'k': 1.5, 'v0': 1.0, 'h': 20.0}
+ctrl 5133 626 feuilles 0 diff [] fbv {'k': 1.5, 'v0': 1.0, 'h': 20.0}
+ctrl 5175 627 feuilles 0 diff [] fbv {'k': 1.5, 'v0': 1.0, 'h': 20.0}
+ctrl 5217 625 feuilles 0 diff [] fbv {'k': 1.5, 'v0': 1.0, 'h': 20.0}
+ctrl 5259 627 feuilles 0 diff [] fbv {'k': 1.5, 'v0': 1.0, 'h': 20.0}
+ctrl 5301 627 feuilles 0 diff [] fbv {'k': 1.5, 'v0': 1.0, 'h': 20.0}
+ctrl 5343 627 feuilles 0 diff [] fbv {'k': 1.5, 'v0': 1.0, 'h': 20.0}
+ctrl 5385 627 feuilles 0 diff [] fbv {'k': 1.5, 'v0': 1.0, 'h': 20.0}
+strates sur paires (N chevauche B) :
+  D 10 echecs A 4 echecs V 0
+  B 15 echecs A 8 echecs V 0
+  N 3 echecs A 1 echecs V 0
+N inclus dans B ? True bloc D/B/N [150, 250, 100] D&B 0 D&N 0
+ok A2 sur paires vs prim : [(5352, False, True)]
+5006 A False ['vz'] -1.795 0.389 218.64 | V True [] -1.001 0.031 243.66 43.63 34.86 ok True []
+5053 A True [] -1.003 0.034 220.0 | V True [] -0.996 0.034 232.1 18.18 33.73 ok True []
+5056 A True [] -1.012 0.05 244.73 | V True [] -1.012 0.05 247.71 27.79 47.59 ok True []
+5072 A False ['vz'] -3.755 0.261 217.61 | V True [] -0.039 0.29 247.17 19.41 102.46 ok False ['rh']
+5078 A False ['vz'] -2.304 0.297 216.24 | V True [] -1.012 0.055 242.03 29.02 37.57 ok True []
+5080 A True [] -0.988 0.075 239.88 | V True [] -0.988 0.075 239.97 35.95 57.43 ok True []
+5081 A True [] -1.02 0.047 229.94 | V True [] -1.02 0.047 231.37 13.64 29.2 ok True []
+5089 A False ['vz'] -2.532 0.019 216.81 | V True [] -1.005 0.019 243.36 9.47 63.37 ok True []
+5103 A False ['vz', 'vh'] -1.853 0.57 218.5 | V True [] -1.029 0.066 239.02 24.38 16.3 ok True []
+5110 A False ['vz'] -2.222 0.064 215.12 | V True [] -0.947 0.064 241.42 29.7 84.66 ok True []
+5131 A False ['vh', 'rh_map'] -1.303 2.781 220.77 | V True [] -1.019 0.074 248.47 25.94 85.39 ok True []
+5159 A False ['vz'] -2.377 0.08 216.74 | V True [] -1.013 0.08 240.84 26.62 33.63 ok True []
+5167 A False ['vz', 'vh', 'rh_map'] -2.627 1.86 217.62 | V True [] -1.014 0.052 248.5 27.07 63.96 ok True []
+5204 A True [] -0.995 0.029 234.73 | V True [] -0.995 0.029 235.52 15.32 56.23 ok True []
+5221 A False ['vh'] -1.019 0.66 218.97 | V True [] -0.998 0.063 240.22 25.89 45.31 ok True []
+5226 A False ['vz', 'vh', 'rh_map'] -1.974 2.207 218.57 | V True [] -1.011 0.01 249.04 21.63 20.04 ok True []
+5229 A True [] -0.968 0.023 246.97 | V True [] -0.968 0.023 247.23 40.56 73.59 ok True []
+5248 A True [] -0.985 0.027 241.39 | V True [] -0.985 0.027 241.39 61.77 25.43 ok True []
+5273 A False ['vz', 'vh', 'rh_map'] -3.385 1.067 216.21 | V True [] -0.961 0.083 257.53 16.85 52.54 ok True []
+5332 A True [] -0.97 0.04 244.13 | V True [] -0.97 0.04 247.53 28.86 46.52 ok True []
+5347 A True [] -1.019 0.026 246.23 | V True [] -1.019 0.026 248.24 33.22 30.37 ok True []
+5352 A True [] -0.988 0.072 238.2 | V True [] -0.988 0.072 242.69 34.89 116.69 ok False ['rh']
+5387 A True [] -0.933 0.083 241.78 | V True [] -0.933 0.083 241.78 35.91 62.67 ok True []
+5390 A True [] -1.042 0.061 236.1 | V True [] -1.042 0.061 236.1 48.77 8.89 ok True []
+5394 A True [] -0.999 0.05 239.31 | V True [] -0.999 0.05 239.31 35.57 17.91 ok True []

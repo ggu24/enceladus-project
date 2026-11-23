@@ -1,0 +1,38 @@
+bras A2 : 400 tirages, 25 filets ; bras fbv : 35 rejeux
+controle 5007 : 645 feuilles, 0 differences
+controle 5049 : 645 feuilles, 0 differences
+controle 5091 : 645 feuilles, 0 differences
+controle 5133 : 646 feuilles, 0 differences
+controle 5175 : 647 feuilles, 0 differences
+controle 5217 : 645 feuilles, 0 differences
+controle 5259 : 647 feuilles, 0 differences
+controle 5301 : 647 feuilles, 0 differences
+controle 5343 : 647 feuilles, 0 differences
+controle 5385 : 647 feuilles, 0 differences
+L1 5006 : fb38 identique True | A2 ok False fuel 218.637 | fbv ok True fuel 243.665
+L1 5053 : fb38 identique True | A2 ok True fuel 219.995 | fbv ok True fuel 232.103
+L1 5056 : fb38 identique True | A2 ok True fuel 244.731 | fbv ok True fuel 247.713
+L1 5072 : fb38 identique True | A2 ok False fuel 217.606 | fbv ok False fuel 247.172
+L1 5078 : fb38 identique True | A2 ok False fuel 216.243 | fbv ok True fuel 242.025
+L1 5080 : fb38 identique True | A2 ok True fuel 239.877 | fbv ok True fuel 239.971
+L1 5081 : fb38 identique True | A2 ok True fuel 229.945 | fbv ok True fuel 231.365
+L1 5089 : fb38 identique True | A2 ok False fuel 216.809 | fbv ok True fuel 243.363
+L1 5103 : fb38 identique True | A2 ok False fuel 218.498 | fbv ok True fuel 239.017
+L1 5110 : fb38 identique True | A2 ok False fuel 215.116 | fbv ok True fuel 241.421
+L1 5131 : fb38 identique True | A2 ok False fuel 220.773 | fbv ok True fuel 248.467
+L1 5159 : fb38 identique True | A2 ok False fuel 216.739 | fbv ok True fuel 240.837
+L1 5167 : fb38 identique True | A2 ok False fuel 217.620 | fbv ok True fuel 248.498
+L1 5204 : fb38 identique True | A2 ok True fuel 234.729 | fbv ok True fuel 235.524
+L1 5221 : fb38 identique True | A2 ok False fuel 218.969 | fbv ok True fuel 240.216
+L1 5226 : fb38 identique True | A2 ok False fuel 218.569 | fbv ok True fuel 249.037
+L1 5229 : fb38 identique True | A2 ok True fuel 246.965 | fbv ok True fuel 247.226
+L1 5248 : fb38 identique True | A2 ok True fuel 241.388 | fbv ok True fuel 241.388
+L1 5273 : fb38 identique True | A2 ok False fuel 216.206 | fbv ok True fuel 257.526
+L1 5332 : fb38 identique True | A2 ok True fuel 244.135 | fbv ok True fuel 247.527
+L1 5347 : fb38 identique True | A2 ok True fuel 246.232 | fbv ok True fuel 248.240
+L1 5352 : fb38 identique True | A2 ok False fuel 238.200 | fbv ok False fuel 242.686
+L1 5387 : fb38 identique True | A2 ok True fuel 241.779 | fbv ok True fuel 241.779
+L1 5390 : fb38 identique True | A2 ok True fuel 236.098 | fbv ok True fuel 236.098
+L1 5394 : fb38 identique True | A2 ok True fuel 239.305 | fbv ok True fuel 239.305
+manquants []
+VERDICT VALIDE (controles)
