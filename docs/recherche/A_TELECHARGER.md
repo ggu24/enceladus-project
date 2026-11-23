@@ -172,6 +172,9 @@ Types d'accès :
 | nataf2026obpdg | Nataf & Shaferman 2026, descente propulsée optimale à poussée bornée sans collision (arXiv) | `01 LCvx - atterrissage propulse` | `2026_Nataf_bounded-thrust-powered-descent.pdf` | ouvert | https://arxiv.org/pdf/2606.17050 | 2026-11-23 |
 | blackmore2011tb | Blackmore & Açıkmeşe 2011, Tech Brief « Minimum Landing Error PDG » (NTRS) | `01 LCvx - atterrissage propulse` | `2011_Blackmore_minimum-landing-error-techbrief.pdf` | ouvert | https://ntrs.nasa.gov/citations/20120001230 | 2026-11-23 |
 | blackmore2010mle | Blackmore, Açıkmeşe, Scharf 2010, « Minimum-Landing-Error Powered-Descent Guidance for Mars Landing Using Convex Optimization », JGCD 33(4) | `01 LCvx - atterrissage propulse` | `2010_Blackmore_minimum-landing-error-PDG.pdf` | payant | https://login.gorgone.univ-toulouse.fr/login?url=https://arc.aiaa.org/doi/10.2514/1.47202 | 2026-11-23 |
+| li2026samds | Li et al. 2026, guidage analytique bi-poussée en trois phases (arXiv) | `01 LCvx - atterrissage propulse` | `2026_Li_three-phase-dual-thrust-landing.pdf` | ouvert | https://arxiv.org/pdf/2608.16000 | 2026-11-23 |
+| srinivasu2025bpdg | Srinivasu et al. 2025, guidage par bifurcation (arXiv) | `01 LCvx - atterrissage propulse` | `2025_Srinivasu_bifurcation-powered-descent.pdf` | ouvert | https://arxiv.org/pdf/2511.18603 | 2026-11-23 |
+| santos_tudelft | G. S. Santos, « Fault-Tolerant Control Allocation Development for Clustered-Engine Reusable Launch Vehicles », mémoire MSc TU Delft / DLR [année à vérifier] | `07 GNC systeme - hardware, autonomie, missions` | `20XX_Santos_fault-tolerant-control-allocation.pdf` | ouvert | https://elib.dlr.de/222355/1/G_Santos_Fault-Tolerant%20Control%20Allocation%20for%20Clustered-engine%20Reusable%20Launch%20Vehicles.pdf | 2026-11-23 |
 
 ## Téléchargés
 
