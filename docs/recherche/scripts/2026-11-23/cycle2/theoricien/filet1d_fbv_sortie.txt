@@ -1,0 +1,19 @@
+amax = 0.0660 m/s2
+a_net 0.040 -> autorite horizontale sqrt(umax^2-(g+a)^2) = 0.0931 m/s2
+a_net 0.050 -> autorite horizontale sqrt(umax^2-(g+a)^2) = 0.0741 m/s2
+a_net 0.055 -> autorite horizontale sqrt(umax^2-(g+a)^2) = 0.0619 m/s2
+a_net 0.060 -> autorite horizontale sqrt(umax^2-(g+a)^2) = 0.0460 m/s2
+a_net 0.066 -> autorite horizontale sqrt(umax^2-(g+a)^2) = 0.0000 m/s2
+delta 0.0 amax_eff 0.0660
+  h0  150 : s*_orig 3.78 (NSC a_net 3.77) | s*_fbv 4.70 (NSC phys 4.70 ; CS fbv sqrt(1+2amax(h0-20)) 4.26)
+  h0  250 : s*_orig 4.72 (NSC a_net 4.72) | s*_fbv 5.94 (NSC phys 5.94 ; CS fbv sqrt(1+2amax(h0-20)) 5.60)
+  h0  370 : s*_orig 5.64 (NSC a_net 5.64) | s*_fbv 7.15 (NSC phys 7.15 ; CS fbv sqrt(1+2amax(h0-20)) 6.87)
+  h0  410 : s*_orig 5.92 (NSC a_net 5.92) | s*_fbv 7.51 (NSC phys 7.51 ; CS fbv sqrt(1+2amax(h0-20)) 7.24)
+  h0  600 : s*_orig 7.09 (NSC a_net 7.09) | s*_fbv 9.03 (NSC phys 9.02 ; CS fbv sqrt(1+2amax(h0-20)) 8.81)
+delta 0.02 amax_eff 0.0624
+  h0  150 : s*_orig 3.65 (NSC a_net 3.65) | s*_fbv 4.58 (NSC phys 4.58 ; CS fbv sqrt(1+2amax(h0-20)) 4.15)
+  h0  250 : s*_orig 4.55 (NSC a_net 4.55) | s*_fbv 5.79 (NSC phys 5.78 ; CS fbv sqrt(1+2amax(h0-20)) 5.45)
+  h0  370 : s*_orig 5.44 (NSC a_net 5.44) | s*_fbv 6.96 (NSC phys 6.96 ; CS fbv sqrt(1+2amax(h0-20)) 6.68)
+  h0  410 : s*_orig 5.70 (NSC a_net 5.70) | s*_fbv 7.31 (NSC phys 7.31 ; CS fbv sqrt(1+2amax(h0-20)) 7.05)
+  h0  600 : s*_orig 6.82 (NSC a_net 6.82) | s*_fbv 8.78 (NSC phys 8.78 ; CS fbv sqrt(1+2amax(h0-20)) 8.57)
+3214 jouet : phi0 0.0589, k*phi0 0.0884 (> amax 0.0660 -> sature d abord) ; a s=2.3 : h 84.4 m, phi 0.0333

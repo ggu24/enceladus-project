@@ -1,0 +1,4 @@
+(1) ecart max derivee numerique / identite : 5.68e-11
+(2) k=1.0 : ecart relatif max 4.5e-12 ; fin h=23.73 m, w=1.200 m/s
+(2) k=1.5 : ecart relatif max 1.4e-14 ; fin h=36.96 m, w=1.200 m/s
+(2) k=2.0 : ecart relatif max 2.6e-14 ; fin h=56.15 m, w=1.200 m/s

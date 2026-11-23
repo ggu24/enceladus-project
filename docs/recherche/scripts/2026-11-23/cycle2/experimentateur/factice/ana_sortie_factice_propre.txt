@@ -1,0 +1,138 @@
+# ana_fbv_pilote.py : --a factice/A_p1.jsonl,factice/A_p2.jsonl --f factice/F_propre.jsonl --deltas factice/DELTAS_fact.csv
+A_p2.jsonl : 400 lignes, 0 doublons, contigus 400 (5000-5399), hors contiguite []
+F_propre.jsonl : 40 lignes, 40 graines, doublons []
+  PREFIXE (amendement v1 par. 6) : tous les rejeux L1/L2 presents ; ensemble analyse 5000-5399
+
+== A'' (bras 1) : n = 400
+  principal 386/400, echecs 14, CP90u 95.01 %
+  site vrai 368/400 = 92.0 % [89.4 ; 94.1] ; filet 30/400 = 7.5 % [5.4 ; 10.0] ; crash 14 ; exc 0
+  hmin min 22.1 (graine 5171), 1er centile 27.6, mediane 48.8 ; hmin<=10 : 0
+  ergols moy 222.21, max 255.21 (graine 5023), >274 : 0
+  echecs en vz 12, en vh 12, ergols 0
+   ECHEC graine 5028 strate D delta 0.013096 filet True | vz+vh+rh_map | td {'landed': True, 'vz': -2.674, 'vh': 1.723, 'rh': 236.92} fuel 215.993 hmin 387.2 rh_map 168.73
+   ECHEC graine 5082 strate B delta -0.00698 filet True | vz+vh | td {'landed': True, 'vz': -1.995, 'vh': 0.791, 'rh': 131.0} fuel 217.606 hmin 367.37 rh_map 94.15
+   ECHEC graine 5087 strate D delta 0.012144 filet True | vh | td {'landed': True, 'vz': -1.056, 'vh': 0.92, 'rh': 48.29} fuel 221.137 hmin 385.96 rh_map 80.71
+   ECHEC graine 5114 strate BN delta 0.001645 filet True | vz+vh+rh_map | td {'landed': True, 'vz': -3.582, 'vh': 0.82, 'rh': 256.39} fuel 215.071 hmin 370.04 rh_map 300.56
+   ECHEC graine 5122 strate BN delta -0.003847 filet True | vz+vh+rh_map | td {'landed': True, 'vz': -3.541, 'vh': 1.362, 'rh': 767.65} fuel 214.14 hmin 408.8 rh_map 711.16
+   ECHEC graine 5173 strate B delta -0.014408 filet True | vz+vh+rh_map | td {'landed': True, 'vz': -3.021, 'vh': 1.966, 'rh': 298.52} fuel 216.503 hmin 403.55 rh_map 270.82
+   ECHEC graine 5177 strate D delta 0.017842 filet True | vz+rh_map | td {'landed': True, 'vz': -2.875, 'vh': 0.06, 'rh': 405.44} fuel 216.357 hmin 360.1 rh_map 422.85
+   ECHEC graine 5228 strate D delta 0.013096 filet True | vz+vh+rh_map | td {'landed': True, 'vz': -2.674, 'vh': 1.723, 'rh': 236.92} fuel 215.993 hmin 387.2 rh_map 168.73
+   ECHEC graine 5282 strate B delta -0.00698 filet True | vz+vh | td {'landed': True, 'vz': -1.995, 'vh': 0.791, 'rh': 131.0} fuel 217.606 hmin 367.37 rh_map 94.15
+   ECHEC graine 5287 strate D delta 0.012144 filet True | vh | td {'landed': True, 'vz': -1.056, 'vh': 0.92, 'rh': 48.29} fuel 221.137 hmin 385.96 rh_map 80.71
+   ECHEC graine 5314 strate BN delta 0.001645 filet True | vz+vh+rh_map | td {'landed': True, 'vz': -3.582, 'vh': 0.82, 'rh': 256.39} fuel 215.071 hmin 370.04 rh_map 300.56
+   ECHEC graine 5322 strate BN delta -0.003847 filet True | vz+vh+rh_map | td {'landed': True, 'vz': -3.541, 'vh': 1.362, 'rh': 767.65} fuel 214.14 hmin 408.8 rh_map 711.16
+   ECHEC graine 5373 strate B delta -0.014408 filet True | vz+vh+rh_map | td {'landed': True, 'vz': -3.021, 'vh': 1.966, 'rh': 298.52} fuel 216.503 hmin 403.55 rh_map 270.82
+   ECHEC graine 5377 strate D delta 0.017842 filet True | vz+rh_map | td {'landed': True, 'vz': -2.875, 'vh': 0.06, 'rh': 405.44} fuel 216.357 hmin 360.1 rh_map 422.85
+  strate D : principal 128/134 (CP90u 92.27 %), filet 14, echecs vz 4 vh 4
+  strate B : principal 258/266 (CP90u 95.16 %), filet 16, echecs vz 8 vh 8
+  strate N : principal 106/110 (CP90u 92.86 %), filet 6, echecs vz 4 vh 4
+
+== A''+fbv (bras 2, graines rejouees seulement) : n = 40
+  principal 40/40, echecs 0, CP90u 94.41 %
+  site vrai 39/40 = 97.5 % [88.7 ; 99.9] ; filet 30/40 = 75.0 % [61.3 ; 85.8] ; crash 0 ; exc 0
+  hmin min 32.3 (graine 5343), 1er centile 36.7, mediane 372.8 ; hmin<=10 : 0
+  ergols moy 247.31, max 269.00 (graine 5377), >274 : 0
+  echecs en vz 0, en vh 0, ergols 0
+  strate D : principal 18/18 (CP90u 87.99 %), filet 14, echecs vz 0 vh 0
+  strate B : principal 22/22 (CP90u 90.06 %), filet 16, echecs vz 0 vh 0
+  strate N : principal 8/8 (CP90u 74.99 %), filet 6, echecs vz 0 vh 0
+
+== Couverture du bras fbv
+  filets A'' : 30 ; rejoues en fbv : 30 ; MANQUANTS []
+  controles presents 10/10 ; manquants [] ; controles qui sont des filets A'' : []
+  graines fbv ni filet ni controle : [] ; hors du bloc A'' contigu : []
+  graines ou le declenchement differe entre bras (doit etre vide, plan l. 9) : []
+  filets dont l'etat au declenchement (fb38) differe : []
+
+== Non-regression (cmp_id.py, exclus cpu, t_replan_med_s, fbtrace,fbv)
+  graine 5007 : 645 feuilles, 0 differences (exclus ['cpu', 'fbtrace', 'fbv', 't_replan_med_s'])  [controle]
+     (note : avec fbv non exclu, 648 feuilles, 3 differences (exclus ['cpu', 'fbtrace', 't_replan_med_s']) ex. [('/fbv/h', None, 20.0), ('/fbv/k', None, )
+  graine 5049 : 645 feuilles, 0 differences (exclus ['cpu', 'fbtrace', 'fbv', 't_replan_med_s'])  [controle]
+     (note : avec fbv non exclu, 648 feuilles, 3 differences (exclus ['cpu', 'fbtrace', 't_replan_med_s']) ex. [('/fbv/h', None, 20.0), ('/fbv/k', None, )
+  graine 5091 : 647 feuilles, 0 differences (exclus ['cpu', 'fbtrace', 'fbv', 't_replan_med_s'])  [controle]
+     (note : avec fbv non exclu, 650 feuilles, 3 differences (exclus ['cpu', 'fbtrace', 't_replan_med_s']) ex. [('/fbv/h', None, 20.0), ('/fbv/k', None, )
+  graine 5133 : 646 feuilles, 0 differences (exclus ['cpu', 'fbtrace', 'fbv', 't_replan_med_s'])  [controle]
+     (note : avec fbv non exclu, 649 feuilles, 3 differences (exclus ['cpu', 'fbtrace', 't_replan_med_s']) ex. [('/fbv/h', None, 20.0), ('/fbv/k', None, )
+  graine 5175 : 645 feuilles, 0 differences (exclus ['cpu', 'fbtrace', 'fbv', 't_replan_med_s'])  [controle]
+     (note : avec fbv non exclu, 648 feuilles, 3 differences (exclus ['cpu', 'fbtrace', 't_replan_med_s']) ex. [('/fbv/h', None, 20.0), ('/fbv/k', None, )
+  graine 5217 : 645 feuilles, 0 differences (exclus ['cpu', 'fbtrace', 'fbv', 't_replan_med_s'])  [controle]
+     (note : avec fbv non exclu, 648 feuilles, 3 differences (exclus ['cpu', 'fbtrace', 't_replan_med_s']) ex. [('/fbv/h', None, 20.0), ('/fbv/k', None, )
+  graine 5259 : 647 feuilles, 0 differences (exclus ['cpu', 'fbtrace', 'fbv', 't_replan_med_s'])  [controle]
+     (note : avec fbv non exclu, 650 feuilles, 3 differences (exclus ['cpu', 'fbtrace', 't_replan_med_s']) ex. [('/fbv/h', None, 20.0), ('/fbv/k', None, )
+  graine 5301 : 647 feuilles, 0 differences (exclus ['cpu', 'fbtrace', 'fbv', 't_replan_med_s'])  [controle]
+     (note : avec fbv non exclu, 650 feuilles, 3 differences (exclus ['cpu', 'fbtrace', 't_replan_med_s']) ex. [('/fbv/h', None, 20.0), ('/fbv/k', None, )
+  graine 5343 : 645 feuilles, 0 differences (exclus ['cpu', 'fbtrace', 'fbv', 't_replan_med_s'])  [controle]
+     (note : avec fbv non exclu, 648 feuilles, 3 differences (exclus ['cpu', 'fbtrace', 't_replan_med_s']) ex. [('/fbv/h', None, 20.0), ('/fbv/k', None, )
+  graine 5385 : 645 feuilles, 0 differences (exclus ['cpu', 'fbtrace', 'fbv', 't_replan_med_s'])  [controle]
+     (note : avec fbv non exclu, 648 feuilles, 3 differences (exclus ['cpu', 'fbtrace', 't_replan_med_s']) ex. [('/fbv/h', None, 20.0), ('/fbv/k', None, )
+  controles sans filet identiques 10/10 (controles a filet, comptes dans L1 : []) ; graines differentes : []
+  VERDICT non-regression (amendement v1 par. 3) : RUN VALIDE
+
+== H3 : paires a filet (A'' filet ET rejouee en fbv)
+  table de McNemar (n = 30 paires a filet) :
+                 fbv succes  fbv echec
+    A'' succes          16          0
+    A'' echec           14          0
+  fbv seul 14 [5028, 5082, 5087, 5114, 5122, 5173, 5177, 5228, 5282, 5287, 5314, 5322, 5373, 5377] ; A'' seul 0 [] ; echecs des deux []
+  McNemar exact unilateral (fbv meilleur) p = 6.104e-05 -> H3 ACCEPTEE (p < 0,05)
+  (rappel plan l. 22 : il faut >= 5 discordantes fbv seul contre 0 ; ici 14 contre 0)
+  filets rattrapes : A'' 16/30 = 53.3 % [37.0 ; 69.2] ; A''+fbv 30/30 = 100.0 % [90.5 ; 100.0]
+  bloc complet (n = 400 ; hors filets, issue fbv := issue A'' [SUPPOSE, plan l. 9]) : A'' 386/400 (CP90u 95.01 %) ; A''+fbv 400/400 (CP90u 99.43 %)
+
+== Garde-fou ergols et co-criteres (bras fbv)
+  DEPASSEMENTS de 274 kg : 0 [] -> garde-fou TENU
+  ergols fbv sur les filets : min 240.00, mediane 256.50, max 269.00 (graine 5377), marge au budget 5.00 kg
+  ergols fbv - A'' (paires a filet) : mediane +25.94, min -14.21, max +52.86 kg (A'' en echec : ergols au contact precoce)
+  echecs fbv en vh (>0,5 m/s) : 0 [] ; en vz : 0 [] ; crash fbv sur filets : 0
+  vh au contact fbv (filets) : max 0.050 m/s
+  hmin min : A'' 22.1 (graine 5171), fbv 32.3 (graine 5343) -> co-critere hmin>10 TENU
+  regle plan l. 34 (>=1 depassement ou >=2 echecs vh) : pas de declencheur de la regle l. 34
+
+== Paires a filet par strate
+  strate D : 14 paires ; echecs A'' 6, echecs fbv 0 ; fbv seul 6, A'' seul 0 ; ergols fbv max 269.00
+  strate B : 16 paires ; echecs A'' 8, echecs fbv 0 ; fbv seul 8, A'' seul 0 ; ergols fbv max 268.00
+  strate N : 6 paires ; echecs A'' 4, echecs fbv 0 ; fbv seul 4, A'' seul 0 ; ergols fbv max 267.00
+
+== Marge d'arret au declenchement (azc = 0.04 m/s2, vtd = 1.5 m/s ; marge_azc.py du cycle 1)
+      i  st      h     vz    vh    m_azc    m_fbv  a_phy | A''     pourquoi     | fbv     pourquoi    
+   5114  BN  370.0  -6.50  6.03   -130.2    +37.9 0.0661 | ECHEC   vz+vh+rh_map | OK      -           
+   5314  BN  370.0  -6.50  6.03   -130.2    +37.9 0.0661 | ECHEC   vz+vh+rh_map | OK      -           
+   5122  BN  408.8  -6.74  6.09   -130.1    +53.2 0.0661 | ECHEC   vz+vh+rh_map | OK      -           
+   5322  BN  408.8  -6.74  6.09   -130.1    +53.2 0.0661 | ECHEC   vz+vh+rh_map | OK      -           
+   5173   B  403.6  -6.43  6.03    -85.2    +78.3 0.0661 | ECHEC   vz+vh+rh_map | OK      -           
+   5373   B  403.6  -6.43  6.03    -85.2    +78.3 0.0661 | ECHEC   vz+vh+rh_map | OK      -           
+   5177   D  360.1  -5.93  7.36    -51.6    +81.5 0.0661 | ECHEC   vz+rh_map    | OK      -           
+   5377   D  360.1  -5.93  7.36    -51.6    +81.5 0.0661 | ECHEC   vz+rh_map    | OK      -           
+   5028   D  387.2  -6.05  6.41    -42.1    +98.0 0.0661 | ECHEC   vz+vh+rh_map | OK      -           
+   5228   D  387.2  -6.05  6.41    -42.1    +98.0 0.0661 | ECHEC   vz+vh+rh_map | OK      -           
+   5082   B  367.4  -5.78  6.74    -22.2   +102.2 0.0661 | ECHEC   vz+vh        | OK      -           
+   5282   B  367.4  -5.78  6.74    -22.2   +102.2 0.0661 | ECHEC   vz+vh        | OK      -           
+   5087   D  386.0  -5.54  7.18    +30.6   +141.5 0.0661 | ECHEC   vh           | OK      -           
+   5287   D  386.0  -5.54  7.18    +30.6   +141.5 0.0661 | ECHEC   vh           | OK      -           
+   5066  BN  396.7  -5.57  6.85    +37.7   +150.0 0.0661 | OK      -            | OK      -           
+   5266  BN  396.7  -5.57  6.85    +37.7   +150.0 0.0661 | OK      -            | OK      -           
+   5076   D  363.2  -5.26  7.54    +44.8   +141.1 0.0661 | OK      -            | OK      -           
+   5276   D  363.2  -5.26  7.54    +44.8   +141.1 0.0661 | OK      -            | OK      -           
+   5119   B  407.0  -5.58  7.19    +45.5   +158.8 0.0661 | OK      -            | OK      -           
+   5319   B  407.0  -5.58  7.19    +45.5   +158.8 0.0661 | OK      -            | OK      -           
+   5089   B  407.9  -5.50  7.04    +58.4   +167.0 0.0661 | OK      -            | OK      -           
+   5289   B  407.9  -5.50  7.04    +58.4   +167.0 0.0661 | OK      -            | OK      -           
+   5103   D  379.0  -5.04  7.91    +89.7   +174.5 0.0661 | OK      -            | OK      -           
+   5303   D  379.0  -5.04  7.91    +89.7   +174.5 0.0661 | OK      -            | OK      -           
+   5036   D  395.1  -5.10  7.61    +98.1   +185.6 0.0660 | OK      -            | OK      -           
+   5236   D  395.1  -5.10  7.61    +98.1   +185.9 0.0661 | OK      -            | OK      -           
+   5023   D  375.5  -4.92  8.04   +101.0   +180.0 0.0661 | OK      -            | OK      -           
+   5223   D  375.5  -4.92  8.04   +101.0   +180.0 0.0661 | OK      -            | OK      -           
+   5010   B  177.2  -1.98 11.33   +156.2   +135.0 0.0661 | OK      -            | OK      -           
+   5210   B  177.2  -1.98 11.33   +156.2   +135.0 0.0661 | OK      -            | OK      -           
+  table (marge>0, issue A'' OK) : {(False, False): 12, (True, False): 2, (True, True): 16}
+  prediction de l'issue A'' par le signe de la marge : 28/30 correctes ; erreurs : marge>0 et echec [5087, 5287] ; marge<0 et succes []
+  marge physique fbv : min +37.9 m ; negatives 0 (prediction : echec en vz du bras fbv)
+
+== SYNTHESE
+  ensemble analyse : 5000-5399 (n = 400) ; paires a filet 30 ; controles sans filet compares 10
+  [1] validite (non-regression) : valide
+  [2] garde-fou ergols : tenu (0 depassement)
+  [3] H3 : ACCEPTEE (fbv seul 14, A'' seul 0, p = 6.104e-05)
+  [4] co-criteres : hmin>10 tenu ; echecs vh fbv 0 ; crash fbv sur filets 0 ; regle l. 34 : pas de declencheur de la regle l. 34
+  [5] marge d'arret azc (exploratoire, pas une decision) : 28/30 issues A'' predites

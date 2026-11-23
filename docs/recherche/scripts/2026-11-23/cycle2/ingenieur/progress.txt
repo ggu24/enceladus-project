@@ -1,0 +1,9 @@
+SHA_CODE ecrit 2026-11-23 03:03:48 ; amendement Reviewer verifie : AMENDEMENT_FBV_v1.md: OK
+CMD A2 p1 graines 5000-5199 C=[scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60] F=[beta=0.02995 bprof=/tmp/claude-0/-home-claude-enceladus-project/5ce9621c-5781-5a2f-b8a1-fa31ea61210d/scratchpad/cycle2/ingenieur/code/bstar.json ebias=1 fb38=5 dmf=1 tov=1 dtab=/tmp/claude-0/-home-claude-enceladus-project/5ce9621c-5781-5a2f-b8a1-fa31ea61210d/scratchpad/cycle2/ingenieur/code/DELTAS_fbv.csv sb=9.80665e-4] A2=[dhat=3 dhf=rls gb=1 hsub=1] debut 2026-11-23 03:03:48
+CMD A2 p2 graines 5200-5399 C=[scen=B kappa=1.5 nav=ekf trace=1 soft=1 br=0.030 bv=0.0005 wg=0.1 htrn=30 ptrn=0.005 kp=0 smap=40 smapz=60] F=[beta=0.02995 bprof=/tmp/claude-0/-home-claude-enceladus-project/5ce9621c-5781-5a2f-b8a1-fa31ea61210d/scratchpad/cycle2/ingenieur/code/bstar.json ebias=1 fb38=5 dmf=1 tov=1 dtab=/tmp/claude-0/-home-claude-enceladus-project/5ce9621c-5781-5a2f-b8a1-fa31ea61210d/scratchpad/cycle2/ingenieur/code/DELTAS_fbv.csv sb=9.80665e-4] A2=[dhat=3 dhf=rls gb=1 hsub=1] debut 2026-11-23 03:03:48
+SHA_CODE re-ecrit 2026-11-23 03:04:11 : run_fbv_bras.sh (+ appel cmp_bras.py en fin) et cmp_bras.py ajoute ; aucun tirage fbv encore lance ; code de calcul inchange (61d55f...)
+FBV attente debut 2026-11-23 03:04:11
+A2 p1 5000 fin 03:07:23 lignes 10
+A2 p2 5200 fin 03:07:45 lignes 10
+A2 p2 5210 fin 03:11:07 lignes 20
+A2 p1 5010 fin 03:11:17 lignes 20

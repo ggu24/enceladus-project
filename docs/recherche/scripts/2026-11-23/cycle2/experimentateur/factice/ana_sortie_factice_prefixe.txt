@@ -1,0 +1,72 @@
+# ana_fbv_pilote.py : --a factice/A_fact.jsonl --f factice/F_fact.jsonl --deltas factice/DELTAS_fact.csv
+A_fact.jsonl : 400 lignes, 0 doublons, contigus 400 (5000-5399), hors contiguite []
+F_fact.jsonl : 39 lignes, 39 graines, doublons []
+  PREFIXE (amendement v1 par. 6) : rejeu fbv absent pour [5036] ; ensemble analyse 5000-5035
+  ATTENTION n contigu A'' = 36 different du n prevu 400 (n analyse = tirages contigus)
+
+== A'' (bras 1) : n = 36
+  principal 35/36, echecs 1, CP90u 89.62 %
+  site vrai 34/36 = 94.4 % [83.5 ; 99.0] ; filet 3/36 = 8.3 % [2.3 ; 20.2] ; crash 1 ; exc 0
+  hmin min 23.5 (graine 5027), 1er centile 26.9, mediane 49.4 ; hmin<=10 : 0
+  ergols moy 222.75, max 255.21 (graine 5023), >274 : 0
+  echecs en vz 1, en vh 1, ergols 0
+   ECHEC graine 5028 strate D delta 0.013096 filet True | vz+vh+rh_map | td {'landed': True, 'vz': -2.674, 'vh': 1.723, 'rh': 236.92} fuel 215.993 hmin 387.2 rh_map 168.73
+  strate D : principal 12/13 (CP90u 73.22 %), filet 2, echecs vz 1 vh 1
+  strate B : principal 23/23 (CP90u 90.47 %), filet 1, echecs vz 0 vh 0
+  strate N : principal 7/7 (CP90u 71.97 %), filet 0, echecs vz 0 vh 0
+
+== A''+fbv (bras 2, graines rejouees seulement) : n = 4
+  principal 4/4, echecs 0, CP90u 56.23 %
+  site vrai 4/4 = 100.0 % [47.3 ; 100.0] ; filet 3/4 = 75.0 % [24.9 ; 98.7] ; crash 0 ; exc 0
+  hmin min 44.5 (graine 5007), 1er centile 48.5, mediane 276.4 ; hmin<=10 : 0
+  ergols moy 235.72, max 242.00 (graine 5028), >274 : 0
+  echecs en vz 0, en vh 0, ergols 0
+  strate D : principal 2/2 (CP90u 31.62 %), filet 2, echecs vz 0 vh 0
+  strate B : principal 2/2 (CP90u 31.62 %), filet 1, echecs vz 0 vh 0
+
+== Couverture du bras fbv
+  filets A'' : 3 ; rejoues en fbv : 3 ; MANQUANTS []
+  controles presents 1/1 ; manquants [] ; controles qui sont des filets A'' : []
+  graines fbv ni filet ni controle : [] ; hors du bloc A'' contigu : []
+  graines ou le declenchement differe entre bras (doit etre vide, plan l. 9) : []
+  filets dont l'etat au declenchement (fb38) differe : []
+
+== Non-regression (cmp_id.py, exclus cpu, t_replan_med_s, fbtrace,fbv)
+  graine 5007 : 645 feuilles, 0 differences (exclus ['cpu', 'fbtrace', 'fbv', 't_replan_med_s'])  [controle]
+     (note : avec fbv non exclu, 648 feuilles, 3 differences (exclus ['cpu', 'fbtrace', 't_replan_med_s']) ex. [('/fbv/h', None, 20.0), ('/fbv/k', None, )
+  controles sans filet identiques 1/1 (controles a filet, comptes dans L1 : []) ; graines differentes : []
+  VERDICT non-regression (amendement v1 par. 3) : RUN VALIDE
+
+== H3 : paires a filet (A'' filet ET rejouee en fbv)
+  table de McNemar (n = 3 paires a filet) :
+                 fbv succes  fbv echec
+    A'' succes           2          0
+    A'' echec            1          0
+  fbv seul 1 [5028] ; A'' seul 0 [] ; echecs des deux []
+  McNemar exact unilateral (fbv meilleur) p = 0.5 -> H3 NON ACCEPTEE
+  (rappel plan l. 22 : il faut >= 5 discordantes fbv seul contre 0 ; ici 1 contre 0)
+  filets rattrapes : A'' 2/3 = 66.7 % [13.5 ; 98.3] ; A''+fbv 3/3 = 100.0 % [36.8 ; 100.0]
+  bloc complet (n = 36 ; hors filets, issue fbv := issue A'' [SUPPOSE, plan l. 9]) : A'' 35/36 (CP90u 89.62 %) ; A''+fbv 36/36 (CP90u 93.80 %)
+
+== Garde-fou ergols et co-criteres (bras fbv)
+  DEPASSEMENTS de 274 kg : 0 [] -> garde-fou TENU
+  ergols fbv sur les filets : min 240.00, mediane 241.00, max 242.00 (graine 5028), marge au budget 32.00 kg
+  ergols fbv - A'' (paires a filet) : mediane +3.94, min -14.21, max +26.01 kg (A'' en echec : ergols au contact precoce)
+  echecs fbv en vh (>0,5 m/s) : 0 [] ; en vz : 0 [] ; crash fbv sur filets : 0
+  vh au contact fbv (filets) : max 0.050 m/s
+  hmin min : A'' 23.5 (graine 5027), fbv 44.5 (graine 5007) -> co-critere hmin>10 TENU
+  regle plan l. 34 (>=1 depassement ou >=2 echecs vh) : pas de declencheur de la regle l. 34
+
+== Paires a filet par strate
+  strate D : 2 paires ; echecs A'' 1, echecs fbv 0 ; fbv seul 1, A'' seul 0 ; ergols fbv max 242.00
+  strate B : 1 paires ; echecs A'' 0, echecs fbv 0 ; fbv seul 0, A'' seul 0 ; ergols fbv max 240.00
+  strate N : 0 paires ; echecs A'' 0, echecs fbv 0 ; fbv seul 0, A'' seul 0 ; ergols fbv max -
+
+== Marge d'arret au declenchement (azc = 0.04 m/s2, vtd = 1.5 m/s ; marge_azc.py du cycle 1)
+      i  st      h     vz    vh    m_azc    m_fbv  a_phy | A''     pourquoi     | fbv     pourquoi    
+   5028   D  387.2  -6.05  6.41    -42.1    +98.0 0.0661 | ECHEC   vz+vh+rh_map | OK      -           
+   5023   D  375.5  -4.92  8.04   +101.0   +180.0 0.0661 | OK      -            | OK      -           
+   5010   B  177.2  -1.98 11.33   +156.2   +135.0 0.0661 | OK      -            | OK      -           
+  table (marge>0, issue A'' OK) : {(False, False): 1, (True, True): 2}
+  prediction de l'issue A'' par le signe de la marge : 3/3 correctes ; erreurs : marge>0 et echec [] ; marge<0 et succes []
+  marge physique fbv : min +98.0 m ; negatives 0 (prediction : echec en vz du bras fbv)

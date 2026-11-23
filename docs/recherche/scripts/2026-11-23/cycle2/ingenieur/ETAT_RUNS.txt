@@ -1,0 +1,6 @@
+Pilote fbv (amendement v1) -- etat au 2026-11-23 03:12:38
+Bras A'' : PID sh 4386 (p1, 5000-5199, sortie code/FBV_A2_p1.jsonl, log_A2_p1.txt), PID sh 4385 (p2, 5200-5399, code/FBV_A2_p2.jsonl, log_A2_p2.txt) ; setsid, nice 10 (python).
+Bras fbv : PID sh 4498 (run_fbv_bras.sh, attend FIN_A2_p1 et FIN_A2_p2 ; puis LISTE_FBV.txt, code/FBV_V_q1.jsonl, code/FBV_V_q2.jsonl, CMP_BRAS_sortie.txt, FIN_TOUT).
+Progression horodatee : progress.txt. Arret propre : kill des groupes (kill -- -4385 -4386 -4498).
+Cadence mesuree : lots de 10 en 3,4-4,0 min par coeur (03:03:48 -> 03:07:23/03:07:45 -> 03:11:17/03:11:07).
+Estimation : fin bras A'' ~04:18 (fourchette 04:10-04:30) ; bras fbv ~35-46 rejeux / 2 coeurs a ~25-35 s -> ~10-14 min ; FIN_TOUT ~04:30 (fourchette 04:25-04:50). H_stop amendement : 06:45.

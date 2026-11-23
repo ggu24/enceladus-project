@@ -1,0 +1,10 @@
+fig_marge_filets43.png : 43 filets A'' (27 succes), 9 paires fbv (9 succes) ; 86 Ko OK < 500 Ko
+  paire 3128 : marge -42.1 m, |vz| A'' 2.67 -> fbv 1.03 (OK)
+  paire 3166 : marge +37.7 m, |vz| A'' 0.95 -> fbv 0.96 (OK)
+  paire 3182 : marge -22.2 m, |vz| A'' 2.00 -> fbv 0.96 (OK)
+  paire 3187 : marge +30.6 m, |vz| A'' 1.06 -> fbv 0.99 (OK)
+  paire 3214 : marge -130.2 m, |vz| A'' 3.58 -> fbv 0.32 (OK)
+  paire 3219 : marge +45.5 m, |vz| A'' 0.97 -> fbv 0.97 (OK)
+  paire 3222 : marge -130.1 m, |vz| A'' 3.54 -> fbv 1.00 (OK)
+  paire 3273 : marge -85.2 m, |vz| A'' 3.02 -> fbv 1.03 (OK)
+  paire 3277 : marge -51.6 m, |vz| A'' 2.88 -> fbv 0.97 (OK)
