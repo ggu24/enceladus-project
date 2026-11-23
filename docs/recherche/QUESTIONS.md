@@ -552,6 +552,7 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - **Constat** [VÉRIFIÉ : `scripts/2026-11-23/cycle1/experimentateur/issues_sortie.txt`] : `fbv=1` (plafond $\max(a_{zc},1{,}5a_{\text{req}})$, $v_0$ = 1 m/s, $h_s$ = 20 m) rattrape les 7 échecs d'A″ du v3 et la graine 4219 à 1000 N ; coût jusqu'à +39,5 kg (3277 à 13 kg du budget).
 - **Théoricien** : un $a_{zc}$ fixe ≥ 0,055 m/s² suffit à 500 N ; **Expérimentateur, Reviewer** : un plafond fixe bride encore 84 % de l'autorité à 1000 N ; `fbv` suit T/W. Le Reviewer a haché un plan (`scripts/2026-11-23/cycle1/reviewer/PLAN_FILET_FBV_24_v0.md` : A″ contre A″ + `fbv`, graines neuves, McNemar, garde-fou 0 dépassement de 274 kg) mais fige des paramètres choisis sur des graines vues.
 - **Mon avis** : `fbv` avec un garde-fou ergols ; paramètres figés tels quels et déclarés comme choisis post hoc (c'est l'évaluation sur graines neuves qui compte) ; Aug peut changer les valeurs avant le run.
+- **23 nov., cycle 3 : pilote pré-enregistré fait cette nuit** (amendement v1) : H3 acceptée (A″ + `fbv` 25/25 filets contre 13/25, 12 contre 0, $p=2{,}4\cdot10^{-4}$, 0 dépassement d'ergols, max 257,5 kg). `fbv` reste hors de la chaîne A‴ du papier ; sans effet à 400 N (la poussée borne avant $a_{zc}$). Journal 2026-11-23.
 
 ### Q101. La nouveauté de `nurel` survit-elle à Ménou, Bourgeois & Petit 2022 ? (23 nov., cycle 1)
 
@@ -563,6 +564,16 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 
 - **Constat** [VÉRIFIÉ : Reviewer, recalculé par l'Expérimentateur] : P3-D 3/86 = 3,5 % > 2 % (IC90 [1,0 ; 8,8]), L2-D 1,4 % ; les 3 filets sont rattrapés.
 - **Mon avis** : lecture littérale (non tenu), déclarée dans le papier avec le défaut du plan (seuil franchi dès 2 filets sur 86) ; aucune décision ne change.
+
+### Q103. Quel critère d'échec pour le papier : site cartographié (critère principal, `rh_map` < 100 m) ou site vrai (`ok` du simulateur) ? (23 nov., cycle 3)
+
+- **Constat** [VÉRIFIÉ : `scripts/2026-11-23/cycle3/reviewer/RECALC_sortie.txt`, `cycle3/theoricien/NOTE_THEORICIEN_C3.md`] : sur le pilote, A″ a 12 échecs au critère principal (tous des filets) mais 35 au site vrai (dont 22 manques de navigation sans filet, 5,5 %) ; les prévisions du Théoricien comptaient le site vrai.
+- **Mon avis** : garder le critère pré-enregistré (principal) pour toutes les décisions, et rapporter le site vrai à part dans chaque tableau : l'écart est le biais de carte, déjà dans la portée.
+
+### Q104. Le filet ne compense pas un déficit $\delta>0$ sous saturation (`wcmd` plafonne en norme) : corriger ou documenter ? (23 nov., cycle 3)
+
+- **Constat** [VÉRIFIÉ : `mc_final_vert2.py` l. 128–132, traces de 5006 et 5089] : la commande est divisée par $1-\hat\delta$ puis plafonnée en norme à $T_{\max}$, ce qui retire $\delta^+(g+a_{zc})$ à la décélération verticale ; c'est ce qui fait échouer 5006 à marge +0,5 m.
+- **Mon avis** : documenter (hypothèse (A3) avec $\delta^+$) pour l'IAC ; une correction (priorité verticale après compensation) serait une nouvelle loi, à pré-enregistrer.
 
 ## Tranchées
 

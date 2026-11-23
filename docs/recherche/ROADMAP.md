@@ -1,6 +1,6 @@
 # Feuille de route
 
-*Mise à jour le 23 nov. 2026, cycle 1 (journal : `journal/2026-11-23.md`). L'historique est dans les journaux des 17 au 23.*
+*Mise à jour le 23 nov. 2026, cycles 1–3 (journal : `journal/2026-11-23.md`). L'historique est dans les journaux des 17 au 23.*
 
 Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), MC (Monte Carlo), EKF (filtre de Kalman étendu), NEES (test de cohérence d'un filtre), CP (borne de Clopper-Pearson), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids), IAC (International Astronautical Congress), JGCD (Journal of Guidance, Control, and Dynamics).
 
@@ -8,7 +8,11 @@ Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear 
 
 **Exécution** (depuis le 17 nov., jusqu'au run du 25 ; bilan le 26). « Problème choisi » étant vide dans `CONSIGNES.md`, la nuit a pris **le n° 1 de `DECISION.md`** : papier d'application, chaîne convexe séquentielle des orbites de Boone au sol du pôle Sud, MC avec filtre, sous-section P25. Aug peut changer de choix à tout moment dans `CONSIGNES.md`.
 
-## Le 23 nov. en bref (cycle 1)
+## Le 23 nov. en bref (cycles 1–3)
+
+- **RÉSULTAT (cycles 2–3) : pilote pré-enregistré du filet corrigé, H3 ACCEPTÉE** : graines neuves 5000–5399, chaîne A″ ; 25 filets, A″ + `fbv` 25/25 contre 13/25 (12 contre 0, McNemar $p=2{,}4\cdot10^{-4}$), 0 dépassement de 274 kg (max 257,5 kg), $v_h$ ≤ 0,29 m/s, 10/10 contrôles identiques, recalcul indépendant concordant. [PUBLIABLE] en §9 sous portée (paramètres choisis sur graines vues, A″, 500 N, $T_{\max}/m-g>a_{zc}$) ; la chaîne A‴ du papier garde le filet d'origine. Résultats : `scripts/2026-11-23/cycle3/reviewer/RESULTATS_FBV.md`.
+- Échecs $v_h$ à marge verticale positive expliqués (reciblage pendant un freinage jamais arrêté ; condition (S), 25/25) ; $\delta>0$ non compensé dans le filet (`wcmd`, Q104). `fbv` sans effet à 400 N.
+- **Code de départ unique** : `scripts/2026-11-23/cycle3/ingenieur/PATCH_code_papier_v4.diff` (v3 + `fbtrace` + `fbv` + T/W + test `feas`), rejeux d'identité exacts.
 
 - **Q99 tranchée (mécanisme)** : le filet du nœud 38 plafonne la décélération verticale nette à $a_{zc}$ = 0,04 m/s² (≈ 60 % de l'autorité à 500 N) ; marge d'arrêt à $a_{zc}$ : 42/43 filets classés (post hoc) ; rejeux instrumentés bit à bit. Filet corrigé `fbv` (post hoc) : 7/7 échecs d'A″ rattrapés + 4219 à 1000 N ; ergols jusqu'à 261 kg. [À CONSOLIDER] ; MC pré-enregistré à faire (Q100).
 - **Q96 (T/W)** : 1000 N nominal 213,8 kg ; 400 N infaisable à 1800 s, 247,9 kg à 2400 s. MC A‴ réglage gelé : 1000 N 19/20 (crash par $a_{zc}$), 400 N 4/10 (ergols) : **le réglage ne se transporte pas en T/W**.
@@ -84,7 +88,8 @@ Retirés par le Reviewer : 1000 tirages, référence IPOPT.
 | 22 (cycle 1, fait) | confirmatoire v3 lancé (fenêtre 4 h 15) ; gabarit haché ; T/W vérifié ; temps de calcul ; P25 v1 ; 3 papiers |
 | 22 (cycles 2–3, fait) | **confirmatoire v3 : H1, H1′ acceptées, H2′ soutenue** ; `htrn=5` 59/60 ; pire temps 11,9 s ; P25 v3 ; abstract v2.0 ; figures `fig22_*` |
 | 23 (cycle 1, fait) | T/W : nominaux 1000/400 N, MC de stress 19/20 et 4/10 ; Q99 tranchée ($a_{zc}$), `fbv` post hoc ; menou2022 ; clôture du v3 ; papier v0.1 |
-| 23 (cycle 2) | pilote pré-enregistré du filet corrigé (A″ contre A″ + `fbv`, graines neuves) si le plan tient dans la nuit ; sinon le 24 |
+| 23 (cycles 2–3, fait) | pilote pré-enregistré du filet corrigé : H3 acceptée (25/25 contre 13/25) ; condition (S) ; `fbv` nul à 400 N ; patch v4 ; abstract v2.1 |
+| 24 | partir du patch v4 ; écriture (§3, §8.6, §9 avec P7 et le lemme du filet) ; Q103 (critère) dans tous les tableaux ; Açıkmeşe 2011 si déposé ; option : sensibilité de `fbv` à $k_{\text{fb}}$ sur les 25 paires (exploratoire) |
 | 23–24 | réserve, ou relief simplifié + état d'échelle d'altimètre (Q74) |
 | 24–25 | écriture (ordre du Reviewer : §7, §2–4, §8.1–8.5, §1 en dernier), figure F2 (schéma), légende F1 |
 | 26 | `BILAN.md` (plan : `scripts/2026-11-22/cycle2/reviewer/PLAN_BILAN_26.md`) |
@@ -278,3 +283,8 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $\beta_{\text{nav}}$, $\beta_\delta$ | parts de la réserve pour une erreur d'altitude ($\propto1/N_0$) et pour un déficit de poussée ($=\delta$) | 2026-11-23 |
 | `tmax`, `tb`, `tlead` | options du patch T/W : poussée max (N), durée de freinage $t_b$, avance d'allumage $t_{\text{lead}}$ (s) | 2026-11-23 |
 | $a_p$, $h_{38}$, $v_{38}$, $h_g$ | décélération nette planifiée sur l'arc final ; altitude et vitesse verticale au nœud 38 ; altitude de la porte (50 m) | 2026-11-23 |
+| $w$, $h_{\text{fb}}$, $k_{\text{fb}}$, $v_{\text{fb}}$ | vitesse de descente $-v_z$ ; altitude visée par `fbv` (20 m, option `fbvh`), facteur (1,5, `fbvk`), vitesse visée (1 m/s, `fbv0`) — remplacent $h_s$, $k$, $v_0$ de la ligne `fbv` ci-dessus | 2026-11-23 |
+| $a_{\text{phys}}$, $\bar a$ | décélération verticale nette physiquement disponible ($T_{\max}/m-g$) ; décélération nette maximale d'une loi | 2026-11-23 |
+| $h_s$ (cycle 3) | altitude d'arrêt complet à plafond fixe, $h_0-w_0^2/(2a_{\text{net}})$ — **collision** avec $h_s$ = 20 m : à noter $h_{\text{stop}}$ dans le papier | 2026-11-23 |
+| $a_h$, $k_{\text{pos}}$, $\hat r_h$, $h_{\text{hov}}$, $e_{v_z}$, $\delta^+$ | autorité horizontale restante $\sqrt{u_{\max}^2-(g+a)^2}$ ; gain de reciblage du filet (0,01 s⁻¹) ; distance estimée au site ; altitude du stationnaire ; erreur d'estime de $v_z$ ; $\max(\delta,0)$ | 2026-11-23 |
+| H3, $b$, $c$ | hypothèse du pilote du filet ; paires discordantes « `fbv` seul » et « A″ seul » (McNemar) | 2026-11-23 |
