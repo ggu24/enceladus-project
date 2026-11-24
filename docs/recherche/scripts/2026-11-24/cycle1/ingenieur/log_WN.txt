@@ -1,0 +1,6 @@
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+/home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+  warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+{"nav": "ekf", "i": 5078, "ok": false, "why": ["vz"], "gate_err_m": 355.95, "gate_err_v": 8.186, "fuel": 216.243, "fuel_brk": 204.502, "td": {"landed": true, "t_term": 87.2, "vz": -2.304, "vh": 0.297, "rh": 46.41, "hmin_before": 0.00045426510106949536, "h_desc": null, "t_hover": 87.5}, "hmin_cont_m": 353.26, "d0_r_m": 1353.7, "d0_v_ms": 1.051, "e_ign_r_m": 1034.7, "e_ign_v": 0.507, "it0": 7, "fuel
+{"nav": "ekf", "i": 5159, "ok": false, "why": ["vz"], "gate_err_m": 392.61, "gate_err_v": 8.183, "fuel": 216.739, "fuel_brk": 204.393, "td": {"landed": true, "t_term": 93.1, "vz": -2.377, "vh": 0.08, "rh": 32.46, "hmin_before": 0.000139534365672489, "h_desc": 67.1, "t_hover": 69.5}, "hmin_cont_m": 394.78, "d0_r_m": 2107.8, "d0_v_ms": 2.83, "e_ign_r_m": 1156.4, "e_ign_v": 0.326, "it0": 12, "fuel_pl

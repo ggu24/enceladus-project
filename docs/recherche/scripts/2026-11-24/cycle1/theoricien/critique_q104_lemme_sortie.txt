@@ -1,0 +1,6 @@
+5006: delta_hat=0.0098 a_net=0.0385 | pred A'' (a_net) 1.828 obs 1.795 | pred wvp (a_zc) 1.487 obs 1.495 | seuil 1.5 : sauve
+5089: delta_hat=0.0188 a_net=0.0371 | pred A'' (a_net) 2.596 obs 2.532 | pred wvp (a_zc) 2.137 obs 2.135 | seuil 1.5 : non
+5072: delta_hat=0.0063 a_net=0.0390 | pred A'' (a_net) 3.776 obs 3.755 | pred wvp (a_zc) 3.682 obs 3.677 | seuil 1.5 : non
+5110: delta_hat=0.0079 a_net=0.0388 | pred A'' (a_net) 2.263 obs 2.222 | pred wvp (a_zc) 2.062 obs 2.043 | seuil 1.5 : non
+5053: delta_hat=0.0177 a_net=0.0373 | pred A'' (a_net) 1.034 obs 1.003 | pred wvp (a_zc) 0.000 obs 0.996 | seuil 1.5 : sauve
+5056: delta_hat=0.0083 a_net=0.0387 | pred A'' (a_net) 0.000 obs 1.012 | pred wvp (a_zc) 0.000 obs 1.012 | seuil 1.5 : sauve

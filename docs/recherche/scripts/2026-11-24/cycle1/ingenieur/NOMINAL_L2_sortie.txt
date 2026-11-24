@@ -1,0 +1,2 @@
+nominal_NRHO_L2.pkl t_b = 1800.0 s Nb 40 freinage 211.335 kg desorbitation 5.439 kg (dv 6.584 m/s) total 216.774 kg feas True nu 3.000416304528918e-11 T_peri 20057.7 ti 19097.7
+T_max t_b/(g0 Isp) a 1800 s = 248.04 kg ; 211.335/248 = 0.852 ; 274 kg a pleine poussee : 1988 s

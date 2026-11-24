@@ -1,0 +1,9 @@
+filets A2 : 25 ; dh_final>0 : 12 [5006, 5053, 5056, 5072, 5089, 5110, 5204, 5229, 5347, 5352, 5387, 5394]
+graines W : [5006, 5053, 5056, 5072, 5089, 5110, 5204, 5229, 5347, 5352, 5387, 5394] ; identiques a pos : True
+A2       principal 8/12  site vrai 7/12  echecs [5006, 5072, 5089, 5110]
+A2+wvp   principal 9/12  site vrai 8/12  echecs [5072, 5089, 5110]
+fbv      principal 12/12  site vrai 10/12  echecs []
+fbv+wvp  principal 12/12  site vrai 10/12  echecs []
+changements A2 -> A2+wvp (principal) : [(5006, False, True, 1.495)]
+cout ergols wvp - A2 mediane 0.50 kg ; fbv+wvp - fbv mediane 0.76 kg
+WN (delta_hat<=0) : {5078: (False, False, True, True, -0.007605616407782219), 5159: (False, False, True, True, -0.009175486046624999)}

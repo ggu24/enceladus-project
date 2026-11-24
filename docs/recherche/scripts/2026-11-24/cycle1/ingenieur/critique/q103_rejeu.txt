@@ -1,0 +1,38 @@
+== Chargement
+  FINAL_L2.jsonl : 230 lignes, 0 doublons, contigus 230 (190-419), hors contiguite []
+  C_L2.jsonl : 60 lignes, 0 doublons, contigus 60 (440-499), hors contiguite []
+  FINAL_L2_730_789.jsonl : 60 lignes, 0 doublons, contigus 60 (730-789), hors contiguite []
+  FINAL_P3.jsonl : 230 lignes, 0 doublons, contigus 230 (190-419), hors contiguite []
+  CONF_L2.jsonl : 102 lignes, 0 doublons, contigus 102 (1100-1201), hors contiguite []
+  CONF_A.jsonl : 100 lignes, 0 doublons, contigus 100 (1100-1199), hors contiguite []
+  CONF_P3.jsonl : 230 lignes, 0 doublons, contigus 230 (1500-1729), hors contiguite []
+  CONF3_L2.jsonl : 390 lignes, 0 doublons, contigus 390 (3100-3489), hors contiguite []
+  CONF3_A2.jsonl : 200 lignes, 0 doublons, contigus 200 (3100-3299), hors contiguite []
+  CONF3_P3.jsonl : 230 lignes, 0 doublons, contigus 230 (3500-3729), hors contiguite []
+  FBV_A2_p1.jsonl+FBV_A2_p2.jsonl : 400 lignes, 0 doublons, contigus 400 (5000-5399), hors contiguite []
+  FBV_V_q1.jsonl+FBV_V_q2.jsonl : 35 lignes, 35 graines, doublons []
+  C3 : graines a filet en A'' : 25 [5006, 5053, 5056, 5072, 5078, 5080, 5081, 5089, 5103, 5110, 5131, 5159, 5167, 5204, 5221, 5226, 5229, 5248, 5273, 5332, 5347, 5352, 5387, 5390, 5394] ; toutes rejouees en fbv : True
+
+== Tableau (criteres de stats_conf3.py)
+C0   A                NRHO-L2 350 seeds   n=350 | principal 350/350 CP90u 99.34 % | site vrai 329/350 CP90u 92.03 % | ok 329 (ok!=site vrai : 0) | hmin min 23.8 m | ergols moy 222.0 max 230.6 kg | filets 0 | exc 0 | succes principal hors site vrai 21 (dont filet 0) | echecs principal []
+C0a  A                NRHO-L2 190-419     n=230 | principal 230/230 CP90u 99.00 % | site vrai 215/230 CP90u 90.87 % | ok 215 (ok!=site vrai : 0) | hmin min 23.8 m | ergols moy 222.1 max 230.6 kg | filets 0 | exc 0 | succes principal hors site vrai 15 (dont filet 0) | echecs principal []
+C0   A                Halo-P3 190-419     n=230 | principal 230/230 CP90u 99.00 % | site vrai 217/230 CP90u 91.86 % | ok 217 (ok!=site vrai : 0) | hmin min 20.8 m | ergols moy 222.6 max 234.8 kg | filets 0 | exc 0 | succes principal hors site vrai 13 (dont filet 0) | echecs principal []
+C1   A''              NRHO-L2 1100-1201   n=102 | principal  99/102 CP90u 93.57 % | site vrai  93/102 CP90u 86.43 % | ok  93 (ok!=site vrai : 0) | hmin min 23.3 m | ergols moy 222.8 max 266.4 kg | filets 9 | exc 0 | succes principal hors site vrai 6 (dont filet 0) | echecs principal [1129, 1169, 1173]
+C1   A                NRHO-L2 1100-1199   n=100 | principal  68/100 CP90u 61.29 % | site vrai  64/100 CP90u 57.18 % | ok  64 (ok!=site vrai : 0) | hmin min 14.4 m | ergols moy 221.5 max 263.3 kg | filets 40 | exc 0 | succes principal hors site vrai 4 (dont filet 1) | echecs principal [1105, 1106, 1107, 1108, 1112, 1118, 1123, 1125, 1129, 1138, 1140, 1142]
+C1   A''              Halo-P3 1500-1729   n=230 | principal 224/230 CP90u 95.47 % | site vrai 212/230 CP90u 89.40 % | ok 212 (ok!=site vrai : 0) | hmin min 20.0 m | ergols moy 223.2 max 263.1 kg | filets 14 | exc 0 | succes principal hors site vrai 12 (dont filet 1) | echecs principal [1509, 1513, 1534, 1592, 1643, 1701]
+C2   A'''             NRHO-L2 3100-3489   n=390 | principal 390/390 CP90u 99.41 % | site vrai 370/390 CP90u 93.13 % | ok 370 (ok!=site vrai : 0) | hmin min 16.0 m | ergols moy 221.7 max 247.7 kg | filets 2 | exc 0 | succes principal hors site vrai 20 (dont filet 1) | echecs principal []
+C2   A'''             Halo-P3 3500-3729   n=230 | principal 230/230 CP90u 99.00 % | site vrai 218/230 CP90u 92.37 % | ok 218 (ok!=site vrai : 0) | hmin min 23.3 m | ergols moy 222.6 max 236.9 kg | filets 3 | exc 0 | succes principal hors site vrai 12 (dont filet 0) | echecs principal []
+C2   A''              NRHO-L2 3100-3299   n=200 | principal 193/200 CP90u 94.18 % | site vrai 184/200 CP90u 88.96 % | ok 184 (ok!=site vrai : 0) | hmin min 22.1 m | ergols moy 222.2 max 255.2 kg | filets 15 | exc 0 | succes principal hors site vrai 9 (dont filet 0) | echecs principal [3128, 3182, 3187, 3214, 3222, 3273, 3277]
+C2p  A'''             NRHO-L2 3100-3299   n=200 | principal 200/200 CP90u 98.86 % | site vrai 191/200 CP90u 92.99 % | ok 191 (ok!=site vrai : 0) | hmin min 23.5 m | ergols moy 221.7 max 232.2 kg | filets 1 | exc 0 | succes principal hors site vrai 9 (dont filet 0) | echecs principal []
+C3   A''              NRHO-L2 5000-5399   n=400 | principal 388/400 CP90u 95.59 % | site vrai 365/400 CP90u 89.16 % | ok 365 (ok!=site vrai : 0) | hmin min 18.7 m | ergols moy 222.0 max 247.0 kg | filets 25 | exc 0 | succes principal hors site vrai 23 (dont filet 1) | echecs principal [5006, 5072, 5078, 5089, 5103, 5110, 5131, 5159, 5167, 5221, 5226, 5273]
+C3n  A''              NRHO-L2 25 seeds    n= 25 | principal  13/25 CP90u 37.51 % | site vrai  12/25 CP90u 33.77 % | ok  12 (ok!=site vrai : 0) | hmin min 192.4 m | ergols moy 228.6 max 247.0 kg | filets 25 | exc 0 | succes principal hors site vrai 1 (dont filet 1) | echecs principal [5006, 5072, 5078, 5089, 5103, 5110, 5131, 5159, 5167, 5221, 5226, 5273]
+C3n  A''+fbv          NRHO-L2 25 seeds    n= 25 | principal  25/25 CP90u 91.20 % | site vrai  23/25 CP90u 80.09 % | ok  23 (ok!=site vrai : 0) | hmin min 192.4 m | ergols moy 242.9 max 257.5 kg | filets 25 | exc 0 | succes principal hors site vrai 2 (dont filet 2) | echecs principal []
+C3c  A''+fbv*         NRHO-L2 5000-5399   n=400 | principal 400/400 CP90u 99.43 % | site vrai 376/400 CP90u 92.18 % | ok 376 (ok!=site vrai : 0) | hmin min 18.7 m | ergols moy 222.9 max 257.5 kg | filets 25 | exc 0 | succes principal hors site vrai 24 (dont filet 2) | echecs principal []
+
+== Comparaisons appariees, deux criteres (X meilleur que Y)
+  C1 A'' vs A (1100-1199)      principal : X seul 30, Y seul 1, McNemar exact unilateral p = 1.49e-08
+  C1 A'' vs A (1100-1199)      site vrai : X seul 28, Y seul 1, McNemar exact unilateral p = 5.59e-08
+  C2 A''' vs A'' (3100-3299)   principal : X seul 7, Y seul 0, McNemar exact unilateral p = 0.00781
+  C2 A''' vs A'' (3100-3299)   site vrai : X seul 7, Y seul 0, McNemar exact unilateral p = 0.00781
+  C3 A''+fbv vs A'' (25 filets) principal : X seul 12, Y seul 0, McNemar exact unilateral p = 0.000244
+  C3 A''+fbv vs A'' (25 filets) site vrai : X seul 11, Y seul 0, McNemar exact unilateral p = 0.000488

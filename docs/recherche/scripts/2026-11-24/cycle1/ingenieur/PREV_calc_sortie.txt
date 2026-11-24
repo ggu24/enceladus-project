@@ -1,0 +1,25 @@
+5006 ok=False why=['vz'] dh_final=0.0098 vzA2=-1.795 vh=0.389 fuel=218.64 | sat 161 pas, deficit moy 0.00153 m/s2, D=330 m -> |vz|pred=1.488 OK?
+5053 ok=True why=[] dh_final=0.0177 vzA2=-1.003 vh=0.034 fuel=220.00 | sat 144 pas, deficit moy 0.00266 m/s2, D=304 m -> |vz|pred=0.000 OK?
+5056 ok=True why=[] dh_final=0.0083 vzA2=-1.012 vh=0.050 fuel=244.73 | sat 185 pas, deficit moy 0.00126 m/s2, D=319 m -> |vz|pred=0.472 OK?
+5072 ok=False why=['vz'] dh_final=0.0063 vzA2=-3.755 vh=0.261 fuel=217.61 | sat 111 pas, deficit moy 0.00090 m/s2, D=303 m -> |vz|pred=3.682 
+5078 ok=False why=['vz'] dh_final=-0.0076 vzA2=-2.304 vh=0.297 fuel=216.24 | sat 144 pas, deficit moy -0.00007 m/s2, D=314 m -> |vz|pred=2.314 
+5080 ok=True why=[] dh_final=-0.0189 vzA2=-0.988 vh=0.075 fuel=239.88 | sat 195 pas, deficit moy 0.00012 m/s2, D=169 m -> |vz|pred=0.968 OK?
+5081 ok=True why=[] dh_final=-0.0131 vzA2=-1.020 vh=0.047 fuel=229.94 | sat 159 pas, deficit moy -0.00014 m/s2, D=279 m -> |vz|pred=1.057 OK?
+5089 ok=False why=['vz'] dh_final=0.0188 vzA2=-2.532 vh=0.019 fuel=216.81 | sat 140 pas, deficit moy 0.00286 m/s2, D=322 m -> |vz|pred=2.138 
+5103 ok=False why=['vz', 'vh'] dh_final=-0.0021 vzA2=-1.853 vh=0.570 fuel=218.50 | sat 148 pas, deficit moy -0.00006 m/s2, D=329 m -> |vz|pred=1.863 
+5110 ok=False why=['vz'] dh_final=0.0079 vzA2=-2.222 vh=0.064 fuel=215.12 | sat 147 pas, deficit moy 0.00109 m/s2, D=317 m -> |vz|pred=2.061 
+5131 ok=False why=['vh', 'rh'] dh_final=-0.0052 vzA2=-1.303 vh=2.781 fuel=220.77 | sat 207 pas, deficit moy -0.00007 m/s2, D=384 m -> |vz|pred=1.324 
+5159 ok=False why=['vz'] dh_final=-0.0092 vzA2=-2.377 vh=0.080 fuel=216.74 | sat 136 pas, deficit moy -0.00007 m/s2, D=323 m -> |vz|pred=2.386 
+5167 ok=False why=['vz', 'vh', 'rh'] dh_final=-0.0125 vzA2=-2.627 vh=1.860 fuel=217.62 | sat 165 pas, deficit moy -0.00007 m/s2, D=382 m -> |vz|pred=2.637 
+5204 ok=True why=[] dh_final=0.0184 vzA2=-0.995 vh=0.029 fuel=234.73 | sat 212 pas, deficit moy 0.00262 m/s2, D=155 m -> |vz|pred=0.423 OK?
+5221 ok=False why=['vh'] dh_final=-0.0163 vzA2=-1.019 vh=0.660 fuel=218.97 | sat 151 pas, deficit moy -0.00003 m/s2, D=329 m -> |vz|pred=1.027 
+5226 ok=False why=['vz', 'vh', 'rh'] dh_final=-0.0078 vzA2=-1.974 vh=2.207 fuel=218.57 | sat 180 pas, deficit moy -0.00015 m/s2, D=396 m -> |vz|pred=2.003 
+5229 ok=True why=[] dh_final=0.0025 vzA2=-0.968 vh=0.023 fuel=246.97 | sat 200 pas, deficit moy 0.00033 m/s2, D=278 m -> |vz|pred=0.867 OK?
+5248 ok=True why=[] dh_final=-0.0114 vzA2=-0.985 vh=0.027 fuel=241.39 | sat 185 pas, deficit moy 0.00001 m/s2, D=206 m -> |vz|pred=0.982 OK?
+5273 ok=False why=['vz', 'vh', 'rh'] dh_final=-0.0183 vzA2=-3.385 vh=1.067 fuel=216.21 | sat 153 pas, deficit moy 0.00002 m/s2, D=380 m -> |vz|pred=3.383 
+5332 ok=True why=[] dh_final=-0.0195 vzA2=-0.970 vh=0.040 fuel=244.13 | sat 209 pas, deficit moy -0.00001 m/s2, D=358 m -> |vz|pred=0.973 OK?
+5347 ok=True why=[] dh_final=0.0041 vzA2=-1.019 vh=0.026 fuel=246.23 | sat 200 pas, deficit moy 0.00066 m/s2, D=331 m -> |vz|pred=0.774 OK?
+5352 ok=False why=['rh'] dh_final=0.0149 vzA2=-0.988 vh=0.072 fuel=238.20 | sat 174 pas, deficit moy 0.00232 m/s2, D=318 m -> |vz|pred=0.000 
+5387 ok=True why=[] dh_final=0.0189 vzA2=-0.933 vh=0.083 fuel=241.78 | sat 212 pas, deficit moy 0.00280 m/s2, D=153 m -> |vz|pred=0.130 OK?
+5390 ok=True why=[] dh_final=-0.0070 vzA2=-1.042 vh=0.061 fuel=236.10 | sat 179 pas, deficit moy 0.00009 m/s2, D=202 m -> |vz|pred=1.024 OK?
+5394 ok=True why=[] dh_final=0.0120 vzA2=-0.999 vh=0.050 fuel=239.31 | sat 200 pas, deficit moy 0.00184 m/s2, D=146 m -> |vz|pred=0.679 OK?

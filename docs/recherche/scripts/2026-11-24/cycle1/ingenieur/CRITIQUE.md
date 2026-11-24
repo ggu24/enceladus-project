@@ -1,0 +1,27 @@
+# Critique croisée — Ingénieur, cycle 1, 24 nov. 2026 (écrite vers 02:35 Paris)
+
+Sorties des rejeux : `ingenieur/critique/` (q103_rejeu.txt, c2_independant.txt, marge_rejeu.txt, zone_rejeu.txt).
+Lignes de code = base v3 `scripts/2026-11-21/cycle4/pilote/code/` (MF = mc_final_vert2.py, TR = mc_term_TR.py), lues ce cycle avec `sed -n`.
+
+| Affirmation | Verdict | Preuve | Utilité | Objection principale |
+|---|---|---|---|---|
+| E1 Q103, deux critères C0–C3 | **VÉRIFIÉ** | J'ai relancé `q103_deux_criteres.py` : sortie identique à `q103_sortie.txt` (seule différence, la ligne « markdown écrit »). J'ai aussi recompté C2 L2 avec mon propre code sur CONF3_L2.jsonl : 390 graines contiguës 3100–3489, principal **390/390** (borne CP90 99,41 %), site vrai **370/390** (93,13 %), `ok` 370. Mes 12 graines Q104 recoupent C3n : fbv 12/12 au principal et 10/12 au site vrai (5072, 5352) ; les 23/25 sont cohérents. | 5 | `ok` = site vrai empiriquement (0 désaccord), mais pas par définition : `ok` teste $h_{\min}>0$ (MF l. 482), le site vrai teste `hmin_cont_m` > 10. Le papier doit citer `stats_conf3.py` l. 28–30, pas `ok`. |
+| E2 Manques du site vrai en C2 = navigation | PLAUSIBLE | Non recalculé. | 3 | La réserve de 32/370 succès avec bh_err ≥ 77 m affaiblit le lien causal : écrire « associé à », pas « dû à ». |
+| E3 3277, 17 graines vues, F7(a) | PLAUSIBLE | Non recalculé. | 3 | — |
+| E4 Figures F2, F6, F7 | PLAUSIBLE | Les fichiers existent ; non relancés. | 4 | — |
+| T1 §4 sourcé fichier:ligne | **VÉRIFIÉ avec 3 corrections** | J'ai relu une trentaine de références : TR l. 38, 69, 73, 75, 89, 96–101, 123–132, 152, 174–175, 203 ; MF l. 39, 84–92, 128–132, 195, 198, 258, 328–329, 386–411, 420–421, 451, 464, 477–482, 491 ; RUN3 l. 7–10. Toutes conformes, aux trois points près ci-contre. | 5 | (i) §4.3 : le passage en SCvx complet ne se déclenche pas quand « $f_j$ saute de plus de 0,5 % », mais quand **$\hat\delta$** (`dpl` = d = δ̂ + dhm, MF l. 90–91, 389–390) varie de plus de DHS = 0,005 depuis la replanification précédente. À réécrire. (ii) Le débit qui suit la poussée réelle (`dmf`) est en MF **l. 39**, pas l. 42 (l. 42 = eu_ug). (iii) Juste après « clipped in norm » (§4.5), ajouter que le plafond en norme rabote aussi la verticale dans le filet (Q104), et renvoyer à (A3). |
+| T2 150 N inactif | **VÉRIFIÉ** | TR l. 75 (TMIN = 0 par défaut), l. 99–101 (borne seulement si TMIN > 0) ; apo.py l. 25 `Lander(T_min=0.0)` ; RUN3 sans `tmin` ; descent.py l. 38 « HYPOTHESE ». | 4 | — |
+| T3 β* = 2,995 % puis 2,31/1,60/0,81/0 | **VÉRIFIÉ** | bstar.json (0,02995 jusqu'au nœud 24 ; 28 : 0,0231 ; 32 : 0,016 ; 36 : 0,0081 ; 38 : 0). | 3 | — |
+| T4 Prop. 1 | **VÉRIFIÉ** (algèbre et correspondance au code) ; Prop. 2 et Cor. 1 non vérifiés | MF l. 91 : `min(tf, 1 − d)` avec d = min(δ̂ + dhm, 0,2) ; dhm = 0 dans RUN3, donc $f_j = 1-\max(\beta_j,\hat\delta)$ et $f_j - f_{j'} = (\beta_{j'}-\hat\delta)^+ - (\beta_j-\hat\delta)^+$. Exact si la référence de j est bornée par $f_{j'}$. `marge_reserve.py` relancé : sortie identique. | 4 | La Prop. 1 ne vaut qu'en mode RTI. Si δ̂ saute de plus de 0,005, la replanification passe en SCvx complet (MF l. 390) et l'hypothèse « δ̂ constant » tombe : le dire dans l'énoncé. Le plafond 0,2 et dhm sont à mentionner (ou dhm = 0). |
+| T5 Zone muette 2,6 % | **VÉRIFIÉ** | `zone_nu.py` relancé : sortie identique. CONF3_L2 : 102/3900 replanifications (2,62 %, 89 graines). Mécanisme conforme au code : la boucle RTI s'arrête à ν < 1e-6 (MF l. 405), la libération exige ν > 1e-3 (l. 409). | 4 | — |
+| T6 24/25 avec a_net | PLAUSIBLE | Mes traces fbtrace du bras A″ donnent a_net sous saturation de 0,026–0,039 m/s² selon les graines (ANA_Q104_sortie.txt) : la cible a_zc = 0,040 n'est jamais atteinte quand δ̂ > 0. Cela va dans le sens de T6. | 4 | Citer a_net mesuré par graine plutôt qu'une valeur unique. |
+| T7 Notations, $g_E$ | **VÉRIFIÉ pour $g_E$** | La note (maree-saturne-modele-dynamique.md l. 22, 55) écrit $g_0 = Gm/R^2$, avec m = Encelade et M = Saturne. « GM/R² » (v0.3 l. 53) est donc faux en notation. | 3 | Les 15 collisions n'ont pas été contrôlées. |
+| R3 C0 non haché avant le tirage | **VÉRIFIÉ** | 2026-11-17/cycle1/experimentateur/PREREG.txt l. 1 : écrit 02:17:26 ; amendement 2 : lancement 02:26:14 ; progress.txt l. 1 : « debut 190 02:26:14 » ; un seul fichier sha, SHA256_0300.txt (code et nominaux, aucun du PREREG) ; journal du 17 l. 60 : « relevés à 02:56 … après le premier tirage ». PREREG3 l. 1 (04:56:17) et l. 17–18 : 440–499 « APPARIEES à FB5F_L2.jsonl » ; FB5F_L2.jsonl contient 60 lignes, graines 440–499. | 5 | Nuance : la réutilisation de 440–499 est un appariement déclaré dans le plan, pas une faute. C'est seulement la phrase §7.2 « graines neuves » qui est fausse. Le texte de remplacement de STATUT_PREREG_C0.md est correct. |
+| R1, R2, R4, R5 | non vérifiés | Hors de mon périmètre ce cycle. | — | R4 « δ constant » : mes runs Q104 confirment que l'écart δ̂ ≠ δ et la saturation comptent (5006). |
+| V1–V3 | non vérifiés | Hors de mon périmètre. | — | — |
+
+## Points nouveaux pour le papier
+
+1. **§4.3** : réécrire le critère de passage en SCvx complet (saut de δ̂ > 0,005, et non saut de $f_j$).
+2. **§4.5 et §9** : le plafond en norme de `wcmd` (MF l. 128–132) rabote la verticale dans le filet. Mes données Q104 (12 graines) le quantifient : a_net passe de 0,0385 à 0,0400 m/s² avec wvp ; 1 graine sauvée sur 12.
+3. Partout : `ok` ≠ critère principal ; seuil h_min 0 m dans `ok` contre 10 m dans `stats_conf3.py`.

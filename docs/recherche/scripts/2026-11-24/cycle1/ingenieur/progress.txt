@@ -1,0 +1,41 @@
+ID0 debut 02:16:17
+ID0 fin 02:17:03
+graine 1129 : 3541 feuilles, 0 differences (exclus ['cpu', 't_replan_med_s'])
+graine 1129 : 3541 feuilles, 0 differences (exclus ['cpu', 't_replan_med_s'])
+IDF 5006 fin 02:18:43
+graine 5006 : 4277 feuilles, 0 differences (exclus ['cpu', 't_replan_med_s'])
+graine 5006 : 640 feuilles, 0 differences (exclus ['cpu', 'fbtrace', 't_replan_med_s'])
+ID0 1129 fin 02:18:48
+graine 1129 : 3541 feuilles, 0 differences (exclus ['cpu', 't_replan_med_s'])
+W 5006 fin 02:19:16
+W 5089 fin 02:19:27
+FW 5006 fin 02:19:43
+FW 5089 fin 02:20:09
+W 5053 fin 02:20:12
+W 5072 fin 02:20:39
+W 5110 fin 02:20:57
+W 5204 fin 02:21:18
+W 5352 fin 02:21:29
+W 5347 fin 02:21:54
+W 5394 fin 02:22:06
+W 5387 fin 02:22:25
+VOIE a TERMINEE 02:22:25
+W 5056 fin 02:22:38
+W 5229 fin 02:23:04
+VOIE b TERMINEE 02:23:04
+WN 5078 fin 02:24:43
+graine 5078 : 3809 feuilles, 0 differences (exclus ['cpu', 't_replan_med_s', 'wvp'])
+WN 5159 fin 02:24:50
+graine 5159 : 4025 feuilles, 0 differences (exclus ['cpu', 't_replan_med_s', 'wvp'])
+FW 5053 fin 02:25:09
+FW 5072 fin 02:25:33
+FW 5110 fin 02:25:33
+FW 5352 fin 02:26:02
+FW 5204 fin 02:26:09
+FW 5394 fin 02:26:33
+FW 5347 fin 02:26:39
+FW 5056 fin 02:27:01
+FW 5387 fin 02:27:05
+VOIE2 a TERMINEE 02:27:05
+FW 5229 fin 02:27:25
+VOIE2 b TERMINEE 02:27:25

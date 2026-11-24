@@ -1,0 +1,3 @@
+lignes 390 graines uniques 390 3100-3489 presentes True
+C2 L2 A3 n=390 principal 390 site vrai 370 ok 370
+CP90 unilat inf principal 0.9941 site vrai 0.9313

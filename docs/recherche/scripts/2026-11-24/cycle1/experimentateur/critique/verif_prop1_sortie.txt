@@ -1,0 +1,12 @@
+s/recherche/scripts/2026-11-21/cycle4/pilote/code/bstar.json ecart max reserve 1.5e-16, marge 9.0e-17
+  dhat 0.00 % : 36->38 0.810 % ; 32->36 0.790 % ; reserve apres 24 (beta24 - max(dhat,0))^+ 2.995 %
+  dhat 0.50 % : 36->38 0.310 % ; 32->36 0.790 % ; reserve apres 24 (beta24 - max(dhat,0))^+ 2.495 %
+  dhat 0.80 % : 36->38 0.010 % ; 32->36 0.790 % ; reserve apres 24 (beta24 - max(dhat,0))^+ 2.195 %
+  dhat 0.81 % : 36->38 0.000 % ; 32->36 0.790 % ; reserve apres 24 (beta24 - max(dhat,0))^+ 2.185 %
+  dhat 2.00 % : 36->38 0.000 % ; 32->36 0.000 % ; reserve apres 24 (beta24 - max(dhat,0))^+ 0.995 %
+470-ce8d69ea99b3/scratchpad/cycle1/ingenieur/code/bstar.json ecart max reserve 1.5e-16, marge 9.0e-17
+  dhat 0.00 % : 36->38 0.810 % ; 32->36 0.790 % ; reserve apres 24 (beta24 - max(dhat,0))^+ 2.995 %
+  dhat 0.50 % : 36->38 0.310 % ; 32->36 0.790 % ; reserve apres 24 (beta24 - max(dhat,0))^+ 2.495 %
+  dhat 0.80 % : 36->38 0.010 % ; 32->36 0.790 % ; reserve apres 24 (beta24 - max(dhat,0))^+ 2.195 %
+  dhat 0.81 % : 36->38 0.000 % ; 32->36 0.790 % ; reserve apres 24 (beta24 - max(dhat,0))^+ 2.185 %
+  dhat 2.00 % : 36->38 0.000 % ; 32->36 0.000 % ; reserve apres 24 (beta24 - max(dhat,0))^+ 0.995 %

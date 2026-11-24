@@ -1,0 +1,7 @@
+both fail      n=2 delta (%) ['+1.41', '+1.47']
+A only         n=1 delta (%) ['-1.12']
+A$^{\prime\prime}$ only n=30 delta (%) min +0.64 max +2.00
+both succeed   n=67 delta (%) min -1.85 max +1.44
+A : echecs 32, hmin min sans filet 14.4
+A$^{\prime\prime}$ : echecs 3, hmin min sans filet 23.3
+ecrit fig_F6_H2_bw.png 98995 octets

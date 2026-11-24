@@ -1,0 +1,6 @@
+CONF3_L2.jsonl : noeuds traces {(4, 8, 12, 16, 20, 24, 28, 32, 36, 38): 390} ; n_rti par tirage median 20 (min 10 max 62) contre 10 entrees trace ; 
+   zone 1e-6..1e-3 : 102/3900 entrees trace = 2.62 % (89 graines), dont 2 a un noeud ou nurel a libere ; nu>1e-3 apres replan : 29
+   rapporte aux replanifications reelles (somme n_rti = 8277) : >= 1.23 % (borne basse, noeuds non traces inconnus)
+CONF3_P3.jsonl : noeuds traces {(4, 8, 12, 16, 20, 24, 28, 32, 36, 38): 230} ; n_rti par tirage median 21 (min 10 max 49) contre 10 entrees trace ; 
+   zone 1e-6..1e-3 : 69/2300 entrees trace = 3.00 % (55 graines), dont 0 a un noeud ou nurel a libere ; nu>1e-3 apres replan : 14
+   rapporte aux replanifications reelles (somme n_rti = 4840) : >= 1.43 % (borne basse, noeuds non traces inconnus)

@@ -1,0 +1,34 @@
+== 8.1 C0
+ L2 n=350 principal 350 site 329 ergols mediane 221.6 (contact) / 221.6 (tous) hmin min 23.8 filets 0
+ P3 n=230 principal 230 site 217 ergols mediane 222.2 (contact) / 222.2 (tous) hmin min 20.8 filets 0
+== 8.2 Klumpp (730-789)
+ K principal 60/60, convexe 60/60 ; K - convexe ergols +23.630 [+22.825 ; +24.436] (n=60)
+== 8.3 C1
+ L2 A2 echecs [1129, 1169, 1173], tous avec filet : True ; filets 9
+ P3 A2 echecs [1509, 1513, 1534, 1592, 1643, 1701], tous avec filet : True ; filets 14
+ strate delta>=0,5 %: A2 37/39, A 7/39
+== 8.4 nurel graines neuves
+ A3 100/100 filets 0 CP90u 97.72 % ; A2 98/100 filets 8
+ graines vues nurel : 17/17 principal, filets 0
+== 8.5 C2
+ discordants [3128, 3182, 3187, 3214, 3222, 3273, 3277] ; A2 : filet [True, True, True, True, True, True, True] ; |vz|>1,5 [True, True, False, True, True, True, True] ; vh>0,5 [True, True, True, True, True, True, False]
+ strates des echecs A2 : [(3128, 'D'), (3182, 'B'), (3187, 'D'), (3214, 'BN'), (3222, 'BN'), (3273, 'B'), (3277, 'D')]
+ ergols A3-A2, paires sans filet et contact des deux : +0.025 [-0.010 ; +0.059] (n=185) ; sans filet (toutes) : +0.025 [-0.010 ; +0.059] (n=185)
+ hmin A3-A2 sans filet : min -4.48, 1er centile -3.61 (n=185)
+ L2 liberations : 148 tirages, 194 liberations
+ P3 liberations : 72 tirages, 92 liberations
+ L2 hmin>=20 : 389/390 = 99.7 % ; <20 : [(3368, 16.02, False)]
+ filets L2 A3 2/390, A2 15/200, A3 sur 3100-3299 1 [3277] ; P3 3/230, strates ['D', 'D', 'D'], n strate D P3 = 86
+ crash A3 L2 0 P3 0 ; A2 7
+ |dh_final - delta| L2 : mediane 0.027 %, max 0.129 %
+== 8.6 T/W
+ TW_T1000.jsonl : seeds 4200-4219, principal 19/20, filets 1, crash 1, ergols>274 0
+ TW_T400.jsonl : seeds 4220-4229, principal 4/10, filets 6, crash 1, ergols>274 5
+== 8.6 TRN tardif (h5)
+ A3 : graines 2930-2989 n=60 principal 59 CP90u 93.67 % filets 2 site vrai 57
+ A2 : graines 2930-2989 n=60 principal 54 CP90u 83.11 % filets 17 site vrai 53
+== 8.6 temps de calcul (TI_A3)
+ n=30 principal 30, t_replan_med_s mediane 0.38
+== 8.5 cause des manques du site vrai (C2 A3 L2) : erreur du biais de carte bh_err_m
+ L2 : manques 20 (filet 1) ; rh_map max 56 m ; bh_err manques min 77 mediane 95 ; bh_err succes site vrai mediane 44, >= 77 m : 32/370
+ P3 : manques 12 (filet 0) ; rh_map max 61 m ; bh_err manques min 68 mediane 94 ; bh_err succes site vrai mediane 44, >= 77 m : 21/218

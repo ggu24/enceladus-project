@@ -1,0 +1,6 @@
+CONF3_L2.jsonl: 390 graines, 3900 replanifications ; nu<1e-6 : 3769 ; 1e-6<=nu<=1e-3 : 102 (2.62 %, 89 graines) ; nu>1e-3 : 29 ; nu absent : 0
+   zone muette par noeud : {12: 10, 16: 20, 20: 24, 24: 17, 28: 1, 32: 1, 36: 29}
+CONF3_P3.jsonl: 230 graines, 2300 replanifications ; nu<1e-6 : 2217 ; 1e-6<=nu<=1e-3 : 69 (3.00 %, 55 graines) ; nu>1e-3 : 14 ; nu absent : 0
+   zone muette par noeud : {4: 1, 12: 3, 16: 13, 20: 13, 24: 24, 28: 1, 32: 1, 36: 13}
+CONF3_A2.jsonl: 200 graines, 2000 replanifications ; nu<1e-6 : 1742 ; 1e-6<=nu<=1e-3 : 58 (2.90 %, 50 graines) ; nu>1e-3 : 200 ; nu absent : 0
+   zone muette par noeud : {12: 7, 16: 11, 20: 11, 24: 9, 28: 7, 36: 13}

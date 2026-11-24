@@ -1,0 +1,71 @@
+--- code_v4_ref/mc_final_vert2.py	2026-11-24 02:17:23.730025959 +0100
++++ code/mc_final_vert2.py	2026-11-24 02:17:28.278334590 +0100
+@@ -51,9 +51,9 @@
+     return EU / L * np.asarray(w[:3], float) / nn if (EU and nn > 0) else np.zeros(3)
+ 
+ 
+-def tov_rec(w, x, k):
++def tov_rec(w, x, k, vp=False):
+     if not TOV: return
+-    um = ld.T_max / L * np.exp(-x[6]); r = float(np.linalg.norm(wtrue(w, x)[:3]) / um)
++    um = ld.T_max / L * np.exp(-x[6]); r = float(np.linalg.norm(wtrue(w, x, vp)[:3]) / um)
+     TOVR['r' + k] = max(TOVR['r' + k], r); TOVR['n' + k] += int(r > 1.0 + 1e-9)
+     if k == 'b' and DHAT:
+         ru = float(np.linalg.norm(np.asarray(w[:3], float)) / (1.0 - DH[0]) * (1.0 - DTHR) / um); TOVR['rb_unc'] = max(TOVR['rb_unc'], ru); TOVR['nb_unc'] += int(ru > 1.0 + 1e-9)
+@@ -125,11 +125,17 @@
+     return d
+ 
+ 
+-def wcmd(w, x):
+-    """[dhat=1] commande moteur u/(1 - delta_hat) (sigma aussi : debit = commande), plafonnee a T_max."""
++def wcmd(w, x, vp=False):
++    """[dhat=1] commande moteur u/(1 - delta_hat) (sigma aussi : debit = commande), plafonnee a T_max.
++    [24 nov. c1, Ingenieur, Q104, PROTOTYPE EXPLORATOIRE] vp=True (filet seulement, option wvp=1) : sous saturation, la composante verticale
++    (repere du site) compensee est servie d'abord (bornee a T_max), l'horizontale est bornee au reste du disque ; debit mis a l'echelle de la norme."""
+     if not DHAT: return np.asarray(w, float)
+     wc = np.asarray(w, float) / (1.0 - DH[0]); umax = ld.T_max / L * np.exp(-x[6]); nn = np.linalg.norm(wc[:3])
+-    if nn > umax: wc = wc * umax / nn
++    if nn > umax and vp:
++        s_ = C @ wc[:3]; uz = float(np.clip(M.UH @ s_, -umax, umax)); uh = s_ - float(M.UH @ s_) * M.UH; hm = np.sqrt(max(umax ** 2 - uz ** 2, 0.0)); nh = np.linalg.norm(uh)
++        if nh > hm: uh = uh * hm / nh
++        u_ = Ci @ (uz * M.UH + uh); wc = np.r_[u_, wc[3] * np.linalg.norm(u_) / nn]
++    elif nn > umax: wc = wc * umax / nn
+     return wc
+ 
+ 
+@@ -146,8 +152,8 @@
+     DH[0] = float(np.clip(DH[0] + DHG * (d - DH[0]), 0.0, 0.2)); DHT.append(round(DH[0], 5))
+ 
+ 
+-def wtrue(w, x):
+-    if DHAT: return wcmd(w, x) * THF
++def wtrue(w, x, vp=False):
++    if DHAT: return wcmd(w, x, vp) * THF
+     if not DCOMP: return w * THF
+     c = 1.0 / (1.0 - DTHR); wc = np.asarray(w, float) * c; umax = ld.T_max / L * np.exp(-x[6]); nn = np.linalg.norm(wc[:3])
+     if nn > umax: wc = wc * umax / nn
+@@ -199,6 +205,7 @@
+ # [Experimentateur 23 nov. c1, Q99] FBT : trace du filet (instrumentation seule, ne change rien au calcul) ; FBV=1 : filet 'arret vertical d'abord' (POST HOC) :
+ #   la borne montante azc de l'acceleration verticale nette est relevee a max(azc, FBVK * a_req), a_req = (v_desc^2 - FBV0^2) / (2 max(h - FBVH, 1)) (estime),
+ #   bornee par T_max (clip existant) ; descente (borne -azc) inchangee. FBV=0 : code d'origine.
++WVP = int(kw.get('wvp', 0))   # [24 nov. c1, Ingenieur, Q104, PROTOTYPE] 1 : priorite verticale apres compensation de delta_hat dans le filet (terminal_pv) ; 0 : code v4
+ FBT = []; FBV = int(kw.get('fbv', 0)); FBVK = float(kw.get('fbvk', 1.5)); FBV0 = float(kw.get('fbv0', 1.0)); FBVH = float(kw.get('fbvh', 20.0))
+ 
+ 
+@@ -253,7 +260,7 @@
+         if np.linalg.norm(uhv) > hmax: uhv = uhv * hmax / np.linalg.norm(uhv)
+         u = Ci @ (uz * UH + uhv); nu_ = np.linalg.norm(u)
+         u, nu_ = M.tfloor(u, umax)   # [19 c1, Q70] T_min dans le filet
+-        w = np.r_[u, nu_]; tov_rec(w, x, 't'); p = np.exp(x[6]) * wtrue(w, x)
++        w = np.r_[u, nu_]; tov_rec(w, x, 't', bool(WVP)); p = np.exp(x[6]) * wtrue(w, x, bool(WVP))
+         if TRACE:   # [23 c1] trace filet (m/s^2, m, m/s) : verite et commande ; p[:3]/exp(x6) = acceleration de poussee reelle (modele)
+             vt = C @ x[3:6] * L; ur = C @ (p[:3] / np.exp(x[6])) * 1e3; uc = C @ u * 1e3
+             FBT.append([round(tt - t0, 1), round(M.hgt(x) * L, 2), round(float(UH @ vt), 3), round(float(np.linalg.norm(Pm @ vt)), 3), round(float(UH @ v_s) * L, 3),
+@@ -509,6 +516,7 @@
+     if FB38: out['fb38'] = fbinfo if TRIG[0] is not None else None
+     if TRACE and FBT: out['fbtrace'] = dict(cols=['t', 'h', 'vz', 'vh', 'vz_est', 'uz_kv', 'uz_azc', 'uz_cmd', 'u_cmd', 'umax', 'u_umax', 'uz_reel', 'u_reel', 'gz_est', 'azu', 'busy', 'avant_desc'], rows=list(FBT)); del FBT[:]
+     if FBV: out['fbv'] = dict(k=FBVK, v0=FBV0, h=FBVH)
++    if WVP: out['wvp'] = WVP
+     if TRACE: out['trace'] = TRC
+     if M.DIAG: out['diag'] = dict(replan=DGR, nodes=DGN)
+     if float(kw.get('nurel', 0)) > 0: out['nurel'] = dict(thr=float(kw['nurel']), rel=NREL)

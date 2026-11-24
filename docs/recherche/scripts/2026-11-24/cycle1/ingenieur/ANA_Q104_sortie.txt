@@ -1,0 +1,64 @@
+graine 5006 (dh_final 0.0098, entree filet h 375.2 m vz -5.677 vh 6.724)
+  A''      okP=False okV=False why=vz                     |vz|=1.795 vh=0.389 rh=60.9 rh_map=81.0 ergols=218.637 t_term=100.1 | a_net_sat=0.03847 (161 pas) marge_arret=-14.4 m
+  A''+wvp  okP=True  okV=True  why=-                      |vz|=1.495 vh=0.396 rh=65.1 rh_map=85.2 ergols=219.229 t_term=104.6 | a_net_sat=0.03997 (168 pas) marge_arret=+0.2 m
+  fbv      okP=True  okV=True  why=-                      |vz|=1.001 vh=0.031 rh=34.9 rh_map=43.6 ergols=243.665 t_term=382.0 | a_net_sat=0.04545 (216 pas) marge_arret=+45.4 m
+  fbv+wvp  okP=True  okV=True  why=-                      |vz|=1.001 vh=0.031 rh=35.0 rh_map=43.7 ergols=244.763 t_term=394.5 | a_net_sat=0.04618 (227 pas) marge_arret=+50.6 m
+graine 5053 (dh_final 0.0177, entree filet h 399.8 m vz -5.557 vh 6.999)
+  A''      okP=True  okV=True  why=-                      |vz|=1.003 vh=0.034 rh=58.5 rh_map=12.9 ergols=219.995 t_term=124.5 | a_net_sat=0.03734 (144 pas) marge_arret=+16.4 m
+  A''+wvp  okP=True  okV=True  why=-                      |vz|=0.996 vh=0.034 rh=48.4 rh_map=2.0 ergols=221.291 t_term=140.2 | a_net_sat=0.04004 (155 pas) marge_arret=+42.3 m
+  fbv      okP=True  okV=True  why=-                      |vz|=0.996 vh=0.034 rh=33.7 rh_map=18.2 ergols=232.103 t_term=264.4 | a_net_sat=0.04309 (183 pas) marge_arret=+67.6 m
+  fbv+wvp  okP=True  okV=True  why=-                      |vz|=0.996 vh=0.034 rh=32.9 rh_map=18.8 ergols=234.845 t_term=296.3 | a_net_sat=0.04461 (195 pas) marge_arret=+78.9 m
+graine 5056 (dh_final 0.0083, entree filet h 382.4 m vz -5.227 vh 7.594)
+  A''      okP=True  okV=True  why=-                      |vz|=1.012 vh=0.050 rh=47.4 rh_map=27.5 ergols=244.731 t_term=340.8 | a_net_sat=0.03874 (185 pas) marge_arret=+58.8 m
+  A''+wvp  okP=True  okV=True  why=-                      |vz|=1.012 vh=0.050 rh=47.6 rh_map=27.8 ergols=245.842 t_term=354.1 | a_net_sat=0.04002 (190 pas) marge_arret=+69.2 m
+  fbv      okP=True  okV=True  why=-                      |vz|=1.012 vh=0.050 rh=47.6 rh_map=27.8 ergols=247.713 t_term=375.3 | a_net_sat=0.04082 (200 pas) marge_arret=+75.3 m
+  fbv+wvp  okP=True  okV=True  why=-                      |vz|=1.012 vh=0.050 rh=47.6 rh_map=27.8 ergols=248.051 t_term=378.8 | a_net_sat=0.04055 (201 pas) marge_arret=+73.2 m
+graine 5072 (dh_final 0.0063, entree filet h 364.2 m vz -6.534 vh 5.459)
+  A''      okP=False okV=False why=vz                     |vz|=3.755 vh=0.261 rh=78.7 rh_map=29.1 ergols=217.606 t_term=70.7 | a_net_sat=0.03910 (111 pas) marge_arret=-153.0 m
+  A''+wvp  okP=False okV=False why=vz                     |vz|=3.677 vh=0.160 rh=78.4 rh_map=26.7 ergols=217.716 t_term=71.3 | a_net_sat=0.04006 (113 pas) marge_arret=-140.6 m
+  fbv      okP=True  okV=False why=rh                     |vz|=0.039 vh=0.290 rh=102.5 rh_map=19.4 ergols=247.172 t_term=368.2 | a_net_sat=0.04688 (277 pas) marge_arret=-67.2 m
+  fbv+wvp  okP=True  okV=False why=rh                     |vz|=0.296 vh=0.097 rh=102.3 rh_map=20.1 ergols=248.795 t_term=388.4 | a_net_sat=0.04673 (278 pas) marge_arret=-68.5 m
+graine 5089 (dh_final 0.0188, entree filet h 376.1 m vz -5.887 vh 6.729)
+  A''      okP=False okV=False why=vz                     |vz|=2.532 vh=0.019 rh=79.7 rh_map=29.0 ergols=216.809 t_term=88.8 | a_net_sat=0.03714 (140 pas) marge_arret=-60.2 m
+  A''+wvp  okP=False okV=False why=vz                     |vz|=2.135 vh=0.018 rh=76.7 rh_map=22.1 ergols=217.463 t_term=93.7 | a_net_sat=0.04003 (151 pas) marge_arret=-28.7 m
+  fbv      okP=True  okV=True  why=-                      |vz|=1.005 vh=0.019 rh=63.4 rh_map=9.5 ergols=243.363 t_term=379.5 | a_net_sat=0.04565 (238 pas) marge_arret=+21.2 m
+  fbv+wvp  okP=True  okV=True  why=-                      |vz|=1.006 vh=0.019 rh=63.3 rh_map=9.5 ergols=246.333 t_term=412.8 | a_net_sat=0.04613 (252 pas) marge_arret=+24.8 m
+graine 5110 (dh_final 0.0079, entree filet h 358.1 m vz -5.736 vh 6.839)
+  A''      okP=False okV=False why=vz                     |vz|=2.222 vh=0.064 rh=74.9 rh_map=27.4 ergols=215.116 t_term=89.8 | a_net_sat=0.03891 (147 pas) marge_arret=-35.8 m
+  A''+wvp  okP=False okV=False why=vz                     |vz|=2.043 vh=0.077 rh=77.6 rh_map=31.4 ergols=215.450 t_term=92.0 | a_net_sat=0.04012 (151 pas) marge_arret=-23.9 m
+  fbv      okP=True  okV=True  why=-                      |vz|=0.947 vh=0.064 rh=84.7 rh_map=29.7 ergols=241.421 t_term=378.9 | a_net_sat=0.04681 (241 pas) marge_arret=+30.7 m
+  fbv+wvp  okP=True  okV=True  why=-                      |vz|=0.947 vh=0.064 rh=84.7 rh_map=29.8 ergols=242.204 t_term=386.9 | a_net_sat=0.04648 (243 pas) marge_arret=+28.4 m
+graine 5204 (dh_final 0.0184, entree filet h 192.5 m vz -3.386 vh 9.908)
+  A''      okP=True  okV=True  why=-                      |vz|=0.995 vh=0.029 rh=56.3 rh_map=15.4 ergols=234.729 t_term=292.8 | a_net_sat=0.03192 (212 pas) marge_arret=+48.1 m
+  A''+wvp  okP=True  okV=True  why=-                      |vz|=0.995 vh=0.029 rh=56.2 rh_map=15.3 ergols=236.298 t_term=309.5 | a_net_sat=0.03058 (214 pas) marge_arret=+41.8 m
+  fbv      okP=True  okV=True  why=-                      |vz|=0.995 vh=0.029 rh=56.2 rh_map=15.3 ergols=235.524 t_term=301.5 | a_net_sat=0.03151 (213 pas) marge_arret=+46.3 m
+  fbv+wvp  okP=True  okV=True  why=-                      |vz|=0.995 vh=0.029 rh=56.2 rh_map=15.3 ergols=236.627 t_term=313.0 | a_net_sat=0.03027 (214 pas) marge_arret=+40.3 m
+graine 5229 (dh_final 0.0025, entree filet h 364.8 m vz -4.621 vh 8.105)
+  A''      okP=True  okV=True  why=-                      |vz|=0.968 vh=0.023 rh=73.6 rh_map=40.6 ergols=246.965 t_term=400.4 | a_net_sat=0.03467 (200 pas) marge_arret=+89.3 m
+  A''+wvp  okP=True  okV=True  why=-                      |vz|=0.968 vh=0.023 rh=73.6 rh_map=40.6 ergols=247.065 t_term=401.4 | a_net_sat=0.03454 (200 pas) marge_arret=+88.2 m
+  fbv      okP=True  okV=True  why=-                      |vz|=0.968 vh=0.023 rh=73.6 rh_map=40.6 ergols=247.226 t_term=402.9 | a_net_sat=0.03414 (201 pas) marge_arret=+85.0 m
+  fbv+wvp  okP=True  okV=True  why=-                      |vz|=0.968 vh=0.023 rh=73.6 rh_map=40.6 ergols=247.282 t_term=403.4 | a_net_sat=0.03403 (201 pas) marge_arret=+84.1 m
+graine 5347 (dh_final 0.0041, entree filet h 392.3 m vz -5.268 vh 7.603)
+  A''      okP=True  okV=True  why=-                      |vz|=1.019 vh=0.026 rh=30.2 rh_map=33.1 ergols=246.232 t_term=379.8 | a_net_sat=0.03934 (200 pas) marge_arret=+68.1 m
+  A''+wvp  okP=True  okV=True  why=-                      |vz|=1.019 vh=0.026 rh=30.3 rh_map=33.2 ergols=246.647 t_term=384.8 | a_net_sat=0.03996 (202 pas) marge_arret=+73.2 m
+  fbv      okP=True  okV=True  why=-                      |vz|=1.019 vh=0.026 rh=30.4 rh_map=33.2 ergols=248.240 t_term=402.4 | a_net_sat=0.04042 (211 pas) marge_arret=+76.8 m
+  fbv+wvp  okP=True  okV=True  why=-                      |vz|=1.019 vh=0.026 rh=30.4 rh_map=33.3 ergols=248.350 t_term=403.4 | a_net_sat=0.04017 (212 pas) marge_arret=+74.9 m
+graine 5352 (dh_final 0.0149, entree filet h 393.7 m vz -5.286 vh 7.273)
+  A''      okP=True  okV=False why=rh                     |vz|=0.988 vh=0.072 rh=116.2 rh_map=34.0 ergols=238.200 t_term=328.6 | a_net_sat=0.03768 (174 pas) marge_arret=+52.8 m
+  A''+wvp  okP=True  okV=False why=rh                     |vz|=0.988 vh=0.072 rh=116.8 rh_map=34.9 ergols=240.539 t_term=356.4 | a_net_sat=0.03996 (184 pas) marge_arret=+72.2 m
+  fbv      okP=True  okV=False why=rh                     |vz|=0.988 vh=0.072 rh=116.7 rh_map=34.9 ergols=242.686 t_term=380.9 | a_net_sat=0.04085 (195 pas) marge_arret=+79.2 m
+  fbv+wvp  okP=True  okV=False why=rh                     |vz|=0.988 vh=0.072 rh=116.7 rh_map=34.9 ergols=243.428 t_term=388.9 | a_net_sat=0.04064 (198 pas) marge_arret=+77.6 m
+graine 5387 (dh_final 0.0189, entree filet h 203.8 m vz -3.195 vh 10.052)
+  A''      okP=True  okV=True  why=-                      |vz|=0.933 vh=0.083 rh=62.7 rh_map=35.9 ergols=241.779 t_term=364.2 | a_net_sat=0.02754 (212 pas) marge_arret=+59.3 m
+  A''+wvp  okP=True  okV=True  why=-                      |vz|=0.933 vh=0.083 rh=62.6 rh_map=35.9 ergols=242.067 t_term=367.2 | a_net_sat=0.02733 (213 pas) marge_arret=+58.2 m
+  fbv      okP=True  okV=True  why=-                      |vz|=0.933 vh=0.083 rh=62.7 rh_map=35.9 ergols=241.779 t_term=364.2 | a_net_sat=0.02754 (212 pas) marge_arret=+59.3 m
+  fbv+wvp  okP=True  okV=True  why=-                      |vz|=0.933 vh=0.083 rh=62.6 rh_map=35.9 ergols=242.067 t_term=367.2 | a_net_sat=0.02733 (213 pas) marge_arret=+58.2 m
+graine 5394 (dh_final 0.0120, entree filet h 197.7 m vz -2.978 vh 10.261)
+  A''      okP=True  okV=True  why=-                      |vz|=0.999 vh=0.050 rh=17.9 rh_map=35.6 ergols=239.305 t_term=322.2 | a_net_sat=0.02635 (200 pas) marge_arret=+72.1 m
+  A''+wvp  okP=True  okV=True  why=-                      |vz|=0.999 vh=0.050 rh=17.9 rh_map=35.6 ergols=239.583 t_term=325.2 | a_net_sat=0.02621 (201 pas) marge_arret=+71.4 m
+  fbv      okP=True  okV=True  why=-                      |vz|=0.999 vh=0.050 rh=17.9 rh_map=35.6 ergols=239.305 t_term=322.2 | a_net_sat=0.02635 (200 pas) marge_arret=+72.1 m
+  fbv+wvp  okP=True  okV=True  why=-                      |vz|=0.999 vh=0.050 rh=17.9 rh_map=35.6 ergols=239.583 t_term=325.2 | a_net_sat=0.02621 (201 pas) marge_arret=+71.4 m
+BILAN principal (site carte, rh_map<100) : A'' 8 -> A''+wvp 9 sur 12 graines ; fbv 12 -> fbv+wvp 12 sur 12
+BILAN site vrai (champ ok) : A'' 7 -> A''+wvp 8 sur 12 graines ; fbv 10 -> fbv+wvp 10 sur 12
+ergols A''+wvp - A'' : med +0.504 kg, min +0.100, max +2.339
+ergols fbv+wvp - fbv : med +0.763 kg, min +0.056, max +2.970 (n=12)
