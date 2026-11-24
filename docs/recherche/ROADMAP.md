@@ -1,12 +1,23 @@
 # Feuille de route
 
-*Mise à jour le 23 nov. 2026, cycles 1–4 (journal : `journal/2026-11-23.md`). L'historique est dans les journaux des 17 au 23.*
+*Mise à jour le 24 nov. 2026, cycle 1 (journal : `journal/2026-11-24.md`). L'historique est dans les journaux des 17 au 24.*
 
 Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), MC (Monte Carlo), EKF (filtre de Kalman étendu), NEES (test de cohérence d'un filtre), CP (borne de Clopper-Pearson), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids), IAC (International Astronautical Congress), JGCD (Journal of Guidance, Control, and Dynamics).
 
 ## Phase
 
 **Exécution** (depuis le 17 nov., jusqu'au run du 25 ; bilan le 26). « Problème choisi » étant vide dans `CONSIGNES.md`, la nuit a pris **le n° 1 de `DECISION.md`** : papier d'application, chaîne convexe séquentielle des orbites de Boone au sol du pôle Sud, MC avec filtre, sous-section P25. Aug peut changer de choix à tout moment dans `CONSIGNES.md`.
+
+## Le 24 nov. en bref (cycle 1)
+
+- **Papier v0.4 « complet à relire »** : `scripts/2026-11-24/cycle1/reviewer/PAPIER_IAC_v0_4.md` (§1, §3 formulation, §4 navigation, §6 P25 v4, §10, tableau 8a, annexe A). Manquent : §2 (orbites de Boone, ΔV, F1), §5 ; passe de coupe (≈ 16 000 mots) ; retouches de la Veille dans §1 et les références.
+- **Q103** : tableau à deux critères (C0–C3) recalculé depuis les jsonl, tous les chiffres reproduits ; **au site vrai, meilleure borne CP 93,1 %** (C2 L2 370/390) ; comparaisons appariées inchangées. Décision d'Aug attendue ; avis : critère pré-enregistré + site vrai à côté, et dire clairement dans l'abstract ce que mesure le 99 %.
+- **C0 pas pré-enregistré au standard de C1–C3** (plan non haché, code haché après le 1er tirage) : §7 corrigé (Q105).
+- **Q104** : `wvp` 8 → 9 sur 12 (gain à 5 mm/s du seuil), prédit par la borne d'arrêt à 0,02 m/s : documenter, ne pas adopter.
+- **Nominal** : 216,8 kg partout (217,3 kg = grille du 11 nov., autre code).
+- **Prop. 1** (§6) : un déficit estimé consomme la réserve ($\eta_j=[(\beta_{j'}-\hat\delta)^+-(\beta_j-\hat\delta)^+]\min\bar a_k$ ; nulle dès $\hat\delta\ge$ 0,81 % aux nœuds 36–38) ; zone muette du détecteur 2,6 % (Q107).
+- Veille : iskender2026asr (marge fixe au pire cas, antériorité partielle), acikmese2007tb (mises à jour du modèle en ligne déjà prévues : `nurel` = combinaison) ; Açıkmeşe 2011 / Carson toujours bloqués.
+- Figures `fig24_F2_chain.png`, `fig24_F6_H2_bw.png`, `fig24_F7_mechanism.png`.
 
 ## Le 23 nov. en bref (cycles 1–3)
 
@@ -90,9 +101,11 @@ Retirés par le Reviewer : 1000 tirages, référence IPOPT.
 | 22 (cycles 2–3, fait) | **confirmatoire v3 : H1, H1′ acceptées, H2′ soutenue** ; `htrn=5` 59/60 ; pire temps 11,9 s ; P25 v3 ; abstract v2.0 ; figures `fig22_*` |
 | 23 (cycle 1, fait) | T/W : nominaux 1000/400 N, MC de stress 19/20 et 4/10 ; Q99 tranchée ($a_{zc}$), `fbv` post hoc ; menou2022 ; clôture du v3 ; papier v0.1 |
 | 23 (cycles 2–3, fait) | pilote pré-enregistré du filet corrigé : H3 acceptée (25/25 contre 13/25) ; condition (S) ; `fbv` nul à 400 N ; patch v4 ; abstract v2.1 |
-| 24 | partir du patch v4 ; écriture (§3, §8.6, §9 avec P7 et le lemme du filet) ; Q103 (critère) dans tous les tableaux ; Açıkmeşe 2011 si déposé ; option : sensibilité de `fbv` à $k_{\text{fb}}$ sur les 25 paires (exploratoire) |
+| 24 (cycle 1, fait) | papier v0.4 (§1, §3, §4, §6, §10), tableau Q103 à deux critères, statut de C0 corrigé, Q104 documentée, nominal harmonisé, F2/F6/F7, 3 papiers |
+| 24 (ancien plan) | partir du patch v4 ; écriture (§3, §8.6, §9 avec P7 et le lemme du filet) ; Q103 (critère) dans tous les tableaux ; Açıkmeşe 2011 si déposé ; option : sensibilité de `fbv` à $k_{\text{fb}}$ sur les 25 paires (exploratoire) |
 | 23–24 | réserve, ou relief simplifié + état d'échelle d'altimètre (Q74) |
-| 24–25 | écriture (ordre du Reviewer : §7, §2–4, §8.1–8.5, §1 en dernier), figure F2 (schéma), légende F1 |
+| 25 | §2 (orbites de Boone, ΔV, F1) et §5 ; retouches de la Veille (§1, références) ; passe de coupe vers la longueur IAC ; relecture du §4 navigation et de la preuve du lemme v2 ; abstract v2.3 avec Q103 |
+| 24–25 (ancien plan) | écriture (ordre du Reviewer : §7, §2–4, §8.1–8.5, §1 en dernier), figure F2 (schéma), légende F1 |
 | 26 | `BILAN.md` (plan : `scripts/2026-11-22/cycle2/reviewer/PLAN_BILAN_26.md`) |
 
 Si une nuit tombe : sacrifier le relief en boucle fermée, jamais le déficit de poussée. À demander à Tomohiro / TUM : dispersion de poussée et plage de manette d'ENCORE (Q70, Q71, Q76). Pas de MPC + RL (`DECISION.md` §6). Convention : Clopper-Pearson unilatérale à 90 %.
@@ -289,3 +302,9 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $h_s$ (cycle 3) | altitude d'arrêt complet à plafond fixe, $h_0-w_0^2/(2a_{\text{net}})$ — **collision** avec $h_s$ = 20 m : à noter $h_{\text{stop}}$ dans le papier | 2026-11-23 |
 | $a_h$, $k_{\text{pos}}$, $\hat r_h$, $h_{\text{hov}}$, $e_{v_z}$, $\delta^+$ | autorité horizontale restante $\sqrt{u_{\max}^2-(g+a)^2}$ ; gain de reciblage du filet (0,01 s⁻¹) ; distance estimée au site ; altitude du stationnaire ; erreur d'estime de $v_z$ ; $\max(\delta,0)$ | 2026-11-23 |
 | H3, $b$, $c$ | hypothèse du pilote du filet ; paires discordantes « `fbv` seul » et « A″ seul » (McNemar) | 2026-11-23 |
+| $f_j$ | fraction de $T_{\max}$ utilisée par le plan de la replanification $j$ : $\min(1-\beta_j,1-\hat\delta_j)$ sous A″ (§6, papier v0.4) | 2026-11-24 |
+| $\eta_j$ | marge d'accélération de poussée gagnée par la replanification $j$ sur sa référence (Prop. 1) — **collision** avec $\bar\eta$ (fraction moyenne de poussée, 12 nov.) ; le papier n'utilise que $\eta_j$ | 2026-11-24 |
+| $\varphi$, $\varphi_r$ | fraction de l'autorité utilisée par la référence sur les nœuds restants (hypothèse (H3) généralisée) ; après libération | 2026-11-24 |
+| $j'$, $j^+$ | replanification précédente, suivante | 2026-11-24 |
+| $w_{\text{td}}$ | vitesse de descente au contact ($w=-v_z$) dans la borne d'arrêt $w_{\text{td}}^2=w_0^2-2a\,h_0$ | 2026-11-24 |
+| $\bar\nu$ | seuil de libération sur le virtual control ($10^{-3}$) ; zone muette $10^{-6}\le\lVert\nu\rVert_\infty\le\bar\nu$ | 2026-11-24 |

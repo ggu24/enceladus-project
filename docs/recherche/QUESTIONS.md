@@ -87,6 +87,7 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - C'est décisif : toute la difficulté trouvée cette nuit vient du T/W de 1,47 ; à T/W ≈ 2,9 la falaise disparaît (Reviewer, non convergé).
 - **Avis** : balayer T/W ∈ {1,47 ; 2,9 ; 5,5} dans le papier (5,5 ≈ lander L4 de 800 kg avec 500 N), en refaisant un nominal par cas.
 - **Cycle 5** : nominaux NRHO L2 réoptimisés (Théoricien) : T/W 1,47 → 217,3 kg, $\Delta v$ 273 m/s, freinage ~2050 s, mur ~1950 s ; T/W 2,95 (1000 N, 3 t) → 193,7 kg, 242 m/s, 700–900 s, mur 650–700 s ; T/W 5,53 (500 N, 800 kg) → 51,9 kg, 243 m/s. Borne impulsionnelle ~230 m/s : l'excès passe de 19 % à 5–6 %, le gain sature vers T/W ≈ 3. Landers publiés : 1,8–3,3 au début de la descente (Apollo 1,8 ; Chang'e 3 1,9 ; MSL ~2,9 ; Viking 3,3) ; **Orbilander (≈ 3 t, Encelade) 2,6** avec 2 HiPAT de 445 N (rapport PMCS, NTRS 20205008712 ; Terrain). 1,47 est le plus bas de tous. **Avis** : demander aux encadrants si 500 N est une contrainte réelle ; sinon traiter le T/W comme paramètre de conception, 1,47 comme cas de stress.
+- **Mise au point du 24 nov.** [VÉRIFIÉ : `scripts/2026-11-24/cycle1/ingenieur/NOMINAL_L2_sortie.txt`, `mc_term_TR.py` l. 40 et 54–67] : le nominal de **tous les MC du papier** est 216,8 kg (211,3 kg de freinage + 5,44 kg de désorbitation, $t_b$ = 1800 s, $t_{\text{lead}}$ = 960 s, faisable). Les 217,3 kg / ≈ 2050 s ci-dessus viennent d'une grille du 11 nov. faite avec un autre code (70 itérations, bruit de 2–4 kg, avant l'homotopie de désorbitation du 16) ; le « mur » vers 1950 s ne s'applique pas à la chaîne du papier. Le papier v0.4 n'écrit plus que 216,8 kg.
 
 ### Q17. Corriger $J_2$ dans le code ? (12 nov., cycle 1)
 - `simulation/descent.py:28` met `J2_BOONE = 0.0025`, copié de la Table I de Boone et al. (arXiv:2510.12421, avec $R_E$ = 252,1 km), et l'utilise dans la formule non normalisée (`descent.py:114`, comme les éq. 4–9 de Boone). Or le $J_2$ non normalisé de Cassini vaut $5564{,}4\cdot10^{-6}$ à 251,99 km (Park et al. 2024, via Bagheri et al., arXiv:2505.14743, Table 1), soit **$5{,}56\cdot10^{-3}$ à 252,1 km** ; Iess et al. 2014 donne $5435{,}2\cdot10^{-6}$ à 254,2 km, soit $5{,}53\cdot10^{-3}$ à 252,1 km. Le 0,0025 ressemble à un coefficient normalisé $\bar C_{20} = J_2/\sqrt5 \approx 2{,}43$–$2{,}49\cdot10^{-3}$ [SUPPOSÉ : origine exacte inconnue].
@@ -570,10 +571,39 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - **Constat** [VÉRIFIÉ : `scripts/2026-11-23/cycle3/reviewer/RECALC_sortie.txt`, `cycle3/theoricien/NOTE_THEORICIEN_C3.md`] : sur le pilote, A″ a 12 échecs au critère principal (tous des filets) mais 35 au site vrai (dont 22 manques de navigation sans filet, 5,5 %) ; les prévisions du Théoricien comptaient le site vrai.
 - **Mon avis** : garder le critère pré-enregistré (principal) pour toutes les décisions, et rapporter le site vrai à part dans chaque tableau : l'écart est le biais de carte, déjà dans la portée.
 
+- **24 nov., cycle 1** [VÉRIFIÉ : `scripts/2026-11-24/cycle1/experimentateur/q103/q103_sortie.txt`, recompté par l'Ingénieur sur C2 L2] : tableau à deux critères pour C0–C3 recalculé depuis les jsonl ; tous les chiffres publiés au critère principal reproduits. Au site vrai, aucune campagne n'atteint 99 % (meilleure borne de Clopper-Pearson unilatérale à 90 % : 93,1 %, C2 L2 370/390) ; les tests appariés gardent leur conclusion (C1 28 contre 1, C2 7 contre 0, C3 11 contre 0). Le champ `ok` coïncide avec le site vrai sur 2682 tirages mais pas par définition ($h_{\min}>0$ contre $>10$ m) : le papier cite `stats_conf3.py`, jamais `ok`. Avis inchangé ; tableau prêt : `TABLE_Q103_paper.md`. Reste la décision d'Aug.
+
 ### Q104. Le filet ne compense pas un déficit $\delta>0$ sous saturation (`wcmd` plafonne en norme) : corriger ou documenter ? (23 nov., cycle 3)
 
 - **Constat** [VÉRIFIÉ : `mc_final_vert2.py` l. 128–132, traces de 5006 et 5089] : la commande est divisée par $1-\hat\delta$ puis plafonnée en norme à $T_{\max}$, ce qui retire $\delta^+(g+a_{zc})$ à la décélération verticale ; c'est ce qui fait échouer 5006 à marge +0,5 m.
 - **Mon avis** : documenter (hypothèse (A3) avec $\delta^+$) pour l'IAC ; une correction (priorité verticale après compensation) serait une nouvelle loi, à pré-enregistrer.
+
+- **24 nov., cycle 1 (exploratoire, graines vues, prévision hachée 02:18:06)** [VÉRIFIÉ : `scripts/2026-11-24/cycle1/ingenieur/ANA_Q104_sortie.txt`, recompté par l'Expérimentateur] : patch `wvp` (priorité verticale sous saturation, inerte si $\hat\delta\le0$, identique bit à bit par défaut). Sur les 12 graines à filet avec $\hat\delta>0$ : A″ 8 → 9 au critère principal (seule 5006, à $\lvert v_z\rvert$ = 1,495 m/s pour 1,5), `fbv` 12 → 12 ; +0,5 kg médian. La borne d'arrêt du Théoricien prédit les vitesses au contact à 0,02 m/s près. **Avis renforcé : documenter**, `wvp` en option, rien à pré-enregistrer.
+
+### Q105. Statut de pré-enregistrement de C0 : que dit le papier ? (24 nov., cycle 1)
+
+- **Constat** [VÉRIFIÉ par trois agents : `scripts/2026-11-17/cycle1/experimentateur/PREREG.txt` l. 1, `progress.txt` l. 1, `SHA256_0300.txt` ; `scripts/2026-11-17/cycle3/experimentateur/PREREG3.txt` l. 17–20] : le segment 190–419 de C0 a un plan écrit 9 min avant le premier tirage mais jamais haché, et le code a été haché après le lancement ; les graines 440–499 avaient déjà tourné en filet forcé (bras de mesure du coût du filet, réutilisation déclarée) ; le segment 730–789 est conforme. La phrase du papier v0.3 « tous les plans hachés avant le premier tirage » est fausse pour C0.
+- **Mon avis** : réécrire §7.1–7.2 (texte prêt : `scripts/2026-11-24/cycle1/reviewer/STATUT_PREREG_C0.md`) ; C0 reste rapportable (350/350 exact) mais au niveau « planifié, non haché » ; les décisions du papier reposent sur C1–C3.
+
+### Q106. Lemme du filet et Prop. 3 en annexe ? Prop. 2 (libération en fenêtre) retirée du corps ? (24 nov., cycle 1)
+
+- **Constat** : le Reviewer juge que le §9 sur le filet dilue la contribution ; le Théoricien accepte l'annexe pour le lemme et la Prop. 3 mais garde au §9 l'inéquation d'arrêt numérotée (seul outil quantitatif, prédit Q104 à 0,02 m/s). La Prop. 2 garantit la condition (C) par construction mais n'est pas testée.
+- **Mon avis** : oui aux deux (v0.4 l'applique) ; la Prop. 2 va au §10 comme travail futur.
+
+### Q107. Zone muette du détecteur : $10^{-6}\le\lVert\nu\rVert_\infty\le10^{-3}$ (24 nov., cycle 1)
+
+- **Constat** [VÉRIFIÉ : `scripts/2026-11-24/cycle1/theoricien/zone_nu_sortie.txt`, recompté par l'Ingénieur et l'Expérimentateur] : 102/3900 replanifications L2 d'A‴ (2,6 %, 89 graines ; 100/3900 hors nœuds déjà libérés) et 69/2300 en P3 sont exécutées avec un virtual control dans cette zone, sans libération ni filet ; aucune n'a mené à un échec.
+- **Mon avis** : la déclarer comme limite en §6 ; abaisser $\bar\nu$ serait une nouvelle loi.
+
+### Q108. Ablation « réserve constante plus grande » sous déficit : la faire ou écrire « not tested » ? (24 nov., cycle 1)
+
+- **Constat** : seule ablation existante sans déficit (72/80 contre 69/80, journal du 16) ; la Prop. 1 dit que sous A″ une réserve plus grande ne sert que si $\beta_j>\hat\delta$ aux nœuds tardifs (36, 38).
+- **Mon avis** : écrire « not tested » dans le papier ; si une nuit reste après le 26, une ablation exploratoire sur $\beta_{36}$, $\beta_{38}$ seulement.
+
+### Q109. Lander de 3 t propulsé jusqu'au sol contre lander L4 d'environ 800 kg en chute libre finale (24 nov., cycle 1)
+
+- **Constat** [SUPPOSÉ : d'après Q21, source Terrain] : un relecteur relèvera l'écart avec le rapport L4. La v0.4 présente le 3 t comme cas « representative / stress ».
+- **Mon avis** : un seul lander dans le papier, déclaré représentatif d'ENCORE, et une phrase sur L4 ; à confirmer avec Tomohiro.
 
 ## Tranchées
 

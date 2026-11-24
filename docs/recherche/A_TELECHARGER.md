@@ -175,6 +175,10 @@ Types d'accès :
 | li2026samds | Li et al. 2026, guidage analytique bi-poussée en trois phases (arXiv) | `01 LCvx - atterrissage propulse` | `2026_Li_three-phase-dual-thrust-landing.pdf` | ouvert | https://arxiv.org/pdf/2608.16000 | 2026-11-23 |
 | srinivasu2025bpdg | Srinivasu et al. 2025, guidage par bifurcation (arXiv) | `01 LCvx - atterrissage propulse` | `2025_Srinivasu_bifurcation-powered-descent.pdf` | ouvert | https://arxiv.org/pdf/2511.18603 | 2026-11-23 |
 | santos_tudelft | G. S. Santos, « Fault-Tolerant Control Allocation Development for Clustered-Engine Reusable Launch Vehicles », mémoire MSc TU Delft / DLR [année à vérifier] | `07 GNC systeme - hardware, autonomie, missions` | `20XX_Santos_fault-tolerant-control-allocation.pdf` | ouvert | https://elib.dlr.de/222355/1/G_Santos_Fault-Tolerant%20Control%20Allocation%20for%20Clustered-engine%20Reusable%20Launch%20Vehicles.pdf | 2026-11-23 |
+| iskender2026asr | Iskender 2026, tube MPC à horizon variable, rendez-vous elliptique (ASR, préprint arXiv) | `04 Incertitude - robuste, covariance, chance constraints` | `2026_Iskender_horizon-dependent-tube-mpc-elliptical.pdf` | ouvert (préprint ; version éditeur : elsevier) | https://arxiv.org/pdf/2608.08921 | 2026-11-24 |
+| winkler2026dog | Winkler & Rao 2026, guidage optimal désensibilisé par collocation (arXiv) | `04 Incertitude - robuste, covariance, chance constraints` | `2026_Winkler_desensitized-optimal-guidance.pdf` | ouvert | https://arxiv.org/pdf/2604.23028 | 2026-11-24 |
+| basar2025mssotalg | Basar & Ghosh 2025, guidage à surfaces glissantes multiples, terrain dangereux (ASR, préprint arXiv) | `04 Incertitude - robuste, covariance, chance constraints` | `2025_Basar_mss-otalg-terrain-landing.pdf` | ouvert (préprint ; version éditeur : elsevier) | https://arxiv.org/pdf/2403.12584 | 2026-11-24 |
+| acikmese2007tb | Açıkmeşe & Carson 2007, NASA Tech Brief NPO-42754, MPC robuste à re-solvabilité | `06 MPC et guidage embarque` | `2007_Acikmese_robust-mpc-resolvability-techbrief.pdf` | ouvert | https://ntrs.nasa.gov/citations/20090041645 | 2026-11-24 |
 
 ## Téléchargés
 
