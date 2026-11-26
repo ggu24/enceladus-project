@@ -605,5 +605,26 @@ Sigles : LCvx (Lossless Convexification), SCvx (Successive Convexification), PMP
 - **Constat** [SUPPOSÉ : d'après Q21, source Terrain] : un relecteur relèvera l'écart avec le rapport L4. La v0.4 présente le 3 t comme cas « representative / stress ».
 - **Mon avis** : un seul lander dans le papier, déclaré représentatif d'ENCORE, et une phrase sur L4 ; à confirmer avec Tomohiro.
 
+### Q110. Statut « haché puis amendé » pour C0 et Klumpp : suffisant, ou reconstruire la version d'origine depuis git ? (26 nov., cycle 1)
+
+- **Constat** [VÉRIFIÉ : `scripts/2026-11-26/cycle1/experimentateur/bilan_sortie_v2.txt`, `ingenieur/TABLE_SHA.md`] : les hachages enregistrés des PREREG de C0 (440–499, 730–789) et de Klumpp correspondent à un **préfixe** du fichier actuel (52, 43 et 74 lignes sur 76) ; les amendements ont été ajoutés en bas du même fichier. Le segment 190–419 de C0 n'a jamais été haché.
+- **Mon avis** : écrire au §7 « hashed, later amendments appended (prefix verified) » ; dater l'amendement A2 de Klumpp par rapport au premier tirage avant de garder « figé avant tout tirage neuf ». À l'avenir, amendements dans un fichier séparé.
+
+### Q111. Campagne v4 du 17 nov. (500–729, 230/230) : dans le tableau du papier ? (26 nov., cycle 1)
+
+- **Constat** [VÉRIFIÉ : recalcul par `bilan_chiffres_v2.py`] : pré-enregistrée, 230/230 (CP 99,00 %), site vrai 218/230, autre configuration (poids de $
+u$), absente de toutes les synthèses jusqu'au 26.
+- **Mon avis** : une ligne « non décisionnelle » au tableau §8.0, sinon un relecteur peut y voir un tiroir à fichiers (Reviewer et Expérimentateur d'accord).
+
+### Q112. Formulation de la nouveauté après Carson 2008, CORTEX et MASTO (26 nov., cycle 1)
+
+- **Constat** : principe de la réserve de commande pour la rétroaction déjà chez Carson 2008 (partage fixe, re-solvabilité **prouvée**, état connu) [SUPPOSÉ : résumé d'outil], wijayatunga2026cortex (planifie à $0{,}8\,a_{\max}$, §3.1) et shrivastava2026masto (marge consommée par la rétroaction, hors ligne). Le Théoricien relève que « la borne $\min$ » mise en avant est exactement le mécanisme que notre Prop. 1 montre défaillant.
+- **Mon avis** : « réserve décroissante fixée hors ligne et dimensionnée par la navigation, partagée avec un estimé en ligne du déficit, libérée sur signal du virtual control, mesurée par MC pré-enregistré » ; dire ce que Carson a et que nous n'avons pas (la preuve). Désaccord résiduel : la Veille voulait « dimensionnée en ligne » (rejeté : $\beta^\star$ est hors ligne).
+
+### Q113. Figer un dossier `paper/` reproductible ? (26 nov., cycle 1)
+
+- **Constat** [VÉRIFIÉ : Ingénieur] : la chaîne MC vit dans `docs/recherche/scripts/` (45 patchs) ; `pyproject.toml` ne fixe aucune version ; 4 graines rejouées à l'identique avec Python 3.13, CVXPY 1.9.3, CLARABEL 0.11.1.
+- **Mon avis** : oui avant tout dépôt JGCD : code du papier, tables de graines, jsonl, `SHA256SUMS` unique, `requirements-paper.txt` ; rejouer une graine en échec par campagne et une graine de C0.
+
 ## Tranchées
 

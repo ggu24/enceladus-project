@@ -1,114 +1,45 @@
 # Feuille de route
 
-*Mise à jour le 24 nov. 2026, cycle 1 (journal : `journal/2026-11-24.md`). L'historique est dans les journaux des 17 au 24.*
+*Mise à jour le 26 nov. 2026, cycle 1 (journal : `journal/2026-11-26.md`). Le bilan complet des nuits du 10 au 26 est dans [`BILAN.md`](BILAN.md) ; l'historique jour par jour dans les journaux.*
 
-Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), LCvx (Lossless Convexification), MC (Monte Carlo), EKF (filtre de Kalman étendu), NEES (test de cohérence d'un filtre), CP (borne de Clopper-Pearson), IPOPT (Interior Point OPTimizer), MPC (Model Predictive Control), RL (Reinforcement Learning), T/W (rapport poussée/poids), IAC (International Astronautical Congress), JGCD (Journal of Guidance, Control, and Dynamics).
+Sigles : CR3BP (Circular Restricted Three-Body Problem), NRHO (Near-Rectilinear Halo Orbit), SCvx (Successive Convexification), EKF (filtre de Kalman étendu), MC (Monte Carlo), CP (borne de Clopper-Pearson unilatérale à 90 %), MPC (Model Predictive Control), IMU (centrale inertielle), TRN (Terrain-Relative Navigation), IAC (International Astronautical Congress), JGCD (Journal of Guidance, Control, and Dynamics).
 
 ## Phase
 
-**Exécution** (depuis le 17 nov., jusqu'au run du 25 ; bilan le 26). « Problème choisi » étant vide dans `CONSIGNES.md`, la nuit a pris **le n° 1 de `DECISION.md`** : papier d'application, chaîne convexe séquentielle des orbites de Boone au sol du pôle Sud, MC avec filtre, sous-section P25. Aug peut changer de choix à tout moment dans `CONSIGNES.md`.
+**Bilan** (run du 26 nov.), puis exécution sur le même problème sauf consigne contraire. « Problème choisi » étant vide dans `CONSIGNES.md`, les nuits travaillent depuis le 17 sur **le n° 1 de `DECISION.md`, pris par défaut** : papier d'application, chaîne SCvx des orbites de Boone au sol du pôle Sud, EKF dans la boucle, MC pré-enregistrés, sous-section P25.
 
-## Le 24 nov. en bref (cycle 1)
-
-- **Papier v0.4 « complet à relire »** : `scripts/2026-11-24/cycle1/reviewer/PAPIER_IAC_v0_4.md` (§1, §3 formulation, §4 navigation, §6 P25 v4, §10, tableau 8a, annexe A). Manquent : §2 (orbites de Boone, ΔV, F1), §5 ; passe de coupe (≈ 16 000 mots) ; retouches de la Veille dans §1 et les références.
-- **Q103** : tableau à deux critères (C0–C3) recalculé depuis les jsonl, tous les chiffres reproduits ; **au site vrai, meilleure borne CP 93,1 %** (C2 L2 370/390) ; comparaisons appariées inchangées. Décision d'Aug attendue ; avis : critère pré-enregistré + site vrai à côté, et dire clairement dans l'abstract ce que mesure le 99 %.
-- **C0 pas pré-enregistré au standard de C1–C3** (plan non haché, code haché après le 1er tirage) : §7 corrigé (Q105).
-- **Q104** : `wvp` 8 → 9 sur 12 (gain à 5 mm/s du seuil), prédit par la borne d'arrêt à 0,02 m/s : documenter, ne pas adopter.
-- **Nominal** : 216,8 kg partout (217,3 kg = grille du 11 nov., autre code).
-- **Prop. 1** (§6) : un déficit estimé consomme la réserve ($\eta_j=[(\beta_{j'}-\hat\delta)^+-(\beta_j-\hat\delta)^+]\min\bar a_k$ ; nulle dès $\hat\delta\ge$ 0,81 % aux nœuds 36–38) ; zone muette du détecteur 2,6 % (Q107).
-- Veille : iskender2026asr (marge fixe au pire cas, antériorité partielle), acikmese2007tb (mises à jour du modèle en ligne déjà prévues : `nurel` = combinaison) ; Açıkmeşe 2011 / Carson toujours bloqués.
-- Figures `fig24_F2_chain.png`, `fig24_F6_H2_bw.png`, `fig24_F7_mechanism.png`.
-
-## Le 23 nov. en bref (cycles 1–3)
-
-- **RÉSULTAT (cycles 2–3) : pilote pré-enregistré du filet corrigé, H3 ACCEPTÉE** : graines neuves 5000–5399, chaîne A″ ; 25 filets, A″ + `fbv` 25/25 contre 13/25 (12 contre 0, McNemar $p=2{,}4\cdot10^{-4}$), 0 dépassement de 274 kg (max 257,5 kg), $v_h$ ≤ 0,29 m/s, 10/10 contrôles identiques, recalcul indépendant concordant. [PUBLIABLE] en §9 sous portée (paramètres choisis sur graines vues, A″, 500 N, $T_{\max}/m-g>a_{zc}$) ; la chaîne A‴ du papier garde le filet d'origine. Résultats : `scripts/2026-11-23/cycle3/reviewer/RESULTATS_FBV.md`.
-- Échecs $v_h$ à marge verticale positive expliqués (reciblage pendant un freinage jamais arrêté ; condition (S), 25/25) ; $\delta>0$ non compensé dans le filet (`wcmd`, Q104). `fbv` sans effet à 400 N.
-- Cycle 4 (exploratoire) : `fbv` 25/25 tient à $k_{\text{fb}}$ = 2 et $h_{\text{fb}}$ = 40 m, pas à $k_{\text{fb}}$ = 1 (23/25) ; papier v0.3 en un fichier : `scripts/2026-11-23/cycle4/reviewer/PAPIER_IAC_v0_3.md`.
-- **Code de départ unique** : `scripts/2026-11-23/cycle3/ingenieur/PATCH_code_papier_v4.diff` (v3 + `fbtrace` + `fbv` + T/W + test `feas`), rejeux d'identité exacts.
-
-- **Q99 tranchée (mécanisme)** : le filet du nœud 38 plafonne la décélération verticale nette à $a_{zc}$ = 0,04 m/s² (≈ 60 % de l'autorité à 500 N) ; marge d'arrêt à $a_{zc}$ : 42/43 filets classés (post hoc) ; rejeux instrumentés bit à bit. Filet corrigé `fbv` (post hoc) : 7/7 échecs d'A″ rattrapés + 4219 à 1000 N ; ergols jusqu'à 261 kg. [À CONSOLIDER] ; MC pré-enregistré à faire (Q100).
-- **Q96 (T/W)** : 1000 N nominal 213,8 kg ; 400 N infaisable à 1800 s, 247,9 kg à 2400 s. MC A‴ réglage gelé : 1000 N 19/20 (crash par $a_{zc}$), 400 N 4/10 (ergols) : **le réglage ne se transporte pas en T/W**.
-- **Nouveauté** : menou2022 (MINES/CNES) antériorité partielle de `nurel` (Q101) ; Blackmore 2010 à citer ; Açıkmeşe 2011 toujours le bloquant.
-- **Clôture du v3** : co-critère (c) non tenu en P3-D (3/86), sans effet sur H1/H1′/H2′ (Q102). Papier v0.1 (§7, §8) en anglais : `scripts/2026-11-23/cycle1/reviewer/PAPIER_IAC_S7_S8_v0_1.md`.
-- Défaut corrigé hors code de référence : `nominal()` cachait des nominaux infaisables (`scripts/2026-11-23/cycle1/ingenieur/xcrit/DIFF_feas.diff`).
-
-## Le 22 nov. en bref (cycles 1–3)
-
-- **RÉSULTAT : confirmatoire v3 de A‴ (= A″ + `nurel`) : H1 ACCEPTÉE (L2 390/390, borne CP 99,41 %), H1′ ACCEPTÉE (P3 230/230, 99,00 %), H2′ soutenue (7 contre 0 face à A″, p = 0,0078)** ; filets 0,5 % et 1,3 % ; $h_{\min}$ min 16,0 m ; ergols inchangés hors filets. [PUBLIABLE] sous portée déclarée (biais d'IMU plateforme stabilisée, TRN dès 30 km, $\beta^\star$ sur L2, latence nulle, 3-DoF) ; citer la campagne du 21 (H1 rejetée) au même niveau ; `nurel` conçu après elle. Résultats : `scripts/2026-11-22/cycle3/reviewer/RESULTATS_v3.md`, abstract v2.0 : `.../ABSTRACT_IAC_v2_0.md`.
-- Exploratoires : `htrn=5` A‴ 59/60 contre A″ 54/60 (zone grise) ; pire temps d'appel 11,9 s au sol, solveur ≈ 4 % (discrétisation 68 %) ; (C) non tenue structurellement par `nurel` global ; filets d'A‴ en P3 à $\hat\delta$ surestimé (à examiner).
-
-- **Confirmatoire v3 de A‴ (= A″ + `nurel=1e-3`) lancé à 02:18:53** selon `scripts/2026-11-21/cycle4/reviewer/PLAN_CONFIRMATOIRE_A3P_v3.md` (L2 3100–3489, bras A″ 3100–3299, P3 3500–3729 ; $H_{	ext{stop}}$ 06:35) ; pré-enregistrement et rejeux du défaut identiques dans `scripts/2026-11-22/confirmatoire/` ; gabarit des résultats haché à 02:28:31 (`GABARIT_RESULTATS_v3.md`). Résultat attendu au cycle 2.
-- **T/W = 1,47 à la gravité d'Encelade** (500 N, 3000 kg) : bas, pas haut (Apollo LM ≈ 1,8 ; HLS 1,54 ; Argonaut 1,58) ; consigne cochée ; balayage reporté au 23 (patch `tmax=` nécessaire, Q96).
-- **Temps de calcul** : médiane 0,28 s par replanification au sol (CVXPY + CLARABEL), pire appel non mesuré ; latence non simulée, à écrire dans la portée (Q97).
-- **Sous-section P25 v1** écrite pour le papier (`scripts/2026-11-22/cycle1/theoricien/P25_SECTION_v1.md`) ; `nurel` local (prop. N) en perspective, pas piloté (Q98).
-- 3 papiers lus (li2025throttle, zaragoza2025dhmpc, lishkova2024) : aucun n'estime le déficit en ligne ni ne traite l'infaisabilité par une règle de recouvrement.
-- **Cycle 2** : futilité passée (0/100) ; kerrigan2000soft lu : le détecteur $\nu$ ne vaut que si $\lambda$ dépasse la norme duale des multiplicateurs (marge ×10 mesurée sur 5 sous-problèmes, (Hλ′)) ; **le filet échoue par $v_z$ au nœud 38 (≤ −5,85 m/s), pas par la vitesse latérale** (post hoc, Q99) ; P25 v2, portée (16 hypothèses ; la plus attaquable : attitude et désalignement de poussée), plan du papier, abstract v1.9, figures `fig22_F1/F3/F6` ; Açıkmeşe 2011 et thèse de Carson à déposer par Aug.
-
-## Le 21 nov. en bref
-
-- **Confirmatoire de A″ : H1 rejetée** (futilité pré-enregistrée, 3 échecs sur les 100 premiers tirages L2 ; 99/102, borne CP 93,6 %). **H2 confirmée** (A″ 30 contre A 1 sur 100 paires, p = 1,5e-8). Les 3 échecs passent par le filet du nœud 38 (9 filets sur 102). **P3 : 224/230, H1′ rejetée** (6 échecs, tous par le filet). Résultats : `scripts/2026-11-21/confirmatoire/RESULTATS_L2A.md`.
-- **Cause (vérifiée dans ces graines, cycle 3)** : l'erreur d'estimation du biais d'IMU le long de la poussée passe dans $\hat\delta$ (IMU 31 µg : 0/5 filets ; oracle : 0/4 ; δ = 0 : 5/5, la panne existe sans déficit) ; précurseur reproduit hors échantillon sur P3 ; le plan n'utilise jamais la réserve $\beta_j$.
-- **Remède `nurel`** (libérer $\beta_j$ quand $\nu>10^{-3}$) : 15/15 cas rattrapés (graines vues) ; **100/100 sans filet sur graines neuves** (pré-pilote 40 + pilote pré-enregistré 60 ; A″ **98/100** — corrigé le 22, on avait écrit 97/100 — 8 filets), ergols inchangés ; garantie P25 seulement sous la condition (C) ; [À CONSOLIDER] tant que le confirmatoire v3 n'est pas fait. Lemme A‴ (δ dans l'EKF + borne produit) pour la suite.
-- **Portée** : notre biais « fixe dans le site » = plateforme stabilisée (Apollo) ; un strapdown (ENCORE) a un biais lié au boîtier, le cas dur (Q90).
-- **Pour l'IAC** : centrer l'abstract sur H2 (A″ réduit les échecs sous déficit), « 99 % non démontré » ; un confirmatoire A‴ n'est possible qu'après une cause vérifiée et un pilote (2800–2859), règles dans `scripts/2026-11-21/cycle2/reviewer/REGLES_SUITE_ET_PREVISIONS.md`.
-
-## Où on en est (20 nov., cycle 3)
+## Où on en est (26 nov.)
 
 | Brique | État | Verdict |
 |---|---|---|
-| Cumul confirmatoire, configuration A | L2 350/350 (≥ 99,34 % à 90 %, CP), P3 230/230, critère carte ; **à poussée nominale** (voir ligne suivante) | [PUBLIABLE] avec cette réserve |
-| **Déficit de poussée non modélisé** (19 nov.) | sans remède : seuil ≈ 0,6–0,75 % (9/30 à 0,8 %, 0/30 à 1,5 %), sur-poussée de 1 % bénigne ; écarts réels : Apollo 14 +0,8 % (vol), SLIM 1σ ≈ 1,67 % (conception) | mécanisme [PUBLIABLE] |
-| **Ablation de A″** (20 nov.) | la borne $\min(1-\beta_j,1-\hat\delta)T_{\max}$ seule donne **+9,6 m** de $h_{\min}$ [+7,4 ; +11,7] à 2 % ; RLS + gb + hsub : +1,0 m [−0,8 ; +2,8] ; SCvx déclenché : −0,46 kg ; taux inchangé (30/30 avec et sans borne) | [À CONSOLIDER] |
-| **Sur-poussée sous A″** (20 nov.) | débit honnête `dmf=1` : 30/30 à −1 % et −2 %, −0,4 kg ; le −1,34 kg du 19 (A, −1 %) était un Isp gratuit | [À CONSOLIDER] |
-| **Biais d'accéléromètre** (20 nov.) | indiscernable de $\delta$ par l'IMU seule ; 100 µg non couverts par le prior ($s_b$ ≈ 31 µg) : 19/30 ; 300 µg : 0/30 ; prior cohérent 100 µg : 10/10 ($h_{\min}$ 12,9 m) ⇒ **lemme 0′ : le prior de l'EKF doit couvrir le biais réel** ; $s_b$ à fixer (Q84) | mécanisme [À CONSOLIDER] |
-| **Classe d'IMU** (20 nov., cycle 2) | IMU 100 µg cohérente (biais fixe dans le repère du site) : A et A″ 30/30 à $\delta$ = 0 ; biais 100 µg lié à la poussée, défavorable, $\delta$ = 2 % : A″ 29/30 (8/30 sous 20 m) ; 300 µg : 4/20 (biais qui tourne avec le véhicule, mal représenté par l'EKF) ; Apollo 11 : résidu 10–41 µg après calibration en vol | [À CONSOLIDER] |
-| **Biais lié au véhicule** (20 nov., cycle 3) | cause de l'échec à 300 µg = modèle de biais fixe dans le site (T-site 18/20 contre 4/20) ; `bframe=1` : 9/10 contre 3/10 mais dégrade le cas facile (9/10 contre 10/10) ⇒ limite + exigence IMU pour l'IAC, filtre à 6 états de biais ensuite ; strate de stress (100 µg lié à la poussée) 30/30 ; NEES9 des cycles 1–2 corrigé (NEES6) | [À CONSOLIDER] |
-| **Confirmatoire prêt** (20 nov., cycle 2) | plan v2 haché (`scripts/2026-11-20/cycle2/reviewer/PLAN_CONFIRMATOIRE_A2P_v2.md`) + amendement v2a (`cycle2/ingenieur/AMENDEMENT_v2a.md`) ; code `cycle2/ingenieur/CODE_CONFIRMATOIRE/` ; essai à blanc OK | — |
-| **Remède A″** (19 nov., cycle 3) | borne $\min(1-\beta_j,1-\hat\delta)T_{\max}$ + commande compensée + filtre RLS + repli (b) conditionné : **30/30 à 2 %** ($h_{\min} \ge$ 24 m, +3,8 kg), **30/30 à 0,8 %** (+1,1 kg), −0,01 kg sans déficit (graines neuves 2000–2029) ; `dhat=1` seul : 28/30 ; A′ : 25/30 | [À CONSOLIDER] ; **confirmatoire à faire** |
-| Certificat P25 de A″ (recalculé sous A″ le 20 sur 30 graines : $m_j$ indépendant de $\delta$, couverture 28–38 : 94,2 % à $\delta$ = 0, 70,0 % à 2 %) | 97,5 / 94,5 / 72,7 % des sauts des nœuds 28–38 à $\delta$ = 0 / 0,8 / 2 % ; **rien de certifié avant le nœud 28** ; C2 (+0,9 kg) rétablit 97,5 % jusqu'à 0,8 % (pas de MC) | [À CONSOLIDER] |
-| Loi classique de Klumpp (MC apparié pré-enregistré, 60 paires) | 60/60 contre 60/60, Klumpp +23,6 kg [22,8 ; 24,4] ; à la porte (Q65) : K − convexe 21,8 kg au nominal, entièrement dû au calage ; marge d'allumage ≥ 54 s (sans cône) | [PUBLIABLE] / [À CONSOLIDER] |
-| Garde-fou sur la relaxation | $\varsigma$ mesuré partout ; 2 plans refusés sur 660, dont 1 à $T_{\min}$ = 0 (3,9 kg sinon brûlés sans poussée) ; le repli (b), qui avait causé un crash sous déficit, est conditionné (corrigé sur 1021) ; rejeu des 60 graines confirmatoires sans garde-fou : 2 plans inexacts sur 660, critère inchangé | [À CONSOLIDER] |
-| Voie verticale | biais d'altimètre : $e_z \approx b_a$ (inobservable avec $b_{c,z}$), NEES 53, +20 m au site vrai ; perte sous 2 km : 30/30, $h_{\min}$ min 15,7 m | [À CONSOLIDER] |
-| Voie horizontale (18 nov.) | carte ×2, EKF ×2, TRN ×2 : 0 crash ; biais horizontal de carte quasi inobservable | [À CONSOLIDER] |
-| Poussée minimale | gratuite jusqu'à $\chi$ = 0,4 au nominal (arc singulier) ; MC $\chi$ = 0,6 jusqu'au contact : 30/30, +4,0 kg ; limite $\chi < mg/T_{\max} \approx$ 0,62 | [À CONSOLIDER] |
-| Antériorité | marge stochastique = Ridderhof & Tsiotras 2021 (lu via la thèse) ; estimation de poussée par l'IMU = Green & Lindberg 2018 ; guidage robuste à la masse et à l'Isp sans robustifier l'autorité = Gao et al. 2026 ; mécanisme de P25 ≈ leung2023tdo ; Açıkmeşe et al. 2011 à lire (Q72) ; contribution = la chaîne + MC pré-enregistré | énoncé v2 [À CONSOLIDER] |
-| Scripts | configuration A : `scripts/2026-11-18/cycle3/experimentateur/final/` ; garde-fou + $T_{\min}$ : `scripts/2026-11-19/cycle1/ingenieur/garde.diff` ; voie verticale : `.../experimentateur/vert.diff`, `vert2.diff` ; $\hat\delta$ : `.../ingenieur/dhat.diff` ; A′ et `dhat=1` : `scripts/2026-11-19/cycle2/ingenieur/aprime.diff` ; **A″** : `scripts/2026-11-19/cycle3/ingenieur/adoublep.diff` (scripts `cycle3/ingenieur/work/`) | — |
+| Confirmatoire C2 (A‴ = A″ + `nurel`) | NRHO L2 390/390 (CP 99,41 %), halo P3 230/230 (99,00 %) au site cartographié ; site vrai 370/390 (93,13 %) ; H2′ 7 contre 0 ($p$ = 0,0078) | [PUBLIABLE] sous portée |
+| Confirmatoire C1 (A″) | futilité (99/102) ; H2 30 contre 1 ($p=1{,}5\cdot10^{-8}$) | [PUBLIABLE] |
+| C0 (A) et campagne v4 | 350/350, 230/230 ; v4 230/230 ; plans de C0 « hachés puis amendés » ou non hachés | [PUBLIABLE] avec statut, non décisionnels |
+| Pilote `fbv` (C3) | 25/25 contre 13/25 ($p=2{,}4\cdot10^{-4}$), conditionnel au filet | [À CONSOLIDER] |
+| Seuil de déficit sans remède | succès ≈ 50 % entre 0,5 et 0,8 % | [À CONSOLIDER] |
+| Théorie | Lemme 1 de P25 relu (R1–R3 à reporter), Prop. 1, Lemme A.1 [PUBLIABLE] ; (C), (Hλ′), Prop. A.2 ($\delta\le8{,}7$ %) [À CONSOLIDER] ; faisabilité récursive sous `nurel` non établie | voir `BILAN.md` §4 |
+| Nouveauté | Açıkmeşe 2011 (abstract), Carson 2008 (résumé d'outil) non lus ; CORTEX, Leung & Kolmanovsky, MASTO : réserve fixe déjà connue | [EXPLORATOIRE] |
+| Reproductibilité | rejeux exacts de 4 graines (C1, C2 L2/P3, C3) ; 6 échecs SHA hors confirmatoire ; versions non figées ; C0 non rejoué | [À CONSOLIDER] |
+| Papier | v0.4 (16 176 mots, §2 partiel, §5 vide) ; abstract v2.5 (310 mots) dans `BILAN.md` §7 | à couper vers ≈ 8 000 mots |
 
-## Ce qu'il faut pour un papier IAC 2027 (Reviewer, `scripts/2026-11-19/cycle1/reviewer/MANQUES_PAPIER_v1_4.md`)
+## Ce qu'il faut pour un papier IAC 2027
 
-0. **Déficit de poussée** : remède A″ trouvé et disséqué (20 nov. : ablation, sur-poussée, biais d'IMU ; C2 abandonné, `hsub=2` exclu, `gbt` = 1e-3) ; reste : fixer $s_b$ (test 100 µg cohérent, Q84), fusionner les patchs (`dtab`, `dumpcert`, `eu_ug`, `sbf_ug`), hacher le plan v1 (`scripts/2026-11-20/cycle1/reviewer/PLAN_CONFIRMATOIRE_A2P_v1.md`), puis le **confirmatoire** du 21 (Q81, Q85).
-1. Énoncé de nouveauté (Açıkmeşe et al. 2011).
-2. Relief du terrain ($h_{\min}$ au-dessus d'une sphère), altimètre sur ce relief.
-3. Voie verticale : état d'échelle d'altimètre (Q74), aberrant +10σ.
-4. Lander sourcé ou balayage de T/W ; temps de calcul embarqué ; butterfly ; cône à $t_f$ libre.
-Retirés par le Reviewer : 1000 tirages, référence IPOPT.
+Abstract probablement dû **fin février 2027** [SUPPOSÉ : 28 février en 2025 et 2026] ; congrès à Poznań du 27 sept. au 1er oct. 2027.
 
-## Recommandation et plan (à ajuster par Aug)
+1. Lire Açıkmeşe, Carson & Bayard 2011 et la thèse de Carson 2008 (Aug) ; réécrire le positionnement.
+2. Décisions d'Aug : critère (Q103), lander (Q109).
+3. Papier v0.5 : corrections du bilan (statut de C0, ligne v4, R1–R3, Prop. A.2, seuil $a_{zc}/k_v$, (Hλ′), F2), §2 et §5, coupe.
+4. Exploratoire déclaré « réserve constante plus grande sans `nurel` » (≤ 60 graines), ou « not tested ».
+
+## Recommandation (à ajuster par Aug)
 
 | Run | Travail |
 |---|---|
-| 19 (fait, cycle 1) | voie verticale, déficit de poussée (0/30), garde-fou, $\chi$ = 0,6, Q65 à la porte, Ridderhof lu |
-| 19 (fait, cycle 2) | seuil sans remède, remèdes `dhat=1` / A′ / oracle, P25 avec $\hat\delta$, abstract v1.4 |
-| 19 (fait, cycle 3) | A″ 30/30 à 2 % et 0,8 %, défauts corrigés, enveloppe bilatérale, rejeu $\varsigma$ des confirmatoires, certificat P25 de A″, abstract v1.5 |
-| 20 (fait, cycle 1) | ablation (la borne donne la marge), sur-poussée 30/30, biais d'IMU (0/30 à 300 µg, expliqué par le prior du filtre), $m_j$ sous A″, C2 abandonné, plan v1, 4 papiers |
-| 20 (fait, cycle 2) | IMU 100 µg cohérente (A, A″ 30/30), biais lié à la poussée (29/30 ; 300 µg : 4/20), code fusionné, plan v2 haché + amendement v2a, certificat sur 30 graines |
-| 20 (fait, cycle 3) | test causal H10, `bframe` prototypé, strate de stress 30/30, P25 v3, abstract v1.7, checklist du 21 |
-| 21 (fait, cycles 1–2) | confirmatoire : futilité, H1 rejetée, H2 confirmée ; diagnostic post hoc ; plan de vérification |
-| 21 (ancien plan) | **confirmatoire** en suivant `scripts/2026-11-20/cycle3/reviewer/CHECKLIST_21.md` : plan v2 + amendement v2a (L2 390, P3 230, bras A 100 ; ≈ 3 h sur 2 cœurs), lancé depuis une copie de `CODE_CONFIRMATOIRE/` après `sha256sum -c` ; ensuite seulement : strate de stress exploratoire (≈ 60 graines, biais 100 µg lié à la poussée), plan haché à part |
-| 21 (fait, cycle 3) | P3 (H1′ rejetée), test hors échantillon, vérifications (cause établie dans ces graines), `nurel` 40/40 en pré-pilote |
-| 21 (fait, cycle 4) | pilote de `nurel` : 60/60, 0 filet (A″ 59/60, 7 filets) ; plan du confirmatoire v3 prêt (`scripts/2026-11-21/cycle4/reviewer/PLAN_CONFIRMATOIRE_A3P_v3.md`) |
-| 22 (cycle 1, fait) | confirmatoire v3 lancé (fenêtre 4 h 15) ; gabarit haché ; T/W vérifié ; temps de calcul ; P25 v1 ; 3 papiers |
-| 22 (cycles 2–3, fait) | **confirmatoire v3 : H1, H1′ acceptées, H2′ soutenue** ; `htrn=5` 59/60 ; pire temps 11,9 s ; P25 v3 ; abstract v2.0 ; figures `fig22_*` |
-| 23 (cycle 1, fait) | T/W : nominaux 1000/400 N, MC de stress 19/20 et 4/10 ; Q99 tranchée ($a_{zc}$), `fbv` post hoc ; menou2022 ; clôture du v3 ; papier v0.1 |
-| 23 (cycles 2–3, fait) | pilote pré-enregistré du filet corrigé : H3 acceptée (25/25 contre 13/25) ; condition (S) ; `fbv` nul à 400 N ; patch v4 ; abstract v2.1 |
-| 24 (cycle 1, fait) | papier v0.4 (§1, §3, §4, §6, §10), tableau Q103 à deux critères, statut de C0 corrigé, Q104 documentée, nominal harmonisé, F2/F6/F7, 3 papiers |
-| 24 (ancien plan) | partir du patch v4 ; écriture (§3, §8.6, §9 avec P7 et le lemme du filet) ; Q103 (critère) dans tous les tableaux ; Açıkmeşe 2011 si déposé ; option : sensibilité de `fbv` à $k_{\text{fb}}$ sur les 25 paires (exploratoire) |
-| 23–24 | réserve, ou relief simplifié + état d'échelle d'altimètre (Q74) |
-| 25 | §2 (orbites de Boone, ΔV, F1) et §5 ; retouches de la Veille (§1, références) ; passe de coupe vers la longueur IAC ; relecture du §4 navigation et de la preuve du lemme v2 ; abstract v2.3 avec Q103 |
-| 24–25 (ancien plan) | écriture (ordre du Reviewer : §7, §2–4, §8.1–8.5, §1 en dernier), figure F2 (schéma), légende F1 |
-| 26 | `BILAN.md` (plan : `scripts/2026-11-22/cycle2/reviewer/PLAN_BILAN_26.md`) |
+| 26 (cycle 1, fait) | `BILAN.md` : chiffres recalculés par un script unique haché, théorie relue (Lemme 1, filet), reproductibilité (SHA, 4 rejeux exacts), abstract v2.5, 3 papiers |
+| 26 (cycles suivants) | consolider le fragile : rejouer une graine en échec par campagne et une graine de C0 ; reporter R1–R3/R7–R9 dans le papier v0.5 ; corriger F2 |
+| après le 26 | exécution : v0.5, exploratoire « réserve constante », puis Prop. 2 (`nurel` local) prouvée et testée en MC apparié si Aug veut viser JGCD |
 
-Si une nuit tombe : sacrifier le relief en boucle fermée, jamais le déficit de poussée. À demander à Tomohiro / TUM : dispersion de poussée et plage de manette d'ENCORE (Q70, Q71, Q76). Pas de MPC + RL (`DECISION.md` §6). Convention : Clopper-Pearson unilatérale à 90 %.
+Si une nuit tombe : sacrifier le relief, jamais le déficit de poussée. Pas de MPC + RL (`DECISION.md` §6). Convention : Clopper-Pearson unilatérale à 90 %.
 
 ## Notations ajoutées par la recherche quotidienne
 
@@ -215,9 +146,9 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $\bar a_k$ | accélération de poussée maximale au nœud $k$, $T_{\max}e^{-\bar z_k}$ (remplace $\rho_k$ du lemme : collision avec $\rho$ du SCvx) | 2026-11-17 |
 | $T_j$ | horizon restant $t_N - t_j$ dans le lemme (écrit $T$ dans `lemme_P25_v2.md` — **collision** avec la poussée $T$) | 2026-11-17 |
 | $\gamma_T$ (redéfini) | $e^{2\chi_T}-1$, constante de Grönwall du lemme v2 | 2026-11-17 |
-| $\omega_G$, $\chi_T$ | borne du gradient de gravité ($\omega_G^2 = 2GM/R^3 + 3n^2$) ; $\chi_T = \omega_G^2T_j^2 + 2nT_j$ | 2026-11-17 |
+| $\omega_G$, $\chi_T$ | borne du gradient de gravité ($\omega_G^2 = 2Gm/R^3 + 3n^2$, $m$ = masse d'Encelade ; corrigé le 26 nov., on avait écrit $GM$) ; $\chi_T = \omega_G^2T_j^2 + 2nT_j$ | 2026-11-17 |
 | $\delta x_j$ (proposé) | saut d'estimé à la replanification $j$ (écrit $\delta$ dans le lemme v2 — **collision** avec le déficit de poussée $\delta$ du 12) | 2026-11-17 |
-| $D_k$, $\delta^{\text{eff}}$ | défaut de la référence au nœud $k$ (H2 violée) ; saut effectif $\delta + \sum_k\Phi(t_j,t_{k+1})D_k$ | 2026-11-17 |
+| $D_k$, $\delta^{\text{eff}}$ | défaut de la référence au nœud $k$ (H2 violée) ; saut effectif $\delta x_j^{\text{eff}}=\delta x_j - \sum_k\Phi(t_j,t_{k+1})D_k$ (signe corrigé le 26 nov. ; le signe compte) | 2026-11-17 |
 | $m_j(\delta)$, $g_j(\delta)$ | certificat exact de faisabilité (programme convexe) ; borne fermée correspondante | 2026-11-17 |
 | $\tilde w_v$ | demi-largeur effective de la boîte en vitesse | 2026-11-17 |
 | $\Phi_j$, $L_j$, $\xi$, $\alpha_i$, $\tilde y_i$, $K_i$, $S_i$, $\Sigma_j$ | locaux au lemme v2 (STM et opérateur de correction réduits, état et accélérations réduits, innovations EKF, gains, covariances d'innovation, covariance du saut) ; $S_i$ distinct de $S_x$ | 2026-11-17 |
@@ -290,7 +221,7 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | BP | variante « borne produit » (ancien « A‴ » de `LEMME_A3P.md` ; A‴ désigne désormais A″ + `nurel`) | 2026-11-22 |
 | $k_f$, $\underline p_{90}$ | nombre d'échecs ; borne de Clopper-Pearson unilatérale à 90 % (déjà dans le journal du 21) | 2026-11-22 |
 | $a_{zc}$ | plafond de la décélération verticale nette du filet (0,04 m/s², `mc_final_vert2.py` l. 223) | 2026-11-23 |
-| $a_{\text{net}}$ | décélération verticale disponible dans le filet, $\min(a_{zc},T_{\max}/m-g)$ | 2026-11-23 |
+| $a_{\text{net}}$ | décélération verticale disponible dans le filet, $\min(a_{zc},(1-\delta)T_{\max}/m-g)$ (avec $\delta$ depuis le 26 nov., comme dans le papier) | 2026-11-23 |
 | $v_{\text{td}}$, $v^\star(h)$ | vitesse verticale de contact admissible (1,5 m/s) ; vitesse verticale maximale rattrapable par le filet depuis $h$ | 2026-11-23 |
 | $v_{dz}(h)$, $k_v$ | consigne de descente et gain de vitesse du filet (0,3 s⁻¹) | 2026-11-23 |
 | $a_{\text{req}}$, `fbv`, `fbvk`, `fbv0`, `fbvh` | décélération requise pour s'arrêter avant $h_s$ ; filet « arrêt vertical d'abord » (plafond $\max(a_{zc},k\,a_{\text{req}})$) et ses paramètres ($k$ = 1,5, $v_0$ = 1 m/s, $h_s$ = 20 m) | 2026-11-23 |
@@ -298,7 +229,7 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | `tmax`, `tb`, `tlead` | options du patch T/W : poussée max (N), durée de freinage $t_b$, avance d'allumage $t_{\text{lead}}$ (s) | 2026-11-23 |
 | $a_p$, $h_{38}$, $v_{38}$, $h_g$ | décélération nette planifiée sur l'arc final ; altitude et vitesse verticale au nœud 38 ; altitude de la porte (50 m) | 2026-11-23 |
 | $w$, $h_{\text{fb}}$, $k_{\text{fb}}$, $v_{\text{fb}}$ | vitesse de descente $-v_z$ ; altitude visée par `fbv` (20 m, option `fbvh`), facteur (1,5, `fbvk`), vitesse visée (1 m/s, `fbv0`) — remplacent $h_s$, $k$, $v_0$ de la ligne `fbv` ci-dessus | 2026-11-23 |
-| $a_{\text{phys}}$, $\bar a$ | décélération verticale nette physiquement disponible ($T_{\max}/m-g$) ; décélération nette maximale d'une loi | 2026-11-23 |
+| $a_{\text{phys}}$, $\bar a$ | décélération verticale nette physiquement disponible ($(1-\delta)T_{\max}/m-g$) ; $\bar a$ du filet à noter $\bar a^{\text{fb}}$ (collision avec $\bar a_k$ du §6) ; décélération nette maximale d'une loi | 2026-11-23 |
 | $h_s$ (cycle 3) | altitude d'arrêt complet à plafond fixe, $h_0-w_0^2/(2a_{\text{net}})$ — **collision** avec $h_s$ = 20 m : à noter $h_{\text{stop}}$ dans le papier | 2026-11-23 |
 | $a_h$, $k_{\text{pos}}$, $\hat r_h$, $h_{\text{hov}}$, $e_{v_z}$, $\delta^+$ | autorité horizontale restante $\sqrt{u_{\max}^2-(g+a)^2}$ ; gain de reciblage du filet (0,01 s⁻¹) ; distance estimée au site ; altitude du stationnaire ; erreur d'estime de $v_z$ ; $\max(\delta,0)$ | 2026-11-23 |
 | H3, $b$, $c$ | hypothèse du pilote du filet ; paires discordantes « `fbv` seul » et « A″ seul » (McNemar) | 2026-11-23 |
@@ -308,3 +239,5 @@ Les notations de `docs/maree-saturne-modele-dynamique.md` font foi. Nouveaux sym
 | $j'$, $j^+$ | replanification précédente, suivante | 2026-11-24 |
 | $w_{\text{td}}$ | vitesse de descente au contact ($w=-v_z$) dans la borne d'arrêt $w_{\text{td}}^2=w_0^2-2a\,h_0$ | 2026-11-24 |
 | $\bar\nu$ | seuil de libération sur le virtual control ($10^{-3}$) ; zone muette $10^{-6}\le\lVert\nu\rVert_\infty\le\bar\nu$ | 2026-11-24 |
+| (L1)–(L6) (proposé) | hypothèses du Lemme 1 de P25, ex-(H1)–(H6), renommées pour ne pas se confondre avec les hypothèses de campagne H1–H3 | 2026-11-26 |
+| $g_\oplus$ | gravité standard dans $c_e=I_{sp}g_\oplus$ ; $g_E=Gm/R^2$ pour Encelade ($g_0$ nu à éviter) | 2026-11-26 |
