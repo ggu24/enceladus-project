@@ -1,0 +1,87 @@
+== 1. Hachages des plans et previsions (sha256 recalcule maintenant contre le fichier SHA enregistre)
+  C0 190-419               2026-11-17/cycle1/experimentateur/PREREG.txt : sha c48e32cf7ca9 ; AUCUN fichier SHA -> plan NON hache
+  C0 440-499               PREREG3.txt : actuel d679a1d764ec, enregistre 0ec7933da177 -> DIFFERENT (fichier amende depuis ?)
+  C0 730-789 + Klumpp      PREREG.txt : actuel 0f17f475df8a, enregistre f41f792e5d8d -> DIFFERENT (fichier amende depuis ?)
+  Klumpp (amendement A2)   PREREG.txt : actuel 0f17f475df8a, enregistre b5e0c1d153f5 -> DIFFERENT (fichier amende depuis ?)
+  C1 plan v2               PLAN_CONFIRMATOIRE_A2P_v2.md : actuel 7932ab4aab69, enregistre 7932ab4aab69 -> IDENTIQUE
+  C2 plan v3               PLAN_CONFIRMATOIRE_A3P_v3.md : actuel b6c4f31b0deb, enregistre b6c4f31b0deb -> IDENTIQUE
+  C2 stats_conf3.py        stats_conf3.py : actuel 5060d817bd02, enregistre 5060d817bd02 -> IDENTIQUE
+  C3 plan fbv v0           PLAN_FILET_FBV_24_v0.md : actuel 2767df66ae7f, enregistre 2767df66ae7f -> IDENTIQUE
+  C3 amendement v1         AMENDEMENT_FBV_v1.md : actuel b10847fbd439, enregistre b10847fbd439 -> IDENTIQUE
+  C3 previsions Expe       PREVISIONS_PILOTE_FBV.md : actuel e9f820304a29, enregistre e9f820304a29 -> IDENTIQUE
+  C3 previsions Theo       PREVISIONS_PILOTE_FBV.md : actuel 0d5da65aa842, enregistre 0d5da65aa842 -> IDENTIQUE
+
+== 2. Chargement des jsonl bruts
+  FINAL_L2.jsonl                                230 lignes, 0 doublons, contigus 230 (190-419), hors contiguite []
+  C_L2.jsonl                                     60 lignes, 0 doublons, contigus 60 (440-499), hors contiguite []
+  FINAL_L2_730_789.jsonl                         60 lignes, 0 doublons, contigus 60 (730-789), hors contiguite []
+  FINAL_P3.jsonl                                230 lignes, 0 doublons, contigus 230 (190-419), hors contiguite []
+  K_L2_730_789.jsonl                             60 lignes, 0 doublons, contigus 60 (730-789), hors contiguite []
+  CONF_L2.jsonl                                 102 lignes, 0 doublons, contigus 102 (1100-1201), hors contiguite []
+  CONF_A.jsonl                                  100 lignes, 0 doublons, contigus 100 (1100-1199), hors contiguite []
+  CONF_P3.jsonl                                 230 lignes, 0 doublons, contigus 230 (1500-1729), hors contiguite []
+  CONF3_L2.jsonl                                390 lignes, 0 doublons, contigus 390 (3100-3489), hors contiguite []
+  CONF3_A2.jsonl                                200 lignes, 0 doublons, contigus 200 (3100-3299), hors contiguite []
+  CONF3_P3.jsonl                                230 lignes, 0 doublons, contigus 230 (3500-3729), hors contiguite []
+  FBV_A2_p1.jsonl+FBV_A2_p2.jsonl               400 lignes, 0 doublons, contigus 400 (5000-5399), hors contiguite []
+  FBV_V_q1.jsonl+FBV_V_q2.jsonl                  35 lignes, 35 graines
+  C3 : 25 graines a filet en A'', toutes rejouees en fbv : True
+
+== 3. Tableau (n, k, CP 90 %% unilaterale, deux criteres)
+  C0   A        NRHO-L2 n=350 | principal 350 CP90  99.34 % | site vrai 329 CP90  92.03 % | filets  0 (echecs princ. 0 dont filet 0) | hmin min 23.8, >=20 m 350/350 | ergols max 230.6 | ok!=site 0
+  C0   A        Halo-P3 n=230 | principal 230 CP90  99.00 % | site vrai 217 CP90  91.86 % | filets  0 (echecs princ. 0 dont filet 0) | hmin min 20.8, >=20 m 230/230 | ergols max 234.8 | ok!=site 0
+  Klmp K        NRHO-L2 n= 60 | principal  60 CP90  96.24 % | site vrai  57 CP90  89.20 % | filets  0 (echecs princ. 0 dont filet 0) | hmin min 42.3, >=20 m 60/60 | ergols max 251.9 | ok!=site 0
+  Klmp A        NRHO-L2 n= 60 | principal  60 CP90  96.24 % | site vrai  55 CP90  85.09 % | filets  0 (echecs princ. 0 dont filet 0) | hmin min 32.2, >=20 m 60/60 | ergols max 227.2 | ok!=site 0
+  C1   A''      NRHO-L2 n=102 | principal  99 CP90  93.57 % | site vrai  93 CP90  86.43 % | filets  9 (echecs princ. 3 dont filet 3) | hmin min 23.3, >=20 m 102/102 | ergols max 266.4 | ok!=site 0
+  C1   A        NRHO-L2 n=100 | principal  68 CP90  61.29 % | site vrai  64 CP90  57.18 % | filets 40 (echecs princ. 32 dont filet 32) | hmin min 14.4, >=20 m 97/100 | ergols max 263.3 | ok!=site 0
+  C1   A''      Halo-P3 n=230 | principal 224 CP90  95.47 % | site vrai 212 CP90  89.40 % | filets 14 (echecs princ. 6 dont filet 6) | hmin min 20.0, >=20 m 229/230 | ergols max 263.1 | ok!=site 0
+  C2   A'''     NRHO-L2 n=390 | principal 390 CP90  99.41 % | site vrai 370 CP90  93.13 % | filets  2 (echecs princ. 0 dont filet 0) | hmin min 16.0, >=20 m 389/390 | ergols max 247.7 | ok!=site 0
+  C2   A'''     Halo-P3 n=230 | principal 230 CP90  99.00 % | site vrai 218 CP90  92.37 % | filets  3 (echecs princ. 0 dont filet 0) | hmin min 23.3, >=20 m 230/230 | ergols max 236.9 | ok!=site 0
+  C2   A''      NRHO-L2 n=200 | principal 193 CP90  94.18 % | site vrai 184 CP90  88.96 % | filets 15 (echecs princ. 7 dont filet 7) | hmin min 22.1, >=20 m 200/200 | ergols max 255.2 | ok!=site 0
+  C3   A''      NRHO-L2 n=400 | principal 388 CP90  95.59 % | site vrai 365 CP90  89.16 % | filets 25 (echecs princ. 12 dont filet 12) | hmin min 18.7, >=20 m 399/400 | ergols max 247.0 | ok!=site 0
+  C3   A''      L2 filets n= 25 | principal  13 CP90  37.51 % | site vrai  12 CP90  33.77 % | filets 25 (echecs princ. 12 dont filet 12) | hmin min 192.4, >=20 m 25/25 | ergols max 247.0 | ok!=site 0
+  C3   A''+fbv  L2 filets n= 25 | principal  25 CP90  91.20 % | site vrai  23 CP90  80.09 % | filets 25 (echecs princ. 0 dont filet 0) | hmin min 192.4, >=20 m 25/25 | ergols max 257.5 | ok!=site 0
+
+== 4. McNemar exact unilateral (X meilleur que Y), critere principal et site vrai
+  H2  : C1 A'' vs A (1100-1199)        principal : X seul 30, Y seul  1, n paires 100, p = 1.49e-08
+  H2  : C1 A'' vs A (1100-1199)        site vrai : X seul 28, Y seul  1, n paires 100, p = 5.59e-08
+  H2' : C2 A''' vs A'' (3100-3299)     principal : X seul  7, Y seul  0, n paires 200, p = 0.00781
+  H2' : C2 A''' vs A'' (3100-3299)     site vrai : X seul  7, Y seul  0, n paires 200, p = 0.00781
+  H3  : C3 A''+fbv vs A'' (25 filets)  principal : X seul 12, Y seul  0, n paires  25, p = 0.000244
+  H3  : C3 A''+fbv vs A'' (25 filets)  site vrai : X seul 11, Y seul  0, n paires  25, p = 0.000488
+  Klumpp vs A (730-789)                principal : X seul  0, Y seul  0, n paires  60, p = 1
+  Klumpp vs A (730-789)                site vrai : X seul  3, Y seul  1, n paires  60, p = 0.312
+  A vs Klumpp (730-789)                principal : X seul  0, Y seul  0, n paires  60, p = 1
+  A vs Klumpp (730-789)                site vrai : X seul  1, Y seul  3, n paires  60, p = 0.938
+
+== 5. Klumpp apparie (60 paires 730-789) : ergols K - A
+  moyenne +23.63 kg, IC 90 % t bilateral [+22.83 ; +24.44] (n=60 paires a contact)
+  moyenne +23.63 kg, IC 95 % t bilateral [+22.67 ; +24.59] (n=60 paires a contact)
+  mediane +23.92, min +15.86, max +30.28 ; Wilcoxon signe-rang p = 1.6e-11 ; paires K > A : 60/60
+
+== 6. Previsions declarees (fichiers haches) contre issues recalculees
+  C1 PLAN_v2 l.60 + ADDENDUM l.6 H1 L2 acceptee                         P=0.6   issue rejetee (futilite)     -> evenement non survenu ; P du bon cote : NON ; Brier 0.360
+  C1 PLAN_v2 l.61            A : ~35 echecs/100                     P=-     issue 32 echecs/100          -> TENUE
+  C1 PLAN_v2 l.62            H2 : p < 1e-8                          P=-     issue p = 1.49e-08           -> MANQUEE
+  C2 PLAN_v3 l.61            H1 acceptee                            P=0.5   issue acceptee               -> evenement survenu ; P du bon cote : oui ; Brier 0.250
+  C2 PLAN_v3 l.63            H1' acceptee                           P=0.35  issue acceptee               -> evenement survenu ; P du bon cote : NON ; Brier 0.423
+  C2 PLAN_v3 l.64            bras A'' : 3-10 echecs/200             P=-     issue 7                      -> TENUE
+  C2 PLAN_v3 l.64            H2' p<0,05                             P=0.75  issue p = 0.00781            -> evenement survenu ; P du bon cote : oui ; Brier 0.062
+  C2 PLAN_v3 l.65            filet A''' 0-2 %                       P=-     issue 2/390 = 0.5 %          -> TENUE
+  C2 PLAN_v3 l.65            hmin min A''' 15-22 m                  P=-     issue 16.0 m                 -> TENUE
+  C2 PLAN_v3 l.65            co-critere (b) hmin>=20 m sur >=99 %   P=0.6   issue 389/390 = 99.7 %       -> evenement survenu ; P du bon cote : oui ; Brier 0.160
+  C3 PLAN_FILET l.30         H3 p<0,05                              P=0.8   issue p = 0.000244           -> evenement survenu ; P du bon cote : oui ; Brier 0.040
+  C3 PLAN_FILET l.30         fbv 0-3 echecs                         P=-     issue 0                      -> TENUE
+  C3 AMENDEMENT_v1 l.29      filets A'' 24-36/400                   P=-     issue 25                     -> TENUE
+  C3 AMENDEMENT_v1 l.29      echecs A'' 10-20                       P=-     issue 12                     -> TENUE
+  C3 AMENDEMENT_v1 l.29      ergols fbv max 255-272 kg              P=-     issue 257.5                  -> TENUE
+  C3 AMENDEMENT_v1 l.29      >=1 depassement 274 kg                 P=0.2   issue non                    -> evenement non survenu ; P du bon cote : oui ; Brier 0.040
+  C3 PREV_Expe P1 l.7        filets A'' 30 [20;40]                  P=-     issue 25                     -> TENUE
+  C3 PREV_Expe P2 l.8        echecs A'' 14 [8;21]                   P=-     issue 12                     -> TENUE
+  C3 PREV_Expe P5 l.11       fbv 0 echec                            P=0.6   issue 0                      -> evenement survenu ; P du bon cote : oui ; Brier 0.160
+  C3 PREV_Expe P6 l.12       p unilateral < 0,05                    P=0.92  issue p = 0.000244           -> evenement survenu ; P du bon cote : oui ; Brier 0.006
+  C3 PREV_Expe P7 l.13       ergols fbv max 266 [258;276]           P=-     issue 257.5                  -> MANQUEE
+  previsions par intervalle/seuil tenues 10/12 ; probabilistes du bon cote 7/9 ; score de Brier moyen 0.167 (0,25 = toujours 0,5)
+
+markdown ecrit : tableau_bilan.md
+figure ecrite : fig_bilan_cp.png 77034 octets

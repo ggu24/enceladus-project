@@ -1,0 +1,14 @@
+omega_G = 9.512e-04 s^-1 (LV2 : 9,53e-4) ; ||G||_2 = 8.937e-07 <= 9.049e-07
+(1) L0^-1 = [[4,-1],[-4,3]] : True
+    ||L0^-1 v||* / ||v||* = 7.0 (borne 7 atteinte)
+(2) T=   90 s : ||Phi-Phi0||* ~ 1.32e-02  <=  2 gamma_T = 6.86e-02  (rapport 5)
+(2) T=  180 s : ||Phi-Phi0||* ~ 4.21e-02  <=  2 gamma_T = 2.03e-01  (rapport 5)
+(2) T=  360 s : ||Phi-Phi0||* ~ 1.71e-01  <=  2 gamma_T = 7.29e-01  (rapport 4)
+(2) T=  540 s : ||Phi-Phi0||* ~ 3.89e-01  <=  2 gamma_T = 1.80e+00  (rapport 5)
+(3) m_j(d + s) = 9.838e-03  m_j(d - s) = 1.020e-03  m/s^2 : le signe de la somme des defauts compte
+(4) N-j=4 (T=180 s), eta = 1.42e-03 m/s^2 : certificat vrai 126 fois, dont faisables 126 ; certificat faux 174, dont faisables quand meme 117
+(4) N-j=2 (T=90 s), eta = 1.45e-03 m/s^2 : certificat vrai 133 fois, dont faisables 133 ; certificat faux 167, dont faisables quand meme 96
+
+real	0m11.909s
+user	0m11.272s
+sys	0m0.147s

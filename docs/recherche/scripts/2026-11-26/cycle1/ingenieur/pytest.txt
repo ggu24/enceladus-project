@@ -1,0 +1,9 @@
+...................................                                      [100%]
+=============================== warnings summary ===============================
+sempy/src/init/load_kernels.py:36
+  /home/claude/enceladus-project/sempy/src/init/load_kernels.py:36: UserWarning: Kernel SPICE absent, ignore : /home/claude/enceladus-project/sempy/src/init/kernels/spk/de430.bsp (lancer ./setup.sh)
+    warnings.warn(f"Kernel SPICE absent, ignore : {k_path} (lancer ./setup.sh)")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+35 passed, 1 warning in 95.23s (0:01:35)
+EXIT 0

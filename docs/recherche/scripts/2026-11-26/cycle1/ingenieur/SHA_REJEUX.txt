@@ -1,0 +1,4 @@
+b9c9fd75c56ed25431b3f960f24e7f5b1b2e6dded34029f9923059f9a47b2c47  /tmp/claude-0/-home-claude-enceladus-project/f01efc5d-13f1-558d-b7bc-83507324f538/scratchpad/cycle1/ingenieur/code_papier/REJEU_C1_1100.jsonl
+784804a69d3baefff962558ef65b934fdb2de76384983bbfe58570aca91c8970  /tmp/claude-0/-home-claude-enceladus-project/f01efc5d-13f1-558d-b7bc-83507324f538/scratchpad/cycle1/ingenieur/code_papier/REJEU_C2P3_3500.jsonl
+dea1ad4c598f2ab0e97f52065a3c149c70d67ba0ccb2e6cefc284ae410f45239  /tmp/claude-0/-home-claude-enceladus-project/f01efc5d-13f1-558d-b7bc-83507324f538/scratchpad/cycle1/ingenieur/code_papier/REJEU_C2_3100.jsonl
+ca693f98801cbf16cdcec46591d9831c738fabdc257652f6d0c394aebc761c56  /tmp/claude-0/-home-claude-enceladus-project/f01efc5d-13f1-558d-b7bc-83507324f538/scratchpad/cycle1/ingenieur/code_papier/REJEU_C3_5006.jsonl

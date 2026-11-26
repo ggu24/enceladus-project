@@ -1,0 +1,313 @@
+docs/recherche/scripts/2026-11-17/cycle1/experimentateur/SHA256_0300.txt {'OK_RELOC': 2, 'OK': 2, 'ABSENT': 2}
+    OK_RELOC ../ingenieur/mc_final.py -> docs/recherche/scripts/2026-11-17/cycle3/theoricien/mc_final.py
+    OK_RELOC ../ingenieur/mc_term_TR.py -> docs/recherche/scripts/2026-11-18/cycle2/theoricien/mc_term_TR.py
+    ABSENT ../ingenieur/nominal_NRHO_L2.pkl -> None
+    ABSENT ../ingenieur/nominal_Halo_P3_L1.pkl -> None
+docs/recherche/scripts/2026-11-17/cycle2/ingenieur/nuw/SHA_PREDICTION.txt {'OK_RELOC': 1}
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle2/ingenieur/nuw/PREDICTION.txt -> docs/recherche/scripts/2026-11-17/cycle2/ingenieur/nuw/PREDICTION.txt
+docs/recherche/scripts/2026-11-17/cycle2/theoricien/SHA_avant_run.txt {'OK_RELOC': 1, 'ABSENT': 1}
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle2/theoricien/cert_run.py -> docs/recherche/scripts/2026-11-17/cycle3/theoricien/cert_run.py
+    ABSENT /tmp/claude-0/-home-claude-enceladus-project/16e21151-c461-50f7-acdc-0110782fe0ea/scratchpad/cycle2/theoricien/PREDICTION.txt -> None
+docs/recherche/scripts/2026-11-17/cycle3/experimentateur/SHA_PREREG3.txt {'ECHEC': 1}
+    ECHEC PREREG3.txt -> docs/recherche/scripts/2026-11-17/cycle3/experimentateur/PREREG3.txt
+docs/recherche/scripts/2026-11-17/cycle3/experimentateur/v4/SHA_V4.txt {'OK': 4, 'ABSENT': 2}
+    ABSENT nominal_NRHO_L2.pkl -> None
+    ABSENT nominal_Halo_P3_L1.pkl -> None
+docs/recherche/scripts/2026-11-17/cycle3/ingenieur/SHA_V4.txt {'OK': 4, 'ABSENT': 2}
+    ABSENT nominal_NRHO_L2.pkl -> None
+    ABSENT nominal_Halo_P3_L1.pkl -> None
+docs/recherche/scripts/2026-11-18/cycle1/experimentateur/K/SHA_K.txt {'OK': 5, 'ABSENT': 1}
+    ABSENT nominal_NRHO_L2.pkl -> None
+docs/recherche/scripts/2026-11-18/cycle1/experimentateur/SHA_0303.txt {'OK': 7}
+docs/recherche/scripts/2026-11-18/cycle1/experimentateur/SHA_PREREG.txt {'ECHEC': 1}
+    ECHEC PREREG.txt -> docs/recherche/scripts/2026-11-18/cycle1/experimentateur/PREREG.txt
+docs/recherche/scripts/2026-11-18/cycle1/experimentateur/SHA_PREREG_A2.txt {'ECHEC': 1}
+    ECHEC PREREG.txt -> docs/recherche/scripts/2026-11-18/cycle1/experimentateur/PREREG.txt
+docs/recherche/scripts/2026-11-18/cycle3/experimentateur/SHA_NAV.txt {'OK': 6}
+docs/recherche/scripts/2026-11-18/cycle3/experimentateur/SHA_PLAN.txt {'OK_RELOC': 1}
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/90a4cb0a-a1e1-5616-98f1-1a7d43c4a263/scratchpad/cycle3/experimentateur/PLAN.txt -> docs/recherche/scripts/2026-11-18/cycle3/experimentateur/PLAN.txt
+docs/recherche/scripts/2026-11-19/cycle1/experimentateur/SHA_CTRL.txt {'OK': 6}
+docs/recherche/scripts/2026-11-19/cycle1/experimentateur/SHA_PLAN.txt {'OK': 5}
+docs/recherche/scripts/2026-11-19/cycle1/ingenieur/SHA_PLAN.txt {'OK': 6}
+docs/recherche/scripts/2026-11-19/cycle1/ingenieur/SHA_RESULTATS.txt {'OK': 3}
+docs/recherche/scripts/2026-11-19/cycle1/ingenieur/dhat/SHA_DHAT.txt {'OK': 2}
+docs/recherche/scripts/2026-11-19/cycle1/reviewer/SHA_PREVISION_DT.txt {'ABSENT': 1}
+    ABSENT /tmp/claude-0/-home-claude-enceladus-project/12a8cc9d-7485-5b7b-9aa5-974b55b97991/scratchpad/cycle1/reviewer/MANQUES_PAPIER_v1_4.md -> None
+docs/recherche/scripts/2026-11-19/cycle1/reviewer/SHA_REVIEW_PLANS.txt {'ABSENT': 1}
+    ABSENT /tmp/claude-0/-home-claude-enceladus-project/12a8cc9d-7485-5b7b-9aa5-974b55b97991/scratchpad/cycle1/reviewer/REVIEW_PLANS.txt -> None
+docs/recherche/scripts/2026-11-19/cycle1/theoricien/SHA_PREVISIONS.txt {'ECHEC': 2, 'OK': 4}
+    ECHEC PREVISIONS_VERT.md -> docs/recherche/scripts/2026-11-19/cycle1/theoricien/PREVISIONS_VERT.md
+    ECHEC PREVISIONS_VERT.md -> docs/recherche/scripts/2026-11-19/cycle1/theoricien/PREVISIONS_VERT.md
+docs/recherche/scripts/2026-11-19/cycle2/experimentateur/SHA_LIVRABLES.txt {'OK': 10}
+docs/recherche/scripts/2026-11-19/cycle2/experimentateur/SHA_PLAN.txt {'OK_RELOC': 1}
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/12a8cc9d-7485-5b7b-9aa5-974b55b97991/scratchpad/cycle2/experimentateur/PLAN.txt -> docs/recherche/scripts/2026-11-19/cycle2/experimentateur/PLAN.txt
+docs/recherche/scripts/2026-11-19/cycle2/ingenieur/SHA_PLAN.txt {'ECHEC': 2, 'OK': 1}
+    ECHEC PLAN.txt -> docs/recherche/scripts/2026-11-19/cycle2/ingenieur/PLAN.txt
+    ECHEC PLAN.txt -> docs/recherche/scripts/2026-11-19/cycle2/ingenieur/PLAN.txt
+docs/recherche/scripts/2026-11-19/cycle2/ingenieur/SHA_RESULTATS.txt {'OK': 8, 'ECHEC': 1}
+    ECHEC RAPPORT.md -> docs/recherche/scripts/2026-11-19/cycle2/ingenieur/RAPPORT.md
+docs/recherche/scripts/2026-11-19/cycle2/reviewer/SHA_REVIEW_PLANS_C2.txt {'ABSENT': 1, 'OK_RELOC': 1}
+    ABSENT /tmp/claude-0/-home-claude-enceladus-project/12a8cc9d-7485-5b7b-9aa5-974b55b97991/scratchpad/cycle2/reviewer/REVIEW_PLANS_C2.txt -> None
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/12a8cc9d-7485-5b7b-9aa5-974b55b97991/scratchpad/cycle2/reviewer/REVIEW_PLANS_C2.txt -> docs/recherche/scripts/2026-11-19/cycle2/reviewer/REVIEW_PLANS_C2.txt
+docs/recherche/scripts/2026-11-19/cycle2/theoricien/SHA_PREVISIONS_C2.txt {'OK': 2}
+docs/recherche/scripts/2026-11-19/cycle3/experimentateur/SHA_LIVRABLES.txt {'OK': 10, 'ECHEC': 2, 'ABSENT': 1}
+    ECHEC rejeu/REJEU_730_789.jsonl -> docs/recherche/scripts/2026-11-19/cycle3/experimentateur/rejeu/REJEU_730_789.jsonl
+    ECHEC STATS_REJEU.txt -> docs/recherche/scripts/2026-11-19/cycle3/experimentateur/STATS_REJEU.txt
+    ABSENT fig_env.png -> None
+docs/recherche/scripts/2026-11-19/cycle3/experimentateur/SHA_PLAN.txt {'ECHEC': 3, 'OK': 16, 'ABSENT': 1}
+    ECHEC PLAN.txt -> docs/recherche/scripts/2026-11-19/cycle3/experimentateur/PLAN.txt
+    ECHEC run_c3.sh -> docs/recherche/scripts/2026-11-19/cycle3/experimentateur/run_c3.sh
+    ABSENT rejeu/nominal_NRHO_L2.pkl -> None
+    ECHEC PLAN.txt -> docs/recherche/scripts/2026-11-19/cycle3/experimentateur/PLAN.txt
+docs/recherche/scripts/2026-11-19/cycle3/ingenieur/SHA_PLAN.txt {'OK_RELOC': 1}
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/12a8cc9d-7485-5b7b-9aa5-974b55b97991/scratchpad/cycle3/ingenieur/PLAN.txt -> docs/recherche/scripts/2026-11-19/cycle3/ingenieur/PLAN.txt
+docs/recherche/scripts/2026-11-19/cycle3/ingenieur/SHA_RESULTATS.txt {'OK': 6}
+docs/recherche/scripts/2026-11-19/cycle3/reviewer/SHA_REVIEW_PLANS_C3.txt {'OK': 2}
+docs/recherche/scripts/2026-11-19/cycle3/theoricien/SHA_PREVISIONS_C3.txt {'OK': 1}
+docs/recherche/scripts/2026-11-20/cycle1/experimentateur/SHA_PLAN.txt {'OK': 11, 'ECHEC': 7}
+    ECHEC work/mc_final_vert2.py -> docs/recherche/scripts/2026-11-20/cycle1/experimentateur/work/mc_final_vert2.py
+    ECHEC ECARTS.txt -> docs/recherche/scripts/2026-11-20/cycle1/experimentateur/ECARTS.txt
+    ECHEC run2.sh -> docs/recherche/scripts/2026-11-20/cycle1/experimentateur/run2.sh
+    ECHEC ECARTS.txt -> docs/recherche/scripts/2026-11-20/cycle1/experimentateur/ECARTS.txt
+    ECHEC ECARTS.txt -> docs/recherche/scripts/2026-11-20/cycle1/experimentateur/ECARTS.txt
+    ECHEC work/mc_final_vert2.py -> docs/recherche/scripts/2026-11-20/cycle1/experimentateur/work/mc_final_vert2.py
+    ECHEC eum_sbf.diff -> docs/recherche/scripts/2026-11-20/cycle1/experimentateur/eum_sbf.diff
+docs/recherche/scripts/2026-11-20/cycle1/experimentateur/SHA_RESULTATS.txt {'OK': 16}
+docs/recherche/scripts/2026-11-20/cycle1/ingenieur/SHA_PLAN_C2.txt {'OK': 1}
+docs/recherche/scripts/2026-11-20/cycle1/ingenieur/SHA_PLAN_C2b.txt {'OK': 1}
+docs/recherche/scripts/2026-11-20/cycle1/ingenieur/SHA_PLAN_Q1.txt {'OK': 1}
+docs/recherche/scripts/2026-11-20/cycle1/ingenieur/SHA_PLAN_Q2.txt {'OK_RELOC': 1}
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle1/ingenieur/PLAN_Q2.txt -> docs/recherche/scripts/2026-11-20/cycle1/ingenieur/PLAN_Q2.txt
+docs/recherche/scripts/2026-11-20/cycle1/ingenieur/SHA_RESULTATS.txt {'OK': 14, 'ECHEC': 4}
+    ECHEC work3/A2b_P00.jsonl -> docs/recherche/scripts/2026-11-20/cycle1/ingenieur/work3/A2b_P00.jsonl
+    ECHEC work3/A2b_P08.jsonl -> docs/recherche/scripts/2026-11-20/cycle1/ingenieur/work3/A2b_P08.jsonl
+    ECHEC work3/C2b_P00.jsonl -> docs/recherche/scripts/2026-11-20/cycle1/ingenieur/work3/C2b_P00.jsonl
+    ECHEC work3/C2b_P08.jsonl -> docs/recherche/scripts/2026-11-20/cycle1/ingenieur/work3/C2b_P08.jsonl
+docs/recherche/scripts/2026-11-20/cycle1/reviewer/SHA_PLAN_v0.txt {'ECHEC': 5, 'OK': 9}
+    ECHEC PLAN_CONFIRMATOIRE_A2P_v0.md -> docs/recherche/scripts/2026-11-20/cycle1/reviewer/PLAN_CONFIRMATOIRE_A2P_v0.md
+    ECHEC PLAN_CONFIRMATOIRE_A2P_v0.md -> docs/recherche/scripts/2026-11-20/cycle1/reviewer/PLAN_CONFIRMATOIRE_A2P_v0.md
+    ECHEC PLAN_CONFIRMATOIRE_A2P_v0.md -> docs/recherche/scripts/2026-11-20/cycle1/reviewer/PLAN_CONFIRMATOIRE_A2P_v0.md
+    ECHEC PLAN_CONFIRMATOIRE_A2P_v0.md -> docs/recherche/scripts/2026-11-20/cycle1/reviewer/PLAN_CONFIRMATOIRE_A2P_v0.md
+    ECHEC PLAN_CONFIRMATOIRE_A2P_v0.md -> docs/recherche/scripts/2026-11-20/cycle1/reviewer/PLAN_CONFIRMATOIRE_A2P_v0.md
+docs/recherche/scripts/2026-11-20/cycle1/theoricien/SHA_PLAN_CERT.txt {'OK_RELOC': 1}
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle1/theoricien/PLAN_CERT.txt -> docs/recherche/scripts/2026-11-20/cycle1/theoricien/PLAN_CERT.txt
+docs/recherche/scripts/2026-11-20/cycle1/theoricien/SHA_PREVISIONS_C1.txt {'OK_RELOC': 1}
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle1/theoricien/PREVISIONS_C1.md -> docs/recherche/scripts/2026-11-20/cycle1/theoricien/PREVISIONS_C1.md
+docs/recherche/scripts/2026-11-20/cycle1/theoricien/SHA_PREVISIONS_C1_ADD.txt {'OK_RELOC': 1}
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle1/theoricien/PREVISIONS_C1_ADD.md -> docs/recherche/scripts/2026-11-20/cycle1/theoricien/PREVISIONS_C1_ADD.md
+docs/recherche/scripts/2026-11-20/cycle2/experimentateur/SHA_PLAN.txt {'OK': 7}
+docs/recherche/scripts/2026-11-20/cycle2/experimentateur/SHA_RESULTATS.txt {'OK': 9, 'ECHEC': 1}
+    ECHEC work/S4.jsonl -> docs/recherche/scripts/2026-11-20/cycle2/experimentateur/work/S4.jsonl
+docs/recherche/scripts/2026-11-20/cycle2/ingenieur/SHA_CODE.txt {'OK_RELOC': 4}
+    OK_RELOC mc_final_vert2.py -> docs/recherche/scripts/2026-11-20/cycle3/experimentateur/fus/mc_final_vert2.py
+    OK_RELOC mc_term_TR.py -> docs/recherche/scripts/2026-11-20/cycle3/experimentateur/fus/mc_term_TR.py
+    OK_RELOC seq.py -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/seq.py
+    OK_RELOC bstar.json -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/bstar.json
+docs/recherche/scripts/2026-11-20/cycle2/ingenieur/SHA_PLAN_CERT.txt {'OK_RELOC': 1}
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/PLAN_CERT.txt -> docs/recherche/scripts/2026-11-20/cycle2/ingenieur/PLAN_CERT.txt
+docs/recherche/scripts/2026-11-20/cycle2/ingenieur/SHA_RESULTATS.txt {'OK': 2}
+docs/recherche/scripts/2026-11-20/cycle2/reviewer/SHA_PLAN_v2.txt {'OK': 4, 'OK_RELOC': 6}
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/CODE_CONFIRMATOIRE/mc_final_vert2.py -> docs/recherche/scripts/2026-11-20/cycle3/experimentateur/fus/mc_final_vert2.py
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/CODE_CONFIRMATOIRE/mc_term_TR.py -> docs/recherche/scripts/2026-11-20/cycle3/experimentateur/fus/mc_term_TR.py
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/CODE_CONFIRMATOIRE/seq.py -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/seq.py
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/CODE_CONFIRMATOIRE/bstar.json -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/bstar.json
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/reviewer/ABSTRACT_IAC_v1_6.md -> docs/recherche/scripts/2026-11-20/cycle2/reviewer/ABSTRACT_IAC_v1_6.md
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/reviewer/ADDENDUM_PREVISION_v2.md -> docs/recherche/scripts/2026-11-21/confirmatoire/ADDENDUM_PREVISION_v2.md
+docs/recherche/scripts/2026-11-20/cycle3/experimentateur/SHA_PLAN.txt {'OK': 7}
+docs/recherche/scripts/2026-11-20/cycle3/experimentateur/SHA_RESULTATS.txt {'OK': 6}
+docs/recherche/scripts/2026-11-20/cycle3/ingenieur/SHA_PLAN_BF.txt {'OK': 1}
+docs/recherche/scripts/2026-11-20/cycle3/ingenieur/SHA_RESULTATS.txt {'OK': 3}
+docs/recherche/scripts/2026-11-20/cycle3/reviewer/SHA_C3.txt {'OK': 5}
+docs/recherche/scripts/2026-11-21/confirmatoire/SHA_PLAN_v2.txt {'OK': 2, 'OK_RELOC': 8}
+    OK_RELOC gen_table_v2.py -> docs/recherche/scripts/2026-11-20/cycle2/reviewer/gen_table_v2.py
+    OK_RELOC run_confirmatoire.sh -> docs/recherche/scripts/2026-11-20/cycle2/reviewer/run_confirmatoire.sh
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/CODE_CONFIRMATOIRE/mc_final_vert2.py -> docs/recherche/scripts/2026-11-20/cycle3/experimentateur/fus/mc_final_vert2.py
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/CODE_CONFIRMATOIRE/mc_term_TR.py -> docs/recherche/scripts/2026-11-20/cycle3/experimentateur/fus/mc_term_TR.py
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/CODE_CONFIRMATOIRE/seq.py -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/seq.py
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/ingenieur/CODE_CONFIRMATOIRE/bstar.json -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/bstar.json
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/reviewer/ABSTRACT_IAC_v1_6.md -> docs/recherche/scripts/2026-11-20/cycle2/reviewer/ABSTRACT_IAC_v1_6.md
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/504a4e4c-b0b9-51ef-93e4-89a69cc2e0cb/scratchpad/cycle2/reviewer/ADDENDUM_PREVISION_v2.md -> docs/recherche/scripts/2026-11-21/confirmatoire/ADDENDUM_PREVISION_v2.md
+docs/recherche/scripts/2026-11-21/confirmatoire/SHA_chk_conf.txt {'OK': 1, 'OK_RELOC': 1}
+    OK_RELOC selftest_chk_conf.txt -> docs/recherche/scripts/2026-11-21/cycle1/reviewer/selftest_chk_conf.txt
+docs/recherche/scripts/2026-11-21/confirmatoire/SHA_v2b.txt {'OK_RELOC': 5, 'ABSENT': 1, 'OK': 5}
+    OK_RELOC run_conf/mc_final_vert2.py -> docs/recherche/scripts/2026-11-20/cycle3/experimentateur/fus/mc_final_vert2.py
+    OK_RELOC run_conf/mc_term_TR.py -> docs/recherche/scripts/2026-11-20/cycle3/experimentateur/fus/mc_term_TR.py
+    OK_RELOC run_conf/seq.py -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/seq.py
+    OK_RELOC run_conf/bstar.json -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/bstar.json
+    OK_RELOC run_conf/DELTAS_v2.csv -> docs/recherche/scripts/2026-11-21/confirmatoire/DELTAS_v2.csv
+    ABSENT run_conf/nominal_NRHO_L2.pkl -> None
+docs/recherche/scripts/2026-11-21/confirmatoire/SHA_v2c.txt {'OK': 3}
+docs/recherche/scripts/2026-11-21/confirmatoire/res_L2A/SHA_L2A.txt {'OK': 2}
+docs/recherche/scripts/2026-11-21/confirmatoire/res_all/SHA_ALL.txt {'OK_RELOC': 2, 'OK': 1, 'ABSENT': 1}
+    OK_RELOC CONF_A.jsonl -> docs/recherche/scripts/2026-11-21/confirmatoire/res_L2A/CONF_A.jsonl
+    OK_RELOC CONF_L2.jsonl -> docs/recherche/scripts/2026-11-21/confirmatoire/res_L2A/CONF_L2.jsonl
+    ABSENT /tmp/claude-0/-home-claude-enceladus-project/dfd3a9e4-a1f8-586b-ab9e-41fef5afc2b1/scratchpad/conf/run_conf/nominal_Halo_P3_L1.pkl -> None
+docs/recherche/scripts/2026-11-21/cycle1/ingenieur/SHA_PLAN_BF2.txt {'OK': 6, 'ABSENT': 3, 'OK_RELOC': 2}
+    ABSENT run_bf2.sh -> None
+    ABSENT bframe2_eufsite.diff -> None
+    ABSENT bf2/test_bframe2.py -> None
+    OK_RELOC bf2/test_bframe24.py -> docs/recherche/scripts/2026-11-21/cycle1/ingenieur/test_bframe24.py
+    OK_RELOC bf2/test_bframe24_sortie.txt -> docs/recherche/scripts/2026-11-21/cycle1/ingenieur/test_bframe24_sortie.txt
+docs/recherche/scripts/2026-11-21/cycle1/reviewer/SHA_REVIEWER_C1.txt {'OK': 4, 'OK_RELOC': 1}
+    OK_RELOC GABARIT_RESULTATS_ABSTRACT_v1_8.md -> docs/recherche/scripts/2026-11-21/confirmatoire/GABARIT_RESULTATS_ABSTRACT_v1_8.md
+docs/recherche/scripts/2026-11-21/cycle1/reviewer/SHA_REVIEWER_C1b.txt {'OK': 5}
+docs/recherche/scripts/2026-11-21/cycle1/reviewer/SHA_chk_conf.txt {'OK': 2}
+docs/recherche/scripts/2026-11-21/cycle2/experimentateur/verif/SHA_VERIF.txt {'OK': 9, 'ECHEC': 1, 'ABSENT': 1}
+    ECHEC run_verif.sh -> docs/recherche/scripts/2026-11-21/cycle2/experimentateur/verif/run_verif.sh
+    ABSENT tk/b/mc_final_vert2.py -> None
+docs/recherche/scripts/2026-11-21/cycle2/ingenieur/SHA_DIAG.txt {'OK': 4, 'ABSENT': 1, 'OK_RELOC': 1}
+    ABSENT b/mc_final_vert2.py -> None
+    OK_RELOC b/mc_term_TR.py -> docs/recherche/scripts/2026-11-21/cycle4/pilote/code/mc_term_TR.py
+docs/recherche/scripts/2026-11-21/cycle2/reviewer/SHA_AMENDEMENT_EXPLO.txt {'OK': 4, 'ECHEC': 3}
+    ECHEC ../experimentateur/verif/run_verif.sh -> docs/recherche/scripts/2026-11-21/cycle2/experimentateur/verif/run_verif.sh
+    ECHEC ../experimentateur/verif/PREVISIONS_VERIF.md -> docs/recherche/scripts/2026-11-21/cycle2/experimentateur/verif/PREVISIONS_VERIF.md
+    ECHEC ../experimentateur/verif/ana_verif.py -> docs/recherche/scripts/2026-11-21/cycle2/experimentateur/verif/ana_verif.py
+docs/recherche/scripts/2026-11-21/cycle2/reviewer/SHA_REVIEWER_C2.txt {'ECHEC': 2}
+    ECHEC REGLES_SUITE_ET_PREVISIONS.md -> docs/recherche/scripts/2026-11-21/cycle2/reviewer/REGLES_SUITE_ET_PREVISIONS.md
+    ECHEC RESULTATS_ABSTRACT_v1_8_REMPLI.md -> docs/recherche/scripts/2026-11-21/cycle2/reviewer/RESULTATS_ABSTRACT_v1_8_REMPLI.md
+docs/recherche/scripts/2026-11-21/cycle3/experimentateur/SHA_PLAN_TEST_P3.txt {'OK': 1}
+docs/recherche/scripts/2026-11-21/cycle3/ingenieur/SHA_NUREL.txt {'OK': 3}
+docs/recherche/scripts/2026-11-21/cycle3/prepilote/SHA_PREPILOTE.txt {'ECHEC': 1, 'OK': 2, 'OK_RELOC': 5}
+    ECHEC PLAN_PREPILOTE.md -> docs/recherche/scripts/2026-11-21/cycle3/prepilote/PLAN_PREPILOTE.md
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/dfd3a9e4-a1f8-586b-ab9e-41fef5afc2b1/scratchpad/cycle3/ingenieur/work_nurel/mc_final_vert2.py -> docs/recherche/scripts/2026-11-21/cycle4/pilote/code/mc_final_vert2.py
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/dfd3a9e4-a1f8-586b-ab9e-41fef5afc2b1/scratchpad/cycle3/ingenieur/work_nurel/mc_term_TR.py -> docs/recherche/scripts/2026-11-21/cycle4/pilote/code/mc_term_TR.py
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/dfd3a9e4-a1f8-586b-ab9e-41fef5afc2b1/scratchpad/cycle3/ingenieur/work_nurel/bstar.json -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/bstar.json
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/dfd3a9e4-a1f8-586b-ab9e-41fef5afc2b1/scratchpad/cycle3/prepilote/PLAN_PREPILOTE.md -> docs/recherche/scripts/2026-11-21/cycle3/prepilote/PLAN_PREPILOTE.md
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/dfd3a9e4-a1f8-586b-ab9e-41fef5afc2b1/scratchpad/cycle3/prepilote/ana_pp.py -> docs/recherche/scripts/2026-11-21/cycle3/prepilote/ana_pp.py
+docs/recherche/scripts/2026-11-21/cycle3/reviewer/SHA_CRITERES_P3.txt {'OK': 1}
+docs/recherche/scripts/2026-11-21/cycle3/reviewer/SHA_REVIEWER_C3.txt {'OK': 3}
+docs/recherche/scripts/2026-11-21/cycle3/theoricien/SHA_dose_p3.txt {'OK_RELOC': 1}
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/dfd3a9e4-a1f8-586b-ab9e-41fef5afc2b1/scratchpad/cycle3/theoricien/dose_p3.py -> docs/recherche/scripts/2026-11-21/cycle3/theoricien/dose_p3.py
+docs/recherche/scripts/2026-11-21/cycle4/experimentateur/SHA_PREV_PIL.txt {'OK': 1}
+docs/recherche/scripts/2026-11-21/cycle4/ingenieur/SHA_FIG21.txt {'OK': 1, 'ABSENT': 3}
+    ABSENT out/fig21_dhat16.png -> None
+    ABSENT out/fig21_hmin.png -> None
+    ABSENT out/fig21_nurel.png -> None
+docs/recherche/scripts/2026-11-21/cycle4/pilote/SHA_PILOTE.txt {'OK': 8}
+docs/recherche/scripts/2026-11-21/cycle4/reviewer/SHA_REVIEWER_C4.txt {'OK': 5}
+docs/recherche/scripts/2026-11-22/confirmatoire/SHA_GABARIT_v3.txt {'OK': 2, 'OK_RELOC': 4}
+    OK_RELOC cmp_rejeu.py -> docs/recherche/scripts/2026-11-22/cycle1/reviewer/cmp_rejeu.py
+    OK_RELOC AUDIT_PREREG_v3.md -> docs/recherche/scripts/2026-11-22/cycle1/reviewer/AUDIT_PREREG_v3.md
+    OK_RELOC MANQUES_PAPIER_v1_5.md -> docs/recherche/scripts/2026-11-22/cycle1/reviewer/MANQUES_PAPIER_v1_5.md
+    OK_RELOC mkfake.py -> docs/recherche/scripts/2026-11-22/cycle1/reviewer/mkfake.py
+docs/recherche/scripts/2026-11-22/confirmatoire/SHA_v3.txt {'OK_RELOC': 5, 'ABSENT': 2, 'OK': 7}
+    OK_RELOC mc_final_vert2.py -> docs/recherche/scripts/2026-11-21/cycle4/pilote/code/mc_final_vert2.py
+    OK_RELOC mc_term_TR.py -> docs/recherche/scripts/2026-11-21/cycle4/pilote/code/mc_term_TR.py
+    OK_RELOC seq.py -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/seq.py
+    OK_RELOC bstar.json -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/bstar.json
+    ABSENT nominal_NRHO_L2.pkl -> None
+    ABSENT nominal_Halo_P3_L1.pkl -> None
+    OK_RELOC 2026-11-21/cycle4/reviewer/PLAN_CONFIRMATOIRE_A3P_v3.md -> docs/recherche/scripts/2026-11-21/cycle4/reviewer/PLAN_CONFIRMATOIRE_A3P_v3.md
+docs/recherche/scripts/2026-11-22/confirmatoire/res/SHA_RES.txt {'OK': 4}
+docs/recherche/scripts/2026-11-22/cycle1/ingenieur/critique/nl/SHA_NL.txt {'ABSENT': 4, 'OK_RELOC': 2, 'OK': 3}
+    ABSENT mc_final_vert2.py -> None
+    ABSENT mc_term_TR.py -> None
+    OK_RELOC seq.py -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/seq.py
+    OK_RELOC bstar.json -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/bstar.json
+    ABSENT nominal_NRHO_L2.pkl -> None
+    ABSENT nominal_Halo_P3_L1.pkl -> None
+docs/recherche/scripts/2026-11-22/cycle1/ingenieur/cycle2/SHA_C2.txt {'OK_RELOC': 4, 'ABSENT': 2, 'OK': 3}
+    OK_RELOC mc_final_vert2.py -> docs/recherche/scripts/2026-11-21/cycle4/pilote/code/mc_final_vert2.py
+    OK_RELOC mc_term_TR.py -> docs/recherche/scripts/2026-11-21/cycle4/pilote/code/mc_term_TR.py
+    OK_RELOC seq.py -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/seq.py
+    OK_RELOC bstar.json -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/bstar.json
+    ABSENT nominal_NRHO_L2.pkl -> None
+    ABSENT nominal_Halo_P3_L1.pkl -> None
+docs/recherche/scripts/2026-11-22/cycle1/reviewer/SHA_GABARIT_v3.txt {'OK': 6}
+docs/recherche/scripts/2026-11-22/cycle2/experimentateur/SHA_FIGS.txt {'OK': 1, 'ABSENT': 3}
+    ABSENT figs/fig_F1_nominal.png -> None
+    ABSENT figs/fig_F3_confirmatory_A.png -> None
+    ABSENT figs/fig_F6_H2_paired.png -> None
+docs/recherche/scripts/2026-11-22/cycle2/experimentateur/SHA_PREVISIONS_H5.txt {'OK': 1}
+docs/recherche/scripts/2026-11-22/cycle2/ingenieur/h5/SHA_H5.txt {'OK_RELOC': 4, 'ABSENT': 2, 'OK': 3}
+    OK_RELOC mc_final_vert2.py -> docs/recherche/scripts/2026-11-21/cycle4/pilote/code/mc_final_vert2.py
+    OK_RELOC mc_term_TR.py -> docs/recherche/scripts/2026-11-21/cycle4/pilote/code/mc_term_TR.py
+    OK_RELOC seq.py -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/seq.py
+    OK_RELOC bstar.json -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/bstar.json
+    ABSENT nominal_NRHO_L2.pkl -> None
+    ABSENT nominal_Halo_P3_L1.pkl -> None
+docs/recherche/scripts/2026-11-22/cycle2/ingenieur/instr/SHA_INSTR.txt {'ABSENT': 4, 'OK_RELOC': 2, 'OK': 4}
+    ABSENT mc_final_vert2.py -> None
+    ABSENT mc_term_TR.py -> None
+    OK_RELOC seq.py -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/seq.py
+    OK_RELOC bstar.json -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/bstar.json
+    ABSENT nominal_NRHO_L2.pkl -> None
+    ABSENT nominal_Halo_P3_L1.pkl -> None
+docs/recherche/scripts/2026-11-22/cycle2/ingenieur/tw/SHA_TW.txt {'OK_RELOC': 4, 'ABSENT': 2, 'OK': 3}
+    OK_RELOC mc_final_vert2.py -> docs/recherche/scripts/2026-11-21/cycle4/pilote/code/mc_final_vert2.py
+    OK_RELOC mc_term_TR.py -> docs/recherche/scripts/2026-11-23/cycle3/ingenieur/tw_fbv/mc_term_TR.py
+    OK_RELOC seq.py -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/seq.py
+    OK_RELOC bstar.json -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/bstar.json
+    ABSENT nominal_NRHO_L2.pkl -> None
+    ABSENT nominal_Halo_P3_L1.pkl -> None
+docs/recherche/scripts/2026-11-22/cycle2/reviewer/SHA_REVIEWER_C2.txt {'OK': 4}
+docs/recherche/scripts/2026-11-22/cycle3/ingenieur/instr/SHA_INSTR.txt {'ABSENT': 4, 'OK_RELOC': 3, 'OK': 3}
+    ABSENT mc_final_vert2.py -> None
+    ABSENT mc_term_TR.py -> None
+    OK_RELOC seq.py -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/seq.py
+    OK_RELOC bstar.json -> docs/recherche/scripts/2026-11-18/cycle3/theoricien/mc/bstar.json
+    ABSENT nominal_NRHO_L2.pkl -> None
+    ABSENT nominal_Halo_P3_L1.pkl -> None
+    OK_RELOC DELTAS_instr.csv -> docs/recherche/scripts/2026-11-22/cycle2/ingenieur/instr/DELTAS_instr.csv
+docs/recherche/scripts/2026-11-22/cycle3/reviewer/SHA_REVIEWER_C3.txt {'OK': 5}
+docs/recherche/scripts/2026-11-23/cycle1/experimentateur/SHA_Q99.txt {'OK': 12}
+docs/recherche/scripts/2026-11-23/cycle1/ingenieur/SHA_SORTIES.txt {'OK': 6, 'ABSENT': 6}
+    ABSENT tw_rejeu/nominal_NRHO_L2.pkl -> None
+    ABSENT tw_rejeu/nominal_NRHO_L2_T1000_tb1800_tl960.pkl -> None
+    ABSENT tw_rejeu/nominal_NRHO_L2_T400_tb1800_tl960.pkl -> None
+    ABSENT tw_rejeu/nominal_NRHO_L2_T400_tb1950_tl1035.pkl -> None
+    ABSENT tw_rejeu/nominal_NRHO_L2_T400_tb2400_tl1260.pkl -> None
+    ABSENT tw_rejeu/nominal_NRHO_L2_T500_tb1800_tl960.pkl -> None
+docs/recherche/scripts/2026-11-23/cycle1/ingenieur/mc_tw/SHA_PREVISIONS.txt {'OK': 3}
+docs/recherche/scripts/2026-11-23/cycle1/ingenieur/tw_rejeu/SHA_avant.txt {'OK': 9}
+docs/recherche/scripts/2026-11-23/cycle1/reviewer/SHA_PLAN_FILET_24.txt {'OK': 1}
+docs/recherche/scripts/2026-11-23/cycle1/reviewer/SHA_REGLES_T_W.txt {'OK': 1}
+docs/recherche/scripts/2026-11-23/cycle1/reviewer/SHA_REVIEWER_C1.txt {'OK': 4, 'ECHEC': 1}
+    ECHEC MANQUES_ENVOI_v1_6.md -> docs/recherche/scripts/2026-11-23/cycle1/reviewer/MANQUES_ENVOI_v1_6.md
+docs/recherche/scripts/2026-11-23/cycle1/theoricien/PREVISIONS_TW_Q99.sha256 {'OK': 3}
+docs/recherche/scripts/2026-11-23/cycle2/experimentateur/PREVISIONS_PILOTE_FBV.sha256 {'OK_RELOC': 1}
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/5ce9621c-5781-5a2f-b8a1-fa31ea61210d/scratchpad/cycle2/experimentateur/PREVISIONS_PILOTE_FBV.md -> docs/recherche/scripts/2026-11-23/cycle2/experimentateur/PREVISIONS_PILOTE_FBV.md
+docs/recherche/scripts/2026-11-23/cycle2/experimentateur/SHA_EXPE_C2.txt {'OK': 10}
+docs/recherche/scripts/2026-11-23/cycle2/ingenieur/SHA_CODE.txt {'OK': 9, 'ABSENT': 1}
+    ABSENT code/nominal_NRHO_L2.pkl -> None
+docs/recherche/scripts/2026-11-23/cycle2/ingenieur/SHA_LIVRABLES_t0.txt {'OK': 4}
+docs/recherche/scripts/2026-11-23/cycle2/ingenieur/SHA_PREALABLES.txt {'OK': 8}
+docs/recherche/scripts/2026-11-23/cycle2/reviewer/SHA_AMENDEMENT_FBV_v1.txt {'OK': 1}
+docs/recherche/scripts/2026-11-23/cycle2/reviewer/SHA_GABARIT_FBV.txt {'OK': 1}
+docs/recherche/scripts/2026-11-23/cycle2/reviewer/SHA_REVIEWER_C2.txt {'OK': 4}
+docs/recherche/scripts/2026-11-23/cycle2/theoricien/LEMME_FILET.sha256 {'ECHEC': 1, 'OK': 2}
+    ECHEC LEMME_FILET.md -> docs/recherche/scripts/2026-11-23/cycle2/theoricien/LEMME_FILET.md
+docs/recherche/scripts/2026-11-23/cycle2/theoricien/LEMME_FILET_v2.sha256 {'OK': 3}
+docs/recherche/scripts/2026-11-23/cycle2/theoricien/PREVISIONS_PILOTE_FBV.sha256 {'OK': 5}
+docs/recherche/scripts/2026-11-23/cycle3/SHA_RESULTATS_PILOTE.txt {'OK_RELOC': 5}
+    OK_RELOC ANA_FBV_sortie.txt -> docs/recherche/scripts/2026-11-23/cycle2/ANA_FBV_sortie.txt
+    OK_RELOC ingenieur/code/FBV_A2_p1.jsonl -> docs/recherche/scripts/2026-11-23/cycle2/ingenieur/code/FBV_A2_p1.jsonl
+    OK_RELOC ingenieur/code/FBV_A2_p2.jsonl -> docs/recherche/scripts/2026-11-23/cycle2/ingenieur/code/FBV_A2_p2.jsonl
+    OK_RELOC ingenieur/code/FBV_V_q1.jsonl -> docs/recherche/scripts/2026-11-23/cycle2/ingenieur/code/FBV_V_q1.jsonl
+    OK_RELOC ingenieur/code/FBV_V_q2.jsonl -> docs/recherche/scripts/2026-11-23/cycle2/ingenieur/code/FBV_V_q2.jsonl
+docs/recherche/scripts/2026-11-23/cycle3/experimentateur/SHA_EXPE_C3.txt {'OK': 13}
+docs/recherche/scripts/2026-11-23/cycle3/ingenieur/SHA_PREVISION.txt {'OK': 1}
+docs/recherche/scripts/2026-11-23/cycle3/reviewer/SHA_REVIEWER_C3.txt {'OK': 3}
+docs/recherche/scripts/2026-11-23/cycle3/theoricien/NOTE_THEORICIEN_C3.sha256 {'OK': 5}
+docs/recherche/scripts/2026-11-23/cycle4/experimentateur/PREVISIONS_SENSIB_FBV.sha256 {'OK': 1}
+docs/recherche/scripts/2026-11-23/cycle4/experimentateur/SHA_LIVRABLES.txt {'OK': 12}
+docs/recherche/scripts/2026-11-23/cycle4/reviewer/SHA_REVIEWER_C4.txt {'OK': 3}
+docs/recherche/scripts/2026-11-24/cycle1/experimentateur/SHA256_experimentateur.txt {'OK': 10, 'ECHEC': 1, 'ABSENT': 3}
+    ECHEC figs/fig_F2_chain.py -> docs/recherche/scripts/2026-11-24/cycle1/experimentateur/figs/fig_F2_chain.py
+    ABSENT figs/fig_F2_chain.png -> None
+    ABSENT figs/fig_F6_H2_bw.png -> None
+    ABSENT figs/fig_F7_mechanism.png -> None
+docs/recherche/scripts/2026-11-24/cycle1/ingenieur/SHA_PREVISION_Q104.txt {'ECHEC': 1, 'OK': 3, 'ABSENT': 1, 'OK_RELOC': 1}
+    ECHEC PREVISION_Q104_WVP.md -> docs/recherche/scripts/2026-11-24/cycle1/ingenieur/PREVISION_Q104_WVP.md
+    ABSENT code/mc_final_vert2.py -> None
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/6c983bb7-3d96-5343-9470-ce8d69ea99b3/scratchpad/cycle1/ingenieur/PREVISION_Q104_WVP.md -> docs/recherche/scripts/2026-11-24/cycle1/ingenieur/PREVISION_Q104_WVP.md
+docs/recherche/scripts/2026-11-24/cycle1/ingenieur/SHA_RESULTATS_Q104.txt {'OK_RELOC': 7}
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/6c983bb7-3d96-5343-9470-ce8d69ea99b3/scratchpad/cycle1/ingenieur/ANA_Q104_sortie.txt -> docs/recherche/scripts/2026-11-24/cycle1/ingenieur/ANA_Q104_sortie.txt
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/6c983bb7-3d96-5343-9470-ce8d69ea99b3/scratchpad/cycle1/ingenieur/ana_q104.py -> docs/recherche/scripts/2026-11-24/cycle1/ingenieur/ana_q104.py
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/6c983bb7-3d96-5343-9470-ce8d69ea99b3/scratchpad/cycle1/ingenieur/code/Q104_FW.jsonl -> docs/recherche/scripts/2026-11-24/cycle1/ingenieur/code/Q104_FW.jsonl
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/6c983bb7-3d96-5343-9470-ce8d69ea99b3/scratchpad/cycle1/ingenieur/code/Q104_ID0.jsonl -> docs/recherche/scripts/2026-11-24/cycle1/ingenieur/code/Q104_ID0.jsonl
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/6c983bb7-3d96-5343-9470-ce8d69ea99b3/scratchpad/cycle1/ingenieur/code/Q104_IDF.jsonl -> docs/recherche/scripts/2026-11-24/cycle1/ingenieur/code/Q104_IDF.jsonl
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/6c983bb7-3d96-5343-9470-ce8d69ea99b3/scratchpad/cycle1/ingenieur/code/Q104_W.jsonl -> docs/recherche/scripts/2026-11-24/cycle1/ingenieur/code/Q104_W.jsonl
+    OK_RELOC /tmp/claude-0/-home-claude-enceladus-project/6c983bb7-3d96-5343-9470-ce8d69ea99b3/scratchpad/cycle1/ingenieur/code/Q104_WN.jsonl -> docs/recherche/scripts/2026-11-24/cycle1/ingenieur/code/Q104_WN.jsonl
+docs/recherche/scripts/2026-11-24/cycle1/reviewer/SHA_REVIEWER_C1.txt {'OK': 4}
+TOTAL {'OK_RELOC': 91, 'OK': 470, 'ABSENT': 57, 'ECHEC': 41}
