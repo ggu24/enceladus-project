@@ -155,3 +155,23 @@ replanification:
                               # l'arrivée n'est plus atteignable) : appliquer (meilleur effort, nu minimal) ou garder
                               # (continuer le plan précédent)
   suivi: lqr                  # entre deux replanifications : lqr ou aucun (poussée du plan telle quelle)
+
+# CCSOC, étape A (autonomy/guidage/ccsoc.py) : pilotage de covariance autour du plan nominal, à la place des gains
+# LQR. SDP sur le modèle d'écart du LQR (poussée tenue) :
+#     min sum tr(Y_k)   s.c.  [[S_{k+1} - W_k, A S_k + B U_k], [.', S_k]] >= 0,  [[Y_k, U_k], [U_k', S_k]] >= 0,
+#                             S_N (bloc r, v) <= S_f,  S_0 fixé ;        K_k = U_k S_k^-1,  T_k = T_plan,k + K_k dx_k
+# S_0 : dispersions initiales de monte_carlo.sigma (position_m, vitesse_ms, masse_kg).
+ccsoc:
+  w_sigma: [1.0e-3, 1.0e-6, 1.0e-7]   # bruit blanc de régularisation par intervalle (écart-type) : position m,
+                                      # vitesse m/s, ln m ; garde S_k inversible, négligeable devant S_0
+  sigma_f:
+    mode: lqr_prop            # lqr_prop : covariance du LQR propagée dans le même modèle linéaire (même W)
+                              #            x (1 + marge)^2, toujours faisable ;
+                              # lqr_mc   : covariance empirique au point visé du Monte Carlo LQR (même graine)
+                              #            x (1 + marge)^2 ; infaisable si elle passe sous le plancher que W impose
+                              #            (Monte Carlo sans bruit : le LQR arrive à ~1e-5 m près) ;
+                              # manuel   : écarts-types ci-dessous (diagonale)
+    marge: 0.10               # sur les écarts-types
+    position_m: [1.0, 1.0, 1.0]       # (manuel) écart-type max au point visé, par axe
+    vitesse_ms: [0.01, 0.01, 0.01]    # (manuel)
+  solveur: auto               # auto : MOSEK s'il est installé, sinon CLARABEL ; ou un solveur cvxpy (SCS...)

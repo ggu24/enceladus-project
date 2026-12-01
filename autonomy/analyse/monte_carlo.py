@@ -72,7 +72,7 @@ def vol(m, cr, t, xi, X, W, e, K=None):
     x[6] = np.log(np.exp(x[6]) + e['dm'])
     Rp = rotation(e['pointage'])
     N = len(W)
-    Xv, dT, sat = [x], [], 0
+    Xv, dT, sat, dv = [x], [], 0, 0.0
     Tmax, Tmin = la.T_max / m.L, la.T_min / m.L                   # unités du modèle (kg km/s^2)
     rp = config.REPLANIF if (K is not None and config.REPLANIF['actif']) else None
     Xc, Wc, Kc, k0 = X, W, K, 0                                 # plan suivi (commence au nœud k0) et ses gains
@@ -93,12 +93,17 @@ def vol(m, cr, t, xi, X, W, e, K=None):
                 T *= min(max(nT, Tmin), Tmax) / nT
                 sat += 1
             dT.append(np.linalg.norm(T - p[:3]) * m.L)
+            dv += dT[-1] * (t[k + 1] - t[k]) / np.exp(x[6])          # m/s : Delta v de la correction
             p = np.r_[T, np.linalg.norm(T)]
         p = p * (1 + e['biais'] + e['bruit'][k])
         p[:3] = Rp @ p[:3]
         x = pas_exact(mv, x, p * np.exp(-x[6]), t[k], t[k + 1])  # pas_exact retrouve p = e^z w
+        if 'w' in e:                                            # bruit de processus additif (CCSOC : W_k)
+            x = x + e['w'][k]
         Xv.append(x)
     return np.array(Xv), mv, dict(correction_max_N=max(dT, default=0.0), saturation=sat / N,
+                                  correction_somme_N=float(np.sum(dT)), correction_somme2_N2=float(np.sum(np.square(dT))),
+                                  correction_dv_ms=dv,
                                   replanifications=n_rep, replan_irrealisables=n_nc,
                                   replan_duree_moy_s=t_rep / n_rep if n_rep else 0.0)
 
@@ -160,28 +165,39 @@ def processus():
     return n
 
 
-_CTX = None                                       # (m, cr, t, xi, X, W, K) : hérité par les processus (fork)
+_CTX = None                                       # (m, cr, t, xi, X, W, K, etat_final) : hérité par les processus (fork)
 
 
 def _un_vol(e):
-    m, cr, t, xi, X, W, K = _CTX
+    m, cr, t, xi, X, W, K, etat_final = _CTX
     Xv, mv, info = vol(m, cr, t, xi, X, W, e, K)
     r = mesures(m, Xv, mv)
     r.update(info)
     r['succes'] = succes(r)
+    if etat_final:
+        r['x_final'] = Xv[-1]
+        r['X_vol'] = Xv
     return r
 
 
-def monte_carlo(m, t, xi, X, W, n=None, sigma=None, graine=None, K=None):
-    """n vols (défaut : monte_carlo.n_tirages), boucle ouverte ou LQR (K). Même graine = mêmes réalités, donc
-    boucle ouverte et LQR sont comparés sur les mêmes tirages. Renvoie dict : mesures (tableaux de n), succes, tirages."""
+def monte_carlo(m, t, xi, X, W, n=None, sigma=None, graine=None, K=None, etat_final=False, bruit_etat=None):
+    """n vols (défaut : monte_carlo.n_tirages), boucle ouverte ou fermée (gains K : T = T_plan - K dx). Même graine =
+    mêmes réalités, donc les lois de commande sont comparées sur les mêmes tirages. Renvoie dict : mesures (tableaux
+    de n), succes, tirages ; et, si etat_final, x_final (n, 7) l'état vrai à t_N et X_vol (n, N+1, 7) aux nœuds.
+    bruit_etat : covariances W_k (N, 7, 7, diagonales) d'un bruit blanc additif sur l'état après chaque pas, tiré
+    avec une graine à part (graine + 10007) : les autres tirages ne changent pas."""
     global _CTX
     mc = config.MONTE_CARLO
     n = mc['n_tirages'] if n is None else n
     sigma = mc['sigma'] if sigma is None else sigma
     rng = np.random.default_rng(mc['graine'] if graine is None else graine)
     tirages = [tire(rng, sigma, len(W)) for _ in range(n)]
-    _CTX = (m, config.cr3bp(), t, xi, X, W, K)
+    if bruit_etat is not None:
+        rw = np.random.default_rng((mc['graine'] if graine is None else graine) + 10007)
+        sw = np.sqrt(np.array([np.diag(Wk) for Wk in bruit_etat]))          # (N, 7)
+        for e in tirages:
+            e['w'] = sw * rw.standard_normal(sw.shape)
+    _CTX = (m, config.cr3bp(), t, xi, X, W, K, etat_final)
     npr = min(processus(), n)
     if npr > 1:
         with multiprocessing.get_context('fork').Pool(npr) as pool:

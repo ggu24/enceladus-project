@@ -137,6 +137,17 @@ def _verifie(P, fichier):
                    % (wc['noeuds'], mi['n']))
     if not wc['tol_m'] > 0:
         err.append('design.waypoint.cone.tol_m = %g doit être > 0' % wc['tol_m'])
+    cs = P['ccsoc']
+    if len(cs['w_sigma']) != 3 or min(cs['w_sigma']) <= 0:
+        err.append('ccsoc.w_sigma doit avoir 3 valeurs > 0 (position m, vitesse m/s, ln m), reçu %s' % cs['w_sigma'])
+    sf = cs['sigma_f']
+    if sf['mode'] not in ('lqr_prop', 'lqr_mc', 'manuel'):
+        err.append('ccsoc.sigma_f.mode = %r doit être lqr_prop, lqr_mc ou manuel' % sf['mode'])
+    if not sf['marge'] >= 0:
+        err.append('ccsoc.sigma_f.marge = %g doit être >= 0' % sf['marge'])
+    for k in ('position_m', 'vitesse_ms'):
+        if len(sf[k]) != 3 or min(sf[k]) <= 0:
+            err.append('ccsoc.sigma_f.%s doit avoir 3 valeurs > 0, reçu %s' % (k, sf[k]))
     rp = P['replanification']
     if not isinstance(rp['actif'], bool):
         err.append('replanification.actif = %r doit être true ou false' % rp['actif'])
@@ -216,7 +227,7 @@ def _applique(P, fichier, vus=()):
 def charge(nom=None):
     """(Re)charge autonomy.yaml + simulation/config/parametres.yaml (section `simulation`), puis la config de test
     `nom` par-dessus si elle est donnée (voir trouve_config)."""
-    global P, FICHIER, SIM, ORBITE, H_P, T_LEAD, T_B, N, T_MIN, CIBLAGE, SCVX, BOUCLE, CONE, MONTE_CARLO, LQR, ARRIVEE, REPLANIF, DESIGN
+    global P, FICHIER, SIM, ORBITE, H_P, T_LEAD, T_B, N, T_MIN, CIBLAGE, SCVX, BOUCLE, CONE, MONTE_CARLO, LQR, ARRIVEE, REPLANIF, DESIGN, CCSOC
     P, fichier = _lit(DEFAUT), DEFAUT
     P['simulation'] = copy.deepcopy(P_SIM)              # copie : parametres.yaml n'est jamais modifié
     if nom:
@@ -234,7 +245,7 @@ def charge(nom=None):
     T_MIN = float(SIM['lander']['t_min'])   # N : poussée minimale (simulation.lander.t_min)
     CIBLAGE, SCVX, BOUCLE, CONE = P['ciblage'], P['scvx'], P['boucle'], P['cone']
     MONTE_CARLO, LQR, ARRIVEE, REPLANIF = P['monte_carlo'], P['lqr'], P['arrivee'], P['replanification']
-    DESIGN = P['design']
+    DESIGN, CCSOC = P['design'], P['ccsoc']
     descent.G0 = float(SIM['g0'])  # lu à l'appel par Lander.alpha
     return P
 

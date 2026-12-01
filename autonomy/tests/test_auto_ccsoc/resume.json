@@ -1,0 +1,23 @@
+{
+ "statut": "convergé",
+ "iterations": 13.0,
+ "ergols_kg": 68.1371007054828,
+ "marge_ergols_kg": 3.186732530788049,
+ "poussee_max_N": 129.19989218297601,
+ "duree_a_T_max_s": 1600.0,
+ "nu_max": 5.766170239456928e-12,
+ "defaut_r_m": 6.086673166538225e-10,
+ "defaut_v_ms": 5.768787374385336e-10,
+ "duree_calcul_s": 5.225568771362305,
+ "sdp_statut": "optimal",
+ "sdp_duree_s": 1.5806031227111816,
+ "relaxation_max": 0.9992107151651479,
+ "effort_ccsoc_N": 12.709114143922216,
+ "effort_lqr_N": 24.26996596230702,
+ "dv_ccsoc_ms": 0.6617458785894899,
+ "dv_lqr_ms": 1.2407027574090435,
+ "ecart_p99_ccsoc_m": 0.013584684712376805,
+ "ecart_p99_lqr_m": 0.009470665949295715,
+ "saturation_ccsoc": 0.0,
+ "saturation_lqr": 0.0018800000000000002
+}

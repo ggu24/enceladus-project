@@ -1,0 +1,22 @@
+# Config de test_auto_ccsoc : nominal de test_auto_waypoint (waypoint + cône au waypoint), avec une marge de poussée
+# pour que les corrections (LQR comme CCSOC) ne soient pas rognées par T_max ; Monte Carlo avec SEULEMENT la
+# dispersion initiale (étape A : pas de biais, pas de bruit de mesure).
+herite: test_auto_waypoint
+scvx:
+  marge_poussee: 0.05
+monte_carlo:
+  n_tirages: 500
+  n_par_erreur: 0
+  graine: 0
+  sigma:
+    position_m: 30.0
+    vitesse_ms: 0.05
+    masse_kg: 2.0
+    poussee_biais: 0.0
+    poussee_bruit: 0.0
+    pointage_deg: 0.0
+    isp: 0.0
+    j2: 0.0
+    mesure_position_m: 0.0
+    mesure_vitesse_ms: 0.0
+    mesure_masse_kg: 0.0
