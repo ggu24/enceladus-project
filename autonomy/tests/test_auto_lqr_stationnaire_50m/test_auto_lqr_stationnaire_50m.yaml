@@ -1,0 +1,29 @@
+# Variante de test_auto_lqr : même Monte Carlo avec suivi LQR (config héritée : cône, marge de poussée, réglage du LQR,
+# erreurs tirées), mais le guidage finit en stationnaire à 50 m au-dessus du site (vitesse nulle) au lieu de se poser.
+# L'écart et l'erreur de vitesse du Monte Carlo sont mesurés par rapport à ce point.
+# Lancer :  python -m autonomy.tests.test_auto_lqr_stationnaire_50m.test_auto_lqr_stationnaire_50m
+# Résultats : dans ce dossier.
+arrivee:
+  position_m: [0.0, 0.0, 50.0]    # m : x sud, y est, z verticale du site
+  vitesse_ms: [0.0, 0.0, 0.0]     # m/s : stationnaire
+
+scvx:
+  marge_poussee: 0.05
+
+mission:
+  orbite: NRHO L2
+  h_p: 2.0              # km : périapse visé à la verticale du site
+  t_lead: 960.0         # s : allumage avant le périapse visé
+  t_b: 2000.0           # s : durée du freinage (fixe en v0)
+  n: 50                 # nombre d'intervalles : nœuds t_0..t_N répartis uniformément sur [allumage, allumage + t_b]
+
+lqr:
+  mode: diag                 
+  rho: 1.0                  
+  q:  [1.0e-2, 1.0e-2, 1.0e-2, 1.0e+2, 1.0e+2, 1.0e+2, 0.0]   
+  qn: [1.0, 1.0, 1.0, 1.0e+4, 1.0e+4, 1.0e+4, 0.0]          
+  r:  [1.0e-2, 1.0e-2, 1.0e-2]                                  
+  Q:                        
+  QN:                        
+  R:                          
+

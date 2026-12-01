@@ -89,7 +89,7 @@ def _verifie(P, fichier):
     if not co['tol_m'] > 0:
         err.append('cone.tol_m = %g doit être > 0' % co['tol_m'])
     mc = P['monte_carlo']
-    for k in ('n_tirages', 'n_par_erreur', 'graine'):
+    for k in ('n_tirages', 'n_par_erreur', 'graine', 'processus'):
         if not (isinstance(mc[k], int) and mc[k] >= 0):
             err.append('monte_carlo.%s = %r doit être un entier >= 0' % (k, mc[k]))
     for k, v in mc['sigma'].items():
@@ -120,6 +120,18 @@ def _verifie(P, fichier):
             if not np.allclose(M, M.T) or v.min() < (1e-12 if defpos else -1e-12):
                 err.append('lqr.%s doit être symétrique %s (valeurs propres %s)'
                            % (k, 'définie positive' if defpos else 'positive', np.round(v, 6)))
+    rp = P['replanification']
+    if not isinstance(rp['actif'], bool):
+        err.append('replanification.actif = %r doit être true ou false' % rp['actif'])
+    for k in ('tous_les', 'noeuds_min', 'itmax'):
+        if not (isinstance(rp[k], int) and rp[k] >= 1):
+            err.append('replanification.%s = %r doit être un entier >= 1' % (k, rp[k]))
+    if not rp['tol_dx'] > 0:
+        err.append('replanification.tol_dx = %g doit être > 0' % rp['tol_dx'])
+    if rp['irrealisable'] not in ('appliquer', 'garder'):
+        err.append('replanification.irrealisable = %r doit être appliquer ou garder' % rp['irrealisable'])
+    if rp['suivi'] not in ('lqr', 'aucun'):
+        err.append('replanification.suivi = %r doit être lqr ou aucun' % rp['suivi'])
     ar = P['arrivee']
     for k in ('position_m', 'vitesse_ms'):
         if len(ar[k]) != 3:
@@ -163,6 +175,15 @@ def resultats(fichier_test):
     return d
 
 
+def ecrit_resume(dossier, grandeurs):
+    """Écrit <dossier>/resume.json : les grandeurs clés d'un test (nombres ou texte), lues par les balayages
+    (autonomy/analyse/balayage.py). Les nombres numpy sont convertis."""
+    import json
+    d = {k: (v if isinstance(v, str) else float(v)) for k, v in grandeurs.items()}
+    with open(os.path.join(dossier, 'resume.json'), 'w', encoding='utf-8') as fh:
+        json.dump(d, fh, ensure_ascii=False, indent=1)
+
+
 def _applique(P, fichier, vus=()):
     """Fusionne la config de test `fichier` dans P. Si elle contient `herite: <autre config>`, celle-ci est
     appliquée d'abord : une variante ne contient que ce qui change par rapport à la config dont elle hérite."""
@@ -178,7 +199,7 @@ def _applique(P, fichier, vus=()):
 def charge(nom=None):
     """(Re)charge autonomy.yaml + simulation/config/parametres.yaml (section `simulation`), puis la config de test
     `nom` par-dessus si elle est donnée (voir trouve_config)."""
-    global P, FICHIER, SIM, ORBITE, H_P, T_LEAD, T_B, N, T_MIN, CIBLAGE, SCVX, BOUCLE, CONE, MONTE_CARLO, LQR, ARRIVEE
+    global P, FICHIER, SIM, ORBITE, H_P, T_LEAD, T_B, N, T_MIN, CIBLAGE, SCVX, BOUCLE, CONE, MONTE_CARLO, LQR, ARRIVEE, REPLANIF
     P, fichier = _lit(DEFAUT), DEFAUT
     P['simulation'] = copy.deepcopy(P_SIM)              # copie : parametres.yaml n'est jamais modifié
     if nom:
@@ -195,7 +216,7 @@ def charge(nom=None):
     N = int(mi['n'])               # nombre d'intervalles
     T_MIN = float(SIM['lander']['t_min'])   # N : poussée minimale (simulation.lander.t_min)
     CIBLAGE, SCVX, BOUCLE, CONE = P['ciblage'], P['scvx'], P['boucle'], P['cone']
-    MONTE_CARLO, LQR, ARRIVEE = P['monte_carlo'], P['lqr'], P['arrivee']
+    MONTE_CARLO, LQR, ARRIVEE, REPLANIF = P['monte_carlo'], P['lqr'], P['arrivee'], P['replanification']
     descent.G0 = float(SIM['g0'])  # lu à l'appel par Lander.alpha
     return P
 

@@ -15,9 +15,9 @@ import numpy as np
 from autonomy import config
 config.charge(sys.argv[1] if len(sys.argv) > 1 else __file__)
 from autonomy.guidage.etat_initial import etat_allumage
-from autonomy.guidage.scvx import scvx, exige_converge
+from autonomy.guidage.scvx import scvx, exige_converge, grandeurs_plan
 from autonomy.guidage.lqr import gains, poids
-from autonomy.analyse.monte_carlo import monte_carlo, une_erreur_a_la_fois, ERREURS, ERREURS_MESURE
+from autonomy.analyse.monte_carlo import monte_carlo, une_erreur_a_la_fois, ERREURS, ERREURS_MESURE, resume
 
 m = config.modele()
 xi, t = etat_allumage(m)
@@ -42,6 +42,13 @@ print('  plan plafonné à %.1f N (marge de poussée %.0f %% de T_max = %.0f N) 
       ' le LQR dispose de %.1f N de plus' % (Tplaf, 100 * config.SCVX['marge_poussee'], m.lander.T_max,
                                              (Tplan > 0.999 * Tplaf).sum(), N, m.lander.T_max - Tplaf))
 
+rp = config.REPLANIF
+NOM = 'LQR + replanif.' if rp['actif'] else 'LQR'
+if rp['actif']:
+    print('REPLANIFICATION : SCvx relancé depuis l\'état mesuré tous les %d nœuds (jusqu\'à %d intervalles de la fin, '
+          'itmax %d, plan irréalisable : %s), suivi %s entre deux' % (rp['tous_les'], rp['noeuds_min'], rp['itmax'],
+                                                                     rp['irrealisable'], rp['suivi']))
+
 # 2. sans erreur, le LQR ne doit rien changer
 zero = {k: 0.0 for k in mc['sigma']}
 r0 = monte_carlo(m, t, xi, X, W, n=1, sigma=zero, K=K)
@@ -53,7 +60,11 @@ ro = monte_carlo(m, t, xi, X, W)
 rl = monte_carlo(m, t, xi, X, W, K=K)
 n = len(rl['succes'])
 print('\n%d vols x 2 en %.0f s (graine %d)' % (n, time.time() - tic, mc['graine']))
-print('  mesure à t_N                    boucle ouverte                     LQR')
+if rp['actif']:
+    print('replanifications : %d par vol, %.1f %% irréalisables, %.2f s en moyenne'
+          % (rl['replanifications'].mean(), 100 * rl['replan_irrealisables'].sum() / max(rl['replanifications'].sum(), 1),
+             rl['replan_duree_moy_s'].mean()))
+print('  mesure à t_N                    boucle ouverte                     %s' % NOM)
 print('                              médiane    99e pct    max       médiane    99e pct    max')
 for k, u in [('ecart_m', 'm'), ('hauteur_m', 'm'), ('vitesse_ms', 'm/s'), ('erreur_vitesse_ms', 'm/s'), ('descente_ms', 'm/s'),
              ('horizontale_ms', 'm/s'), ('ergols_restants_kg', 'kg'), ('hauteur_min_m', 'm'),
@@ -62,7 +73,7 @@ for k, u in [('ecart_m', 'm'), ('hauteur_m', 'm'), ('vitesse_ms', 'm/s'), ('erre
     print('  %-20s %3s %9.2f %10.2f %8.2f  %10.2f %10.2f %8.2f' % (k, u, np.median(a), np.percentile(a, 99), a.max(),
           np.median(b), np.percentile(b, 99), b.max()))
 c = mc['succes']
-for nom, r in (('boucle ouverte', ro), ('LQR', rl)):
+for nom, r in (('boucle ouverte', ro), (NOM, rl)):
     p = r['succes'].mean()
     print('SUCCÈS %-15s %5.1f %% ± %.1f %%  (échecs : écart %d | vitesse %d | ergols %d | sous le sol %d)'
           % (nom, 100 * p, 100 * np.sqrt(max(p * (1 - p), 1e-12) / n), (r['ecart_m'] > c['ecart_m']).sum(),
@@ -73,7 +84,7 @@ so = une_erreur_a_la_fois(m, t, xi, X, W)
 sl = une_erreur_a_la_fois(m, t, xi, X, W, K=K)
 if sl:
     print('\nUNE ERREUR À LA FOIS (%d vols chacune) : écart au site à t_N, 99e percentile' % mc['n_par_erreur'])
-    print('  erreur (1 sigma)                  boucle ouverte        LQR    succès LQR')
+    print('  erreur (1 sigma)                  boucle ouverte        %s    succès' % NOM)
     for nom in sorted(sl, key=lambda k: -np.percentile(sl[k]['ecart_m'], 99)):
         o = '%10.1f m' % np.percentile(so[nom]['ecart_m'], 99) if nom in so else '    (non lue)'
         print('  %-18s %-10g %s %10.1f m %8.0f %%' % (nom, mc['sigma'][nom], o, np.percentile(sl[nom]['ecart_m'], 99),
@@ -84,7 +95,7 @@ cles = [k for k in rl if k != 'tirages']
 noms = list(sl)
 out = config.resultats(__file__)
 np.savez(os.path.join(out, 'monte_carlo.npz'), cles=np.array(cles), mesures=np.array([rl[k] for k in cles], float),
-         ref_mesures=np.array([ro[k] for k in cles], float), titre='LQR', ref_titre='boucle ouverte',
+         ref_mesures=np.array([ro[k] for k in cles], float), titre=NOM, ref_titre='boucle ouverte',
          seul_noms=np.array(noms), seul=np.array([[sl[k][c_] for c_ in cles] for k in noms], float),
          ref_seul=np.array([[so[k][c_] if k in so else np.full(mc['n_par_erreur'], np.nan) for c_ in cles]
                             for k in noms], float),
@@ -95,5 +106,6 @@ np.savez(os.path.join(out, 'monte_carlo.npz'), cles=np.array(cles), mesures=np.a
          e_isp=np.array([e['e_isp'] for e in rl['tirages']]),
          pointage_deg=np.degrees([np.linalg.norm(e['pointage']) for e in rl['tirages']]), duree_s=t[-1] - t[0],
          T_max=m.lander.T_max)
+config.ecrit_resume(out, dict(grandeurs_plan(m, t, xi, s), **resume(rl), **resume(ro, '_bo')))
 print('\nrésultats sauvegardés : %s/monte_carlo.npz ; figures : python -m autonomy.figures.monte_carlo %s'
       % (os.path.relpath(out), os.path.relpath(out)))

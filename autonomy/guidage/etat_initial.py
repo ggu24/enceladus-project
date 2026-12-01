@@ -41,7 +41,10 @@ def _charge(m, recalcul):
     t = np.linspace(ti, ti + config.T_B, config.N + 1)
     os.makedirs(CACHE, exist_ok=True)
     d = dict(xi=xi, t=t, x0=x0, dv=dv, T=T, dv_ms=dvn)
-    np.savez(f, **d)
+    tmp = '%s.%d.tmp' % (f, os.getpid())                        # écrit puis renomme : sûr si plusieurs runs en parallèle
+    with open(tmp, 'wb') as fh:
+        np.savez(fh, **d)
+    os.replace(tmp, f)
     return d
 
 

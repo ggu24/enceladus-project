@@ -15,8 +15,8 @@ import numpy as np
 from autonomy import config
 config.charge(sys.argv[1] if len(sys.argv) > 1 else __file__)
 from autonomy.guidage.etat_initial import etat_allumage
-from autonomy.guidage.scvx import scvx, exige_converge
-from autonomy.analyse.monte_carlo import monte_carlo, une_erreur_a_la_fois, ERREURS
+from autonomy.guidage.scvx import scvx, exige_converge, grandeurs_plan
+from autonomy.analyse.monte_carlo import monte_carlo, une_erreur_a_la_fois, ERREURS, resume
 
 m = config.modele()
 xi, t = etat_allumage(m)
@@ -66,5 +66,6 @@ np.savez(os.path.join(out, 'monte_carlo.npz'), cles=np.array(cles), mesures=np.a
          seul_noms=np.array(list(seul)), seul=np.array([[seul[k][c] for c in cles] for k in seul], float)
          if seul else np.zeros((0, len(cles), 0)), sigma=np.array([mc['sigma'][k] for k in ERREURS]),
          erreurs=np.array(ERREURS), ecart_max_m=c['ecart_m'], vitesse_max_ms=c['vitesse_ms'], graine=mc['graine'])
+config.ecrit_resume(out, dict(grandeurs_plan(m, t, xi, s), **resume(r)))
 print('\nrésultats sauvegardés : %s/monte_carlo.npz ; figures : python -m autonomy.figures.monte_carlo %s'
       % (os.path.relpath(out), os.path.relpath(out)))

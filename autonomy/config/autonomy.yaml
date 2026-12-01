@@ -82,6 +82,8 @@ monte_carlo:
   n_tirages: 500
   n_par_erreur: 100           # tirages de l'analyse « une erreur à la fois » (0 : pas d'analyse)
   graine: 0                   # même graine = mêmes tirages, résultats reproductibles
+  processus: 0                # vols en parallèle (0 : auto = cœurs - 1, ou la part laissée par un balayage) ;
+                              # les tirages sont faits avant : mêmes résultats quel que soit ce nombre
   sigma:                      # 1 sigma
     position_m: 30.0          # navigation : position à l'allumage, par axe
     vitesse_ms: 0.05          # navigation : vitesse à l'allumage, par axe
@@ -115,3 +117,20 @@ lqr:
   Q:                          # (mode complet) matrice 7x7, ex. [[...], [...], ...]
   QN:                         # (mode complet) matrice 7x7
   R:                          # (mode complet) matrice 3x3
+
+# Replanification en vol (MPC) : en boucle fermée (Monte Carlo avec LQR, tests test_auto_lqr*), à chaque nœud k le
+# guidage relance le SCvx depuis l'état MESURÉ x_k sur les nœuds restants t_k..t_N (départ à chaud : la fin du plan
+# courant), avec le modèle NOMINAL (ce qu'il croit), et applique la première poussée du nouveau plan.
+# Entre deux replanifications, le plan courant est suivi par LQR (gains recalculés sur le nouveau plan) ou tel quel.
+# Coût : ~0,5 s par replanification, soit ~20-40 s par vol au lieu de ~0,4 s : voir monte_carlo.processus.
+replanification:
+  actif: false
+  tous_les: 1                 # replanifier tous les n nœuds (1 : à chaque nœud)
+  noeuds_min: 3               # ne plus replanifier quand il reste moins de noeuds_min intervalles (fin : suivi seul)
+  itmax: 10                   # itérations SCvx max par replanification (en général 2-3 suffisent, départ à chaud)
+  tol_dx: 1.0e-2              # arrêt quand le plan bouge de moins que ça (réduit : 1e-2 = 10 m, 1 m/s) ; boucle.tol_dx
+                              # (1 m) fait souvent tourner jusqu'à itmax pour rien, le plan étant déjà réalisable
+  irrealisable: appliquer     # plan irréalisable (défauts > boucle.tol_defaut_*, en général en toute fin de vol :
+                              # l'arrivée n'est plus atteignable) : appliquer (meilleur effort, nu minimal) ou garder
+                              # (continuer le plan précédent)
+  suivi: lqr                  # entre deux replanifications : lqr ou aucun (poussée du plan telle quelle)

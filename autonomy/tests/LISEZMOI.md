@@ -68,3 +68,8 @@ relance le script parent avec cette config ; copier celui de `test_auto_lqr_sans
 le dossier de la variante.
 
 Puis l'ajouter au tableau ci-dessus.
+
+## Balayages
+
+Pour lancer un test sur une grille de paramètres (plusieurs runs en parallèle, résultats rassemblés) : voir
+`autonomy/balayages/LISEZMOI.md`. Chaque test écrit pour cela un `resume.json` (grandeurs clés) dans son dossier.

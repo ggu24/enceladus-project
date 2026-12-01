@@ -1,0 +1,6 @@
+# Plan nominal SCvx (test_auto_scvx) en fonction de la durée du freinage t_b.
+# Lancer :  python -m autonomy.analyse.balayage t_b
+test: test_auto_scvx
+balayage:
+  mission.t_b: {de: 1800, a: 2000, pas: 4}     # s, 2000 inclus : 51 points
+processus: 8

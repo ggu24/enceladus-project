@@ -38,11 +38,12 @@ def cout_reel(X, D, x_init):
             + lam * np.abs(D / sx).sum() + lam * violation_cone(X).sum())
 
 
-def scvx(m, xi, t, Xb=None, Wb=None, h_plancher=0.0, x_but=None, verbose=True):
+def scvx(m, xi, t, Xb=None, Wb=None, h_plancher=0.0, x_but=None, verbose=True, itmax=None, tol_dx=None):
     """Boucle SCvx depuis x_i sur la grille t. Référence initiale : reference_initiale si Xb, Wb ne sont pas donnés.
 
     Renvoie un dict : statut ('convergé', 'itmax atteint', 'Delta effondré'), X, W, nu (dernier plan accepté),
     Xb0, Wb0 (référence initiale), D (défauts du plan final), iterations, historique (une ligne par itération).
+    itmax, tol_dx : écrasent boucle.itmax et boucle.tol_dx (replanification en vol).
     """
     bo, sx, L = config.BOUCLE, np.asarray(config.SCVX['sx'], float), m.L
     if Xb is None or Wb is None:
@@ -58,7 +59,7 @@ def scvx(m, xi, t, Xb=None, Wb=None, h_plancher=0.0, x_but=None, verbose=True):
               '   cône')
         print('                                                                       m         m/s     réduit    kg'
               '      m')
-    for it in range(int(bo['itmax'])):
+    for it in range(int(itmax or bo['itmax'])):
         tic = time.time()
         if lin is None:
             lin = discretise(m, t, Xb, Wb)
@@ -90,7 +91,7 @@ def scvx(m, xi, t, Xb=None, Wb=None, h_plancher=0.0, x_but=None, verbose=True):
         Xb, Wb, J, D, nu, lin = X, W, Jn, Dn, r['nu'], None      # le plan devient la référence
         if rho > bo['rho_bon']:
             Delta = min(Delta * bo['facteur_delta'], bo['delta_max'])
-        if (dr < bo['tol_defaut_r'] and dv < bo['tol_defaut_v'] and dm < bo['tol_defaut_m'] and dX < bo['tol_dx']
+        if (dr < bo['tol_defaut_r'] and dv < bo['tol_defaut_v'] and dm < bo['tol_defaut_m'] and dX < (tol_dx or bo['tol_dx'])
                 and cone_m < config.CONE['tol_m']):
             statut = 'convergé'
             break
@@ -113,6 +114,18 @@ def exige_converge(s, m, xi):
         % (s['statut'], s['iterations'], np.abs(s['nu']).max(), h['defaut_r_m'], h['defaut_v_ms'], h['defaut_m_kg'],
            marge, 'Ergols épuisés : réduire scvx.marge_poussee (ou allonger mission.t_b).' if marge < 0.01 else
            'Augmenter boucle.itmax ou regarder la convergence (python -m autonomy.tests.test_auto_scvx.test_auto_scvx).'))
+
+
+def grandeurs_plan(m, t, xi, s):
+    """Grandeurs clés d'un plan SCvx (pour resume.json et les balayages) : statut, ergols, poussée..."""
+    X, W, L = s['X'], s['W'], m.L
+    Tn = np.exp(X[:-1, 6]) * np.linalg.norm(W[:, :3], axis=1) * L
+    T_plan = (1 - config.SCVX['marge_poussee']) * m.lander.T_max
+    h = s['historique'][-1]
+    return dict(statut=s['statut'], iterations=s['iterations'], ergols_kg=np.exp(xi[6]) - np.exp(X[-1, 6]),
+                marge_ergols_kg=np.exp(X[-1, 6]) - m.lander.m_dry, poussee_max_N=Tn.max(),
+                duree_a_T_max_s=float(np.diff(t)[Tn > 0.999 * T_plan].sum()), nu_max=float(np.abs(s['nu']).max()),
+                defaut_r_m=h['defaut_r_m'], defaut_v_ms=h['defaut_v_ms'], duree_calcul_s=sum(hi['duree_s'] for hi in s['historique']))
 
 
 def sauve(dossier, m, t, xi, s):
@@ -140,6 +153,10 @@ def sauve(dossier, m, t, xi, s):
              td=np.concatenate(td), Xd=np.vstack(Xd), kd=np.concatenate(kd),
              cone_deg=config.CONE['angle_deg'] if len(ks) else np.nan, cone_k0=ks[0] if len(ks) else -1,
              hist_cles=np.array(list(H[0])), hist=np.array([[float(h[k]) for k in H[0]] for h in H]))
+    xb = config.x_but()
+    config.ecrit_resume(dossier, dict(grandeurs_plan(m, t, xi, s),
+                                      erreur_rejeu_r_m=np.linalg.norm(Xr[-1, :3] - xb[:3]) * L,
+                                      erreur_rejeu_v_ms=np.linalg.norm(Xr[-1, 3:6] - xb[3:]) * L))
     print('plan sauvegardé : %s/plan.npz ; figures : python -m autonomy.figures.plan %s'
           % (os.path.relpath(dossier), os.path.relpath(dossier)))
     return Xr
