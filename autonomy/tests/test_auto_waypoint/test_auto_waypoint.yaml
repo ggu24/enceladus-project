@@ -1,0 +1,23 @@
+# Config de test_auto_waypoint : SCvx jusqu'au waypoint (design.waypoint), cône au waypoint, déterministe.
+# Le cône du site (section cone) reste inactif.
+# Seulement ce qui change par rapport à autonomy/config/autonomy.yaml. Les valeurs du waypoint se changent ici :
+design:
+  waypoint:
+    actif: true
+    h_w_m: 50.0               # m
+    v_d_ms: 1.0               # m/s
+    h_c_m: 0.0                # m : 0 = pas de coupure ; ex. 4.0 (v_contact 1,38 m/s avec v_d = 1 m/s)
+    cone:                     # cône de sommet le waypoint : tan(angle) ||(r1, r2)|| <= r3 - h_w
+      actif: true
+      angle_deg: 30.0
+      noeuds: 10
+cone:
+  actif: false
+
+
+mission:
+  orbite: NRHO L2
+  h_p: 2.0              # km : périapse visé à la verticale du site
+  t_lead: 960.0         # s : allumage avant le périapse visé
+  t_b: 2000.0           # s : durée du freinage (fixe en v0)
+  n: 50                 # nombre d'intervalles : nœuds t_0..t_N répartis uniformément sur [allumage, allumage + t_b]

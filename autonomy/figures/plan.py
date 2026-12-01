@@ -169,17 +169,17 @@ for j, (lab, col, ls) in enumerate(AXES):
 en = np.linalg.norm(err_r, axis=1); evn = np.linalg.norm(err_v, axis=1)
 ax[0, 0].plot(tm, en, color=ENCRE, lw=2.2, label='norme')
 ax[1, 0].plot(tm, evn, color=ENCRE, lw=2.2, label='norme')
-note_fin(ax[0, 0], tm[-1], en[-1], 'fin : %.2f km' % en[-1])
-note_fin(ax[1, 0], tm[-1], evn[-1], 'fin : %.1f m/s' % evn[-1])
+note_fin(ax[0, 0], tm[-1], en[-1], 'fin : %.3g km' % en[-1])
+note_fin(ax[1, 0], tm[-1], evn[-1], 'fin : %.3g m/s' % evn[-1])
 for a in ax[:, 0]:
     a.axhline(0, color=GRIS, lw=0.8)
 ax[0, 0].legend(loc='upper left', frameon=False, fontsize=8)
 habille(ax[0, 0], '(a) Erreur cumulée en position : rejeu − plan', 'km')
 habille(ax[1, 0], '(b) Erreur cumulée en vitesse : rejeu − plan', 'm/s', TX)
-ax[0, 1].semilogy(tm[1:], np.maximum(pas_r, 1e-6), 'o-', color=BLEU, lw=1.5, ms=4)
-ax[1, 1].semilogy(tm[1:], np.maximum(pas_v, 1e-6), 'o-', color=BLEU, lw=1.5, ms=4)
-k = int(pas_r.argmax()); note_fin(ax[0, 1], tm[k + 1], pas_r[k], 'max %.0f m (pas %d→%d)' % (pas_r[k], k, k + 1), ha='left')
-k = int(pas_v.argmax()); note_fin(ax[1, 1], tm[k + 1], pas_v[k], 'max %.1f m/s (pas %d→%d)' % (pas_v[k], k, k + 1), ha='left')
+ax[0, 1].semilogy(tm[1:], np.where(pas_r > 0, pas_r, np.nan), 'o-', color=BLEU, lw=1.5, ms=4)   # 0 exact : masqué
+ax[1, 1].semilogy(tm[1:], np.where(pas_v > 0, pas_v, np.nan), 'o-', color=BLEU, lw=1.5, ms=4)
+k = int(pas_r.argmax()); note_fin(ax[0, 1], tm[k + 1], pas_r[k], 'max %.3g m (pas %d→%d)' % (pas_r[k], k, k + 1), ha='left')
+k = int(pas_v.argmax()); note_fin(ax[1, 1], tm[k + 1], pas_v[k], 'max %.3g m/s (pas %d→%d)' % (pas_v[k], k, k + 1), ha='left')
 habille(ax[0, 1], '(c) Erreur d\'un pas en position : vraie dynamique depuis X[k] − X[k+1]', 'm')
 habille(ax[1, 1], '(d) Erreur d\'un pas en vitesse', 'm/s', TX)
 fig.suptitle('Vraie dynamique vs plan du SOCP. Cumulée : où on finit vraiment. D\'un pas : où le plan triche '
@@ -257,6 +257,7 @@ if 'td' in d:
     ok = dist > 1e-3
     beta = np.degrees(np.arctan2(Xd[:, 2], np.linalg.norm(Xd[:, :2], axis=1)))  # élévation vue du site (ce que contraint le cône)
     cone = float(d['cone_deg']) if 'cone_deg' in d else np.nan
+    cone_wp = float(d['cone_wp_deg']) if 'cone_wp_deg' in d else np.nan     # cône de sommet le point visé
 
     def point(D):
         return int(np.argmin(np.where(ok, np.abs(dist - D), np.inf)))
@@ -282,6 +283,10 @@ if 'td' in d:
         if np.isfinite(cone):
             xc = np.array([x0 - mx, 0.0])
             a.plot(xc, -xc * np.tan(np.radians(cone)), '-.', color=ENCRE, lw=1, label='cône à %.0f°' % cone)
+        if np.isfinite(cone_wp):
+            xc = np.array([x0 - mx, 0.0])
+            a.plot(xc, hb - xc * np.tan(np.radians(cone_wp)), ':', color=ENCRE, lw=1.2,
+                   label='cône au point visé à %.0f°' % cone_wp)
         a.plot(xh[sel], ha[sel], color=ORANGE, lw=2, label='rejeu (vraie dynamique)')
         a.plot(0, 0, '^', color=ENCRE, ms=9, zorder=5)
         if hb > 0:

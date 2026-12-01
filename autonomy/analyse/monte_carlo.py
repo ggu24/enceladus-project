@@ -106,12 +106,12 @@ def vol(m, cr, t, xi, X, W, e, K=None):
 def realisable(m, s):
     """Le plan final du SCvx respecte-t-il la vraie dynamique (défauts sous boucle.tol_defaut_*) et le cône ?
     (Ce que « convergé » demande, sans exiger que le plan ait cessé de bouger.)"""
-    from autonomy.guidage.sous_probleme import violation_cone
+    from autonomy.guidage.sous_probleme import cones_respectes
     bo, D, X = config.BOUCLE, s['D'], s['X']
     return (np.linalg.norm(D[:, :3], axis=1).max() * m.L < bo['tol_defaut_r']
             and np.linalg.norm(D[:, 3:6], axis=1).max() * m.L < bo['tol_defaut_v']
             and np.abs(D[:, 6] * np.exp(X[1:, 6])).max() < bo['tol_defaut_m']
-            and violation_cone(X).max(initial=0.0) * m.L < config.CONE['tol_m'])
+            and cones_respectes(X, m.L))
 
 
 def replanifie(m, t, k, xm, Xc, Wc, Kc, k0, rp):

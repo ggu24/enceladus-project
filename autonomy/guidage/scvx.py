@@ -22,7 +22,7 @@ import numpy as np
 from autonomy import config
 from autonomy.guidage.discretisation import discretise, pas_exact
 from autonomy.guidage.reference import reference_initiale
-from autonomy.guidage.sous_probleme import sous_probleme, verifier_solution, violation_cone
+from autonomy.guidage.sous_probleme import sous_probleme, verifier_solution, violation_cone, cones_respectes
 
 
 def defauts(m, t, X, W):
@@ -92,7 +92,7 @@ def scvx(m, xi, t, Xb=None, Wb=None, h_plancher=0.0, x_but=None, verbose=True, i
         if rho > bo['rho_bon']:
             Delta = min(Delta * bo['facteur_delta'], bo['delta_max'])
         if (dr < bo['tol_defaut_r'] and dv < bo['tol_defaut_v'] and dm < bo['tol_defaut_m'] and dX < (tol_dx or bo['tol_dx'])
-                and cone_m < config.CONE['tol_m']):
+                and cones_respectes(X, L)):
             statut = 'convergé'
             break
     return dict(statut=statut, X=Xb, W=Wb, nu=nu, D=D, Xb0=Xb0, Wb0=Wb0, iterations=len(hist), historique=hist)
@@ -133,7 +133,7 @@ def sauve(dossier, m, t, xi, s):
     (format lu par figure_plan.py). Renvoie le rejeu Xr (N+1, 7)."""
     import os
     from autonomy.guidage.discretisation import rejeu, pas_dense
-    from autonomy.guidage.sous_probleme import noeuds_cone
+    from autonomy.guidage.sous_probleme import noeuds_cone, cones
     X, W, N, L = s['X'], s['W'], len(t) - 1, m.L
     Xr = rejeu(m, t, xi, W)
     Xp = np.array([pas_exact(m, X[k], W[k], t[k], t[k + 1]) for k in range(N)])
@@ -146,12 +146,15 @@ def sauve(dossier, m, t, xi, s):
         td.append(te); Xd.append(pas_dense(m, Xr[k], W[k], t[k], t[k + 1], te)); kd.append(np.full(len(te), k))
     H = s['historique']
     ks = noeuds_cone(N)
+    cw = next((c for c in cones(N) if c['nom'] == 'waypoint'), None)
     os.makedirs(dossier, exist_ok=True)
     np.savez(os.path.join(dossier, 'plan.npz'), t=t, X=X, W=W, nu=s['nu'], Xb=s['Xb0'], Wb=s['Wb0'], Xr=Xr, Xp=Xp,
              xi=xi, SX=np.asarray(config.SCVX['sx'], float), L=L, T_max=m.lander.T_max, m_dry=m.lander.m_dry,
              R=m.R / L, r_site=m.r_site / L, C=m.C, statut=s['statut'], x_but=config.x_but(),
              td=np.concatenate(td), Xd=np.vstack(Xd), kd=np.concatenate(kd),
              cone_deg=config.CONE['angle_deg'] if len(ks) else np.nan, cone_k0=ks[0] if len(ks) else -1,
+             cone_wp_deg=cw['angle_deg'] if cw else np.nan, cone_wp_k0=cw['ks'][0] if cw else -1,
+             cone_wp_z=cw['z0'] if cw else np.nan,
              hist_cles=np.array(list(H[0])), hist=np.array([[float(h[k]) for k in H[0]] for h in H]))
     xb = config.x_but()
     config.ecrit_resume(dossier, dict(grandeurs_plan(m, t, xi, s),

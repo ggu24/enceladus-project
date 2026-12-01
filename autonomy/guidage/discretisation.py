@@ -10,11 +10,11 @@ from scipy.integrate import solve_ivp
 
 NX, NW = 7, 4
 
-def pas_exact(m, x, w, t0, t1, rtol=1e-11, atol=1e-11):
+def pas_exact(m, x, w, t0, t1, rtol=1e-11, atol=1e-11, method='DOP853'):
     """Un pas non linéaire à poussée tenue : x(t1) à partir de x(t0) = x et de la commande w = (u, sigma)."""
     p = np.exp(x[6]) * np.asarray(w, float)            # p = (T_k, Gamma_k), tenus sur l'intervalle
     rhs = lambda s, y: m.f(y, p * np.exp(-y[6]))       # w(t) = p / m(t)
-    sol = solve_ivp(rhs, (t0, t1), np.asarray(x, float), method='DOP853', rtol=rtol, atol=atol)
+    sol = solve_ivp(rhs, (t0, t1), np.asarray(x, float), method=method, rtol=rtol, atol=atol)
     if not sol.success:
         raise RuntimeError('pas_exact : intégration ratée sur [%.0f, %.0f] s : %s' % (t0, t1, sol.message))
     return sol.y[:, -1]
@@ -30,11 +30,12 @@ def pas_dense(m, x, w, t0, t1, t_eval, rtol=1e-11, atol=1e-13):
     return sol.y.T
 
 
-def rejeu(m, t, x0, W):
-    """Applique les commandes W (N, 4) depuis x0 dans la vraie dynamique ; renvoie les états aux nœuds (N+1, 7)."""
+def rejeu(m, t, x0, W, rtol=1e-11, atol=1e-11, method='DOP853'):
+    """Applique les commandes W (N, 4) depuis x0 dans la vraie dynamique ; renvoie les états aux nœuds (N+1, 7).
+    rtol, atol, method : intégrateur du rejeu seul (solve_ivp ; défaut = celui de pas_exact)."""
     X = [np.asarray(x0, float)]
     for k in range(len(t) - 1):
-        X.append(pas_exact(m, X[-1], W[k], t[k], t[k + 1]))
+        X.append(pas_exact(m, X[-1], W[k], t[k], t[k + 1], rtol=rtol, atol=atol, method=method))
     return np.array(X)
 
 

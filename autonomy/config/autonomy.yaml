@@ -47,6 +47,27 @@ arrivee:
   position_m: [0.0, 0.0, 0.0]     # m
   vitesse_ms: [0.0, 0.0, 0.0]     # m/s (ex. [0.0, 0.0, -0.5] : 0,5 m/s vers le bas)
 
+# Choix de conception de la descente finale (autonomy/guidage/segment_vertical.py).
+# Waypoint : le SCvx s'arrête h_w au-dessus du site en descente verticale à v_d (r_N = h_w e_z, v_N = -v_d e_z) au
+# lieu de finir sur la section arrivee (ignorée quand actif) ; ensuite segment vertical analytique à v_d constante
+# jusqu'à h_c, puis moteur coupé et chute libre. Le SOCP garde de quoi faire ce segment :
+# z_N >= ln m_dry + dv / (Isp g0), dv = g_E (h_w - h_c) / v_d. v_contact = sqrt(v_d^2 + 2 g_E h_c) doit rester <= 1 m/s.
+design:
+  waypoint:
+    actif: false              # false : ancienne arrivée (section arrivee), pour comparer
+    h_w_m: 50.0               # m : hauteur du waypoint au-dessus du site
+    v_d_ms: 1.0               # m/s : vitesse de descente verticale
+    h_c_m: 0.0                # m : altitude de coupure du moteur (0 : pas de coupure, moteur jusqu'au contact ;
+                              # avec v_d = 1 m/s, toute coupure > 0 donne v_contact > 1 m/s)
+    # Cône d'approche de sommet le waypoint (indépendant du cône du site, section cone) :
+    #     tan(angle) ||(r1, r2)|| <= r3 - h_w      sur les nœuds N - noeuds .. N - 1
+    # Même marge de violation pénalisée que l'autre cône. Ne s'applique que si le waypoint est actif.
+    cone:
+      actif: false
+      angle_deg: 30.0         # angle minimal au-dessus de l'horizontale du waypoint
+      noeuds: 8               # derniers nœuds concernés
+      tol_m: 0.1              # m : violation max admise pour déclarer le SCvx convergé
+
 # Boucle SCvx (autonomy/guidage/scvx.py) : relinéariser, résoudre, évaluer dans la vraie dynamique, accepter ou rejeter.
 #   rho = gain réel / gain prévu du coût J = -poids_ergols (z_N - z_0) + lambda * somme |défauts / sx|
 #   (défaut d'un pas : vraie dynamique depuis X[k] - X[k+1], c'est ce que nu compense dans le SOCP)

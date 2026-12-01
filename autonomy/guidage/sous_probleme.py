@@ -9,17 +9,21 @@ Autour d'une référence (Xb, Wb) et de sa linéarisation (A, B, c) [discretisat
           sigma_k <= T_max e^{-zb_k} (1 - (z_k - zb_k))               (poussée max, linéarisée : conservative)
           sigma_k >= T_min e^{-zb_k} (1 - d + d^2 / 2), d = z_k - zb_k (poussée min, si T_min > 0 : convexe)
           z_k >= ln m_dry
+          z_N >= ln m_dry + dv / (Isp g0)          (si design.waypoint.actif : ergols du segment vertical)
           h(rb_k) + n_k . (r_k - rb_k) >= h_plancher   (k >= 1)       (altitude linéarisée : conservative)
-          x_N[:6] = x_but                                             (config.x_but() : section arrivee)
+          x_N[:6] = x_but                                    (config.x_but() : waypoint, ou section arrivee)
           ||(x_k - xb_k) / S_x||_inf <= Delta                         (région de confiance)
           tan(a) ||(r1, r2)_k|| - r3_k <= s_k, s_k >= 0   (k >= N - n_c) (cône d'approche, si cone.actif ;
                                                                       + lambda * sum s_k dans le coût)
+          tan(a') ||(r1, r2)_k|| - (r3_k - h_w) <= s'_k   (k >= N - n_c') (cône au waypoint, si
+                                                                      design.waypoint.cone.actif ; idem)
 
 Mise à l'échelle : on résout sur des variables réduites (x / S_x, u / S_U) pour que le solveur voie des nombres d'ordre 1.
 """
 import numpy as np
 import cvxpy as cp
 from autonomy import config
+from autonomy.guidage.segment_vertical import z_min_final
 
 # échelles SX, SU, poids LAMBDA et POIDS_ERGOLS, solveur : autonomy/config/autonomy.yaml, section scvx
 
@@ -29,17 +33,46 @@ class SousProblemeError(RuntimeError):
 
 
 def noeuds_cone(N):
-    """Indices des nœuds soumis au cône d'approche (vide si cone.actif est faux)."""
+    """Indices des nœuds soumis au cône d'approche du site (vide si cone.actif est faux)."""
     if not config.CONE['actif']:
         return np.arange(0)
     return np.arange(max(1, N - int(config.CONE['noeuds'])), N)
 
 
+def cones(N):
+    """Cônes d'approche actifs, chacun :  tan(angle) ||(r1, r2)|| <= r3 - z_sommet  sur ses nœuds.
+      site     : section cone, sommet au site (z_sommet = 0) ;
+      waypoint : design.waypoint.cone (si le waypoint est actif), sommet au waypoint (z_sommet = h_w).
+    Renvoie une liste de dicts : nom, ks (nœuds), tg = tan(angle), angle_deg, z0 (km), tol_m."""
+    out = []
+    if config.CONE['actif']:
+        out.append(dict(nom='site', ks=noeuds_cone(N), tg=np.tan(np.radians(config.CONE['angle_deg'])),
+                        angle_deg=config.CONE['angle_deg'], z0=0.0, tol_m=config.CONE['tol_m']))
+    wp = config.DESIGN['waypoint']
+    c = wp['cone']
+    if wp['actif'] and c['actif']:
+        out.append(dict(nom='waypoint', ks=np.arange(max(1, N - int(c['noeuds'])), N),
+                        tg=np.tan(np.radians(c['angle_deg'])), angle_deg=c['angle_deg'], z0=wp['h_w_m'] / 1e3,
+                        tol_m=c['tol_m']))
+    return out
+
+
+def violations_cones(X):
+    """{nom du cône : violation (km, >= 0) à chacun de ses nœuds}  max(0, tan(a) ||(r1, r2)|| - (r3 - z_sommet))."""
+    return {c['nom']: np.maximum(0.0, c['tg'] * np.linalg.norm(X[c['ks'], :2], axis=1) - (X[c['ks'], 2] - c['z0']))
+            for c in cones(len(X) - 1)}
+
+
 def violation_cone(X):
-    """Violation du cône (km, >= 0) aux nœuds concernés : max(0, tan(a) ||(r1, r2)|| - r3)."""
-    ks = noeuds_cone(len(X) - 1)
-    tg = np.tan(np.radians(config.CONE['angle_deg']))
-    return np.maximum(0.0, tg * np.linalg.norm(X[ks, :2], axis=1) - X[ks, 2])
+    """Violations de tous les cônes actifs, mises bout à bout (km, >= 0)."""
+    v = list(violations_cones(X).values())
+    return np.concatenate(v) if v else np.zeros(0)
+
+
+def cones_respectes(X, L):
+    """Chaque cône actif est-il violé de moins que sa tolérance tol_m ?"""
+    tol = {c['nom']: c['tol_m'] for c in cones(len(X) - 1)}
+    return all(v.max(initial=0.0) * L < tol[n] for n, v in violations_cones(X).items())
 
 
 def altitude_lin(m, rb):
@@ -69,6 +102,10 @@ def diagnostic(m, x_init, Xb, Delta, x_but=None):
                       'écart ln %.2f > Delta = %g. Réduire scvx.m_brulee (ergols disponibles : %.0f kg)'
                       % (np.exp(Xb[k, 6]), k, m.lander.m_dry, z_dry - Xb[k, 6], Delta,
                          np.exp(x_init[6]) - m.lander.m_dry))
+    k = len(Xb) - 1
+    if (z_min_final(m) - Xb[k, 6]) / SX[6] > Delta:
+        causes.append('masse finale : la référence finit à %.1f kg, il faut au moins %.1f kg (masse sèche + segment '
+                      'vertical) ; réduire scvx.m_brulee' % (np.exp(Xb[k, 6]), np.exp(z_min_final(m))))
     if not causes:
         causes.append('pas de cause évidente : Delta trop petit pour la référence, T_max trop faible pour freiner '
                       'en t_b, ou pas assez d\'ergols (essayer un Delta plus grand pour voir)')
@@ -119,16 +156,16 @@ def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None,
             if hb >= 0:                             # référence sous la surface : contrainte relâchée à cette itération
                 cons += [hb + n @ (X[k, :3] - Xb[k, :3]) >= h_plancher]
     cons += [X[:, 6] >= np.log(m.lander.m_dry),
+             X[N, 6] >= z_min_final(m),
              X[N, :6] == x_but,
             cp.max(cp.abs(Xs - Xb / SX)) <= Delta]    # vrai max élément par élément
 
     cout = -POIDS_ERGOLS * (X[N, 6] - x_init[6]) + lam * cp.sum(cp.abs(nu))
-    ks = noeuds_cone(N)
-    if len(ks):                                     # cône d'approche, avec marge de violation pénalisée
-        tg = np.tan(np.radians(config.CONE['angle_deg']))
-        s_cone = cp.Variable(len(ks), nonneg=True)  # km
-        cons += [tg * cp.norm(X[k, :2]) - X[k, 2] <= s_cone[i] for i, k in enumerate(ks)]
-        cout = cout + lam * cp.sum(s_cone)
+    for cn in cones(N):                             # cônes d'approche, avec marge de violation pénalisée
+        if len(cn['ks']):
+            s_cone = cp.Variable(len(cn['ks']), nonneg=True)    # km
+            cons += [cn['tg'] * cp.norm(X[k, :2]) - (X[k, 2] - cn['z0']) <= s_cone[i] for i, k in enumerate(cn['ks'])]
+            cout = cout + lam * cp.sum(s_cone)
     pb = cp.Problem(cp.Minimize(cout), cons)
     try:
         pb.solve(solver=config.SCVX['solveur'])

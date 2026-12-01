@@ -120,6 +120,23 @@ def _verifie(P, fichier):
             if not np.allclose(M, M.T) or v.min() < (1e-12 if defpos else -1e-12):
                 err.append('lqr.%s doit être symétrique %s (valeurs propres %s)'
                            % (k, 'définie positive' if defpos else 'positive', np.round(v, 6)))
+    wp = P['design']['waypoint']
+    if not isinstance(wp['actif'], bool):
+        err.append('design.waypoint.actif = %r doit être true ou false' % wp['actif'])
+    if not wp['v_d_ms'] > 0:
+        err.append('design.waypoint.v_d_ms = %g doit être > 0' % wp['v_d_ms'])
+    if not 0 <= wp['h_c_m'] < wp['h_w_m']:
+        err.append('il faut 0 <= design.waypoint.h_c_m < h_w_m (reçu %g, %g)' % (wp['h_c_m'], wp['h_w_m']))
+    wc = wp['cone']
+    if not isinstance(wc['actif'], bool):
+        err.append('design.waypoint.cone.actif = %r doit être true ou false' % wc['actif'])
+    if not 0 < wc['angle_deg'] < 90:
+        err.append('design.waypoint.cone.angle_deg = %g doit être entre 0 et 90' % wc['angle_deg'])
+    if not (isinstance(wc['noeuds'], int) and 1 <= wc['noeuds'] <= mi['n']):
+        err.append('design.waypoint.cone.noeuds = %r doit être un entier entre 1 et mission.n = %r'
+                   % (wc['noeuds'], mi['n']))
+    if not wc['tol_m'] > 0:
+        err.append('design.waypoint.cone.tol_m = %g doit être > 0' % wc['tol_m'])
     rp = P['replanification']
     if not isinstance(rp['actif'], bool):
         err.append('replanification.actif = %r doit être true ou false' % rp['actif'])
@@ -199,7 +216,7 @@ def _applique(P, fichier, vus=()):
 def charge(nom=None):
     """(Re)charge autonomy.yaml + simulation/config/parametres.yaml (section `simulation`), puis la config de test
     `nom` par-dessus si elle est donnée (voir trouve_config)."""
-    global P, FICHIER, SIM, ORBITE, H_P, T_LEAD, T_B, N, T_MIN, CIBLAGE, SCVX, BOUCLE, CONE, MONTE_CARLO, LQR, ARRIVEE, REPLANIF
+    global P, FICHIER, SIM, ORBITE, H_P, T_LEAD, T_B, N, T_MIN, CIBLAGE, SCVX, BOUCLE, CONE, MONTE_CARLO, LQR, ARRIVEE, REPLANIF, DESIGN
     P, fichier = _lit(DEFAUT), DEFAUT
     P['simulation'] = copy.deepcopy(P_SIM)              # copie : parametres.yaml n'est jamais modifié
     if nom:
@@ -217,6 +234,7 @@ def charge(nom=None):
     T_MIN = float(SIM['lander']['t_min'])   # N : poussée minimale (simulation.lander.t_min)
     CIBLAGE, SCVX, BOUCLE, CONE = P['ciblage'], P['scvx'], P['boucle'], P['cone']
     MONTE_CARLO, LQR, ARRIVEE, REPLANIF = P['monte_carlo'], P['lqr'], P['arrivee'], P['replanification']
+    DESIGN = P['design']
     descent.G0 = float(SIM['g0'])  # lu à l'appel par Lander.alpha
     return P
 
@@ -225,7 +243,11 @@ charge()
 
 
 def x_but():
-    """État visé à t_N (6 composantes : position km, vitesse km/s, repère du site), depuis la section arrivee."""
+    """État visé à t_N (6 composantes : position km, vitesse km/s, repère du site) : le waypoint (h_w e_z, -v_d e_z)
+    si design.waypoint.actif, sinon la section arrivee."""
+    wp = DESIGN['waypoint']
+    if wp['actif']:
+        return np.array([0.0, 0.0, wp['h_w_m'], 0.0, 0.0, -wp['v_d_ms']]) / 1e3
     return np.r_[np.asarray(ARRIVEE['position_m'], float), np.asarray(ARRIVEE['vitesse_ms'], float)] / 1e3
 
 

@@ -3,10 +3,6 @@
 # L'écart et l'erreur de vitesse du Monte Carlo sont mesurés par rapport à ce point.
 # Lancer :  python -m autonomy.tests.test_auto_lqr_stationnaire_50m.test_auto_lqr_stationnaire_50m
 # Résultats : dans ce dossier.
-arrivee:
-  position_m: [0.0, 0.0, 50.0]    # m : x sud, y est, z verticale du site
-  vitesse_ms: [0.0, 0.0, 0.0]     # m/s : stationnaire
-
 scvx:
   marge_poussee: 0.05
 
@@ -25,5 +21,18 @@ lqr:
   r:  [1.0e-2, 1.0e-2, 1.0e-2]                                  
   Q:                        
   QN:                        
-  R:                          
+  R:
+
+design:
+  waypoint:
+    actif: true
+    h_w_m: 50.0               # m
+    v_d_ms: 1.0               # m/s
+    h_c_m: 0.0                # m : 0 = pas de coupure ; ex. 4.0 (v_contact 1,38 m/s avec v_d = 1 m/s)
+    cone:                     # cône de sommet le waypoint : tan(angle) ||(r1, r2)|| <= r3 - h_w
+      actif: true
+      angle_deg: 30.0
+      noeuds: 10
+cone:
+  actif: false            
 

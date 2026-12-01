@@ -1,0 +1,23 @@
+{
+ "statut": "convergé",
+ "iterations": 16.0,
+ "ergols_kg": 67.9601906049885,
+ "marge_ergols_kg": 3.363642631282346,
+ "poussee_max_N": 135.99989306878868,
+ "duree_a_T_max_s": 1480.0,
+ "nu_max": 2.6231227794262174e-12,
+ "defaut_r_m": 3.133391793387845e-08,
+ "defaut_v_ms": 2.315727245864418e-09,
+ "duree_calcul_s": 6.283210277557373,
+ "erreur_rejeu_r_m": 4.624518489433839e-06,
+ "erreur_rejeu_v_ms": 3.4824701238997157e-09,
+ "iterations_avant": 10.0,
+ "ergols_avant_kg": 67.908631241065,
+ "waypoint_vh_ms": 3.1636376904076738e-09,
+ "waypoint_vz_ms": -0.9999999985443233,
+ "waypoint_ecart_m": 4.624518489433839e-06,
+ "m_vert_kg": 1.3169052980041442,
+ "marge_masse_kg": 2.0467373332782017,
+ "v_contact_ms": 1.0,
+ "duree_verticale_s": 50.0
+}

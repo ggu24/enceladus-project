@@ -1,0 +1,14 @@
+{
+ "statut": "convergé",
+ "iterations": 13.0,
+ "ergols_kg": 68.45911627650162,
+ "marge_ergols_kg": 2.8647169597692255,
+ "poussee_max_N": 129.19994689508766,
+ "duree_a_T_max_s": 1500.0,
+ "nu_max": 1.7301807486603857e-12,
+ "defaut_r_m": 6.4407191386343e-08,
+ "defaut_v_ms": 3.8187020964772705e-09,
+ "duree_calcul_s": 4.206242799758911,
+ "erreur_rejeu_r_m": 7.683415048317915e-06,
+ "erreur_rejeu_v_ms": 5.641428133356036e-09
+}
