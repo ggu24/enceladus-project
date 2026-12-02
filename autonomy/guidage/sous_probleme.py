@@ -15,8 +15,9 @@ Autour d'une référence (Xb, Wb) et de sa linéarisation (A, B, c) [discretisat
           ||(x_k - xb_k) / S_x||_inf <= Delta                         (région de confiance)
           tan(a) ||(r1, r2)_k|| - r3_k <= s_k, s_k >= 0   (k >= N - n_c) (cône d'approche, si cone.actif ;
                                                                       + lambda * sum s_k dans le coût)
-          tan(a') ||(r1, r2)_k|| - (r3_k - h_w) <= s'_k   (k >= N - n_c') (cône au waypoint, si
-                                                                      design.waypoint.cone.actif ; idem)
+          tan(a') ||(r1, r2)_k|| - (r3_k - h_w) + b_c,k <= s'_k  (k >= N - n_c') (cône au waypoint, si
+                                                    design.waypoint.cone.actif ; b_c : marges CCSOC, sinon 0)
+          (marges données : sigma_k <= (T_max - b_T,k) ... au lieu de (1 - marge_poussee) T_max)
 
 Mise à l'échelle : on résout sur des variables réduites (x / S_x, u / S_U) pour que le solveur voie des nombres d'ordre 1.
 """
@@ -39,40 +40,45 @@ def noeuds_cone(N):
     return np.arange(max(1, N - int(config.CONE['noeuds'])), N)
 
 
-def cones(N):
-    """Cônes d'approche actifs, chacun :  tan(angle) ||(r1, r2)|| <= r3 - z_sommet  sur ses nœuds.
-      site     : section cone, sommet au site (z_sommet = 0) ;
-      waypoint : design.waypoint.cone (si le waypoint est actif), sommet au waypoint (z_sommet = h_w).
-    Renvoie une liste de dicts : nom, ks (nœuds), tg = tan(angle), angle_deg, z0 (km), tol_m."""
+def cones(N, marges=None):
+    """Cônes d'approche actifs, chacun :  tan(angle) ||(r1, r2)|| - (r3 - z_sommet) <= -b_k  sur ses nœuds.
+      site     : section cone, sommet au site (z_sommet = 0), b = 0 ;
+      waypoint : design.waypoint.cone (si le waypoint est actif), sommet au waypoint (z_sommet = h_w),
+                 b_k = marges['b_cone'][k] (km, CCSOC étape B) ou 0.
+    Renvoie une liste de dicts : nom, ks (nœuds), tg = tan(angle), angle_deg, z0 (km), b (km, par nœud de ks), tol_m."""
     out = []
     if config.CONE['actif']:
-        out.append(dict(nom='site', ks=noeuds_cone(N), tg=np.tan(np.radians(config.CONE['angle_deg'])),
-                        angle_deg=config.CONE['angle_deg'], z0=0.0, tol_m=config.CONE['tol_m']))
+        ks = noeuds_cone(N)
+        out.append(dict(nom='site', ks=ks, tg=np.tan(np.radians(config.CONE['angle_deg'])),
+                        angle_deg=config.CONE['angle_deg'], z0=0.0, b=np.zeros(len(ks)), tol_m=config.CONE['tol_m']))
     wp = config.DESIGN['waypoint']
     c = wp['cone']
     if wp['actif'] and c['actif']:
-        out.append(dict(nom='waypoint', ks=np.arange(max(1, N - int(c['noeuds'])), N),
-                        tg=np.tan(np.radians(c['angle_deg'])), angle_deg=c['angle_deg'], z0=wp['h_w_m'] / 1e3,
-                        tol_m=c['tol_m']))
+        ks = np.arange(max(1, N - int(c['noeuds'])), N)
+        b = np.asarray(marges['b_cone'], float)[ks] if marges is not None else np.zeros(len(ks))
+        out.append(dict(nom='waypoint', ks=ks, tg=np.tan(np.radians(c['angle_deg'])), angle_deg=c['angle_deg'],
+                        z0=wp['h_w_m'] / 1e3, b=b, tol_m=c['tol_m']))
     return out
 
 
-def violations_cones(X):
-    """{nom du cône : violation (km, >= 0) à chacun de ses nœuds}  max(0, tan(a) ||(r1, r2)|| - (r3 - z_sommet))."""
-    return {c['nom']: np.maximum(0.0, c['tg'] * np.linalg.norm(X[c['ks'], :2], axis=1) - (X[c['ks'], 2] - c['z0']))
-            for c in cones(len(X) - 1)}
+def violations_cones(X, marges=None):
+    """{nom du cône : violation (km, >= 0) à chacun de ses nœuds}
+    max(0, tan(a) ||(r1, r2)|| - (r3 - z_sommet) + b)   (b : marge du nominal, 0 hors CCSOC étape B)."""
+    return {c['nom']: np.maximum(0.0, c['tg'] * np.linalg.norm(X[c['ks'], :2], axis=1) - (X[c['ks'], 2] - c['z0'])
+                                 + c['b'])
+            for c in cones(len(X) - 1, marges)}
 
 
-def violation_cone(X):
+def violation_cone(X, marges=None):
     """Violations de tous les cônes actifs, mises bout à bout (km, >= 0)."""
-    v = list(violations_cones(X).values())
+    v = list(violations_cones(X, marges).values())
     return np.concatenate(v) if v else np.zeros(0)
 
 
-def cones_respectes(X, L):
-    """Chaque cône actif est-il violé de moins que sa tolérance tol_m ?"""
-    tol = {c['nom']: c['tol_m'] for c in cones(len(X) - 1)}
-    return all(v.max(initial=0.0) * L < tol[n] for n, v in violations_cones(X).items())
+def cones_respectes(X, L, marges=None):
+    """Chaque cône actif (avec ses marges) est-il violé de moins que sa tolérance tol_m ?"""
+    tol = {c['nom']: c['tol_m'] for c in cones(len(X) - 1, marges)}
+    return all(v.max(initial=0.0) * L < tol[n] for n, v in violations_cones(X, marges).items())
 
 
 def altitude_lin(m, rb):
@@ -119,7 +125,7 @@ def verifier_solution(r):
     return r
 
 
-def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None, lam=None):
+def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None, lam=None, marges=None):
     """Résout le SOCP. Renvoie un dict : statut, X (N+1, 7), W (N, 4), nu (N, 7, réduit), nu_max, cout_predit.
     En cas d'échec, seulement statut et diagnostic (verifier_solution(r) lève alors une erreur explicite)."""
     SX, SU = np.asarray(config.SCVX['sx'], float), float(config.SCVX['su'])
@@ -132,7 +138,10 @@ def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None,
     if Delta <= 0:
         raise ValueError('Delta doit être > 0 (reçu %g)' % Delta)
     x_but = config.x_but() if x_but is None else np.asarray(x_but, float)
-    T_max = (1 - config.SCVX['marge_poussee']) * m.lander.T_max / m.L
+    if marges is None:                              # plafond de poussée par nœud (unités du modèle)
+        T_max = np.full(N, (1 - config.SCVX['marge_poussee']) * m.lander.T_max / m.L)
+    else:                                           # CCSOC étape B : T_max - b_T,k (remplace marge_poussee)
+        T_max = (m.lander.T_max - np.asarray(marges['b_T'], float)) / m.L
     T_min = m.lander.T_min / m.L
 
     Xs = cp.Variable((N + 1, 7))                    # état réduit
@@ -147,7 +156,7 @@ def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None,
         zb = Xb[k, 6]
         cons += [X[k + 1] == A[k] @ X[k] + B[k] @ cp.hstack([U[k], S[k]]) + c[k] + cp.multiply(SX, nu[k]),
                  cp.norm(Us[k]) <= Ss[k],
-                 S[k] <= T_max * np.exp(-zb) * (1 - (X[k, 6] - zb))]
+                 S[k] <= T_max[k] * np.exp(-zb) * (1 - (X[k, 6] - zb))]
         if T_min > 0:
             d = X[k, 6] - zb
             cons += [S[k] >= T_min * np.exp(-zb) * (1 - d + cp.square(d) / 2)]
@@ -161,10 +170,11 @@ def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None,
             cp.max(cp.abs(Xs - Xb / SX)) <= Delta]    # vrai max élément par élément
 
     cout = -POIDS_ERGOLS * (X[N, 6] - x_init[6]) + lam * cp.sum(cp.abs(nu))
-    for cn in cones(N):                             # cônes d'approche, avec marge de violation pénalisée
+    for cn in cones(N, marges):                     # cônes d'approche, avec marge de violation pénalisée
         if len(cn['ks']):
             s_cone = cp.Variable(len(cn['ks']), nonneg=True)    # km
-            cons += [cn['tg'] * cp.norm(X[k, :2]) - (X[k, 2] - cn['z0']) <= s_cone[i] for i, k in enumerate(cn['ks'])]
+            cons += [cn['tg'] * cp.norm(X[k, :2]) - (X[k, 2] - cn['z0']) + cn['b'][i] <= s_cone[i]
+                     for i, k in enumerate(cn['ks'])]
             cout = cout + lam * cp.sum(s_cone)
     pb = cp.Problem(cp.Minimize(cout), cons)
     try:
@@ -176,4 +186,4 @@ def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None,
         return dict(statut=pb.status, diagnostic=diagnostic(m, x_init, Xb, Delta, x_but))
     return dict(statut=pb.status, X=X.value, W=np.c_[U.value, S.value], nu=nu.value,
                 nu_max=float(np.abs(nu.value).max()), cout_predit=float(pb.value),
-                cone_m=float(violation_cone(X.value).max(initial=0.0) * m.L))
+                cone_m=float(violation_cone(X.value, marges).max(initial=0.0) * m.L))

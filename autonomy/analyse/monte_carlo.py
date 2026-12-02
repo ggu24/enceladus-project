@@ -73,6 +73,7 @@ def vol(m, cr, t, xi, X, W, e, K=None):
     Rp = rotation(e['pointage'])
     N = len(W)
     Xv, dT, sat, dv = [x], [], 0, 0.0
+    sat_k = np.zeros(N)                                         # 1 si la poussée commandée est saturée au nœud k
     Tmax, Tmin = la.T_max / m.L, la.T_min / m.L                   # unités du modèle (kg km/s^2)
     rp = config.REPLANIF if (K is not None and config.REPLANIF['actif']) else None
     Xc, Wc, Kc, k0 = X, W, K, 0                                 # plan suivi (commence au nœud k0) et ses gains
@@ -92,9 +93,12 @@ def vol(m, cr, t, xi, X, W, e, K=None):
             if nT > Tmax or (0 < nT < Tmin):
                 T *= min(max(nT, Tmin), Tmax) / nT
                 sat += 1
+                sat_k[k] = 1
             dT.append(np.linalg.norm(T - p[:3]) * m.L)
             dv += dT[-1] * (t[k + 1] - t[k]) / np.exp(x[6])          # m/s : Delta v de la correction
             p = np.r_[T, np.linalg.norm(T)]
+        if 'gates_a' in e:                                      # Gates : erreur d'exécution APRÈS saturation,
+            p = gates(p, e['gates_a'][k], e['gates_p'][k])      # indépendante d'un intervalle à l'autre
         p = p * (1 + e['biais'] + e['bruit'][k])
         p[:3] = Rp @ p[:3]
         x = pas_exact(mv, x, p * np.exp(-x[6]), t[k], t[k + 1])  # pas_exact retrouve p = e^z w
@@ -105,7 +109,22 @@ def vol(m, cr, t, xi, X, W, e, K=None):
                                   correction_somme_N=float(np.sum(dT)), correction_somme2_N2=float(np.sum(np.square(dT))),
                                   correction_dv_ms=dv,
                                   replanifications=n_rep, replan_irrealisables=n_nc,
-                                  replan_duree_moy_s=t_rep / n_rep if n_rep else 0.0)
+                                  replan_duree_moy_s=t_rep / n_rep if n_rep else 0.0, sat_noeuds=sat_k)
+
+
+def gates(p, ea, ep):
+    """Erreur d'exécution de poussée (modèle de Gates) sur p = (T, Gamma) : amplitude relative ea le long de T,
+    pointage ep (2 composantes, rad) perpendiculaire : T' = T + ||T|| (ea t + ep_1 e_1 + ep_2 e_2), Gamma' = ||T'||."""
+    T = p[:3]
+    nT = np.linalg.norm(T)
+    if nT < 1e-15:
+        return p
+    th = T / nT
+    a = np.array([1.0, 0, 0]) if abs(th[0]) < 0.9 else np.array([0, 1.0, 0])
+    e1 = np.cross(th, a); e1 /= np.linalg.norm(e1)
+    e2 = np.cross(th, e1)
+    T2 = T + nT * (ea * th + ep[0] * e1 + ep[1] * e2)
+    return np.r_[T2, np.linalg.norm(T2)]
 
 
 def realisable(m, s):
@@ -174,16 +193,22 @@ def _un_vol(e):
     r = mesures(m, Xv, mv)
     r.update(info)
     r['succes'] = succes(r)
+    sat_k = r.pop('sat_noeuds')
     if etat_final:
         r['x_final'] = Xv[-1]
         r['X_vol'] = Xv
+        r['sat_noeuds'] = sat_k
     return r
 
 
-def monte_carlo(m, t, xi, X, W, n=None, sigma=None, graine=None, K=None, etat_final=False, bruit_etat=None):
+def monte_carlo(m, t, xi, X, W, n=None, sigma=None, graine=None, K=None, etat_final=False, bruit_etat=None,
+                gates_sigma=None):
     """n vols (défaut : monte_carlo.n_tirages), boucle ouverte ou fermée (gains K : T = T_plan - K dx). Même graine =
     mêmes réalités, donc les lois de commande sont comparées sur les mêmes tirages. Renvoie dict : mesures (tableaux
-    de n), succes, tirages ; et, si etat_final, x_final (n, 7) l'état vrai à t_N et X_vol (n, N+1, 7) aux nœuds.
+    de n), succes, tirages ; et, si etat_final, x_final (n, 7) l'état vrai à t_N, X_vol (n, N+1, 7) aux nœuds et
+    sat_noeuds (n, N) (1 si la poussée commandée est saturée).
+    gates_sigma : (sigma_a, sigma_p en rad) : erreur d'exécution de Gates tirée à chaque intervalle et appliquée à la
+    poussée commandée après saturation (graine + 20011, les autres tirages ne changent pas).
     bruit_etat : covariances W_k (N, 7, 7, diagonales) d'un bruit blanc additif sur l'état après chaque pas, tiré
     avec une graine à part (graine + 10007) : les autres tirages ne changent pas."""
     global _CTX
@@ -192,6 +217,11 @@ def monte_carlo(m, t, xi, X, W, n=None, sigma=None, graine=None, K=None, etat_fi
     sigma = mc['sigma'] if sigma is None else sigma
     rng = np.random.default_rng(mc['graine'] if graine is None else graine)
     tirages = [tire(rng, sigma, len(W)) for _ in range(n)]
+    if gates_sigma is not None:
+        rg = np.random.default_rng((mc['graine'] if graine is None else graine) + 20011)
+        for e in tirages:
+            e['gates_a'] = gates_sigma[0] * rg.standard_normal(len(W))
+            e['gates_p'] = gates_sigma[1] * rg.standard_normal((len(W), 2))
     if bruit_etat is not None:
         rw = np.random.default_rng((mc['graine'] if graine is None else graine) + 10007)
         sw = np.sqrt(np.array([np.diag(Wk) for Wk in bruit_etat]))          # (N, 7)

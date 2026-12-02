@@ -23,8 +23,13 @@ Paramètres : autonomy/config/autonomy.yaml, section ccsoc.
 import time
 import numpy as np
 import cvxpy as cp
+from scipy.stats import norm, chi2
 from autonomy import config
 from autonomy.guidage.lqr import modele_ecart
+
+
+class SDPInfaisable(RuntimeError):
+    """Le SDP du CCSOC n'a pas de solution."""
 
 
 def sigma0(m, xi):
@@ -38,6 +43,73 @@ def bruit_processus(N):
     """W_k (N, 7, 7), unités du modèle : bruit blanc de régularisation (ccsoc.w_sigma, par intervalle)."""
     r, v, z = config.CCSOC['w_sigma']
     return np.tile(np.diag([(r / 1e3) ** 2] * 3 + [(v / 1e3) ** 2] * 3 + [z ** 2]), (N, 1, 1))
+
+
+def bruit_gates(m, X, W, B):
+    """Part de W_k due à l'erreur d'exécution de Gates (N, 7, 7), unités du modèle (0 si ccsoc.gates.actif est faux) :
+    Q_T,k = sigma_a^2 ||T_k||^2 t t' + sigma_p^2 ||T_k||^2 (I - t t')  (N^2, T_k = poussée du plan),  W_k = B Q_T B' / L^2."""
+    g, N, L = config.CCSOC['gates'], len(W), m.L
+    Wg = np.zeros((N, 7, 7))
+    if not g['actif']:
+        return Wg
+    sa, sp = g['sigma_a'], np.radians(g['sigma_p_deg'])
+    T = np.exp(X[:-1, 6])[:, None] * W[:, :3] * L
+    for k in range(N):
+        nT = np.linalg.norm(T[k])
+        if nT < 1e-12:
+            continue
+        th = T[k] / nT
+        Q = nT ** 2 * (sa ** 2 * np.outer(th, th) + sp ** 2 * (np.eye(3) - np.outer(th, th)))
+        Wg[k] = B[k] @ Q @ B[k].T / L ** 2
+    return Wg
+
+
+def bruit_total(m, X, W, B):
+    """W_k = régularisation (ccsoc.w_sigma) + Gates (si actif)."""
+    return bruit_processus(len(W)) + bruit_gates(m, X, W, B)
+
+
+def donnees_proba(m, X, W):
+    """Données des contraintes en probabilité autour du nominal (X, W), unités du modèle sauf mention :
+      cône au waypoint (fenêtre ks) : g(r) = tan(a) ||r_h|| - (r_3 - h_w) <= 0, a_k = grad g(r_k) (7), marge
+          m_k = -g(r_k) (km), q_c = Phi^-1(1 - eps_cone_total / len(ks)) (Boole) ;
+      poussée (tous les nœuds) : t_k, ||T_k|| (N), T_lim,k = T_max - ||T_k|| (N), direction[k] (contrainte
+          directionnelle, sinon en norme), q_u = Phi^-1(1 - eps_poussee), chi = sqrt(chi2_3(1 - eps_poussee))."""
+    from autonomy.guidage.sous_probleme import cones
+    cs, N, L = config.CCSOC, len(W), m.L
+    out = dict(ks=np.arange(0, dtype=int))
+    cw = next((c for c in cones(N) if c['nom'] == 'waypoint'), None)
+    if cw is not None:
+        ks = cw['ks']
+        rh = X[ks, :2]
+        nh = np.linalg.norm(rh, axis=1)
+        a = np.zeros((len(ks), 7))
+        a[:, :2] = cw['tg'] * rh / np.maximum(nh, 1e-12)[:, None]
+        a[:, 2] = -1.0
+        out.update(ks=ks, a=a, marge=-(cw['tg'] * nh - (X[ks, 2] - cw['z0'])), tg=cw['tg'], z0=cw['z0'],
+                   eps_c=cs['eps_cone_total'] / len(ks), q_c=norm.ppf(1 - cs['eps_cone_total'] / len(ks)))
+    T = np.exp(X[:-1, 6])[:, None] * W[:, :3] * L
+    nT = np.linalg.norm(T, axis=1)
+    out.update(t=T / np.maximum(nT, 1e-12)[:, None], nT=nT, T_lim=m.lander.T_max - nT,
+               direction=nT >= cs['seuil_direction'] * m.lander.T_max, eps_u=cs['eps_poussee'],
+               q_u=norm.ppf(1 - cs['eps_poussee']), chi=np.sqrt(chi2.ppf(1 - cs['eps_poussee'], 3)))
+    return out
+
+
+def ecarts_types(pr, S, K, L):
+    """Écarts-types prédits par des covariances S (N+1, 7, 7) et des gains K (loi T = T_plan + K dx) :
+    sigma_c (fenêtre du cône, km) de a' dx, et sigma_T (N,) de la correction de poussée (N) le long de t_k
+    (directionnel) ou sqrt(lambda_max) (norme). Renvoie aussi les marges nécessaires q_c sigma_c (km) et
+    q_u sigma_T ou chi sqrt(lambda_max) (N)."""
+    sc = np.array([np.sqrt(a @ S[k] @ a) for a, k in zip(pr.get('a', []), pr['ks'])])
+    sT, bT = np.empty(len(K)), np.empty(len(K))
+    for k in range(len(K)):
+        C = L ** 2 * K[k] @ S[k] @ K[k].T                       # covariance de dT (N^2)
+        if pr['direction'][k]:
+            sT[k] = np.sqrt(max(pr['t'][k] @ C @ pr['t'][k], 0.0)); bT[k] = pr['q_u'] * sT[k]
+        else:
+            sT[k] = np.sqrt(max(np.linalg.eigvalsh(C).max(), 0.0)); bT[k] = pr['chi'] * sT[k]
+    return dict(sigma_c=sc, sigma_T=sT, besoin_c=pr.get('q_c', 0.0) * sc, besoin_T=bT)
 
 
 def sigma_f(cov_lqr_mc=None, cov_lqr_prop=None):
@@ -68,10 +140,14 @@ def _sym(M):
     return (M + M.T) / 2                       # les blocs sont exactement transposés : _sym(M) = M, cvxpy le voit
 
 
-def ccsoc(m, t, X, W, S0, Sf, Wp=None, A=None, B=None, K_ref=None, verbose=True):
+def ccsoc(m, t, X, W, S0, Sf, Wp=None, A=None, B=None, K_ref=None, proba=None, verbose=True):
     """Résout le SDP. A, B : modèle d'écart (lqr.modele_ecart, recalculé si absent). K_ref : gains d'une loi de
     référence (convention T = T_plan + K dx ; ex. -K_lqr) dont les écarts-types propagés servent d'échelles D_k
-    (sinon D = sqrt(diag(S_0)) partout). Renvoie un dict :
+    (sinon D = sqrt(diag(S_0)) partout). proba : donnees_proba(...) pour ajouter les contraintes en probabilité
+    (étape B), linéaires en S_k et Y_k :
+        cône      q_c^2 a_k' S_k a_k <= m_k^2
+        poussée   q_u^2 t_k' Y_k t_k <= T_lim,k^2   (directionnel)   ou   Y_k <= (T_lim,k / chi)^2 I   (norme)
+    (Y_k est la covariance de dT en N^2 dans l'espace normalisé : dT~ en N.) Lève SDPInfaisable. Renvoie un dict :
       K (N, 3, 7)        gains, unités du modèle, loi T = T_plan + K dx (passer -K à monte_carlo.vol)
       S (N+1, 7, 7)      covariances du SDP (unités du modèle)
       A, B, Wp           modèle d'écart et bruit utilisés
@@ -101,14 +177,29 @@ def ccsoc(m, t, X, W, S0, Sf, Wp=None, A=None, B=None, K_ref=None, verbose=True)
         M = At[k] @ S[k] + Bt[k] @ U[k]
         cons += [_sym(cp.bmat([[S[k + 1] - Wt[k], M], [M.T, S[k]]])) >> 0,
                  _sym(cp.bmat([[Y[k], U[k]], [U[k].T, S[k]]])) >> 0]
-    pb = cp.Problem(cp.Minimize(sum(cp.trace(y) for y in Y)), cons)
+    if proba is not None:
+        for a, k, mk in zip(proba.get('a', []), proba['ks'], proba.get('marge', [])):
+            at = Dm[k] @ a                                    # a' S a = a~' S~ a~  (km^2)
+            cons += [proba['q_c'] ** 2 * (at @ S[k] @ at) <= max(mk, 0.0) ** 2]
+        for k in range(N):
+            tl = max(proba['T_lim'][k], 0.0)
+            if proba['direction'][k]:
+                th = proba['t'][k]
+                cons += [proba['q_u'] ** 2 * (th @ Y[k] @ th) <= tl ** 2]
+            else:
+                cons += [_sym((tl / proba['chi']) ** 2 * np.eye(3) - Y[k]) >> 0]
+    cout = sum(cp.trace(y) for y in Y)
+    pt = float(config.CCSOC['poids_trace_sigma'])
+    if pt > 0:                                         # rend la relaxation serrée (S_k minimale pour des gains donnés)
+        cout = cout + pt * sum(cp.trace(sk) for sk in S[1:])
+    pb = cp.Problem(cp.Minimize(cout), cons)
     sv = solveur()
     tic = time.time()
     pb.solve(solver=sv)
     duree = time.time() - tic
     if pb.status not in ('optimal', 'optimal_inaccurate'):
-        raise RuntimeError('CCSOC : SDP %s (solveur %s). S_f trop petite pour la dispersion initiale ? '
-                           '(ccsoc.sigma_f)' % (pb.status, sv))
+        raise SDPInfaisable('CCSOC : SDP %s (solveur %s)%s' % (pb.status, sv, '' if proba is not None else
+                            '. S_f trop petite pour la dispersion initiale ? (ccsoc.sigma_f)'))
     res = {}
     ex = getattr(pb.solver_stats, 'extra_stats', None)
     for k in ('r_prim', 'r_dual', 'gap_abs', 'gap_rel', 'iterations'):
@@ -131,8 +222,9 @@ def ccsoc(m, t, X, W, S0, Sf, Wp=None, A=None, B=None, K_ref=None, verbose=True)
                                               [(At[k] @ St[k] + Bt[k] @ U[k].value).T, St[k]]])).min()
                  for k in range(N)))
     res['viol_lmi_min'] = float(vp)
-    out = dict(K=K, S=np.array([Dm[k] @ St[k] @ Dm[k] for k in range(N + 1)]), A=A, B=B, Wp=Wp, relaxation=relax,
-               statut=pb.status, cout=float(pb.value), solveur=sv, duree_s=duree, residus=res)
+    out = dict(K=K, S=np.array([Dm[k] @ St[k] @ Dm[k] for k in range(N + 1)]), Y=np.array([y.value for y in Y]),
+               A=A, B=B, Wp=Wp, relaxation=relax,
+               statut=pb.status, cout=float(sum(np.trace(y.value) for y in Y)), solveur=sv, duree_s=duree, residus=res)
     if verbose:
         print('SDP CCSOC (%s) : %s en %.1f s, coût E sum ||dT||^2 = %.4g N^2 | %s'
               % (sv, pb.status, duree, out['cout'], ', '.join('%s %.2e' % kv for kv in res.items())))
@@ -146,3 +238,77 @@ def propage(A, B, K, S0, Wp):
         F = A[k] + B[k] @ K[k]
         S.append(F @ S[-1] @ F.T + Wp[k])
     return np.array(S)
+
+
+def besoins_sdp(pr, r):
+    """Marges nécessaires d'après le SDP (S_k et Y_k, conservatifs si la relaxation n'est pas serrée) :
+    cône q_c sqrt(a' S a) (km, fenêtre), poussée q_u sqrt(t' Y t) ou chi sqrt(lambda_max(Y)) (N)."""
+    bc = np.array([pr['q_c'] * np.sqrt(max(a @ r['S'][k] @ a, 0.0)) for a, k in zip(pr.get('a', []), pr['ks'])])
+    bT = np.array([pr['q_u'] * np.sqrt(max(pr['t'][k] @ Y @ pr['t'][k], 0.0)) if pr['direction'][k] else
+                   pr['chi'] * np.sqrt(max(np.linalg.eigvalsh(Y).max(), 0.0)) for k, Y in enumerate(r['Y'])])
+    return bc, bT
+
+
+def boucle_marges(m, xi, t, S0, Sf, b_c, b_T, verbose=True):
+    """Boucle sur les marges du nominal (étape B) : SCvx(b) -> modèle d'écart, W_k (Gates) -> SDP avec contraintes en
+    probabilité -> b <- facteur x besoin du SDP, jusqu'à max|db_c| < tol_cone_m et max|db_T| < tol_poussee_N, ou
+    ccsoc.marges.itmax itérations. SDP infaisable : relancé sans les contraintes en probabilité ; s'il passe, ce sont
+    les marges qui manquent (b x facteur_infaisable, signalé), sinon S_f est inatteignable (arrêt).
+    b_c (N+1,) m, b_T (N,) N : marges initiales. Renvoie dict : s (SCvx), r (SDP), pr, b_c, b_T (celles du nominal s),
+    historique (une ligne par itération), converge."""
+    from autonomy.guidage.scvx import scvx
+    from autonomy.guidage.lqr import gains
+    mg, N, L = config.CCSOC['marges'], len(t) - 1, m.L
+    b_c, b_T = np.array(b_c, float), np.array(b_T, float)
+    hist, conv, fin = [], False, None
+    if verbose:
+        print(' it   max b_c   max b_T   masse finale   SCvx        SDP        coût (N^2)   max|db_c|  max|db_T|  note')
+        print('        m         N          kg')
+    for it in range(int(mg['itmax'])):
+        # SCvx repart de la référence initiale à chaque itération : depuis le nominal précédent, il s'arrête sur
+        # boucle.tol_dx avant d'avoir repris la poussée libérée par une marge plus petite (marge réelle > b_T)
+        s = scvx(m, xi, t, verbose=False, marges=dict(b_cone=b_c / 1e3, b_T=b_T))
+        X, W = s['X'], s['W']
+        A, B = modele_ecart(m, t, X, W)
+        Wp = bruit_total(m, X, W, B)
+        K_ref = -gains(m, t, X, W)[0]
+        pr = donnees_proba(m, X, W)
+        ligne = dict(it=it, b_c_max=b_c.max(), b_T_max=b_T.max(), masse_finale=np.exp(X[-1, 6]), scvx=s['statut'])
+        try:
+            r = ccsoc(m, t, X, W, S0, Sf, Wp=Wp, A=A, B=B, K_ref=K_ref, proba=pr, verbose=False)
+        except SDPInfaisable:
+            try:
+                ccsoc(m, t, X, W, S0, Sf, Wp=Wp, A=A, B=B, K_ref=K_ref, verbose=False)
+            except SDPInfaisable:
+                raise SDPInfaisable('boucle sur les marges, itération %d : SDP infaisable même sans les contraintes '
+                                    'en probabilité : S_f inatteignable sur ce nominal (ccsoc.sigma_f)' % it)
+            ligne.update(sdp='infaisable', cout=np.nan, db_c=np.nan, db_T=np.nan,
+                         note='contraintes en proba infaisables : b x %g' % mg['facteur_infaisable'])
+            hist.append(ligne)
+            if verbose:
+                print('%3d %9.3f %9.3f %12.3f   %-10s  %-10s %10s %10s %10s  %s' % (it, ligne['b_c_max'], ligne['b_T_max'],
+                      ligne['masse_finale'], s['statut'][:10], 'infaisable', '-', '-', '-', ligne['note']))
+            b_c, b_T = b_c * mg['facteur_infaisable'], b_T * mg['facteur_infaisable']
+            continue
+        bc, bT = besoins_sdp(pr, r)
+        nb_c = np.zeros(N + 1)
+        nb_c[pr['ks']] = mg['facteur'] * bc * 1e3                   # km -> m
+        nb_T = mg['facteur'] * bT
+        db_c, db_T = np.abs(nb_c - b_c).max(), np.abs(nb_T - b_T).max()
+        ligne.update(sdp=r['statut'], cout=r['cout'], db_c=db_c, db_T=db_T, note='')
+        hist.append(ligne)
+        fin = dict(s=s, r=r, pr=pr, b_c=b_c.copy(), b_T=b_T.copy(), Wp=Wp, K_ref=K_ref)
+        if verbose:
+            print('%3d %9.3f %9.3f %12.3f   %-10s  %-10s %10.4g %10.3g %10.3g' % (it, ligne['b_c_max'], ligne['b_T_max'],
+                  ligne['masse_finale'], s['statut'][:10], r['statut'][:10], r['cout'], db_c, db_T))
+        if db_c < mg['tol_cone_m'] and db_T < mg['tol_poussee_N']:
+            conv = True
+            break
+        b_c, b_T = nb_c, nb_T
+    if fin is None:
+        raise SDPInfaisable('boucle sur les marges : aucun SDP faisable en %d itérations' % mg['itmax'])
+    if verbose:
+        print('boucle sur les marges : %s en %d itérations' % ('convergée' if conv else 'NON convergée', len(hist)))
+    fin.update(historique=hist, converge=conv)
+    return fin
+

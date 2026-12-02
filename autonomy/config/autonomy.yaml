@@ -175,3 +175,21 @@ ccsoc:
     position_m: [1.0, 1.0, 1.0]       # (manuel) écart-type max au point visé, par axe
     vitesse_ms: [0.01, 0.01, 0.01]    # (manuel)
   solveur: auto               # auto : MOSEK s'il est installé, sinon CLARABEL ; ou un solveur cvxpy (SCS...)
+  poids_trace_sigma: 0.0      # + poids x sum tr(S~_k) (espace normalisé) dans le coût : rend la relaxation serrée
+                              # (S_k unique et minimale) ; 0 = coût de la spec, sum tr(Y_k) seul
+  # Étape B : bruit d'exécution de Gates, contraintes en probabilité (cône au waypoint, poussée), marges du nominal
+  gates:                      # erreur de poussée indépendante à chaque intervalle :
+    actif: false              #   Q_T = sigma_a^2 ||T||^2 t t' + sigma_p^2 ||T||^2 (I - t t')  ->  W_k += B Q_T B'
+    sigma_a: 0.01             # amplitude, relatif
+    sigma_p_deg: 0.2          # pointage, par axe perpendiculaire
+  eps_cone_total: 1.0e-3      # P(violer le cône au waypoint sur la fenêtre) ; par nœud : / nombre de nœuds (Boole)
+  eps_poussee: 1.0e-2         # P(saturer la poussée) par nœud
+  seuil_direction: 0.1        # ||T_plan|| < seuil x T_max : contrainte de poussée en norme (chi2 à 3 ddl) au lieu
+                              # de la composante le long de T_plan
+  marges:                     # boucle SCvx(b) -> SDP -> b
+    itmax: 10
+    facteur: 1.05             # b <- facteur x quantile x écart-type du SDP
+    facteur_infaisable: 1.2   # SDP infaisable à cause des contraintes en probabilité : b x ce facteur
+    poussee_min_frac: 0.05    # initialisation : b_T >= cette part de T_max
+    tol_cone_m: 0.01          # arrêt : max |db_c| < tol (m) et max |db_T| < tol (N)
+    tol_poussee_N: 0.01

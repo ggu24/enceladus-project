@@ -148,6 +148,28 @@ def _verifie(P, fichier):
     for k in ('position_m', 'vitesse_ms'):
         if len(sf[k]) != 3 or min(sf[k]) <= 0:
             err.append('ccsoc.sigma_f.%s doit avoir 3 valeurs > 0, reçu %s' % (k, sf[k]))
+    if not cs['poids_trace_sigma'] >= 0:
+        err.append('ccsoc.poids_trace_sigma = %g doit être >= 0' % cs['poids_trace_sigma'])
+    g = cs['gates']
+    if not isinstance(g['actif'], bool):
+        err.append('ccsoc.gates.actif = %r doit être true ou false' % g['actif'])
+    for k in ('sigma_a', 'sigma_p_deg'):
+        if not g[k] >= 0:
+            err.append('ccsoc.gates.%s = %g doit être >= 0' % (k, g[k]))
+    for k in ('eps_cone_total', 'eps_poussee'):
+        if not 0 < cs[k] < 0.5:
+            err.append('ccsoc.%s = %g doit être entre 0 et 0,5' % (k, cs[k]))
+    if not 0 <= cs['seuil_direction'] < 1:
+        err.append('ccsoc.seuil_direction = %g doit être entre 0 et 1' % cs['seuil_direction'])
+    mg = cs['marges']
+    if not (isinstance(mg['itmax'], int) and mg['itmax'] >= 1):
+        err.append('ccsoc.marges.itmax = %r doit être un entier >= 1' % mg['itmax'])
+    for k in ('facteur', 'facteur_infaisable'):
+        if not mg[k] >= 1:
+            err.append('ccsoc.marges.%s = %g doit être >= 1' % (k, mg[k]))
+    for k in ('poussee_min_frac', 'tol_cone_m', 'tol_poussee_N'):
+        if not mg[k] >= 0:
+            err.append('ccsoc.marges.%s = %g doit être >= 0' % (k, mg[k]))
     rp = P['replanification']
     if not isinstance(rp['actif'], bool):
         err.append('replanification.actif = %r doit être true ou false' % rp['actif'])

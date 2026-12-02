@@ -30,27 +30,30 @@ def defauts(m, t, X, W):
     return np.array([pas_exact(m, X[k], W[k], t[k], t[k + 1]) - X[k + 1] for k in range(len(W))])
 
 
-def cout_reel(X, D, x_init):
+def cout_reel(X, D, x_init, marges=None):
     """J(X, W) : ergols + lambda * (défauts de la vraie dynamique, réduits par sx, + violation du cône en km),
     comme le coût du SOCP avec nu et la marge du cône."""
     sx, lam = np.asarray(config.SCVX['sx'], float), float(config.SCVX['lambda'])
     return (-float(config.SCVX['poids_ergols']) * (X[-1, 6] - x_init[6])
-            + lam * np.abs(D / sx).sum() + lam * violation_cone(X).sum())
+            + lam * np.abs(D / sx).sum() + lam * violation_cone(X, marges).sum())
 
 
-def scvx(m, xi, t, Xb=None, Wb=None, h_plancher=0.0, x_but=None, verbose=True, itmax=None, tol_dx=None):
+def scvx(m, xi, t, Xb=None, Wb=None, h_plancher=0.0, x_but=None, verbose=True, itmax=None, tol_dx=None,
+         marges=None):
     """Boucle SCvx depuis x_i sur la grille t. Référence initiale : reference_initiale si Xb, Wb ne sont pas donnés.
 
     Renvoie un dict : statut ('convergé', 'itmax atteint', 'Delta effondré'), X, W, nu (dernier plan accepté),
     Xb0, Wb0 (référence initiale), D (défauts du plan final), iterations, historique (une ligne par itération).
     itmax, tol_dx : écrasent boucle.itmax et boucle.tol_dx (replanification en vol).
+    marges : dict(b_cone (N+1,) km, b_T (N,) N) : marges par nœud sur le cône au waypoint et la poussée (CCSOC
+    étape B ; b_T remplace scvx.marge_poussee).
     """
     bo, sx, L = config.BOUCLE, np.asarray(config.SCVX['sx'], float), m.L
     if Xb is None or Wb is None:
         Xb, Wb = reference_initiale(m, xi, t)
     Xb0, Wb0 = Xb.copy(), Wb.copy()
     D = defauts(m, t, Xb, Wb)
-    J = cout_reel(Xb, D, xi)
+    J = cout_reel(Xb, D, xi, marges)
     Delta, nu = float(bo['delta_0']), np.zeros((len(Wb), 7))
     lin = None                                     # (A, B, c) de la référence courante, gardé si le plan est rejeté
     hist, statut = [], 'itmax atteint'
@@ -63,17 +66,18 @@ def scvx(m, xi, t, Xb=None, Wb=None, h_plancher=0.0, x_but=None, verbose=True, i
         tic = time.time()
         if lin is None:
             lin = discretise(m, t, Xb, Wb)
-        r = verifier_solution(sous_probleme(m, xi, Xb, Wb, *lin, Delta, h_plancher=h_plancher, x_but=x_but))
+        r = verifier_solution(sous_probleme(m, xi, Xb, Wb, *lin, Delta, h_plancher=h_plancher, x_but=x_but,
+                                            marges=marges))
         X, W, Lp = r['X'], r['W'], r['cout_predit']
         Dn = defauts(m, t, X, W)
-        Jn = cout_reel(X, Dn, xi)
+        Jn = cout_reel(X, Dn, xi, marges)
         prevu, reel = J - Lp, J - Jn
         rho = reel / prevu if abs(prevu) > 1e-12 * max(1.0, abs(J)) else 1.0
         dX = float(np.abs((X - Xb) / sx).max())
         dr, dv = np.linalg.norm(Dn[:, :3], axis=1).max() * L, np.linalg.norm(Dn[:, 3:6], axis=1).max() * L
         dm = float(np.abs(Dn[:, 6] * np.exp(X[1:, 6])).max())             # kg : défaut sur la masse
         accepte = rho >= bo['rho_rejet']
-        cone_m = float(violation_cone(X).max(initial=0.0) * L)      # violation du cône (m)
+        cone_m = float(violation_cone(X, marges).max(initial=0.0) * L)      # violation du cône (m)
         hist.append(dict(it=it, accepte=accepte, J=Jn, L=Lp, rho=rho, Delta=Delta, nu_max=r['nu_max'],
                          defaut_r_m=dr, defaut_v_ms=dv, dX=dX, ergols_kg=np.exp(xi[6]) - np.exp(X[-1, 6]),
                          cone_m=cone_m, defaut_m_kg=dm, duree_s=time.time() - tic))
@@ -92,7 +96,7 @@ def scvx(m, xi, t, Xb=None, Wb=None, h_plancher=0.0, x_but=None, verbose=True, i
         if rho > bo['rho_bon']:
             Delta = min(Delta * bo['facteur_delta'], bo['delta_max'])
         if (dr < bo['tol_defaut_r'] and dv < bo['tol_defaut_v'] and dm < bo['tol_defaut_m'] and dX < (tol_dx or bo['tol_dx'])
-                and cones_respectes(X, L)):
+                and cones_respectes(X, L, marges)):
             statut = 'convergé'
             break
     return dict(statut=statut, X=Xb, W=Wb, nu=nu, D=D, Xb0=Xb0, Wb0=Wb0, iterations=len(hist), historique=hist)

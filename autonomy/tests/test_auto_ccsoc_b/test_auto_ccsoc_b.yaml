@@ -1,0 +1,10 @@
+# Config de test_auto_ccsoc_b : celle de l'étape A (waypoint + cône au waypoint, marge de poussée 5 % pour le LQR et
+# l'étape A, dispersion initiale seule, 500 vols, graine 0) + erreur d'exécution de Gates.
+herite: test_auto_ccsoc
+ccsoc:
+  gates:
+    actif: true
+    sigma_a: 0.01
+    sigma_p_deg: 0.2
+  poids_trace_sigma: 1.0e-3   # relaxation serrée : sans ce terme, S_k du SDP n'est pas unique et la boucle sur les
+                              # marges du cône oscille (~5 m) sans converger
