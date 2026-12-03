@@ -68,6 +68,32 @@ design:
       noeuds: 8               # derniers nœuds concernés
       tol_m: 0.1              # m : violation max admise pour déclarer le SCvx convergé
 
+# Vol complet (autonomy/guidage/vol_complet.py) : un seul SCvx de l'apoapse de la NRHO au waypoint (ou à la section
+# arrivee), l'optimiseur choisit quand pousser. Durée totale fixe = celle de la chaîne actuelle (désorbitation à
+# l'apoapse, vol balistique jusqu'à l'allumage t_lead avant le périapse, freinage t_b). Désactivé par défaut : la
+# chaîne actuelle (etat_allumage + SCvx du freinage) reste le mode normal.
+vol_complet:
+  actif: false
+  grille:                     # temps absolu, t = 0 à l'apoapse ; freinage : grille actuelle (mission.n), même t_i
+    debut_s: -3600.0          # départ sur la NRHO (propagée en arrière depuis l'apoapse)
+    fenetre_fin_s: 3600.0     # fenêtre de désorbitation [debut_s, fenetre_fin_s], pas pas_fenetre_s
+    pas_fenetre_s: 120.0
+    pas_libre_s: 600.0        # vol libre jusqu'à t_i - approche_s
+    approche_s: 3000.0        # approche [t_i - approche_s, t_i], pas pas_approche_s
+    pas_approche_s: 200.0
+  references_s: [-1800.0, 0.0, 1800.0]   # instants de désorbitation des références initiales (par rapport à
+                                         # l'apoapse ; nœuds de la fenêtre), chacune reciblée par cibler
+  sx_libre: [10.0, 10.0, 10.0, 1.0e-3, 1.0e-3, 1.0e-3, 1.0]   # échelles avant l'allumage : 10 km, 1 m/s, 1 sur z ;
+                                                              # après : scvx.sx (1 km, 100 m/s)
+  transition: progressive     # échelles sur la zone d'approche : progressive (interpolation géométrique de sx_libre
+                              # à scvx.sx entre t_i - approche_s et t_i) ; saut (sx_libre jusqu'à t_i exclu)
+  tol_rejeu_m: 1.0            # critère d'arrêt en plus : rejeu de bout en bout depuis l'apoapse au point visé
+  tol_rejeu_ms: 1.0e-2
+  stagnation_n: 10            # arrêt sur stagnation : sur les stagnation_n dernières itérations, gain relatif du coût
+  stagnation_seuil: 1.5e-5    # J < seuil (1,5e-5 ~ 1 g d'ergols), défauts sous boucle.tol_defaut_*, cônes respectés
+                              # et rejeu de bout en bout OK ; 0 : désactivé
+  itmax: 80                   # itérations SCvx max (remplace boucle.itmax)
+
 # Boucle SCvx (autonomy/guidage/scvx.py) : relinéariser, résoudre, évaluer dans la vraie dynamique, accepter ou rejeter.
 #   rho = gain réel / gain prévu du coût J = -poids_ergols (z_N - z_0) + lambda * somme |défauts / sx|
 #   (défaut d'un pas : vraie dynamique depuis X[k] - X[k+1], c'est ce que nu compense dans le SOCP)

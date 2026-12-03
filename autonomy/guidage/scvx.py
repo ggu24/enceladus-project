@@ -20,7 +20,7 @@ Paramètres : autonomy/config/autonomy.yaml, section boucle (et scvx pour lambda
 import time
 import numpy as np
 from autonomy import config
-from autonomy.guidage.discretisation import discretise, pas_exact
+from autonomy.guidage.discretisation import discretise, pas_exact, rejeu
 from autonomy.guidage.reference import reference_initiale
 from autonomy.guidage.sous_probleme import sous_probleme, verifier_solution, violation_cone, cones_respectes
 
@@ -30,16 +30,17 @@ def defauts(m, t, X, W):
     return np.array([pas_exact(m, X[k], W[k], t[k], t[k + 1]) - X[k + 1] for k in range(len(W))])
 
 
-def cout_reel(X, D, x_init, marges=None):
+def cout_reel(X, D, x_init, marges=None, sx=None):
     """J(X, W) : ergols + lambda * (défauts de la vraie dynamique, réduits par sx, + violation du cône en km),
     comme le coût du SOCP avec nu et la marge du cône."""
-    sx, lam = np.asarray(config.SCVX['sx'], float), float(config.SCVX['lambda'])
+    sx = np.broadcast_to(np.asarray(config.SCVX['sx'] if sx is None else sx, float), X.shape)[1:]
+    lam = float(config.SCVX['lambda'])
     return (-float(config.SCVX['poids_ergols']) * (X[-1, 6] - x_init[6])
             + lam * np.abs(D / sx).sum() + lam * violation_cone(X, marges).sum())
 
 
 def scvx(m, xi, t, Xb=None, Wb=None, h_plancher=0.0, x_but=None, verbose=True, itmax=None, tol_dx=None,
-         marges=None):
+         marges=None, sx=None, tol_rejeu=None, stagnation=None):
     """Boucle SCvx depuis x_i sur la grille t. Référence initiale : reference_initiale si Xb, Wb ne sont pas donnés.
 
     Renvoie un dict : statut ('convergé', 'itmax atteint', 'Delta effondré'), X, W, nu (dernier plan accepté),
@@ -47,16 +48,27 @@ def scvx(m, xi, t, Xb=None, Wb=None, h_plancher=0.0, x_but=None, verbose=True, i
     itmax, tol_dx : écrasent boucle.itmax et boucle.tol_dx (replanification en vol).
     marges : dict(b_cone (N+1,) km, b_T (N,) N) : marges par nœud sur le cône au waypoint et la poussée (CCSOC
     étape B ; b_T remplace scvx.marge_poussee).
+    sx : échelles d'état (7,) ou par nœud (N+1, 7) (défaut scvx.sx) : réduction de nu, de la région de confiance,
+    des défauts dans J et de tol_dx.
+    tol_rejeu : (m, m/s) : critère d'arrêt en plus : le rejeu de bout en bout de W depuis xi arrive à moins de ça du
+    point visé (sinon on continue d'itérer). L'historique note aussi le nœud où |X - Xb| / sx est maximal et si la
+    région de confiance y est active.
+    stagnation : (n, seuil) : arrêt aussi quand, sur les n dernières itérations, le coût réel J du plan accepté a
+    baissé de moins de seuil en relatif, si les défauts sont sous boucle.tol_defaut_*, les cônes respectés et (avec
+    tol_rejeu) le rejeu de bout en bout OK : statut 'convergé (stagnation)'.
     """
-    bo, sx, L = config.BOUCLE, np.asarray(config.SCVX['sx'], float), m.L
+    bo, L = config.BOUCLE, m.L
+    sx = np.broadcast_to(np.asarray(config.SCVX['sx'] if sx is None else sx, float), (len(t), 7))
+    xbut = config.x_but() if x_but is None else np.asarray(x_but, float)
     if Xb is None or Wb is None:
         Xb, Wb = reference_initiale(m, xi, t)
     Xb0, Wb0 = Xb.copy(), Wb.copy()
     D = defauts(m, t, Xb, Wb)
-    J = cout_reel(Xb, D, xi, marges)
+    J = cout_reel(Xb, D, xi, marges, sx)
     Delta, nu = float(bo['delta_0']), np.zeros((len(Wb), 7))
     lin = None                                     # (A, B, c) de la référence courante, gardé si le plan est rejeté
     hist, statut = [], 'itmax atteint'
+    J_it = []                                      # coût du plan de référence après chaque itération
     if verbose:
         print(' it  accepté      J            L          rho     Delta    |nu|max   défaut r   défaut v    |dX|    ergols'
               '   cône')
@@ -67,37 +79,54 @@ def scvx(m, xi, t, Xb=None, Wb=None, h_plancher=0.0, x_but=None, verbose=True, i
         if lin is None:
             lin = discretise(m, t, Xb, Wb)
         r = verifier_solution(sous_probleme(m, xi, Xb, Wb, *lin, Delta, h_plancher=h_plancher, x_but=x_but,
-                                            marges=marges))
+                                            marges=marges, sx=sx))
         X, W, Lp = r['X'], r['W'], r['cout_predit']
         Dn = defauts(m, t, X, W)
-        Jn = cout_reel(X, Dn, xi, marges)
+        Jn = cout_reel(X, Dn, xi, marges, sx)
         prevu, reel = J - Lp, J - Jn
         rho = reel / prevu if abs(prevu) > 1e-12 * max(1.0, abs(J)) else 1.0
-        dX = float(np.abs((X - Xb) / sx).max())
+        E = np.abs((X - Xb) / sx)
+        dX = float(E.max())
+        k_dX = int(np.unravel_index(E.argmax(), E.shape)[0])           # nœud où le plan a le plus bougé
         dr, dv = np.linalg.norm(Dn[:, :3], axis=1).max() * L, np.linalg.norm(Dn[:, 3:6], axis=1).max() * L
         dm = float(np.abs(Dn[:, 6] * np.exp(X[1:, 6])).max())             # kg : défaut sur la masse
         accepte = rho >= bo['rho_rejet']
         cone_m = float(violation_cone(X, marges).max(initial=0.0) * L)      # violation du cône (m)
         hist.append(dict(it=it, accepte=accepte, J=Jn, L=Lp, rho=rho, Delta=Delta, nu_max=r['nu_max'],
                          defaut_r_m=dr, defaut_v_ms=dv, dX=dX, ergols_kg=np.exp(xi[6]) - np.exp(X[-1, 6]),
-                         cone_m=cone_m, defaut_m_kg=dm, duree_s=time.time() - tic))
+                         cone_m=cone_m, defaut_m_kg=dm, noeud_dX=k_dX, delta_actif=dX >= 0.999 * Delta,
+                         rejeu_m=np.nan, rejeu_ms=np.nan, duree_s=time.time() - tic))
         if verbose:
             h = hist[-1]
             print('%3d  %-5s %12.4f %12.4f %8.3f %8.3g %10.2e %10.3g %10.3g %9.2e %7.2f %8.3g'
                   % (it, 'oui' if accepte else 'NON', h['J'], h['L'], rho, Delta, h['nu_max'], dr, dv, dX,
                      h['ergols_kg'], cone_m))
         if not accepte:
+            J_it.append(J)
             Delta /= bo['facteur_delta']
             if Delta < bo['delta_min']:
                 statut = 'Delta effondré'
                 break
             continue
         Xb, Wb, J, D, nu, lin = X, W, Jn, Dn, r['nu'], None      # le plan devient la référence
+        J_it.append(J)
         if rho > bo['rho_bon']:
             Delta = min(Delta * bo['facteur_delta'], bo['delta_max'])
-        if (dr < bo['tol_defaut_r'] and dv < bo['tol_defaut_v'] and dm < bo['tol_defaut_m'] and dX < (tol_dx or bo['tol_dx'])
-                and cones_respectes(X, L, marges)):
-            statut = 'convergé'
+        realisable = (dr < bo['tol_defaut_r'] and dv < bo['tol_defaut_v'] and dm < bo['tol_defaut_m']
+                      and cones_respectes(X, L, marges))
+        stagne = (stagnation is not None and len(J_it) > stagnation[0]
+                  and (J_it[-1 - stagnation[0]] - J) / abs(J) < stagnation[1])
+        if realisable and (dX < (tol_dx or bo['tol_dx']) or stagne):
+            if tol_rejeu is not None:                          # rejeu de bout en bout
+                Xr = rejeu(m, t, xi, W)
+                hist[-1].update(rejeu_m=np.linalg.norm(Xr[-1, :3] - xbut[:3]) * L,
+                                rejeu_ms=np.linalg.norm(Xr[-1, 3:6] - xbut[3:6]) * L)
+                if verbose:
+                    print('     rejeu de bout en bout : %.3g m, %.3g m/s du point visé'
+                          % (hist[-1]['rejeu_m'], hist[-1]['rejeu_ms']))
+                if not (hist[-1]['rejeu_m'] < tol_rejeu[0] and hist[-1]['rejeu_ms'] < tol_rejeu[1]):
+                    continue
+            statut = 'convergé' if dX < (tol_dx or bo['tol_dx']) else 'convergé (stagnation)'
             break
     return dict(statut=statut, X=Xb, W=Wb, nu=nu, D=D, Xb0=Xb0, Wb0=Wb0, iterations=len(hist), historique=hist)
 

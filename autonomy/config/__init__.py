@@ -170,6 +170,31 @@ def _verifie(P, fichier):
     for k in ('poussee_min_frac', 'tol_cone_m', 'tol_poussee_N'):
         if not mg[k] >= 0:
             err.append('ccsoc.marges.%s = %g doit être >= 0' % (k, mg[k]))
+    vc = P['vol_complet']
+    if not isinstance(vc['actif'], bool):
+        err.append('vol_complet.actif = %r doit être true ou false' % vc['actif'])
+    gr = vc['grille']
+    for k in ('pas_fenetre_s', 'pas_libre_s', 'approche_s', 'pas_approche_s'):
+        if not gr[k] > 0:
+            err.append('vol_complet.grille.%s = %g doit être > 0' % (k, gr[k]))
+    if not gr['debut_s'] < gr['fenetre_fin_s']:
+        err.append('il faut vol_complet.grille.debut_s < fenetre_fin_s (reçu %g, %g)' % (gr['debut_s'], gr['fenetre_fin_s']))
+    for tau in vc['references_s']:
+        q = (tau - gr['debut_s']) / gr['pas_fenetre_s']
+        if not (gr['debut_s'] <= tau < gr['fenetre_fin_s'] and abs(q - round(q)) < 1e-9):
+            err.append('vol_complet.references_s : %g n\'est pas un nœud de la fenêtre de désorbitation' % tau)
+    if len(vc['sx_libre']) != 7 or min(vc['sx_libre']) <= 0:
+        err.append('vol_complet.sx_libre doit avoir 7 valeurs > 0, reçu %s' % vc['sx_libre'])
+    for k in ('tol_rejeu_m', 'tol_rejeu_ms'):
+        if not vc[k] > 0:
+            err.append('vol_complet.%s = %g doit être > 0' % (k, vc[k]))
+    if vc['transition'] not in ('progressive', 'saut'):
+        err.append('vol_complet.transition = %r doit être progressive ou saut' % vc['transition'])
+    if not (isinstance(vc['stagnation_n'], int) and vc['stagnation_n'] >= 1) or not vc['stagnation_seuil'] >= 0:
+        err.append('vol_complet.stagnation_n (entier >= 1) et stagnation_seuil (>= 0) : reçu %r, %r'
+                   % (vc['stagnation_n'], vc['stagnation_seuil']))
+    if not (isinstance(vc['itmax'], int) and vc['itmax'] >= 1):
+        err.append('vol_complet.itmax = %r doit être un entier >= 1' % vc['itmax'])
     rp = P['replanification']
     if not isinstance(rp['actif'], bool):
         err.append('replanification.actif = %r doit être true ou false' % rp['actif'])
@@ -249,7 +274,7 @@ def _applique(P, fichier, vus=()):
 def charge(nom=None):
     """(Re)charge autonomy.yaml + simulation/config/parametres.yaml (section `simulation`), puis la config de test
     `nom` par-dessus si elle est donnée (voir trouve_config)."""
-    global P, FICHIER, SIM, ORBITE, H_P, T_LEAD, T_B, N, T_MIN, CIBLAGE, SCVX, BOUCLE, CONE, MONTE_CARLO, LQR, ARRIVEE, REPLANIF, DESIGN, CCSOC
+    global P, FICHIER, SIM, ORBITE, H_P, T_LEAD, T_B, N, T_MIN, CIBLAGE, SCVX, BOUCLE, CONE, MONTE_CARLO, LQR, ARRIVEE, REPLANIF, DESIGN, CCSOC, VOL_COMPLET
     P, fichier = _lit(DEFAUT), DEFAUT
     P['simulation'] = copy.deepcopy(P_SIM)              # copie : parametres.yaml n'est jamais modifié
     if nom:
@@ -267,7 +292,7 @@ def charge(nom=None):
     T_MIN = float(SIM['lander']['t_min'])   # N : poussée minimale (simulation.lander.t_min)
     CIBLAGE, SCVX, BOUCLE, CONE = P['ciblage'], P['scvx'], P['boucle'], P['cone']
     MONTE_CARLO, LQR, ARRIVEE, REPLANIF = P['monte_carlo'], P['lqr'], P['arrivee'], P['replanification']
-    DESIGN, CCSOC = P['design'], P['ccsoc']
+    DESIGN, CCSOC, VOL_COMPLET = P['design'], P['ccsoc'], P['vol_complet']
     descent.G0 = float(SIM['g0'])  # lu à l'appel par Lander.alpha
     return P
 

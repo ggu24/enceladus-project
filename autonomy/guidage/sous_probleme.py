@@ -20,6 +20,7 @@ Autour d'une référence (Xb, Wb) et de sa linéarisation (A, B, c) [discretisat
           (marges données : sigma_k <= (T_max - b_T,k) ... au lieu de (1 - marge_poussee) T_max)
 
 Mise à l'échelle : on résout sur des variables réduites (x / S_x, u / S_U) pour que le solveur voie des nombres d'ordre 1.
+S_x peut varier d'un nœud à l'autre (argument sx (N+1, 7), vol complet) ; nu_k est réduit par S_x du nœud k+1.
 """
 import numpy as np
 import cvxpy as cp
@@ -88,28 +89,28 @@ def altitude_lin(m, rb):
     return n_rho - m.R / m.L, m.C.T @ rho / n_rho 
 
 
-def diagnostic(m, x_init, Xb, Delta, x_but=None):
+def diagnostic(m, x_init, Xb, Delta, x_but=None, sx=None):
     """Causes évidentes d'infaisabilité, en clair. Les contraintes « dures » (départ, arrivée, masse sèche)
     doivent rester à moins de Delta de la référence : nu ne peut rien contre la région de confiance."""
-    SX = np.asarray(config.SCVX['sx'], float)
+    SX = np.broadcast_to(np.asarray(config.SCVX['sx'] if sx is None else sx, float), Xb.shape)
     x_but = config.x_but() if x_but is None else np.asarray(x_but, float)
     L, causes = m.L, []
-    e = np.abs((x_init - Xb[0]) / SX).max()
+    e = np.abs((x_init - Xb[0]) / SX[0]).max()
     if e > Delta:
         causes.append('départ : la référence ne commence pas en x_init (écart réduit %.2f > Delta = %g)' % (e, Delta))
-    e = np.abs((x_but - Xb[-1, :6]) / SX[:6]).max()
+    e = np.abs((x_but - Xb[-1, :6]) / SX[-1, :6]).max()
     if e > Delta:
         causes.append('arrivée : la référence finit à %.2f km et %.1f m/s du but (écart réduit %.2f > Delta = %g)'
                       % (np.linalg.norm(Xb[-1, :3] - x_but[:3]), np.linalg.norm(Xb[-1, 3:6] - x_but[3:6]) * L, e, Delta))
     z_dry = np.log(m.lander.m_dry)
     k = int(np.argmin(Xb[:, 6]))
-    if (z_dry - Xb[k, 6]) / SX[6] > Delta:
+    if (z_dry - Xb[k, 6]) / SX[k, 6] > Delta:
         causes.append('masse : la référence descend à %.0f kg (nœud %d), sous la masse sèche %.0f kg, '
                       'écart ln %.2f > Delta = %g. Réduire scvx.m_brulee (ergols disponibles : %.0f kg)'
                       % (np.exp(Xb[k, 6]), k, m.lander.m_dry, z_dry - Xb[k, 6], Delta,
                          np.exp(x_init[6]) - m.lander.m_dry))
     k = len(Xb) - 1
-    if (z_min_final(m) - Xb[k, 6]) / SX[6] > Delta:
+    if (z_min_final(m) - Xb[k, 6]) / SX[k, 6] > Delta:
         causes.append('masse finale : la référence finit à %.1f kg, il faut au moins %.1f kg (masse sèche + segment '
                       'vertical) ; réduire scvx.m_brulee' % (np.exp(Xb[k, 6]), np.exp(z_min_final(m))))
     if not causes:
@@ -125,10 +126,11 @@ def verifier_solution(r):
     return r
 
 
-def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None, lam=None, marges=None):
+def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None, lam=None, marges=None, sx=None):
     """Résout le SOCP. Renvoie un dict : statut, X (N+1, 7), W (N, 4), nu (N, 7, réduit), nu_max, cout_predit.
     En cas d'échec, seulement statut et diagnostic (verifier_solution(r) lève alors une erreur explicite)."""
-    SX, SU = np.asarray(config.SCVX['sx'], float), float(config.SCVX['su'])
+    SU = float(config.SCVX['su'])
+    SX = np.broadcast_to(np.asarray(config.SCVX['sx'] if sx is None else sx, float), (len(Xb), 7))  # par nœud
     POIDS_ERGOLS = float(config.SCVX['poids_ergols'])
     lam = float(config.SCVX['lambda']) if lam is None else lam
     N = len(Wb)
@@ -148,13 +150,13 @@ def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None,
     Us = cp.Variable((N, 3))                        # u réduit
     Ss = cp.Variable(N)                             # sigma réduit
     nu = cp.Variable((N, 7))                        # commande virtuelle (réduite)
-    X = cp.multiply(Xs, np.tile(SX, (N + 1, 1)))
+    X = cp.multiply(Xs, SX)
     U, S = Us * SU, Ss * SU
 
     cons = [X[0] == x_init]
     for k in range(N):
         zb = Xb[k, 6]
-        cons += [X[k + 1] == A[k] @ X[k] + B[k] @ cp.hstack([U[k], S[k]]) + c[k] + cp.multiply(SX, nu[k]),
+        cons += [X[k + 1] == A[k] @ X[k] + B[k] @ cp.hstack([U[k], S[k]]) + c[k] + cp.multiply(SX[k + 1], nu[k]),
                  cp.norm(Us[k]) <= Ss[k],
                  S[k] <= T_max[k] * np.exp(-zb) * (1 - (X[k, 6] - zb))]
         if T_min > 0:
@@ -183,7 +185,7 @@ def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None,
         return dict(statut='erreur solveur', diagnostic='%s (solveur %s installé ? voir cvxpy.installed_solvers())'
                     % (e, config.SCVX['solveur']))
     if pb.status not in ('optimal', 'optimal_inaccurate'):
-        return dict(statut=pb.status, diagnostic=diagnostic(m, x_init, Xb, Delta, x_but))
+        return dict(statut=pb.status, diagnostic=diagnostic(m, x_init, Xb, Delta, x_but, sx))
     return dict(statut=pb.status, X=X.value, W=np.c_[U.value, S.value], nu=nu.value,
                 nu_max=float(np.abs(nu.value).max()), cout_predit=float(pb.value),
                 cone_m=float(violation_cone(X.value, marges).max(initial=0.0) * m.L))

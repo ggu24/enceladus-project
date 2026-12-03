@@ -1,0 +1,19 @@
+# Config de test_auto_vol_complet : un seul SCvx de l'apoapse de la NRHO au waypoint (vol_complet.actif), avec la
+# mission, le waypoint et le cône au waypoint de test_auto_waypoint.
+herite: test_auto_waypoint
+
+vol_complet:
+  actif: true
+  grille:                     # t = 0 à l'apoapse ; freinage : grille actuelle (mission.n), même instant d'allumage
+    debut_s: -3600.0          # départ 1 h avant l'apoapse, sur la NRHO
+    fenetre_fin_s: 3600.0     # fenêtre de désorbitation fine [-1 h, +1 h], pas de 120 s
+    pas_fenetre_s: 120.0
+    pas_libre_s: 600.0
+    approche_s: 3000.0
+    pas_approche_s: 200.0
+  references_s: [-1800.0, 0.0, 1800.0]   # désorbitation des 3 références initiales (par rapport à l'apoapse)
+  sx_libre: [10.0, 10.0, 10.0, 1.0e-3, 1.0e-3, 1.0e-3, 1.0]   # échelles avant l'allumage : 10 km, 1 m/s, 1 sur z ;
+                                                              # après : scvx.sx (1 km, 100 m/s)
+  tol_rejeu_m: 1.0            # critère d'arrêt en plus : rejeu de bout en bout depuis l'apoapse au point visé
+  tol_rejeu_ms: 1.0e-2
+  itmax: 80                   # itérations SCvx max (remplace boucle.itmax)

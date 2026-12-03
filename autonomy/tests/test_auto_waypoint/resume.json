@@ -8,7 +8,7 @@
  "nu_max": 2.6231227794262174e-12,
  "defaut_r_m": 3.133391793387845e-08,
  "defaut_v_ms": 2.315727245864418e-09,
- "duree_calcul_s": 6.283210277557373,
+ "duree_calcul_s": 6.371622323989868,
  "erreur_rejeu_r_m": 4.624518489433839e-06,
  "erreur_rejeu_v_ms": 3.4824701238997157e-09,
  "iterations_avant": 10.0,
