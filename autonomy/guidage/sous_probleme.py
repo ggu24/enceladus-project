@@ -198,6 +198,8 @@ def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None,
     if Delta <= 0:
         raise ValueError('Delta doit être > 0 (reçu %g)' % Delta)
 
+    
+
     # 2. paramètres (config si non fournis)
     echelle_x = np.broadcast_to(np.asarray(config.SCVX['sx'] if sx is None else sx, float), (N + 1, 7))  # par nœud
     echelle_w = float(config.SCVX['su'])                # km/s^2, pour (u, sigma)
@@ -212,6 +214,8 @@ def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None,
         T_plafond = (m.lander.T_max - marges['b_T']) / m.L                                 # CCSOC étape B (remplace beta)
     T_min = m.lander.T_min / m.L
 
+
+
     # 3. variables réduites (ce que voit le solveur) -> grandeurs physiques (pour écrire les contraintes)
     Xr = cp.Variable((N + 1, 7))        # x / echelle_x
     Ur = cp.Variable((N, 3))            # u / echelle_w
@@ -225,18 +229,26 @@ def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None,
 
     cons = []
 
+
     # 4. départ et dynamique linéarisée : x_{k+1} = A_k x_k + B_k w_k + c_k + echelle_x[k+1] * nu_k
     cons.append(X[0] == x_init)
     for k in range(N):
         w_k = cp.hstack([U[k], S[k]])
         cons.append(X[k + 1] == A[k] @ X[k] + B[k] @ w_k + c[k] + cp.multiply(echelle_x[k + 1], nu[k]))
 
+
+
     # 5. poussée, tous les nœuds d'un coup
     cons.append(cp.norm(Ur, 2, axis=1) <= Sr)                        # ||u_k|| <= sigma_k (relaxation sans perte)
+
     # sigma <= T_plafond / m = T_plafond e^{-z}, avec e^{-z} remplacé par sa tangente en zb (en dessous : conservatif)
     cons.append(S <= cp.multiply(T_plafond * np.exp(-zb), 1 - dz))
-    if T_min > 0:                                                     # sigma >= T_min e^{-z}, ordre 2 en zb (convexe)
+
+    # sigma >= T_min e^{-z}, ordre 2 en zb (convexe), ordre 2 puisque ca reste convexe 
+    if T_min > 0:                                                     
         cons.append(S >= cp.multiply(T_min * np.exp(-zb), 1 - dz + cp.square(dz) / 2))
+
+
 
     # 6. sol linéarisé, nœuds 1..N-1 (0 et N sont fixés)
     for k in range(1, N):
@@ -244,27 +256,37 @@ def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None,
         if h_ref >= 0:      # référence sous le sol : relâchée (le plan pourrait sortir de la région de confiance)
             cons.append(h_ref + verticale @ (X[k, :3] - Xb[k, :3]) >= h_plancher)
 
+
+
     # 7. masse et arrivée
     cons.append(X[:, 6] >= np.log(m.lander.m_dry))     # jamais sous la masse sèche
     cons.append(X[N, 6] >= z_min_final(m))              # + ergols du segment vertical si le waypoint est actif
     cons.append(X[N, :6] == x_but)                      # position et vitesse finales imposées
 
+
+
     # 8. région de confiance : max_{k,i} |x_{k,i} - xb_{k,i}| / echelle_x{k,i} <= Delta
     #    cp.max(cp.abs(.)) et PAS cp.norm(., 'inf') : sur une matrice, c'est le max des sommes de lignes
     cons.append(cp.max(cp.abs(Xr - Xb / echelle_x)) <= Delta)
 
+
+
     # 9. coût : ergols, -(z_N - z_0) = ln(m_0 / m_N), + pénalité exacte sur nu
     cout = -poids_ergols * (X[N, 6] - x_init[6]) + lam * cp.sum(cp.abs(nu))
+
+
 
     # 10. cônes souples : g_k <= ecart_k, ecart_k >= 0, lam * somme des écarts dans le coût
     for cone in cones(N, marges):
         ks = cone['ks']
         if len(ks) == 0:
             continue
-        ecart = cp.Variable(len(ks), nonneg=True)                     # km
+        ecart = cp.Variable(len(ks), nonneg=True) # km
         g = cone['tg'] * cp.norm(X[ks, :2], 2, axis=1) - (X[ks, 2] - cone['z0']) + cone['b']
         cons.append(g <= ecart)
         cout = cout + lam * cp.sum(ecart)
+
+
 
     # 11. résolution ; en cas d'échec, statut + diagnostic au lieu de lever une erreur
     pb = cp.Problem(cp.Minimize(cout), cons)
@@ -275,6 +297,8 @@ def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None,
                     % (e, config.SCVX['solveur']))
     if pb.status not in ('optimal', 'optimal_inaccurate'):
         return dict(statut=pb.status, diagnostic=diagnostic(m, x_init, Xb, Delta, x_but, sx))
+    
+    
 
     # 12. solution, en unités du modèle
     return dict(statut=pb.status, X=X.value, W=np.c_[U.value, S.value], nu=nu.value,
