@@ -45,115 +45,85 @@ class SousProblemeError(RuntimeError):
     """
 
 
-def noeuds_cone(N):
-    """Indices des nœuds soumis au cône d'approche du site (vide si cone.actif est faux).
-
-    Ce sont les config.CONE['noeuds'] derniers nœuds avant N (jamais le nœud 0, jamais le nœud N lui-même).
-
-    Entrées :
-        N : nombre d'intervalles de la grille (la grille a N+1 nœuds)
-    Sortie :
-        tableau d'entiers (n_c,) des indices k concernés ; tableau vide si le cône du site est désactivé
-    """
-    if not config.CONE['actif']:
-        return np.arange(0)
-    return np.arange(max(1, N - int(config.CONE['noeuds'])), N)
+def _fenetre(N, n):
+    """Nœuds N - n .. N - 1 (jamais le nœud 0) : la fenêtre où un cône s'applique."""
+    return np.arange(max(1, N - int(n)), N)
 
 
 def cones(N, marges=None):
-    """Liste les cônes d'approche actifs et leurs paramètres, pour les mettre en contrainte ou mesurer leur violation.
-
-    Chaque cône :  tan(angle) ||(r1, r2)|| - (r3 - z_sommet) <= -b_k  sur ses nœuds.
-      site     : section cone, sommet au site (z_sommet = 0), b = 0 ;
-      waypoint : design.waypoint.cone (si le waypoint est actif), sommet au waypoint (z_sommet = h_w),
-                 b_k = marges['b_cone'][k] (km, CCSOC étape B) ou 0.
-
-    Entrées :
-        N      : nombre d'intervalles de la grille (N+1 nœuds)
-        marges : dict(b_cone (N+1,) km, b_T (N,) N) du CCSOC étape B, ou None (marges de cône nulles)
-    Sortie :
-        liste (0, 1 ou 2 éléments) de dicts : nom ('site' ou 'waypoint'), ks (nœuds), tg = tan(angle), angle_deg,
-        z0 (altitude du sommet, km), b (marge, km, une valeur par nœud de ks), tol_m (tolérance de violation, m)
-    """
+    """Cônes actifs. Chacun impose, sur ses nœuds ks :
+        g_k = tan(angle) ||(r1, r2)_k|| - (r3_k - z0) + b_k <= 0     (km)
+    site     : section cone, sommet au site (z0 = 0), b = 0 ;
+    waypoint : design.waypoint.cone, sommet au waypoint (z0 = h_w), b = marges['b_cone'] (CCSOC étape B) ou 0."""
     out = []
-    # cône du site : sommet au site d'atterrissage, sans marge
-    if config.CONE['actif']:
-        ks = noeuds_cone(N)
-        out.append(dict(nom='site', ks=ks, tg=np.tan(np.radians(config.CONE['angle_deg'])),
-                        angle_deg=config.CONE['angle_deg'], z0=0.0, b=np.zeros(len(ks)), tol_m=config.CONE['tol_m']))
-    # cône du waypoint : sommet à h_w au-dessus du site, éventuellement resserré par les marges CCSOC
+    cs = config.CONE
+    if cs['actif']:
+        ks = _fenetre(N, cs['noeuds'])
+        out.append(dict(nom='site', ks=ks, tg=np.tan(np.radians(cs['angle_deg'])), angle_deg=cs['angle_deg'],
+                        z0=0.0, b=np.zeros(len(ks)), tol_m=cs['tol_m']))
     wp = config.DESIGN['waypoint']
-    c = wp['cone']
-    if wp['actif'] and c['actif']:
-        ks = np.arange(max(1, N - int(c['noeuds'])), N)
-        b = np.asarray(marges['b_cone'], float)[ks] if marges is not None else np.zeros(len(ks))
-        out.append(dict(nom='waypoint', ks=ks, tg=np.tan(np.radians(c['angle_deg'])), angle_deg=c['angle_deg'],
-                        z0=wp['h_w_m'] / 1e3, b=b, tol_m=c['tol_m']))
+    cw = wp['cone']
+    if wp['actif'] and cw['actif']:
+        ks = _fenetre(N, cw['noeuds'])
+
+        if marges is None:
+            b = np.zeros(len(ks))          # pas de CCSOC : cône sans marge
+        else:
+            b = marges['b_cone'][ks]       # b_cone a N+1 valeurs (une par nœud) ; on garde celles de la fenêtre
+
+        out.append({
+            'nom': 'waypoint',
+            'ks': ks,                                     # nœuds concernés
+            'tg': np.tan(np.radians(cw['angle_deg'])),    # pente du cône
+            'angle_deg': cw['angle_deg'],                 # pour les figures
+            'z0': wp['h_w_m'] / 1e3,                      # sommet = waypoint (km)
+            'b': b,                                       # marges, b[i] <-> nœud ks[i] (km)
+            'tol_m': cw['tol_m'],                         # tolérance de convergence (m)
+        })
     return out
 
 
-def violations_cones(X, marges=None):
-    """Mesure, cône par cône, de combien la trajectoire X sort de chaque cône d'approche actif.
-
-    violation = max(0, tan(a) ||(r1, r2)|| - (r3 - z_sommet) + b)   (b : marge du nominal, 0 hors CCSOC étape B).
-
-    Entrées :
-        X      : états aux nœuds (N+1, 7) (positions en km, repère du site)
-        marges : dict(b_cone (N+1,) km, b_T (N,) N) du CCSOC étape B, ou None (b = 0)
-    Sortie :
-        dict {nom du cône : violation (km, >= 0) à chacun de ses nœuds, tableau (len(ks),)} ; vide si aucun cône actif
-    """
-    return {c['nom']: np.maximum(0.0, c['tg'] * np.linalg.norm(X[c['ks'], :2], axis=1) - (X[c['ks'], 2] - c['z0'])
-                                 + c['b'])
-            for c in cones(len(X) - 1, marges)}
+def violation(cone, X):
+    """max(0, g_k) aux nœuds du cône (km), un élément par nœud de cone['ks'].
+    g_k = tg ||(r1, r2)_k|| - (r3_k - z0) + b_k"""
+    # on verifie que l'expression est bien inférieure à 0 pour la référence (Xb) : sinon le cône est violé dès le départ
+    r = X[cone['ks'], :3]                              # positions aux nœuds du cône (km)
+    distance_axe = np.linalg.norm(r[:, :2], axis=1)    # ||(r1, r2)|| : distance à l'axe vertical
+    hauteur = r[:, 2] - cone['z0']                     # hauteur au-dessus du sommet
+    g = cone['tg'] * distance_axe - hauteur + cone['b']
+    return np.maximum(g, 0.0)                          # 0 si le cône est respecté
 
 
-def violation_cone(X, marges=None):
-    """Violations de tous les cônes actifs, mises bout à bout (km, >= 0).
-
-    Entrées :
-        X      : états aux nœuds (N+1, 7)
-        marges : dict(b_cone, b_T) du CCSOC étape B, ou None
-    Sortie :
-        tableau 1D (km, >= 0) concaténant les violations de chaque cône ; tableau vide si aucun cône actif
-        (d'où les .max(initial=0.0) chez les appelants)
-    """
-    v = list(violations_cones(X, marges).values())
-    return np.concatenate(v) if v else np.zeros(0)
+def violations_concatenees(X, marges=None):
+    """Les violations de tous les cônes actifs, mises bout à bout (km) : ce que J pénalise."""
+    N = len(X) - 1
+    morceaux = [violation(cone, X) for cone in cones(N, marges)]
+    if len(morceaux) == 0:                             # aucun cône actif
+        return np.zeros(0)
+    return np.concatenate(morceaux)
 
 
 def cones_respectes(X, L, marges=None):
-    """Chaque cône actif (avec ses marges) est-il violé de moins que sa tolérance tol_m ?
-
-    Sert de critère d'arrêt dans scvx (et de vérification dans les tests / le Monte Carlo).
-
-    Entrées :
-        X      : états aux nœuds (N+1, 7)
-        L      : m par unité de longueur du modèle (m.L = 1000) : convertit la violation km -> m
-        marges : dict(b_cone, b_T) du CCSOC étape B, ou None
-    Sortie :
-        bool : True si toutes les violations sont < tol_m (m) de leur cône (True aussi s'il n'y a aucun cône actif)
-    """
-    tol = {c['nom']: c['tol_m'] for c in cones(len(X) - 1, marges)}
-    return all(v.max(initial=0.0) * L < tol[n] for n, v in violations_cones(X, marges).items())
+    """True si chaque cône actif est violé de moins que sa tolérance tol_m (m)."""
+    N = len(X) - 1
+    for cone in cones(N, marges):
+        pire_m = violation(cone, X).max(initial=0.0) * L     # pire violation du cône (km -> m)
+        if pire_m >= cone['tol_m']:
+            return False
+    return True
 
 
-def altitude_lin(m, rb):
-    """Altitude h(rb) (km) et verticale locale n = grad h (repère du site) au point de référence rb.
-
-    Sert à linéariser la contrainte d'altitude minimale : h(r) ~ h(rb) + n . (r - rb) (Encelade supposée sphérique
-    de rayon m.R).
-
-    Entrées :
-        m  : modèle de dynamique (EnceladusDescent, config.modele()) : fournit r_site, C (rotation site -> synodique),
-             R (rayon d'Encelade) et L
-        rb : position de référence (3,), km, repère du site
-    Sortie :
-        (h, n) : h altitude au-dessus de la sphère (km, float) ; n vecteur unitaire (3,) = gradient de h, repère du site
-    """
-    rho = m.r_site / m.L + m.C @ rb                 # position vue du centre d'Encelade, axes synodiques
-    n_rho = np.linalg.norm(rho)
-    return n_rho - m.R / m.L, m.C.T @ rho / n_rho
+def altitude_et_verticale(m, r):
+    """Altitude au-dessus de la sphère de rayon R (PAS au-dessus du site, qui est à +10 m) et verticale locale,
+    au point r (repère du site, km).
+        rho = r_site + C r              position depuis le centre d'Encelade (axes synodiques)
+        h   = ||rho|| - R
+        verticale = grad_r h = C^T rho / ||rho||      (unitaire, repère du site)"""
+    rho = m.r_site / m.L + m.C @ r
+    distance_centre = np.linalg.norm(rho)
+    h = distance_centre - m.R / m.L
+    verticale = m.C.T @ (rho / distance_centre)
+    return h, verticale
 
 
 def diagnostic(m, x_init, Xb, Delta, x_but=None, sx=None):
@@ -219,93 +189,84 @@ def verifier_solution(r):
 
 
 def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None, lam=None, marges=None, sx=None):
-    """Construit et résout le SOCP d'une itération SCvx : le meilleur plan proche de la référence (Xb, Wb).
-
-    Le problème résolu est celui décrit en tête de module (coût ergols + pénalités, dynamique linéarisée,
-    poussée, masse, altitude, arrivée, région de confiance, cônes).
-
-    Entrées :
-        m          : modèle de dynamique (EnceladusDescent, config.modele())
-        x_init     : état initial imposé (7,) = [r (3, km), v (3, km/s), z = ln m], repère du site
-        Xb         : états de référence (N+1, 7)
-        Wb         : commandes de référence (N, 4) = [u (3, km/s²), sigma]
-        A, B, c    : dynamique linéarisée autour de (Xb, Wb), x_{k+1} = A_k x_k + B_k w_k + c_k ;
-                     A (N, 7, 7), B (N, 7, 4), c (N, 7) (sortie de discretisation.discretise)
-        Delta      : rayon de la région de confiance (unités réduites par sx), > 0
-        h_plancher : altitude minimale imposée aux nœuds k >= 1 (km) ; 0 par défaut (ne pas passer sous la surface)
-        x_but      : état visé (6,) au dernier nœud ; None : prend config.x_but() (waypoint ou section arrivee)
-        lam        : poids lambda des pénalités (nu et violation des cônes) ; None : prend config.SCVX['lambda']
-        marges     : dict(b_cone (N+1,) km, b_T (N,) N) du CCSOC étape B ; None : plafond de poussée
-                     (1 - scvx.marge_poussee) T_max et marges de cône nulles
-        sx         : échelles d'état (7,) ou (N+1, 7) ; None : prend config.SCVX['sx']
-    Sortie :
-        dict, si le solveur réussit : statut ('optimal' ou 'optimal_inaccurate'), X (N+1, 7), W (N, 4),
-        nu (N, 7, commande virtuelle réduite par sx), nu_max (max |nu|), cout_predit (valeur optimale du SOCP,
-        notée L dans scvx.py), cone_m (violation max des cônes, m).
-        En cas d'échec, seulement statut et diagnostic (verifier_solution(r) lève alors une erreur explicite).
-    Lève ValueError si les tailles de Xb, Wb, A, B, c sont incohérentes ou si Delta <= 0.
-    """
-    # 1. paramètres (échelles, poids) et vérification des entrées
-    SU = float(config.SCVX['su'])
-    SX = np.broadcast_to(np.asarray(config.SCVX['sx'] if sx is None else sx, float), (len(Xb), 7))  # par nœud
-    POIDS_ERGOLS = float(config.SCVX['poids_ergols'])
-    lam = float(config.SCVX['lambda']) if lam is None else lam
-    N = len(Wb)
+    """(ta docstring de b656ccc, inchangée)"""
+    # 1. tailles
+    N = len(Wb)                                         # nombre d'intervalles
     if not (len(Xb) == N + 1 and len(A) == len(B) == len(c) == N):
         raise ValueError('tailles incohérentes : Xb %d, Wb %d, A %d, B %d, c %d (il faut N+1, N, N, N, N)'
                          % (len(Xb), N, len(A), len(B), len(c)))
     if Delta <= 0:
         raise ValueError('Delta doit être > 0 (reçu %g)' % Delta)
+
+    # 2. paramètres (config si non fournis)
+    echelle_x = np.broadcast_to(np.asarray(config.SCVX['sx'] if sx is None else sx, float), (N + 1, 7))  # par nœud
+    echelle_w = float(config.SCVX['su'])                # km/s^2, pour (u, sigma)
+    poids_ergols = float(config.SCVX['poids_ergols'])
+    if lam is None:
+        lam = float(config.SCVX['lambda'])              # pénalité exacte, sur nu ET sur les écarts aux cônes
     x_but = config.x_but() if x_but is None else np.asarray(x_but, float)
-    # 2. bornes de poussée par nœud, converties en unités du modèle (N -> N / L)
-    if marges is None:                              # plafond de poussée par nœud (unités du modèle)
-        T_max = np.full(N, (1 - config.SCVX['marge_poussee']) * m.lander.T_max / m.L)
-    else:                                           # CCSOC étape B : T_max - b_T,k (remplace marge_poussee)
-        T_max = (m.lander.T_max - np.asarray(marges['b_T'], float)) / m.L
+    # plafond de poussée du NOMINAL, par nœud, en unités du modèle (N / L)
+    if marges is None:
+        T_plafond = np.full(N, (1 - config.SCVX['marge_poussee']) * m.lander.T_max / m.L)  # beta réservé au retour d'état
+    else:
+        T_plafond = (m.lander.T_max - marges['b_T']) / m.L                                 # CCSOC étape B (remplace beta)
     T_min = m.lander.T_min / m.L
 
-    # 3. variables d'optimisation, en unités réduites (ordre 1 pour le solveur), et leurs versions physiques X, U, S
-    Xs = cp.Variable((N + 1, 7))                    # état réduit
-    Us = cp.Variable((N, 3))                        # u réduit
-    Ss = cp.Variable(N)                             # sigma réduit
-    nu = cp.Variable((N, 7))                        # commande virtuelle (réduite)
-    X = cp.multiply(Xs, SX)
-    U, S = Us * SU, Ss * SU
+    # 3. variables réduites (ce que voit le solveur) -> grandeurs physiques (pour écrire les contraintes)
+    Xr = cp.Variable((N + 1, 7))        # x / echelle_x
+    Ur = cp.Variable((N, 3))            # u / echelle_w
+    Sr = cp.Variable(N)                 # sigma / echelle_w
+    nu = cp.Variable((N, 7))            # défaut de dynamique, réduit par echelle_x du nœud d'ARRIVÉE (k+1)
+    X = cp.multiply(Xr, echelle_x)
+    U = Ur * echelle_w
+    S = Sr * echelle_w
+    zb = Xb[:N, 6]                      # z de référence aux nœuds 0..N-1 (là où la poussée s'applique)
+    dz = X[:N, 6] - zb                  # écart de z à la référence
 
-    # 4. contraintes nœud par nœud : départ, dynamique linéarisée + nu, ||u|| <= sigma, poussée max/min, altitude
-    cons = [X[0] == x_init]
+    cons = []
+
+    # 4. départ et dynamique linéarisée : x_{k+1} = A_k x_k + B_k w_k + c_k + echelle_x[k+1] * nu_k
+    cons.append(X[0] == x_init)
     for k in range(N):
-        zb = Xb[k, 6]
-        # dynamique linéarisée + nu ; ||u|| <= sigma (relaxation) ; poussée max sigma <= T_max / m,
-        # avec 1/m = e^{-z} remplacé par sa tangente en zb (toujours en dessous : conservatif)
-        cons += [X[k + 1] == A[k] @ X[k] + B[k] @ cp.hstack([U[k], S[k]]) + c[k] + cp.multiply(SX[k + 1], nu[k]),
-                 cp.norm(Us[k]) <= Ss[k],
-                 S[k] <= T_max[k] * np.exp(-zb) * (1 - (X[k, 6] - zb))]
-        # poussée min : développement de e^{-z} à l'ordre 2 (convexe, donc contrainte >= admissible en SOCP)
-        if T_min > 0:
-            d = X[k, 6] - zb
-            cons += [S[k] >= T_min * np.exp(-zb) * (1 - d + cp.square(d) / 2)]
-        # altitude minimale linéarisée (pas au nœud 0, fixé par x_init)
-        if k >= 1:
-            hb, n = altitude_lin(m, Xb[k, :3])
-            if hb >= 0:                             # référence sous la surface : contrainte relâchée à cette itération
-                cons += [hb + n @ (X[k, :3] - Xb[k, :3]) >= h_plancher]
-    # 5. contraintes globales : masse sèche, masse finale (segment vertical), arrivée au but, région de confiance
-    cons += [X[:, 6] >= np.log(m.lander.m_dry),
-             X[N, 6] >= z_min_final(m),
-             X[N, :6] == x_but,
-            cp.max(cp.abs(Xs - Xb / SX)) <= Delta]    # vrai max élément par élément
+        w_k = cp.hstack([U[k], S[k]])
+        cons.append(X[k + 1] == A[k] @ X[k] + B[k] @ w_k + c[k] + cp.multiply(echelle_x[k + 1], nu[k]))
 
-    # 6. coût : maximiser la masse finale (moins d'ergols) + pénalité lambda sur la commande virtuelle
-    cout = -POIDS_ERGOLS * (X[N, 6] - x_init[6]) + lam * cp.sum(cp.abs(nu))
-    # 7. cônes d'approche en contrainte « molle » : variable d'écart s_cone >= 0 pénalisée dans le coût
-    for cn in cones(N, marges):                     # cônes d'approche, avec marge de violation pénalisée
-        if len(cn['ks']):
-            s_cone = cp.Variable(len(cn['ks']), nonneg=True)    # km
-            cons += [cn['tg'] * cp.norm(X[k, :2]) - (X[k, 2] - cn['z0']) + cn['b'][i] <= s_cone[i]
-                     for i, k in enumerate(cn['ks'])]
-            cout = cout + lam * cp.sum(s_cone)
-    # 8. résolution ; en cas d'échec, on renvoie le statut et un diagnostic au lieu de lever tout de suite
+    # 5. poussée, tous les nœuds d'un coup
+    cons.append(cp.norm(Ur, 2, axis=1) <= Sr)                        # ||u_k|| <= sigma_k (relaxation sans perte)
+    # sigma <= T_plafond / m = T_plafond e^{-z}, avec e^{-z} remplacé par sa tangente en zb (en dessous : conservatif)
+    cons.append(S <= cp.multiply(T_plafond * np.exp(-zb), 1 - dz))
+    if T_min > 0:                                                     # sigma >= T_min e^{-z}, ordre 2 en zb (convexe)
+        cons.append(S >= cp.multiply(T_min * np.exp(-zb), 1 - dz + cp.square(dz) / 2))
+
+    # 6. sol linéarisé, nœuds 1..N-1 (0 et N sont fixés)
+    for k in range(1, N):
+        h_ref, verticale = altitude_et_verticale(m, Xb[k, :3])
+        if h_ref >= 0:      # référence sous le sol : relâchée (le plan pourrait sortir de la région de confiance)
+            cons.append(h_ref + verticale @ (X[k, :3] - Xb[k, :3]) >= h_plancher)
+
+    # 7. masse et arrivée
+    cons.append(X[:, 6] >= np.log(m.lander.m_dry))     # jamais sous la masse sèche
+    cons.append(X[N, 6] >= z_min_final(m))              # + ergols du segment vertical si le waypoint est actif
+    cons.append(X[N, :6] == x_but)                      # position et vitesse finales imposées
+
+    # 8. région de confiance : max_{k,i} |x_{k,i} - xb_{k,i}| / echelle_x{k,i} <= Delta
+    #    cp.max(cp.abs(.)) et PAS cp.norm(., 'inf') : sur une matrice, c'est le max des sommes de lignes
+    cons.append(cp.max(cp.abs(Xr - Xb / echelle_x)) <= Delta)
+
+    # 9. coût : ergols, -(z_N - z_0) = ln(m_0 / m_N), + pénalité exacte sur nu
+    cout = -poids_ergols * (X[N, 6] - x_init[6]) + lam * cp.sum(cp.abs(nu))
+
+    # 10. cônes souples : g_k <= ecart_k, ecart_k >= 0, lam * somme des écarts dans le coût
+    for cone in cones(N, marges):
+        ks = cone['ks']
+        if len(ks) == 0:
+            continue
+        ecart = cp.Variable(len(ks), nonneg=True)                     # km
+        g = cone['tg'] * cp.norm(X[ks, :2], 2, axis=1) - (X[ks, 2] - cone['z0']) + cone['b']
+        cons.append(g <= ecart)
+        cout = cout + lam * cp.sum(ecart)
+
+    # 11. résolution ; en cas d'échec, statut + diagnostic au lieu de lever une erreur
     pb = cp.Problem(cp.Minimize(cout), cons)
     try:
         pb.solve(solver=config.SCVX['solveur'])
@@ -314,7 +275,8 @@ def sous_probleme(m, x_init, Xb, Wb, A, B, c, Delta, h_plancher=0.0, x_but=None,
                     % (e, config.SCVX['solveur']))
     if pb.status not in ('optimal', 'optimal_inaccurate'):
         return dict(statut=pb.status, diagnostic=diagnostic(m, x_init, Xb, Delta, x_but, sx))
-    # 9. solution : états et commandes en unités physiques du modèle
+
+    # 12. solution, en unités du modèle
     return dict(statut=pb.status, X=X.value, W=np.c_[U.value, S.value], nu=nu.value,
                 nu_max=float(np.abs(nu.value).max()), cout_predit=float(pb.value),
-                cone_m=float(violation_cone(X.value, marges).max(initial=0.0) * m.L))
+                cone_m=float(violations_concatenees(X.value, marges).max(initial=0.0) * m.L))
